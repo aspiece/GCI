@@ -1,0 +1,622 @@
+{
+  "updated": "2026-11-28",
+  "scope": "Initial manual run; partial sources require follow-up, no claim of full coverage.",
+  "sources": [
+    {
+      "name": "Mott Community College",
+      "officialUrl": "https://mcc.peopleadmin.com/postings/search",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "partial",
+      "notes": "First page reviewed; senior IT and instructional openings, no qualifying entry-level IT on reviewed page."
+    },
+    {
+      "name": "UM-Flint",
+      "officialUrl": "https://careers.umich.edu/browse-jobs/work_locations/2",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": "2026-11-28",
+      "outcome": "qualifying openings",
+      "notes": "Lab assistant posting and apply page confirmed. Other campus roles not fully reviewed."
+    },
+    {
+      "name": "GISD/GECS",
+      "officialUrl": "https://jobs.redroverk12.com/org/GECS/opening/171788",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "partial",
+      "notes": "Technician II page provided title only; application and requirements not confirmed."
+    },
+    {
+      "name": "Mid-Michigan Area Public Schools Consortium",
+      "officialUrl": "https://www.applitrack.com/gcaps/OnlineApp/default.aspx?choosedistrict=true",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "partial",
+      "notes": "Consortium page opened; district-level technical listings not fully reviewed."
+    },
+    {
+      "name": "Genesee County government",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "City of Flint",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Other municipalities",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "McLaren",
+      "officialUrl": "https://careers.mclaren.org/",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "partial",
+      "notes": "Two project support listings explicitly closed; additional IT listings not exhaustively reviewed."
+    },
+    {
+      "name": "Hurley",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "INC Systems",
+      "officialUrl": "https://inc-systems.com/contact/",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "partial",
+      "notes": "Official contact page surfaced; no verified individual vacancy."
+    },
+    {
+      "name": "Structured Technologies",
+      "officialUrl": null,
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "inaccessible",
+      "notes": "Individual Indeed posting opened via search result but apply button returned redirect loop; withheld."
+    },
+    {
+      "name": "Miller Industries",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Financial Plus",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Spectrum",
+      "officialUrl": "https://jobs.spectrum.com/job/davison/field-technician/4673/103437679552",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": "2026-11-28",
+      "outcome": "qualifying openings",
+      "notes": "Specific job and iCIMS login confirmed; $22/hour."
+    },
+    {
+      "name": "Kettering University",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Baker College",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Other regional colleges",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Genesee District Library",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Regional health systems",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Local banks and credit unions",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "C-Tech IT Solutions",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Cyberlink Computing",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Visual Edge IT",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "General Motors",
+      "officialUrl": "https://search-careers.gm.com/en/jobs/jr-202622071/2027-summer-intern-fleet-reliability-test-engineering-asd/",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": "2026-11-28",
+      "outcome": "qualifying openings",
+      "notes": "Official technical internship with specific Workday application link; form is JavaScript-dependent. Flint quality co-op found but not included: manufacturing quality focus."
+    },
+    {
+      "name": "Automotive suppliers",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "General Inspection",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Epic Machine",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Atlas Technologies",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Genesee Group",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Alliance Automation",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Landaal Packaging",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Consumers Energy",
+      "officialUrl": "https://www.consumersenergy.com/work-with-us/careers",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "partial",
+      "notes": "Career resource discovered, not individual vacancies."
+    },
+    {
+      "name": "DTE",
+      "officialUrl": "https://careers.dteenergy.com/",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "partial",
+      "notes": "Career resource discovered, not individual vacancies."
+    },
+    {
+      "name": "Comcast",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Surf Internet",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Best Buy",
+      "officialUrl": "https://jobs.bestbuy.com/bby?id=job_details&req_id=1048435BR",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "partial",
+      "notes": "Official page returned minimal content, no Flint vacancy verified."
+    },
+    {
+      "name": "GST Michigan Works",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Michigan Talent Connect",
+      "officialUrl": "https://jobs.mitalent.org/job-seeker/job-search",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "partial",
+      "notes": "Targeted search surfaced expired or outside-area roles; portal not exhaustively searched."
+    },
+    {
+      "name": "Flint & Genesee Group job board",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "MCC workforce development",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Michigan registered apprenticeships",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Federal apprenticeship finder",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Flint & Genesee Chamber IT directory",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Chamber engineering/manufacturing directory",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Chamber staffing directory",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Spud Software",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Epic Technology Solutions",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Vector Tech Group",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Vartek Services",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "CMIT Solutions",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "FastTek Global",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "ZF",
+      "officialUrl": "https://jobs.zf.com/go/Division-R-%2528US%2529/8992901/",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "partial",
+      "notes": "Indexed Fenton automation job, but individual opening and eligibility not confirmed."
+    },
+    {
+      "name": "Lear",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Automation Movers International",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Bishop International Airport",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "MTA Flint",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Genesee Health System",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Mott Foundation",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Sloan Museum/Longway Planetarium",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "The Personnel Office",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Regional staffing firms",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Flint & Genesee Area Human Resources Collaborative",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "MCC employer-driven apprenticeships",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "NIST NICE apprenticeship finder",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Michigan apprenticeship group sponsors/WIN",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Michigan DTMB",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "USAJOBS",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Handshake",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Indeed",
+      "officialUrl": "https://www.indeed.com/",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "partial",
+      "notes": "Targeted role searches; several individual pages or application routes inaccessible."
+    },
+    {
+      "name": "LinkedIn",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "ZipRecruiter",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Triple D Computers",
+      "officialUrl": null,
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "inaccessible",
+      "notes": "Indeed job details in search results, but individual canonical links inaccessible; withheld."
+    },
+    {
+      "name": "3-Dimensional Services Group",
+      "officialUrl": null,
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "inaccessible",
+      "notes": "Indeed job details in search results, canonical link inaccessible; withheld."
+    },
+    {
+      "name": "Hyosung America",
+      "officialUrl": "https://hyosungamericas.com/careers/",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "inaccessible",
+      "notes": "Indeed specific listing visible; apply button returned redirect loop; employer site discovered but exact vacancy not confirmed; withheld."
+    },
+    {
+      "name": "Amigo Mobility International",
+      "officialUrl": "https://www.myamigo.com/careers/",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "inaccessible",
+      "notes": "Paycor job inaccessible; alternate Indeed listing visible but apply button returned redirect loop; withheld."
+    },
+    {
+      "name": "Burroughs",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    },
+    {
+      "name": "Biovire",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": ""
+    }
+  ]
+}
