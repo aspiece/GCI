@@ -212,11 +212,12 @@
     },
     {
       "name": "General Inspection",
-      "officialUrl": null,
-      "lastAttemptedDate": null,
+      "officialUrl": "https://geninsp.com/",
+      "lastAttemptedDate": "2026-11-28",
       "lastSuccessfulReviewDate": null,
-      "outcome": "not yet checked",
-      "notes": ""
+      "outcome": "partial",
+      "notes": "Indeed Field Service Technician ac1db353cdb0e4cb, $45–60k, diploma and technical aptitude, no minimum years, up to 50% travel. Apply click returned redirect loop. Panel Wirer/Machine Builder 53703cd884b4fe69 discovered; not verified.",
+      "lastAttemptedAt": "2026-11-28T22:39:37.039Z"
     },
     {
       "name": "Epic Machine",
@@ -865,19 +866,21 @@
     },
     {
       "name": "Holly Area Schools",
-      "officialUrl": null,
-      "lastAttemptedDate": null,
+      "officialUrl": "https://www.hask12.org/departments/human-resources/employment-opportunities/",
+      "lastAttemptedDate": "2026-11-28",
       "lastSuccessfulReviewDate": null,
-      "outcome": "not yet checked",
-      "notes": "Added to district-level monitoring roster; individual hiring portal and openings not yet verified."
+      "outcome": "partial",
+      "notes": "Official employment page opened; vacancy list is not fully exposed. No confirmed technical opening.",
+      "lastAttemptedAt": "2026-11-28T22:39:37.039Z"
     },
     {
       "name": "Hartland Consolidated Schools",
-      "officialUrl": null,
-      "lastAttemptedDate": null,
+      "officialUrl": "https://www.hartlandschools.us/Departments/Human-Resources/Job-Openings/index.html",
+      "lastAttemptedDate": "2026-11-28",
       "lastSuccessfulReviewDate": null,
-      "outcome": "not yet checked",
-      "notes": "Added to district-level monitoring roster; individual hiring portal and openings not yet verified."
+      "outcome": "partial",
+      "notes": "Official district openings page reviewed; technology section empty on available snapshot.",
+      "lastAttemptedAt": "2026-11-28T22:39:37.039Z"
     },
     {
       "name": "Howell Public Schools",
@@ -920,8 +923,8 @@
       "lastAttemptedDate": "2026-11-28",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "Official HR page opened; Red Rover organization 1375 found; specific vacancies not fully verified.",
-      "lastAttemptedAt": "2026-11-28T21:42:59.133Z"
+      "notes": "Official employment hub identified; Red Rover vacancy review incomplete.",
+      "lastAttemptedAt": "2026-11-28T22:39:37.039Z"
     },
     {
       "name": "Corunna Public Schools",
@@ -1039,6 +1042,123 @@
       "outcome": "partial",
       "notes": "Technical Software Intern direct English page returned 404; other indexed internship details not independently verified as open.",
       "lastAttemptedAt": "2026-11-28T21:42:59.133Z"
+    },
+    {
+      "name": "Brandon School District",
+      "officialUrl": "https://www.brandonschooldistrict.org/index.php/job-opportunities",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "partial",
+      "notes": "Official HR page links Frontline district 46155. Older IT Support Technician #18540 (Edustaff) found in indexed results; current Indeed employer list does not show the role; direct vacancy/application not verified.",
+      "lastAttemptedAt": "2026-11-28T22:39:37.039Z"
+    },
+    {
+      "name": "Oakland Human Resources Consortium",
+      "officialUrl": "https://www.oakland.k12.mi.us/careers/ohrc",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "partial",
+      "notes": "Official consortium identified; technology category Frontline page shell, indexed director role excluded. Individual district review needed.",
+      "lastAttemptedAt": "2026-11-28T22:39:37.039Z"
+    },
+    {
+      "name": "Livingston ESA",
+      "officialUrl": "https://www.livingstonesa.org/o/lesa/page/join-our-team",
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "partial",
+      "notes": "Older Technical Support Specialist I lead found; current vacancy not confirmed.",
+      "lastAttemptedAt": "2026-11-28T22:39:37.039Z"
+    },
+    {
+      "name": "Livingston ESA Application Consortium",
+      "officialUrl": "https://www.applitrack.com/lesa/onlineapp/default.aspx",
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": "Authorized consortium to check for Hartland, Howell, Brighton and nearby districts."
+    },
+    {
+      "name": "Clarkston Community Schools",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": "Northern Oakland district; follow official HR portal."
+    },
+    {
+      "name": "Oxford Community Schools",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": "Northern Oakland district; follow official HR portal."
+    },
+    {
+      "name": "Lake Orion Community Schools",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": "Northern Oakland district; follow official HR portal."
+    },
+    {
+      "name": "Oakland Schools ISD",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": "Check actual Oakland Schools jobs and northern district assignments."
+    },
+    {
+      "name": "Linacast (Linamar) – Howell",
+      "officialUrl": null,
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "partial",
+      "notes": "Desktop and System Support Technician lead found on job boards, canonical vacancy and application not verified.",
+      "lastAttemptedAt": "2026-11-28T22:39:37.039Z"
+    },
+    {
+      "name": "Webster Industries / Allor – Brighton",
+      "officialUrl": null,
+      "lastAttemptedDate": "2026-11-28",
+      "lastSuccessfulReviewDate": null,
+      "outcome": "partial",
+      "notes": "IT Support Analyst lead found on job boards, canonical vacancy and application not verified.",
+      "lastAttemptedAt": "2026-11-28T22:39:37.039Z"
+    },
+    {
+      "name": "Northern Oakland municipal employers",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": "Holly, Ortonville, Brandon Township, Springfield Township, Clarkston, Oxford, Lake Orion and commutable local public-sector technology."
+    },
+    {
+      "name": "Hartland and Byron municipal employers",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": "Township and village jobs, libraries, regional public services."
+    },
+    {
+      "name": "Northern Oakland private employers",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": "Target Holly, Ortonville, Davisburg, Clarkston, Oxford, Lake Orion, and reasonable nearby locations."
+    },
+    {
+      "name": "Hartland and Byron private employers",
+      "officialUrl": null,
+      "lastAttemptedDate": null,
+      "lastSuccessfulReviewDate": null,
+      "outcome": "not yet checked",
+      "notes": "Search Hartland, Byron, nearby Howell, Brighton, Fowlerville and Durand, emphasizing technical work."
     }
   ],
   "baselineReview": {
