@@ -39,7 +39,7 @@ function isVisible(j,now=new Date()){if(!j||typeof j!=='object'||(j.status!==und
 function node(tag,txt,cls){const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;return n}
 function jobId(j){const s=[j.employer,j.title,j.location].map(v=>String(v||'').trim().toLowerCase()).join('|');let h=2166136261;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),16777619)}return 'job-'+(h>>>0).toString(36)}
 function recentJob(j,n,now=new Date()){const age=daysAgo(j.added,now);return age>=0&&age<n}
-function closingSoon(j,now=new Date()){const d=j.deadlineAt?Date.parse(j.deadlineAt)-now.getTime():validDate(j.deadline)?(Date.parse(j.deadline)-Date.parse(localDate(now)))*86400000:Infinity;return d>=0&&d<=3*86400000}
+function closingSoon(j,now=new Date()){const d=j.deadlineAt?Date.parse(j.deadlineAt)-now.getTime():validDate(j.deadline)?(Date.parse(j.deadline)-Date.parse(localDate(now))):Infinity;return d>=0&&d<=3*86400000}
 function certMatches(j,cert){const a=Array.isArray(j.certifications)?j.certifications.filter(x=>typeof x==='string'&&x.trim()):[];if(!cert)return true;if(cert==='unlisted')return !a.length;const known=['CompTIA A+','CompTIA Network+','CompTIA Security+','CompTIA Tech+','CCNA','Microsoft','AWS'];if(cert==='Other listed certification')return a.some(x=>!known.some(k=>x.toLowerCase().includes(k.toLowerCase())));return a.some(x=>x.toLowerCase().includes(cert.toLowerCase()))}
 const controls=['query','category','area','type','cert','level','recent'];let sharedId=new URLSearchParams(location.search).get('job')||'';
 function shareUrl(j){const u=new URL(location.pathname,location.origin);u.searchParams.set('job',jobId(j));return u.href}
