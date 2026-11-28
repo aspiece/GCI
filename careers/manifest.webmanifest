@@ -1,0 +1,19 @@
+{
+  "id": "/careers.html",
+  "name": "Genesee Learning Lab – Careers",
+  "short_name": "GLL Careers",
+  "description": "Local entry-level technology career opportunities",
+  "start_url": "/careers.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf8f2",
+  "theme_color": "#243d4b",
+  "icons": [
+    {
+      "src": "career-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
