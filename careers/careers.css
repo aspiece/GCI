@@ -177,3 +177,17 @@ html{scroll-padding-top:1rem}}
 .career-pagination button{min-height:44px;min-width:44px}
 .career-pagination button:disabled{opacity:.65;cursor:not-allowed}
 .career-pagination p{margin:0}
+
+/* Career readiness: concise, visible qualifications and expandable learning resources. */
+.career-card .job-qualifications{display:grid;grid-template-columns:minmax(0,1fr);gap:.15rem;margin:.45rem 0;padding:.75rem .85rem;border:1px solid #81796e;border-radius:.5rem;background:var(--color-surface);font-size:.92rem;line-height:1.5;overflow-wrap:anywhere}
+.career-card .job-qualifications dt{font-weight:700;color:var(--color-text);margin:0}
+.career-card .job-qualifications dd{margin:0 0 .45rem}
+.career-card .job-qualifications dd:last-child{margin-bottom:0}
+.career-toolkit,.career-explorer{margin:1.4rem 0 1.75rem;min-width:0}
+.career-toolkit h3,.career-explorer h3,.credential-heading{font-size:1.25rem;margin:0 0 .5rem}
+.career-toolkit>p,.career-explorer>p{margin:.4rem 0 .85rem;max-width:760px}
+.pathway-topics dl,.career-glossary{margin:.35rem 0 .7rem;overflow-wrap:anywhere}
+.pathway-topics dt,.career-glossary dt{font-weight:700;margin-top:.55rem}
+.pathway-topics dd,.career-glossary dd{margin:.15rem 0 .6rem}
+.pathway-topics .resource-body a{font-weight:600}
+@media(forced-colors:active){.career-card .job-qualifications{border:1px solid CanvasText}}
