@@ -1,0 +1,99 @@
+// Dependency-free Node.js regression suite for the Careers data and search modules.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+
+const read=path=>readFile(new URL('../'+path,import.meta.url),'utf8');
+const paths=['validation','search','render','storage','sharing'];
+const root=vm.createContext({URL,URLSearchParams,Intl});
+for(const name of paths)vm.runInContext(await read('careers/'+name+'.js'),root,{filename:name+'.js'});
+const V=root.CareerValidation,S=root.CareerSearch;
+const board=JSON.parse(await read('careers/jobs.json'));
+const now=new Date(board.updatedAt);
+const baseline=board.jobs[0];
+
+test('Published data has valid schema, IDs, destinations and freshness at publication',()=>{
+  const result=V.validateBoard(board,now);
+  assert.equal(result.fatal,null);
+  assert.equal(result.errors.length,0,JSON.stringify(result.errors));
+  assert.equal(result.jobs.length,board.jobs.length);
+  assert.equal(new Set(result.jobs.map(V.jobId)).size,board.jobs.length);
+  assert.ok(result.jobs.every(j=>V.isCurrent(j,now)));
+});
+
+test('Permanent IDs survive title and location changes',()=>{
+  assert.equal(V.jobId({...baseline,title:'Corrected title',location:'Corrected location'}),baseline.id);
+});
+
+test('Malformed, duplicate, unsafe and mismatched records are rejected',()=>{
+  const bad=[
+    {...baseline,features:'Training provided'},
+    {...baseline,url:'https://unapproved.invalid/job/1'},
+    {...baseline,url:'https://user:pass@jobs.spectrum.com/job/1'},
+    {...baseline,url:'https://jobs.spectrum.com/careers'},
+    {...baseline,url:'https://jobs.spectrum.com:444/job/1'},
+    {...baseline,url:'https://jobs.spectrum.com/job/%2e%2e/redirect'},
+    {...baseline,source:'Indeed',url:'https://jobs.spectrum.com/job/1'},
+    {...baseline,applicationEvidence:undefined}
+  ];
+  for(const record of bad)assert.ok(V.validateJob(record,board.approvedHosts,now).length>0,JSON.stringify(record));
+  const mixed=V.validateBoard({...board,jobs:[...board.jobs,baseline,{bad:true}]},now);
+  assert.equal(mixed.jobs.length,board.jobs.length);assert.equal(mixed.errors.length,2);
+});
+
+test('Michigan deadlines and freshness remain correct across daylight saving',()=>{
+  for(const [date,iso] of [['2026-11-30','2026-12-01T05:00:00Z'],['2026-07-04','2026-07-05T04:00:00Z'],['2026-03-08','2026-03-09T04:00:00Z'],['2026-11-01','2026-11-02T05:00:00Z']])assert.equal(V.deadlineOrder({deadline:date}),Date.parse(iso));
+  const job={...baseline,checked:'2026-11-28',applicationVerified:'2026-11-28',deadline:'2026-11-30'};
+  assert.ok(V.isCurrent(job,new Date('2026-12-01T04:59:59Z')));
+  assert.ok(!V.isCurrent(job,new Date('2026-12-01T05:00:00Z')));
+  assert.ok(!V.isCurrent({...job,deadline:undefined},new Date('2026-12-05T05:00:00Z')));
+});
+
+test('Search paths, filters, saved jobs, shared job and pagination',()=>{
+  const rows=S.activeJobs(board.jobs,now);
+  const first=S.filterJobs(rows,{pathChoice:'first'},now);
+  assert.ok(first.every(j=>j.level==='Entry level'));
+  const college=S.filterJobs(rows,{pathChoice:'college'},now);
+  assert.ok(college.every(j=>j.level==='Student'||['Internship','Student / work-study'].includes(j.type)));
+  assert.equal(S.filterJobs(rows,{sharedId:baseline.id,q:'no match'},now)[0].id,baseline.id);
+  assert.equal(S.filterJobs(rows,{savedOnly:true,saved:new Set([baseline.id])},now).length,1);
+  assert.ok(S.filterJobs(rows,{q:baseline.employer.toLowerCase()},now).some(j=>j.id===baseline.id));
+  assert.equal(S.paginate(Array.from({length:105},(_,i)=>i),1).rows.length,40);
+  assert.equal(S.paginate(Array.from({length:105},(_,i)=>i),3).rows.length,25);
+  assert.equal(S.paginate([],99).page,1);
+});
+
+test('Saved-job storage handles corrupt or denied storage',()=>{
+  const storage=root.CareerStorage;
+  assert.equal(storage.load({getItem:()=>'{bad'}).size,0);
+  assert.equal(storage.load({getItem:()=>JSON.stringify([baseline.id,'bad'])}).size,1);
+  assert.equal(storage.persist({setItem(){throw Error('denied')}},new Set()),false);
+  assert.equal(storage.clear({removeItem(){throw Error('denied')}}),false);
+});
+
+test('All local shell dependencies exist and job JSON is excluded from cache',async()=>{
+  const html=await read('careers.html'),sw=await read('careers-sw.js');
+  assert.ok(!/<style(?:\s|>)/.test(html));
+  assert.ok(!/<script(?:\s[^>]*)?>\s*[^<\s]/.test(html));
+  assert.ok(html.includes("script-src 'self'"));
+  assert.ok(html.includes("style-src 'self'"));
+  assert.ok(!html.includes("'unsafe-inline'"));
+  for(const match of html.matchAll(/<script src="([^"]+)"/g)){
+    assert.ok(sw.includes("'"+match[1]+"'"),match[1]+' must be in the offline shell');
+    await read(match[1]);
+  }
+  assert.ok(sw.includes("'careers/careers.css'"));
+  assert.ok(!sw.includes("'careers/jobs.json'"));
+  new vm.Script(await read('careers/app.js'));
+  new vm.Script(sw);
+});
+
+test('Synthetic 1000-record workload validates and filters without dropping jobs',()=>{
+  const sample={...board,jobs:Array.from({length:1000},(_,i)=>({...baseline,id:'job-benchmark-'+i,title:'Benchmark '+i,url:baseline.source==='Indeed'?'https://www.indeed.com/viewjob?jk='+i.toString(16).padStart(16,'0'):baseline.url+(baseline.url.includes('?')?'&':'?')+'benchmark='+i}))};
+  const start=performance.now(),validated=V.validateBoard(sample,now),validationMs=performance.now()-start;
+  assert.equal(validated.errors.length,0);assert.equal(validated.jobs.length,1000);
+  const filterStart=performance.now(),active=S.activeJobs(validated.jobs,now),filtered=S.filterJobs(active,{q:'benchmark'},now),filterMs=performance.now()-filterStart;
+  assert.equal(filtered.length,1000);assert.equal(S.paginate(filtered,1).rows.length,40);
+  console.log('Diagnostic (not a pass/fail timing threshold):', {validationMs,filterMs,rows:1000});
+});
