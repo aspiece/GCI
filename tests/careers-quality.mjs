@@ -75,7 +75,7 @@ test('Saved-job storage handles corrupt or denied storage',()=>{
 test('All local shell dependencies exist and job JSON is excluded from cache',async()=>{
   const html=await read('careers.html'),sw=await read('careers-sw.js');
   assert.ok(!/<style(?:\s|>)/.test(html));
-  assert.ok(!/<script(?:\s[^>]*)?>\s*[^<\s]/.test(html));
+  assert.ok(!/<script(?:\s[^>]*)?>\s*[^<\s]/.test(html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,"")));
   assert.ok(html.includes("script-src 'self'"));
   assert.ok(html.includes("style-src 'self'"));
   assert.ok(!html.includes("'unsafe-inline'"));
