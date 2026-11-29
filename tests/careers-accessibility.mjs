@@ -186,3 +186,18 @@ test('Corrupted storage and focused digest survive normal refresh',{timeout:3000
   assert.equal(await activeId(page),'digest');
   assert.equal(await page.locator('#digest').evaluate(e=>e.selectionEnd),12);
 }));
+
+test('Installed shell loads offline without presenting stale jobs and reconnects',{timeout:45000},()=>withPage(async page=>{
+  await page.evaluate(()=>navigator.serviceWorker.ready);
+  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  const context=page.context();
+  try {
+    await context.setOffline(true);
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.getByRole('button',{name:'Try again',exact:true}).waitFor();
+    assert.equal(await count(page),0);
+    assert.equal(await page.evaluate(async()=>{for(const key of await caches.keys()){const cache=await caches.open(key);if((await cache.keys()).some(r=>new URL(r.url).pathname.endsWith('/careers/jobs.json')))return true}return false}),false);
+  }finally{await context.setOffline(false)}
+  await page.getByRole('button',{name:'Try again',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===3);
+},{serviceWorkers:'allow'}));
