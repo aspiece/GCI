@@ -7,17 +7,17 @@ import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 
 const date='2026-11-28';
-const base={employer:'Example Employer',location:'Flint, MI',area:'Genesee County',category:'IT support',type:'Full-time',level:'Entry level',pay:'$20/hour',description:'Help users troubleshoot computers and networking equipment.',source:'Employer posting',checked:date,added:date,experience:'Training provided.',education:'High school diploma.',certifications:[],status:'active',applicationMethod:'Employer application portal',applicationVerified:date,verificationStatus:'verified',eligibility:['High school graduates'],features:['Training provided']};
+const base={employer:'Example Employer',location:'Flint, MI',area:'Genesee County',category:'IT support',type:'Full-time',level:'Entry level',pay:'$20/hour',description:'Help users troubleshoot computers and networking equipment.',source:'Employer posting',checked:date,added:date,experience:'Training provided.',education:'High school diploma.',certifications:[],status:'active',applicationMethod:'Employer application portal',applicationVerified:date,verificationStatus:'verified',applicationEvidence:'official_apply_visible',eligibility:['High school graduates'],features:['Training provided']};
 // Synthetic test data is served only by this local server, never written to the live board.
-const fixture={updated:date,updatedAt:date+'T17:00:00Z',jobs:[
-  {...base,title:'Test support technician',url:'https://example.com/jobs/support'},
-  {...base,title:'Test software internship',url:'https://example.com/jobs/intern',category:'Programming',type:'Internship',level:'Student',education:'College enrollment required.',eligibility:['College students'],features:[]},
-  {...base,title:'Test network technician',url:'https://example.com/jobs/network',category:'Networking',level:'Experienced',experience:'Three years required.',eligibility:['Experienced professionals'],verificationStatus:'recheck_pending'},
-  {...base,title:'Expired test role',url:'https://example.com/jobs/expired',deadline:'2026-11-27'},
-  {...base,title:'Stale test role',url:'https://example.com/jobs/stale',checked:'2026-11-20'},
-  {...base,title:'Closed test role',url:'https://example.com/jobs/closed',status:'closed'}
+const fixture={schemaVersion:2,approvedHosts:{'Example Employer':['example.com']},updated:date,updatedAt:date+'T17:00:00Z',jobs:[
+  {...base,id:'job-test-support',title:'Test support technician',url:'https://example.com/jobs/support'},
+  {...base,id:'job-test-intern',title:'Test software internship',url:'https://example.com/jobs/intern',category:'Programming',type:'Internship',level:'Student',education:'College enrollment required.',eligibility:['College students'],features:[]},
+  {...base,id:'job-test-network',title:'Test network technician',url:'https://example.com/jobs/network',category:'Networking',level:'Experienced',experience:'Three years required.',eligibility:['Experienced professionals'],verificationStatus:'recheck_pending'},
+  {...base,id:'job-test-expired',title:'Expired test role',url:'https://example.com/jobs/expired',deadline:'2026-11-27'},
+  {...base,id:'job-test-stale',title:'Stale test role',url:'https://example.com/jobs/stale',checked:'2026-11-20'},
+  {...base,id:'job-test-closed',title:'Closed test role',url:'https://example.com/jobs/closed',status:'closed'}
 ]};
-const allowed=new Map([['/careers.html',['careers.html','text/html']],['/styles.css',['styles.css','text/css']],['/careers/manifest.webmanifest',['careers/manifest.webmanifest','application/manifest+json']],['/careers/career-icon.svg',['careers/career-icon.svg','image/svg+xml']],['/favicon.svg',['favicon.svg','image/svg+xml']]]);
+const allowed=new Map([['/careers.html',['careers.html','text/html']],['/styles.css',['styles.css','text/css']],['/careers/validation.js',['careers/validation.js','text/javascript']],['/careers/app.js',['careers/app.js','text/javascript']],['/careers-sw.js',['careers-sw.js','text/javascript']],['/careers/manifest.webmanifest',['careers/manifest.webmanifest','application/manifest+json']],['/careers/career-icon.svg',['careers/career-icon.svg','image/svg+xml']],['/favicon.svg',['favicon.svg','image/svg+xml']]]);
 let server,browser,origin;
 before(async()=>{
   server=createServer(async(req,res)=>{
@@ -129,4 +129,60 @@ test('Shared filtered URL restores the selected pathway',{timeout:30000},()=>wit
   await page.reload();
   await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===1);
   assert.equal(await page.locator('[data-path="college"]').getAttribute('aria-pressed'),'true');
+}));
+
+test('Individual shared link survives a corrected title and saved jobs persist locally',{timeout:30000},()=>withPage(async page=>{
+  const save=page.getByRole('button',{name:/^Save job: Test support technician/});
+  await save.click();
+  await page.reload();
+  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===3);
+  assert.equal(await save.getAttribute('aria-pressed'),'true');
+  const changed={...fixture,jobs:fixture.jobs.map(j=>j.id==='job-test-support'?{...j,title:'Corrected support technician'}:j)};
+  await page.route('**/careers/jobs.json',route=>route.fulfill({json:changed}));
+  await page.goto(origin+'/careers.html?job=job-test-support');
+  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===1);
+  assert.equal(await page.locator('.career-card').getAttribute('id'),'job-test-support');
+  assert.equal(await page.getByRole('heading',{name:'Corrected support technician'}).count(),1);
+  assert.equal(await page.locator('.save-job').getAttribute('aria-pressed'),'true');
+  await page.locator('#delete-saved').click();
+  await page.locator('#cancel-delete').click();
+  assert.equal(await page.locator('.save-job').getAttribute('aria-pressed'),'true');
+  await page.locator('#delete-saved').click();
+  await page.locator('#confirm-delete').click();
+  assert.equal(await page.locator('.save-job').getAttribute('aria-pressed'),'false');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('gll-careers-saved-v1')),null);
+}));
+
+test('Bad data is isolated; valid cards remain and unsafe links do not render',{timeout:30000},()=>withPage(async page=>{
+  const changed={...fixture,jobs:[...fixture.jobs,{...base,id:'job-malformed',features:'Training provided',title:'Malformed role',url:'https://example.com/jobs/malformed'},{...base,id:'job-unsafe',title:'Unsafe role',url:'https://unapproved.invalid/job/123'},{...base,id:'job-duplicate',title:'Test support technician',url:'https://example.com/jobs/duplicate'}]};
+  await page.route('**/careers/jobs.json',route=>route.fulfill({json:changed}));
+  await page.reload();
+  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===3);
+  assert.equal(await page.locator('#data-warning').isVisible(),true);
+  assert.equal(await page.getByRole('heading',{name:/Malformed role|Unsafe role/}).count(),0);
+}));
+
+test('Initial network failure, retry and correct employer sorting',{timeout:30000},()=>withPage(async page=>{
+  let fail=true;
+  await page.route('**/careers/jobs.json',route=>fail?route.abort():route.fulfill({json:{...fixture,jobs:fixture.jobs.map(j=>j.id==='job-test-intern'?{...j,employer:'Alpha Example'}:j),approvedHosts:{...fixture.approvedHosts,'Alpha Example':['example.com']}}}));
+  await page.reload();
+  await page.getByRole('button',{name:'Try again',exact:true}).waitFor();
+  fail=false;await page.getByRole('button',{name:'Try again',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===3);
+  await page.locator('#sort').selectOption('employer');
+  assert.equal(await page.locator('.career-card').first().getAttribute('id'),'job-test-intern');
+}));
+
+test('Corrupted storage and focused digest survive normal refresh',{timeout:30000},()=>withPage(async page=>{
+  await page.evaluate(()=>localStorage.setItem('gll-careers-saved-v1','not json'));
+  await page.reload();
+  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===3);
+  assert.equal(await page.locator('#saved-count').textContent(),'0');
+  await page.locator('#weekly-digest summary').click();
+  await page.locator('#digest').focus();
+  await page.locator('#digest').evaluate(e=>e.setSelectionRange(0,12));
+  await page.clock.install({time:new Date(date+'T17:00:00Z')});
+  await page.clock.fastForward(30000);
+  assert.equal(await activeId(page),'digest');
+  assert.equal(await page.locator('#digest').evaluate(e=>e.selectionEnd),12);
 }));
