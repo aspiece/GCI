@@ -17,7 +17,7 @@ const fixture={schemaVersion:2,approvedHosts:{'Example Employer':['example.com']
   {...base,id:'job-test-stale',title:'Stale test role',url:'https://example.com/jobs/stale',checked:'2026-11-20'},
   {...base,id:'job-test-closed',title:'Closed test role',url:'https://example.com/jobs/closed',status:'closed'}
 ]};
-const allowed=new Map([['/careers.html',['careers.html','text/html']],['/styles.css',['styles.css','text/css']],['/careers/validation.js',['careers/validation.js','text/javascript']],['/careers/app.js',['careers/app.js','text/javascript']],['/careers/search.js',['careers/search.js','text/javascript']],['/careers/render.js',['careers/render.js','text/javascript']],['/careers/storage.js',['careers/storage.js','text/javascript']],['/careers/sharing.js',['careers/sharing.js','text/javascript']],['/careers/careers.css',['careers/careers.css','text/css']],['/careers-sw.js',['careers-sw.js','text/javascript']],['/careers/manifest.webmanifest',['careers/manifest.webmanifest','application/manifest+json']],['/careers/career-icon.svg',['careers/career-icon.svg','image/svg+xml']],['/favicon.svg',['favicon.svg','image/svg+xml']]]);
+const allowed=new Map([['/careers.html',['careers.html','text/html']],['/styles.css',['styles.css','text/css']],['/careers/validation.js',['careers/validation.js','text/javascript']],['/careers/app.js',['careers/app.js','text/javascript']],['/careers/search.js',['careers/search.js','text/javascript']],['/careers/render.js',['careers/render.js','text/javascript']],['/careers/storage.js',['careers/storage.js','text/javascript']],['/careers/sharing.js',['careers/sharing.js','text/javascript']],['/careers/careers.css',['careers/careers.css','text/css']],['/careers/resume-starter.txt',['careers/resume-starter.txt','text/plain']],['/careers-sw.js',['careers-sw.js','text/javascript']],['/careers/manifest.webmanifest',['careers/manifest.webmanifest','application/manifest+json']],['/careers/career-icon.svg',['careers/career-icon.svg','image/svg+xml']],['/favicon.svg',['favicon.svg','image/svg+xml']]]);
 let server,browser,origin;
 before(async()=>{
   server=createServer(async(req,res)=>{
@@ -231,4 +231,25 @@ test('Unchanged data refresh preserves the original card and open details',{time
   await page.clock.fastForward(300000);
   await page.waitForFunction(()=>document.querySelector('.career-card')?.dataset.retained==='yes');
   assert.equal(await card.locator('.job-details').getAttribute('open'),'');
+}));
+
+test('Career qualifications are visible before expanding details',{timeout:30000},()=>withPage(async page=>{
+  const card=page.locator('#job-test-support');
+  assert.equal(await card.locator('.job-details').getAttribute('open'),null);
+  assert.ok(await card.locator('.job-qualifications').isVisible());
+  assert.match(await card.locator('.job-qualifications').textContent(),/High school diploma/);
+  assert.match(await card.locator('.job-qualifications').textContent(),/Training provided/);
+}));
+
+test('Career toolkit and pathway explorer offer accessible preparation and relevant filters',{timeout:30000},()=>withPage(async page=>{
+  const toolkit=page.locator('.career-toolkit');
+  await toolkit.locator('summary').filter({hasText:'Prepare your résumé'}).click();
+  assert.equal(await toolkit.getByRole('link',{name:/Download a résumé starter/}).getAttribute('download'),'');
+  const explorer=page.locator('.career-explorer');
+  await explorer.locator('summary').filter({hasText:/^Programming$/}).click();
+  assert.ok(await explorer.getByText('Portfolio project',{exact:true}).isVisible());
+  await explorer.getByRole('link',{name:'Explore Programming jobs'}).click();
+  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===1);
+  assert.equal(await page.locator('#category').inputValue(),'Programming');
+  assert.equal(await page.locator('.career-card').getAttribute('id'),'job-test-intern');
 }));
