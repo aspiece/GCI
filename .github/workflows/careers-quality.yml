@@ -1,10 +1,10 @@
 name: Careers quality checks
 on:
   pull_request:
-    paths: ['careers.html', 'styles.css', 'careers/**', 'careers-sw.js', 'tests/careers-*.mjs', '.github/workflows/careers-quality.yml']
+    paths: ['careers.html', 'index.html', 'robots.txt', 'sitemap.xml', 'styles.css', 'careers/**', 'careers-sw.js', 'tests/careers-*.mjs', '.github/workflows/careers-quality.yml']
   push:
     branches: [main]
-    paths: ['careers.html', 'styles.css', 'careers/**', 'careers-sw.js', 'tests/careers-*.mjs', '.github/workflows/careers-quality.yml']
+    paths: ['careers.html', 'index.html', 'robots.txt', 'sitemap.xml', 'styles.css', 'careers/**', 'careers-sw.js', 'tests/careers-*.mjs', '.github/workflows/careers-quality.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: '22'
       - name: Data and search regression tests
-        run: node --test tests/careers-quality.mjs
+        run: node --test tests/careers-quality.mjs tests/careers-seo.mjs
       - name: Install optional browser test dependencies
         run: npm install --no-save --package-lock=false playwright @axe-core/playwright
       - name: Install Chromium
