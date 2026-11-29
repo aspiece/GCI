@@ -22,6 +22,7 @@ let server,browser,origin;
 before(async()=>{
   server=createServer(async(req,res)=>{
     const pathname=new URL(req.url,'http://localhost').pathname;
+    if(pathname==='/test-text-spacing.css'){res.writeHead(200,{'Content-Type':'text/css','Cache-Control':'no-store'});res.end('* {line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important} p{margin-bottom:2em!important}');return}
     if(pathname==='/careers/jobs.json'){res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(fixture));return}
     const file=allowed.get(pathname);
     if(!file){res.writeHead(404);res.end();return}
@@ -103,7 +104,9 @@ test('320px reflow, mobile navigation, forced colors and text spacing',{timeout:
   await page.locator('#advanced summary').click();
   await page.locator('.job-details summary').first().click();
   assert.ok(await noOverflow(),'Expanded controls horizontal overflow');
-  await page.addStyleTag({content:'* {line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important} p{margin-bottom:2em!important}'});
+  // Load the test-only same-origin stylesheet without weakening production CSP.
+  await page.addStyleTag({url:origin+'/test-text-spacing.css'});
+  assert.ok(await page.locator('p').first().evaluate(e=>parseFloat(getComputedStyle(e).letterSpacing)>0),'Text-spacing override applied');
   assert.ok(await noOverflow(),'Adjusted text spacing horizontal overflow');
   await page.emulateMedia({forcedColors:'active',reducedMotion:'reduce'});
   await page.locator('#query').focus();
@@ -247,7 +250,7 @@ test('Career toolkit and pathway explorer offer accessible preparation and relev
   assert.equal(await toolkit.getByRole('link',{name:/Download a résumé starter/}).getAttribute('download'),'');
   const explorer=page.locator('.career-explorer');
   await explorer.locator('summary').filter({hasText:/^Programming$/}).click();
-  assert.ok(await explorer.getByText('Portfolio project',{exact:true}).isVisible());
+  assert.ok(await explorer.locator('details[open]').getByText('Portfolio project',{exact:true}).isVisible());
   await explorer.getByRole('link',{name:'Explore Programming jobs'}).click();
   await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===1);
   assert.equal(await page.locator('#category').inputValue(),'Programming');

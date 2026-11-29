@@ -1,5 +1,5 @@
 /* Versioned, coherent offline shell. Never cache live job records. */
-const VERSION='v5';
+const VERSION='v6';
 const CACHE='gll-careers-shell-'+VERSION;
 const ROOT=new URL('./',self.location.href);
 const PAGE=new URL('careers.html',ROOT).href;
