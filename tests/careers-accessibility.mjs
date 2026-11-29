@@ -17,7 +17,7 @@ const fixture={schemaVersion:2,approvedHosts:{'Example Employer':['example.com']
   {...base,id:'job-test-stale',title:'Stale test role',url:'https://example.com/jobs/stale',checked:'2026-11-20'},
   {...base,id:'job-test-closed',title:'Closed test role',url:'https://example.com/jobs/closed',status:'closed'}
 ]};
-const allowed=new Map([['/careers.html',['careers.html','text/html']],['/styles.css',['styles.css','text/css']],['/careers/validation.js',['careers/validation.js','text/javascript']],['/careers/app.js',['careers/app.js','text/javascript']],['/careers-sw.js',['careers-sw.js','text/javascript']],['/careers/manifest.webmanifest',['careers/manifest.webmanifest','application/manifest+json']],['/careers/career-icon.svg',['careers/career-icon.svg','image/svg+xml']],['/favicon.svg',['favicon.svg','image/svg+xml']]]);
+const allowed=new Map([['/careers.html',['careers.html','text/html']],['/styles.css',['styles.css','text/css']],['/careers/validation.js',['careers/validation.js','text/javascript']],['/careers/app.js',['careers/app.js','text/javascript']],['/careers/search.js',['careers/search.js','text/javascript']],['/careers/render.js',['careers/render.js','text/javascript']],['/careers/storage.js',['careers/storage.js','text/javascript']],['/careers/sharing.js',['careers/sharing.js','text/javascript']],['/careers/careers.css',['careers/careers.css','text/css']],['/careers-sw.js',['careers-sw.js','text/javascript']],['/careers/manifest.webmanifest',['careers/manifest.webmanifest','application/manifest+json']],['/careers/career-icon.svg',['careers/career-icon.svg','image/svg+xml']],['/favicon.svg',['favicon.svg','image/svg+xml']]]);
 let server,browser,origin;
 before(async()=>{
   server=createServer(async(req,res)=>{
@@ -84,6 +84,7 @@ test('Pathways, keyboard filters, removable chips and freshness rules',{timeout:
   await page.locator('#active-filters [data-chip="path"]').focus();await page.keyboard.press('Enter');
   assert.equal(await count(page),3);
   await page.locator('#query').fill('no matching role');
+  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===0);
   assert.equal(await count(page),0);
   await page.getByRole('button',{name:'Browse all jobs',exact:true}).last().click();
   assert.equal(await count(page),3);
@@ -198,6 +199,36 @@ test('Installed shell loads offline without presenting stale jobs and reconnects
     assert.equal(await count(page),0);
     assert.equal(await page.evaluate(async()=>{for(const key of await caches.keys()){const cache=await caches.open(key);if((await cache.keys()).some(r=>new URL(r.url).pathname.endsWith('/careers/jobs.json')))return true}return false}),false);
   }finally{await context.setOffline(false)}
-  await page.getByRole('button',{name:'Try again',exact:true}).click();
   await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===3);
 },{serviceWorkers:'allow'}));
+
+test('Large result set paginates, search resets page and cards are reused',{timeout:30000},()=>withPage(async page=>{
+  const rows=Array.from({length:85},(_,i)=>({...base,id:'job-large-'+i,title:'Large fixture '+String(i).padStart(3,'0'),url:'https://example.com/jobs/large-'+i}));
+  await page.route('**/careers/jobs.json',route=>route.fulfill({json:{...fixture,jobs:rows}}));
+  await page.reload();
+  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===40);
+  assert.match(await page.locator('#page-status').textContent(),/Page 1 of 3/);
+  await page.locator('#next-page').click();
+  assert.match(await page.locator('#page-status').textContent(),/Page 2 of 3/);
+  assert.equal(await activeId(page),'job-results');
+  await page.locator('#next-page').click();
+  assert.equal(await count(page),5);
+  await page.locator('#query').fill('Large fixture 000');
+  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===1);
+  assert.equal(await page.locator('#pagination').isVisible(),false);
+  const card=page.locator('.career-card');
+  await card.evaluate(el=>el.dataset.retained='yes');
+  await card.locator('.save-job').click();
+  assert.equal(await card.getAttribute('data-retained'),'yes');
+  assert.equal(await card.locator('.save-job').getAttribute('aria-pressed'),'true');
+}));
+
+test('Unchanged data refresh preserves the original card and open details',{timeout:30000},()=>withPage(async page=>{
+  const card=page.locator('.career-card').first();
+  await card.locator('.job-details summary').click();
+  await card.evaluate(el=>el.dataset.retained='yes');
+  await page.clock.install({time:new Date(date+'T17:00:00Z')});
+  await page.clock.fastForward(300000);
+  await page.waitForFunction(()=>document.querySelector('.career-card')?.dataset.retained==='yes');
+  assert.equal(await card.locator('.job-details').getAttribute('open'),'');
+}));
