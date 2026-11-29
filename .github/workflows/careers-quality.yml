@@ -1,0 +1,27 @@
+name: Careers quality checks
+on:
+  pull_request:
+    paths: ['careers.html', 'styles.css', 'careers/**', 'careers-sw.js', 'tests/careers-*.mjs', '.github/workflows/careers-quality.yml']
+  push:
+    branches: [main]
+    paths: ['careers.html', 'styles.css', 'careers/**', 'careers-sw.js', 'tests/careers-*.mjs', '.github/workflows/careers-quality.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  data-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Data and search regression tests
+        run: node --test tests/careers-quality.mjs
+      - name: Install optional browser test dependencies
+        run: npm install --no-save --package-lock=false playwright @axe-core/playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser and accessibility regression tests
+        run: node --test tests/careers-accessibility.mjs
