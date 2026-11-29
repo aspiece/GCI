@@ -1,9 +1,9 @@
 /* Versioned, coherent offline shell. Never cache live job records. */
-const VERSION='v3';
+const VERSION='v4';
 const CACHE='gll-careers-shell-'+VERSION;
 const ROOT=new URL('./',self.location.href);
 const PAGE=new URL('careers.html',ROOT).href;
-const ASSETS=['styles.css','careers/careers.css','careers/validation.js','careers/search.js','careers/render.js','careers/storage.js','careers/sharing.js','careers/app.js','careers/manifest.webmanifest','careers/career-icon.svg','favicon.svg'].map(p=>new URL(p,ROOT).href);
+const ASSETS=['styles.css','careers/careers.css','careers/validation.js','careers/search.js','careers/render.js','careers/storage.js','careers/sharing.js','careers/app.js','careers/manifest.webmanifest','careers/career-icon.svg','careers/resume-starter.txt','favicon.svg'].map(p=>new URL(p,ROOT).href);
 const SHELL=[PAGE,...ASSETS];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);try{await cache.addAll(SHELL.map(url=>new Request(url,{cache:'reload'})))}catch(error){await caches.delete(CACHE);throw error}await self.skipWaiting()})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('gll-careers-shell-')&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
