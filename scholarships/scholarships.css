@@ -1,10 +1,10 @@
-/* Scholarship page styles — local to this unlinked folder */
+/* Scholarship page styles — blue classic design. */
 .scholarship-eyebrow {
   display: inline-block;
   margin-bottom: var(--space-3);
   padding: 0 0 6px;
-  border-bottom: 1px solid #a87747;
-  color: #77502f;
+  border-bottom: 2px solid var(--color-accent);
+  color: #93c5fd;
   font-size: var(--font-size-xs);
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -14,10 +14,10 @@
 .filter-panel {
   margin-bottom: var(--space-8);
   padding: var(--space-6);
-  border: 1px solid var(--color-border);
-  border-top: 3px solid #b58a5d;
-  border-radius: 2px;
-  background: var(--color-surface);
+  border: 1px solid #93b4c5;
+  border-top: 4px solid var(--color-accent);
+  border-radius: 3px;
+  background: #f8fbff;
 }
 
 .filter-panel__heading,
@@ -28,22 +28,22 @@
   gap: var(--space-4);
 }
 
-.filter-panel h2 { margin: 0; }
+.filter-panel h2 { margin: 0; color: var(--color-primary-dark); }
 
 .filter-reset {
   min-height: 44px;
   padding: var(--space-2) var(--space-4);
-  border: 1px solid #244759;
-  border-radius: 2px;
+  border: 1px solid var(--color-primary);
+  border-radius: 3px;
   background: transparent;
-  color: #244759;
+  color: var(--color-primary);
   font: 700 var(--font-size-sm) var(--font-family);
   cursor: pointer;
 }
 
 .filter-reset:hover,
 .filter-reset:focus-visible {
-  background: #244759;
+  background: var(--color-primary);
   color: #fff;
 }
 
@@ -58,7 +58,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  color: var(--color-text-muted);
+  color: var(--color-primary-dark);
   font-size: var(--font-size-sm);
   font-weight: 700;
 }
@@ -67,9 +67,9 @@
 .filter-grid input {
   width: 100%;
   min-height: 44px;
-  border: 1px solid #b9b3a8;
-  border-radius: 2px;
-  background: #fffdf9;
+  border: 1px solid #94a3b8;
+  border-radius: 3px;
+  background: #fff;
   color: var(--color-text);
   font: 400 var(--font-size-base) var(--font-family);
   padding: var(--space-2) var(--space-3);
@@ -79,13 +79,14 @@
 .filter-grid input:focus-visible,
 .filter-reset:focus-visible,
 .scholarship-card a:focus-visible {
-  outline: 3px solid #49718a;
+  outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }
 
 .results-heading {
   margin-bottom: var(--space-4);
-  color: var(--color-text-muted);
+  color: var(--color-primary-dark);
+  font-weight: 700;
 }
 
 .results-heading p { margin: 0; }
@@ -99,10 +100,11 @@
 .scholarship-card {
   min-height: 190px;
   padding: var(--space-6);
-  border: 1px solid var(--color-border);
-  border-top: 3px solid #b58a5d;
-  border-radius: 2px;
-  background: var(--color-surface);
+  border: 1px solid #c8d8e6;
+  border-top: 4px solid var(--color-primary);
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.08);
 }
 
 .scholarship-card[hidden] { display: none; }
@@ -110,7 +112,7 @@
 .category-label {
   display: inline-block;
   margin-bottom: var(--space-3);
-  color: #77502f;
+  color: var(--color-primary);
   font-size: var(--font-size-xs);
   font-weight: 800;
   letter-spacing: 0.07em;
@@ -140,22 +142,23 @@
 .no-results {
   margin: var(--space-8) 0;
   padding: var(--space-6);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
+  border: 1px solid #c8d8e6;
+  background: #f8fbff;
   text-align: center;
 }
 
 .safety-note {
   margin-top: var(--space-10);
   padding: var(--space-6);
-  border-left: 4px solid #a87747;
-  border-radius: 2px;
-  background: #e7e0d5;
+  border-left: 4px solid var(--color-accent);
+  border-radius: 3px;
+  background: #eaf3fb;
 }
 
 .safety-note h2 {
   margin: 0 0 var(--space-2);
   font-size: var(--font-size-xl);
+  color: var(--color-primary-dark);
 }
 
 .safety-note p { margin: 0; color: var(--color-text-muted); }
