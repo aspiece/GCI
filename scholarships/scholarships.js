@@ -4,7 +4,7 @@
   var noResults = document.getElementById('noResults');
   var loadError = document.getElementById('loadError');
   var yearFilter = document.getElementById('yearFilter');
-  var categoryFilter = document.getElementById('categoryFilter');
+  var locationFilter = document.getElementById('locationFilter');
   var identityFilter = document.getElementById('identityFilter');
   var sortFilter = document.getElementById('sortFilter');
   var searchFilter = document.getElementById('searchFilter');
@@ -12,12 +12,7 @@
   var scholarships = [];
 
   function matchesSelection(values, selected) {
-    return selected === 'all' || values.indexOf(selected) !== -1;
-  }
-
-  function matchesCategory(category, selected) {
-    if (selected === 'all') return true;
-    return (category || '').split(/\s+/).includes(selected);
+    return selected === 'all' || (values || []).indexOf(selected) !== -1;
   }
 
   function isCurrentlyOpen(item, now) {
@@ -66,6 +61,7 @@
     learnMore.className = 'learn-more';
     learnMore.href = 'details.html?id=' + encodeURIComponent(item.id);
     learnMore.textContent = 'Learn more';
+
     var applyNow = document.createElement('a');
     applyNow.className = 'apply-now';
     applyNow.href = item.applyLink || item.link;
@@ -87,7 +83,7 @@
       var searchable = [item.name, item.provider, item.description, item.eligibilitySummary.join(' '), item.requirements.join(' ')].join(' ').toLowerCase();
       return isCurrentlyOpen(item, now) &&
         matchesSelection(item.levels, yearFilter.value) &&
-        matchesCategory(item.category, categoryFilter.value) &&
+        matchesSelection(item.locations, locationFilter.value) &&
         matchesSelection(item.groups, identityFilter.value) &&
         (!query || searchable.includes(query));
     });
@@ -104,13 +100,13 @@
     noResults.hidden = shown.length !== 0;
   }
 
-  [yearFilter, categoryFilter, identityFilter, sortFilter].forEach(function (control) {
+  [yearFilter, locationFilter, identityFilter, sortFilter].forEach(function (control) {
     control.addEventListener('change', render);
   });
   searchFilter.addEventListener('input', render);
   reset.addEventListener('click', function () {
     yearFilter.value = 'all';
-    categoryFilter.value = 'all';
+    locationFilter.value = 'all';
     identityFilter.value = 'all';
     sortFilter.value = 'deadline-asc';
     searchFilter.value = '';
