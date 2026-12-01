@@ -91,6 +91,17 @@
 
 .results-heading p { margin: 0; }
 
+.scholarship-section { margin-top: var(--space-10); }
+
+.scholarship-section > h2 {
+  margin: 0 0 var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px solid #93b4c5;
+  color: var(--color-primary-dark);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-2xl);
+}
+
 .scholarship-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));

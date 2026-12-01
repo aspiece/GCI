@@ -1,14 +1,17 @@
 (function () {
-  var grid = document.getElementById('scholarshipGrid');
   var count = document.getElementById('resultCount');
   var noResults = document.getElementById('noResults');
   var loadError = document.getElementById('loadError');
   var yearFilter = document.getElementById('yearFilter');
-  var locationFilter = document.getElementById('locationFilter');
   var identityFilter = document.getElementById('identityFilter');
   var sortFilter = document.getElementById('sortFilter');
   var searchFilter = document.getElementById('searchFilter');
   var reset = document.getElementById('resetFilters');
+  var sections = {
+    local: { section: document.getElementById('localSection'), grid: document.getElementById('localGrid') },
+    michigan: { section: document.getElementById('michiganSection'), grid: document.getElementById('michiganGrid') },
+    national: { section: document.getElementById('nationalSection'), grid: document.getElementById('nationalGrid') }
+  };
   var scholarships = [];
 
   function matchesSelection(values, selected) {
@@ -19,6 +22,13 @@
     var opensAt = Date.parse(item.opensAt);
     var deadline = Date.parse(item.deadline);
     return Number.isFinite(opensAt) && Number.isFinite(deadline) && now >= opensAt && now <= deadline;
+  }
+
+  function sectionFor(item) {
+    var locations = item.locations || [];
+    if (locations.indexOf('genesee') !== -1) return 'local';
+    if (locations.indexOf('michigan') !== -1) return 'michigan';
+    return 'national';
   }
 
   function createCard(item) {
@@ -58,7 +68,10 @@
     var applyNow = document.createElement('a');
     applyNow.className = 'apply-now';
     applyNow.href = item.applyLink || item.link;
-    if (!String(applyNow.href).startsWith('mailto:')) { applyNow.target = '_blank'; applyNow.rel = 'noopener'; }
+    if (!String(applyNow.href).startsWith('mailto:')) {
+      applyNow.target = '_blank';
+      applyNow.rel = 'noopener';
+    }
     applyNow.textContent = 'Apply now';
     actions.append(learnMore, applyNow);
     card.append(label, heading, deadline, description, eligibilityHeading, eligibility, actions);
@@ -72,7 +85,6 @@
       var searchable = [item.name, item.provider, item.description, item.eligibilitySummary.join(' '), item.requirements.join(' ')].join(' ').toLowerCase();
       return isCurrentlyOpen(item, now) &&
         matchesSelection(item.levels, yearFilter.value) &&
-        matchesSelection(item.locations, locationFilter.value) &&
         matchesSelection(item.groups, identityFilter.value) &&
         (!query || searchable.includes(query));
     });
@@ -81,16 +93,44 @@
       var difference = Date.parse(a.deadline) - Date.parse(b.deadline);
       return sortFilter.value === 'deadline-desc' ? -difference : difference;
     });
-    grid.replaceChildren();
-    shown.forEach(function (item) { grid.appendChild(createCard(item)); });
+
+    Object.keys(sections).forEach(function (key) {
+      sections[key].grid.replaceChildren();
+    });
+    shown.forEach(function (item) {
+      sections[sectionFor(item)].grid.appendChild(createCard(item));
+    });
+    Object.keys(sections).forEach(function (key) {
+      sections[key].section.hidden = sections[key].grid.childElementCount === 0;
+    });
+
     count.textContent = shown.length + (shown.length === 1 ? ' currently open scholarship' : ' currently open scholarships');
     noResults.hidden = shown.length !== 0;
   }
 
-  [yearFilter, locationFilter, identityFilter, sortFilter].forEach(function (control) { control.addEventListener('change', render); });
+  [yearFilter, identityFilter, sortFilter].forEach(function (control) {
+    control.addEventListener('change', render);
+  });
   searchFilter.addEventListener('input', render);
   reset.addEventListener('click', function () {
-    yearFilter.value = 'all'; locationFilter.value = 'all'; identityFilter.value = 'all'; sortFilter.value = 'deadline-asc'; searchFilter.value = ''; render();
+    yearFilter.value = 'all';
+    identityFilter.value = 'all';
+    sortFilter.value = 'deadline-asc';
+    searchFilter.value = '';
+    render();
   });
-  fetch('scholarships.json').then(function (response) { if (!response.ok) throw new Error('Scholarship data request failed'); return response.json(); }).then(function (items) { scholarships = items; render(); }).catch(function () { count.textContent = 'Scholarships unavailable'; loadError.hidden = false; });
+
+  fetch('scholarships.json')
+    .then(function (response) {
+      if (!response.ok) throw new Error('Scholarship data request failed');
+      return response.json();
+    })
+    .then(function (items) {
+      scholarships = items;
+      render();
+    })
+    .catch(function () {
+      count.textContent = 'Scholarships unavailable';
+      loadError.hidden = false;
+    });
 }());

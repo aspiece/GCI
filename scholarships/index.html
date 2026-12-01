@@ -35,9 +35,6 @@
             <label><span>Education year</span>
               <select id="yearFilter"><option value="all">All years</option><option value="high-school-junior">High school junior</option><option value="high-school-senior">High school senior</option><option value="undergraduate">Undergraduate college</option><option value="graduate">Graduate student</option></select>
             </label>
-            <label><span>Location</span>
-              <select id="locationFilter"><option value="all">All locations</option><option value="genesee">Genesee County</option><option value="michigan">Michigan</option><option value="national">National</option></select>
-            </label>
             <label><span>Additional eligibility</span>
               <select id="identityFilter"><option value="all">Any eligibility group</option><option value="women">Women</option><option value="disabilities">Students with disabilities</option></select>
             </label>
@@ -48,9 +45,20 @@
           </div>
         </aside>
         <div class="results-heading"><p id="resultCount" aria-live="polite">Loading currently open scholarships…</p></div>
-        <div id="scholarshipGrid" class="scholarship-grid" aria-live="polite"></div>
-        <p id="loadError" class="no-results" hidden>Scholarship information could not be loaded. Please try again later.</p>
         <p id="noResults" class="no-results" hidden>No currently open scholarships match these filters.</p>
+        <section class="scholarship-section" id="localSection" aria-labelledby="localHeading" hidden>
+          <h2 id="localHeading">Local · Genesee County</h2>
+          <div id="localGrid" class="scholarship-grid"></div>
+        </section>
+        <section class="scholarship-section" id="michiganSection" aria-labelledby="michiganHeading" hidden>
+          <h2 id="michiganHeading">Michigan</h2>
+          <div id="michiganGrid" class="scholarship-grid"></div>
+        </section>
+        <section class="scholarship-section" id="nationalSection" aria-labelledby="nationalHeading" hidden>
+          <h2 id="nationalHeading">National</h2>
+          <div id="nationalGrid" class="scholarship-grid"></div>
+        </section>
+        <p id="loadError" class="no-results" hidden>Scholarship information could not be loaded. Please try again later.</p>
         <aside class="safety-note" aria-label="Scholarship safety reminder">
           <h2>Before applying</h2>
           <p>Deadlines and eligibility can change. Follow the official provider link for the current application, and never pay a fee to apply.</p>
