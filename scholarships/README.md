@@ -15,7 +15,7 @@ Draft scholarship directory for the Genesee Learning Lab website. This folder is
 
 ## Filters
 
-- **Education year:** High school, high school senior, college freshman, college student, or graduate student
+- **Education year:** All years, high school, high school junior, high school senior, all undergraduate college years, college freshman, college student, or graduate student
 - **Major or interest:** Technology, computing, engineering, cybersecurity, or general eligibility
 - **Location:** Genesee County, Michigan, or national
 - **Identity or group:** Women, Hispanic or Latino, Black students, or all students
@@ -33,6 +33,7 @@ Use **Reset filters** to return the page to all resources.
 | [Michigan Achievement Scholarship (BigFuture)](https://bigfuture.collegeboard.org/scholarships/michigan-achievement-scholarship) | Scholarship information for eligible Michigan residents. Verify current award amounts and eligibility. |
 | [Federal Student Aid (FAFSA)](https://studentaid.gov) | Federal student-aid and FAFSA information. |
 | [Community Foundation of Greater Flint](https://www.cfgf.org) | Local Flint-area scholarship opportunities. |
+| [Michigan Council of Women in Technology Scholarship Program](https://mcwt.org/programs/university-initiatives/scholarship-program/) | Michigan technology scholarship opportunity for women. Verify eligibility and deadlines on the official website. |
 
 ## Technology
 
