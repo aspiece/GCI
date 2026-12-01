@@ -3,8 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Find currently open general, disability, and technology scholarships for eligible students.">
-  <meta name="robots" content="noindex,nofollow">
   <title>Scholarships | Genesee Learning Lab</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="scholarships.css">
@@ -12,60 +10,25 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to scholarship results</a>
-  <header class="page-header">
-    <div class="container--sm">
-      <p class="scholarship-eyebrow">Scholarship Finder · Draft</p>
-      <h1>Scholarships</h1>
-      <p>Currently open awards for technology majors and eligible general, disability, GPA, and volunteer scholarships.</p>
-    </div>
-  </header>
-  <main id="main-content" tabindex="-1">
-    <div class="section">
-      <div class="container">
-        <section class="eligibility-note" aria-labelledby="eligibility-heading">
-          <h2 id="eligibility-heading">How this list is screened</h2>
-          <p>Currently open awards that Genesee County students pursuing a technology-related major may apply for are shown.</p>
-        </section>
-        <aside class="filter-panel" aria-labelledby="filter-heading">
-          <div class="filter-panel__heading">
-            <h2 id="filter-heading">Filter scholarships</h2>
-            <button id="resetFilters" class="filter-reset" type="button">Reset filters</button>
-          </div>
-          <div class="filter-grid">
-            <label><span>Education year</span>
-              <select id="yearFilter"><option value="all">All years</option><option value="high-school-junior">High school junior</option><option value="high-school-senior">High school senior</option><option value="undergraduate">Undergraduate college</option><option value="graduate">Graduate student</option></select>
-            </label>
-            <label><span>Additional eligibility</span>
-              <select id="identityFilter"><option value="all">Any eligibility group</option><option value="women">Women</option><option value="disabilities">Students with disabilities</option></select>
-            </label>
-            <label><span>Sort by</span>
-              <select id="sortFilter"><option value="deadline-asc">Closest deadline</option><option value="deadline-desc">Furthest deadline</option><option value="name-asc">Scholarship name (A–Z)</option></select>
-            </label>
-            <label><span>Search</span><input id="searchFilter" type="search" placeholder="Scholarship name or details"></label>
-          </div>
-        </aside>
-        <div class="results-heading"><p id="resultCount" aria-live="polite">Loading currently open scholarships…</p></div>
-        <p id="noResults" class="no-results" hidden>No currently open scholarships match these filters.</p>
-        <section class="scholarship-section" id="localSection" aria-labelledby="localHeading" hidden>
-          <h2 id="localHeading">Local · Genesee County</h2>
-          <div id="localGrid" class="scholarship-grid"></div>
-        </section>
-        <section class="scholarship-section" id="michiganSection" aria-labelledby="michiganHeading" hidden>
-          <h2 id="michiganHeading">Michigan</h2>
-          <div id="michiganGrid" class="scholarship-grid"></div>
-        </section>
-        <section class="scholarship-section" id="nationalSection" aria-labelledby="nationalHeading" hidden>
-          <h2 id="nationalHeading">National</h2>
-          <div id="nationalGrid" class="scholarship-grid"></div>
-        </section>
-        <p id="loadError" class="no-results" hidden>Scholarship information could not be loaded. Please try again later.</p>
-        <aside class="safety-note" aria-label="Scholarship safety reminder">
-          <h2>Before applying</h2>
-          <p>Deadlines and eligibility can change. Follow the official provider link for the current application, and never pay a fee to apply.</p>
-        </aside>
+  <header class="page-header"><div class="container--sm"><p class="scholarship-eyebrow">Scholarship Finder · Draft</p><h1>Scholarships</h1><p>Currently open awards for technology majors and eligible general, disability, GPA, and volunteer scholarships.</p></div></header>
+  <main id="main-content" tabindex="-1"><div class="section"><div class="container">
+    <section class="eligibility-note" aria-labelledby="eligibility-heading"><h2 id="eligibility-heading">How this list is screened</h2><p>Scholarships are organized by Local (Genesee County), Michigan, or National eligibility.</p></section>
+    <aside class="filter-panel" aria-labelledby="filter-heading">
+      <div class="filter-panel__heading"><h2 id="filter-heading">Filter scholarships</h2><button id="resetFilters" class="filter-reset" type="button">Reset filters</button></div>
+      <div class="filter-grid">
+        <label><span>Education year</span><select id="yearFilter"><option value="all">All years</option><option value="high-school-junior">High school junior</option><option value="high-school-senior">High school senior</option><option value="undergraduate">Undergraduate college</option><option value="graduate">Graduate student</option></select></label>
+        <label><span>Additional eligibility</span><select id="identityFilter"><option value="all">Any eligibility group</option><option value="women">Women</option><option value="disabilities">Students with disabilities</option></select></label>
+        <label><span>Sort by</span><select id="sortFilter"><option value="deadline-asc">Closest deadline</option><option value="deadline-desc">Furthest deadline</option><option value="name-asc">Scholarship name (A–Z)</option></select></label>
+        <label><span>Search</span><input id="searchFilter" type="search" placeholder="Scholarship name or details"></label>
       </div>
-    </div>
-  </main>
+    </aside>
+    <div class="results-heading"><p id="resultCount" aria-live="polite">Loading currently open scholarships…</p></div>
+    <p id="noResults" class="no-results" hidden>No currently open scholarships match these filters.</p>
+    <section class="scholarship-section" id="localSection" aria-labelledby="localHeading" hidden><h2 id="localHeading">Local · Genesee County</h2><div id="localGrid" class="scholarship-grid"></div></section>
+    <section class="scholarship-section" id="michiganSection" aria-labelledby="michiganHeading" hidden><h2 id="michiganHeading">Michigan</h2><div id="michiganGrid" class="scholarship-grid"></div></section>
+    <section class="scholarship-section" id="nationalSection" aria-labelledby="nationalHeading" hidden><h2 id="nationalHeading">National</h2><div id="nationalGrid" class="scholarship-grid"></div></section>
+    <p id="loadError" class="no-results" hidden>Scholarship information could not be loaded. Please try again later.</p>
+  </div></div></main>
   <script src="scholarships.js" defer></script>
 </body>
 </html>
