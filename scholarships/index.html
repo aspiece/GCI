@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Find currently open scholarships for eligible Genesee County students pursuing technology majors.">
+  <meta name="description" content="Find currently open general and technology scholarships for eligible students.">
   <meta name="robots" content="noindex,nofollow">
-  <title>Technology Scholarships | Genesee Learning Lab</title>
+  <title>Scholarships | Genesee Learning Lab</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="scholarships.css">
   <link rel="stylesheet" href="directory.css">
@@ -15,8 +15,8 @@
   <header class="page-header">
     <div class="container--sm">
       <p class="scholarship-eyebrow">Scholarship Finder · Draft</p>
-      <h1>Technology Scholarships</h1>
-      <p>Currently open awards for eligible Michigan residents pursuing a technology-related major. Confirm details with the scholarship provider before applying.</p>
+      <h1>Scholarships</h1>
+      <p>Currently open awards for technology majors and eligible general scholarships. Confirm details with the scholarship provider before applying.</p>
     </div>
   </header>
   <main id="main-content" tabindex="-1">
@@ -24,7 +24,7 @@
       <div class="container">
         <section class="eligibility-note" aria-labelledby="eligibility-heading">
           <h2 id="eligibility-heading">How this list is screened</h2>
-          <p>Only currently open awards for technology-related majors are shown.</p>
+          <p>Currently open general and technology scholarships are shown. Technology majors are assumed; major-specific awards for other fields are excluded.</p>
         </section>
         <aside class="filter-panel" aria-labelledby="filter-heading">
           <div class="filter-panel__heading">
@@ -40,6 +40,9 @@
                 <option value="undergraduate">Undergraduate college</option>
                 <option value="graduate">Graduate student</option>
               </select>
+            </label>
+            <label><span>Scholarship type</span>
+              <select id="categoryFilter"><option value="all">All types</option><option value="technology">Technology</option><option value="general">General</option><option value="gpa">GPA based</option><option value="volunteer">Volunteer or service based</option></select>
             </label>
             <label><span>Additional eligibility</span>
               <select id="identityFilter"><option value="all">Any eligibility group</option><option value="women">Women</option></select>

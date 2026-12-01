@@ -4,6 +4,7 @@
   var noResults = document.getElementById('noResults');
   var loadError = document.getElementById('loadError');
   var yearFilter = document.getElementById('yearFilter');
+  var categoryFilter = document.getElementById('categoryFilter');
   var identityFilter = document.getElementById('identityFilter');
   var sortFilter = document.getElementById('sortFilter');
   var searchFilter = document.getElementById('searchFilter');
@@ -12,6 +13,11 @@
 
   function matchesSelection(values, selected) {
     return selected === 'all' || values.indexOf(selected) !== -1;
+  }
+
+  function matchesCategory(category, selected) {
+    if (selected === 'all') return true;
+    return (category || '').split(/\s+/).includes(selected);
   }
 
   function isCurrentlyOpen(item, now) {
@@ -54,12 +60,23 @@
       eligibility.appendChild(entry);
     });
 
+    var actions = document.createElement('div');
+    actions.className = 'card-actions';
     var learnMore = document.createElement('a');
     learnMore.className = 'learn-more';
     learnMore.href = 'details.html?id=' + encodeURIComponent(item.id);
     learnMore.textContent = 'Learn more';
+    var applyNow = document.createElement('a');
+    applyNow.className = 'apply-now';
+    applyNow.href = item.applyLink || item.link;
+    if (!String(applyNow.href).startsWith('mailto:')) {
+      applyNow.target = '_blank';
+      applyNow.rel = 'noopener';
+    }
+    applyNow.textContent = 'Apply now';
+    actions.append(learnMore, applyNow);
 
-    card.append(label, heading, deadline, description, eligibilityHeading, eligibility, learnMore);
+    card.append(label, heading, deadline, description, eligibilityHeading, eligibility, actions);
     return card;
   }
 
@@ -70,6 +87,7 @@
       var searchable = [item.name, item.provider, item.description, item.eligibilitySummary.join(' '), item.requirements.join(' ')].join(' ').toLowerCase();
       return isCurrentlyOpen(item, now) &&
         matchesSelection(item.levels, yearFilter.value) &&
+        matchesCategory(item.category, categoryFilter.value) &&
         matchesSelection(item.groups, identityFilter.value) &&
         (!query || searchable.includes(query));
     });
@@ -86,12 +104,13 @@
     noResults.hidden = shown.length !== 0;
   }
 
-  [yearFilter, identityFilter, sortFilter].forEach(function (control) {
+  [yearFilter, categoryFilter, identityFilter, sortFilter].forEach(function (control) {
     control.addEventListener('change', render);
   });
   searchFilter.addEventListener('input', render);
   reset.addEventListener('click', function () {
     yearFilter.value = 'all';
+    categoryFilter.value = 'all';
     identityFilter.value = 'all';
     sortFilter.value = 'deadline-asc';
     searchFilter.value = '';

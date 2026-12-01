@@ -20,6 +20,13 @@
       document.getElementById('sourceChecked').textContent = 'Information checked against the listed source on ' + item.sourceChecked + '. Verify current details on the official page.';
       document.getElementById('officialLink').href = item.link;
 
+      var applyLink = document.getElementById('applyLink');
+      applyLink.href = item.applyLink || item.link;
+      if (!String(applyLink.href).startsWith('mailto:')) {
+        applyLink.target = '_blank';
+        applyLink.rel = 'noopener';
+      }
+
       var list = document.getElementById('eligibilityList');
       item.requirements.forEach(function (requirement) {
         var entry = document.createElement('li');
