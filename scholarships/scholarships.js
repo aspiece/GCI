@@ -1,54 +1,86 @@
 (function () {
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.scholarship-card'));
-  var filters = {
-    year: document.getElementById('yearFilter'),
-    major: document.getElementById('majorFilter'),
-    location: document.getElementById('locationFilter'),
-    identity: document.getElementById('identityFilter'),
-    category: document.getElementById('categoryFilter'),
-    search: document.getElementById('searchFilter')
-  };
+  var grid = document.getElementById('scholarshipGrid');
   var count = document.getElementById('resultCount');
   var noResults = document.getElementById('noResults');
+  var loadError = document.getElementById('loadError');
+  var yearFilter = document.getElementById('yearFilter');
+  var identityFilter = document.getElementById('identityFilter');
+  var searchFilter = document.getElementById('searchFilter');
   var reset = document.getElementById('resetFilters');
+  var scholarships = [];
 
-  function hasFilterValue(card, attribute, value) {
-    if (value === 'all') return true;
-    return (card.dataset[attribute] || '').split(/\s+/).includes(value);
+  function matchesSelection(values, selected) {
+    return selected === 'all' || values.indexOf(selected) !== -1;
   }
 
-  function applyFilters() {
-    var query = filters.search.value.trim().toLowerCase();
-    var visible = 0;
+  function createCard(item) {
+    var card = document.createElement('article');
+    card.className = 'scholarship-card';
 
-    cards.forEach(function (card) {
-      var matches =
-        hasFilterValue(card, 'year', filters.year.value) &&
-        hasFilterValue(card, 'major', filters.major.value) &&
-        hasFilterValue(card, 'location', filters.location.value) &&
-        hasFilterValue(card, 'identity', filters.identity.value) &&
-        hasFilterValue(card, 'category', filters.category.value) &&
-        (!query || card.textContent.toLowerCase().includes(query));
+    var label = document.createElement('span');
+    label.className = 'category-label';
+    label.textContent = item.provider;
 
-      card.hidden = !matches;
-      if (matches) visible += 1;
+    var heading = document.createElement('h2');
+    var title = document.createElement('a');
+    title.href = 'details.html?id=' + encodeURIComponent(item.id);
+    title.textContent = item.name;
+    heading.appendChild(title);
+
+    var deadline = document.createElement('p');
+    deadline.className = 'scholarship-deadline';
+    deadline.innerHTML = '<strong>Deadline:</strong> ';
+    deadline.appendChild(document.createTextNode(item.deadlineDisplay));
+
+    var description = document.createElement('p');
+    description.textContent = item.description;
+
+    var learnMore = document.createElement('a');
+    learnMore.className = 'learn-more';
+    learnMore.href = 'details.html?id=' + encodeURIComponent(item.id);
+    learnMore.textContent = 'Learn more';
+
+    card.append(label, heading, deadline, description, learnMore);
+    return card;
+  }
+
+  function render() {
+    var query = searchFilter.value.trim().toLowerCase();
+    var shown = scholarships.filter(function (item) {
+      var searchable = [item.name, item.provider, item.description, item.requirements.join(' ')].join(' ').toLowerCase();
+      return matchesSelection(item.levels, yearFilter.value) &&
+        matchesSelection(item.groups, identityFilter.value) &&
+        (!query || searchable.includes(query));
     });
 
-    count.textContent = visible + (visible === 1 ? ' resource' : ' resources');
-    noResults.hidden = visible !== 0;
+    grid.replaceChildren();
+    shown.forEach(function (item) { grid.appendChild(createCard(item)); });
+    count.textContent = shown.length + (shown.length === 1 ? ' verified scholarship' : ' verified scholarships');
+    noResults.hidden = shown.length !== 0;
   }
 
-  Object.keys(filters).forEach(function (key) {
-    filters[key].addEventListener(key === 'search' ? 'input' : 'change', applyFilters);
+  [yearFilter, identityFilter].forEach(function (control) {
+    control.addEventListener('change', render);
   });
-
+  searchFilter.addEventListener('input', render);
   reset.addEventListener('click', function () {
-    Object.keys(filters).forEach(function (key) {
-      if (key === 'search') filters[key].value = '';
-      else filters[key].value = 'all';
-    });
-    applyFilters();
+    yearFilter.value = 'all';
+    identityFilter.value = 'all';
+    searchFilter.value = '';
+    render();
   });
 
-  applyFilters();
+  fetch('scholarships.json')
+    .then(function (response) {
+      if (!response.ok) throw new Error('Scholarship data request failed');
+      return response.json();
+    })
+    .then(function (items) {
+      scholarships = items;
+      render();
+    })
+    .catch(function () {
+      count.textContent = 'Scholarships unavailable';
+      loadError.hidden = false;
+    });
 }());

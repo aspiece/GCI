@@ -3,24 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Michigan, technology, and general scholarship resources.">
+  <meta name="description" content="Find scholarships open to eligible Genesee County students pursuing technology majors.">
   <meta name="robots" content="noindex,nofollow">
-  <title>Scholarships | Genesee Learning Lab</title>
+  <title>Technology Scholarships | Genesee Learning Lab</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="scholarships.css">
+  <link rel="stylesheet" href="directory.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to scholarship results</a>
   <header class="page-header">
     <div class="container--sm">
-      <p class="scholarship-eyebrow">Scholarship Resources</p>
-      <h1>Find Scholarship Opportunities</h1>
-      <p>Explore Michigan, technology, and general scholarship resources. Never pay a fee to apply.</p>
+      <p class="scholarship-eyebrow">Scholarship Finder · Draft</p>
+      <h1>Technology Scholarships</h1>
+      <p>Scholarships listed here must be open to Michigan residents and support a technology-related major. Confirm current details with the scholarship provider before applying.</p>
     </div>
   </header>
   <main id="main-content" tabindex="-1">
     <div class="section">
       <div class="container">
+        <section class="eligibility-note" aria-labelledby="eligibility-heading">
+          <h2 id="eligibility-heading">How this list is screened</h2>
+          <p>We include individual awards only when their published requirements support Michigan residency (including Genesee County) and a technology-related major. Some awards have additional requirements, such as academic level, enrollment, GPA, citizenship, or identity. Search directories are not listed as scholarships by themselves.</p>
+        </section>
+
         <aside class="filter-panel" aria-labelledby="filter-heading">
           <div class="filter-panel__heading">
             <h2 id="filter-heading">Filter scholarships</h2>
@@ -30,57 +36,31 @@
             <label><span>Education year</span>
               <select id="yearFilter">
                 <option value="all">All years</option>
-                <option value="high-school">High school</option>
                 <option value="high-school-junior">High school junior</option>
                 <option value="high-school-senior">High school senior</option>
-                <option value="undergraduate">All undergraduate college years</option>
-                <option value="college-freshman">College freshman</option>
-                <option value="college">College student</option>
+                <option value="undergraduate">Undergraduate college</option>
                 <option value="graduate">Graduate student</option>
               </select>
             </label>
-            <label><span>Major or interest</span>
-              <select id="majorFilter"><option value="all">All majors</option><option value="technology">Technology</option><option value="computing">Computing</option><option value="engineering">Engineering</option><option value="cybersecurity">Cybersecurity</option><option value="general">General / all majors</option></select>
+            <label><span>Additional eligibility</span>
+              <select id="identityFilter"><option value="all">Any eligibility group</option><option value="women">Women</option></select>
             </label>
-            <label><span>Location</span>
-              <select id="locationFilter"><option value="all">All locations</option><option value="genesee-county">Genesee County</option><option value="michigan">Michigan</option><option value="national">National</option></select>
-            </label>
-            <label><span>Identity or group</span>
-              <select id="identityFilter"><option value="all">All opportunities</option><option value="women">Women</option><option value="hispanic">Hispanic / Latino</option><option value="black">Black students</option><option value="all-students">Open to all students</option></select>
-            </label>
-            <label><span>Category</span>
-              <select id="categoryFilter"><option value="all">All categories</option><option value="michigan">Michigan</option><option value="tech">Technology</option><option value="general">General search</option></select>
-            </label>
-            <label><span>Search</span><input id="searchFilter" type="search" placeholder="Website or description"></label>
+            <label><span>Search</span><input id="searchFilter" type="search" placeholder="Scholarship name or details"></label>
           </div>
         </aside>
-        <div class="results-heading"><p id="resultCount" aria-live="polite">19 resources</p></div>
-        <div id="scholarshipGrid" class="scholarship-grid">
-          <article class="scholarship-card" data-year="high-school-junior high-school-senior undergraduate college-freshman college" data-major="general" data-location="michigan" data-identity="all-students" data-category="michigan"><span class="category-label">Michigan</span><h2><a href="https://www.michigan.gov/MiStudentAid" target="_blank" rel="noopener">MI Student Aid (state hub)</a></h2><p>Official state scholarships, grants, and county scholarship search.</p></article>
-          <article class="scholarship-card" data-year="high-school-junior high-school-senior undergraduate college-freshman college" data-major="general" data-location="michigan" data-identity="all-students" data-category="michigan"><span class="category-label">Michigan</span><h2><a href="https://www.michigan.gov/mistudentaid/programs" target="_blank" rel="noopener">MI Student Aid programs list</a></h2><p>All state financial-aid programs in one place.</p></article>
-          <article class="scholarship-card" data-year="high-school-junior high-school-senior undergraduate college-freshman" data-major="general" data-location="michigan" data-identity="all-students" data-category="michigan"><span class="category-label">Michigan</span><h2><a href="https://bigfuture.collegeboard.org/scholarships/michigan-achievement-scholarship" target="_blank" rel="noopener">Michigan Achievement Scholarship</a></h2><p>Michigan resident scholarship information. Verify current award amounts and eligibility.</p></article>
-          <article class="scholarship-card" data-year="high-school-junior high-school-senior undergraduate college-freshman college" data-major="general" data-location="national" data-identity="all-students" data-category="michigan"><span class="category-label">Michigan</span><h2><a href="https://studentaid.gov" target="_blank" rel="noopener">Federal Student Aid</a></h2><p>FAFSA and federal aid information; many Michigan programs require a FAFSA.</p></article>
-          <article class="scholarship-card" data-year="high-school-junior high-school-senior undergraduate college-freshman college" data-major="general" data-location="genesee-county" data-identity="all-students" data-category="michigan"><span class="category-label">Michigan</span><h2><a href="https://www.cfgf.org" target="_blank" rel="noopener">Community Foundation of Greater Flint</a></h2><p>Local Flint-area scholarships and community foundation resources.</p></article>
-          <article class="scholarship-card" data-year="high-school-junior high-school-senior undergraduate college-freshman college" data-major="technology computing engineering" data-location="michigan" data-identity="women" data-category="michigan"><span class="category-label">Michigan</span><h2><a href="https://mcwt.org/programs/university-initiatives/scholarship-program/" target="_blank" rel="noopener">MCWT Scholarship Program</a></h2><p>Michigan council resources for women pursuing technology-related education.</p></article>
-          <article class="scholarship-card" data-year="high-school-senior undergraduate college-freshman college graduate" data-major="technology computing" data-location="national" data-identity="all-students" data-category="tech"><span class="category-label">Technology</span><h2><a href="https://buildyourfuture.withgoogle.com/scholarships" target="_blank" rel="noopener">Google Scholarships</a></h2><p>Scholarship opportunities for computer science and technology students.</p></article>
-          <article class="scholarship-card" data-year="undergraduate college-freshman college graduate" data-major="engineering technology" data-location="national" data-identity="women" data-category="tech"><span class="category-label">Technology</span><h2><a href="https://swe.org" target="_blank" rel="noopener">Society of Women Engineers</a></h2><p>Scholarships and resources for women in engineering and technology.</p></article>
-          <article class="scholarship-card" data-year="high-school-senior undergraduate college-freshman college" data-major="computing technology" data-location="national" data-identity="women" data-category="tech"><span class="category-label">Technology</span><h2><a href="https://anitab.org" target="_blank" rel="noopener">AnitaB.org</a></h2><p>Support and opportunities for women in computing.</p></article>
-          <article class="scholarship-card" data-year="high-school-senior undergraduate college-freshman college" data-major="computing technology" data-location="national" data-identity="women" data-category="tech"><span class="category-label">Technology</span><h2><a href="https://www.aspirations.ncwit.org" target="_blank" rel="noopener">NCWIT Aspirations in Computing</a></h2><p>Awards for women and nonbinary students in computing.</p></article>
-          <article class="scholarship-card" data-year="high-school-senior undergraduate college-freshman college" data-major="engineering technology" data-location="national" data-identity="black" data-category="tech"><span class="category-label">Technology</span><h2><a href="https://nsbe.org" target="_blank" rel="noopener">National Society of Black Engineers</a></h2><p>Scholarships and resources for Black students in engineering.</p></article>
-          <article class="scholarship-card" data-year="high-school-senior undergraduate college-freshman college" data-major="general" data-location="national" data-identity="hispanic" data-category="tech"><span class="category-label">Technology</span><h2><a href="https://www.hsf.net" target="_blank" rel="noopener">Hispanic Scholarship Fund</a></h2><p>Scholarships for Hispanic and Latino students pursuing many fields.</p></article>
-          <article class="scholarship-card" data-year="high-school-senior undergraduate college-freshman college" data-major="technology cybersecurity computing" data-location="national" data-identity="all-students" data-category="tech"><span class="category-label">Technology</span><h2><a href="https://www.comptia.org" target="_blank" rel="noopener">CompTIA</a></h2><p>IT-focused scholarships and professional development resources.</p></article>
-          <article class="scholarship-card" data-year="undergraduate college-freshman college graduate" data-major="cybersecurity technology computing" data-location="national" data-identity="all-students" data-category="tech"><span class="category-label">Technology</span><h2><a href="https://www.isc2.org" target="_blank" rel="noopener">ISC2</a></h2><p>Cybersecurity scholarships and educational opportunities.</p></article>
-          <article class="scholarship-card" data-year="high-school-junior high-school-senior undergraduate college-freshman college graduate" data-major="general" data-location="national" data-identity="all-students" data-category="general"><span class="category-label">General Search</span><h2><a href="https://scholarships360.org" target="_blank" rel="noopener">Scholarships360</a></h2><p>Free scholarship matching and information.</p></article>
-          <article class="scholarship-card" data-year="high-school-junior high-school-senior undergraduate college-freshman college graduate" data-major="general" data-location="national" data-identity="all-students" data-category="general"><span class="category-label">General Search</span><h2><a href="https://www.fastweb.com" target="_blank" rel="noopener">Fastweb</a></h2><p>Large scholarship database and search tool.</p></article>
-          <article class="scholarship-card" data-year="high-school-junior high-school-senior undergraduate college-freshman college graduate" data-major="general" data-location="national" data-identity="all-students" data-category="general"><span class="category-label">General Search</span><h2><a href="https://www.scholarships.com" target="_blank" rel="noopener">Scholarships.com</a></h2><p>Large scholarship database and search tool.</p></article>
-          <article class="scholarship-card" data-year="high-school-junior high-school-senior undergraduate college-freshman college graduate" data-major="general" data-location="national" data-identity="all-students" data-category="general"><span class="category-label">General Search</span><h2><a href="https://bold.org" target="_blank" rel="noopener">Bold.org</a></h2><p>Scholarship search and application opportunities.</p></article>
-          <article class="scholarship-card" data-year="high-school-junior high-school-senior undergraduate college-freshman college" data-major="general" data-location="national" data-identity="all-students" data-category="general"><span class="category-label">General Search</span><h2><a href="https://bigfuture.collegeboard.org/scholarships" target="_blank" rel="noopener">College Board BigFuture</a></h2><p>Scholarship search tool and college planning resources.</p></article>
-        </div>
-        <p id="noResults" class="no-results" hidden>No scholarship resources match these filters.</p>
-        <aside class="safety-note" aria-label="Scholarship safety reminder"><h2>Before applying</h2><p>Confirm deadlines and eligibility on each official website. Never pay a fee to apply.</p></aside>
+
+        <div class="results-heading"><p id="resultCount" aria-live="polite">Loading scholarships…</p></div>
+        <div id="scholarshipGrid" class="scholarship-grid" aria-live="polite"></div>
+        <p id="loadError" class="no-results" hidden>Scholarship information could not be loaded. Please try again later.</p>
+        <p id="noResults" class="no-results" hidden>No individually verified scholarships match these filters yet.</p>
+
+        <aside class="safety-note" aria-label="Scholarship safety reminder">
+          <h2>Before applying</h2>
+          <p>Deadlines and eligibility can change. Follow the official provider link for the current application, and never pay a fee to apply.</p>
+        </aside>
       </div>
     </div>
   </main>
-  <script src="scholarships.js"></script>
+  <script src="scholarships.js" defer></script>
 </body>
 </html>

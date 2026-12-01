@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Eligibility, deadline, and application details for a technology scholarship.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Scholarship Details | Genesee Learning Lab</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="scholarships.css">
+  <link rel="stylesheet" href="directory.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to scholarship details</a>
+  <header class="page-header">
+    <div class="container--sm">
+      <p class="scholarship-eyebrow">Scholarship Details</p>
+      <h1 id="scholarshipName">Loading scholarship…</h1>
+      <p id="scholarshipIntro"></p>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <div class="section">
+      <div class="container container--sm">
+        <p id="detailError" class="no-results" hidden>That scholarship could not be found. <a href="index.html">Return to the scholarship list</a>.</p>
+        <div id="scholarshipDetails" hidden>
+          <section class="detail-panel" aria-labelledby="deadlineHeading">
+            <h2 id="deadlineHeading">Deadline</h2>
+            <p id="scholarshipDeadline"></p>
+          </section>
+          <section class="detail-panel" aria-labelledby="eligibilityHeading">
+            <h2 id="eligibilityHeading">Eligibility to check</h2>
+            <ul id="eligibilityList"></ul>
+          </section>
+          <p id="sourceChecked" class="source-note"></p>
+          <div class="detail-actions">
+            <a id="officialLink" class="btn btn--primary" href="#" target="_blank" rel="noopener">Visit official scholarship page</a>
+            <a class="btn btn--outline" href="index.html">Back to scholarships</a>
+          </div>
+          <p class="detail-disclaimer">Information is a starting point, not an eligibility determination. The provider's current application and requirements take precedence.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="details.js" defer></script>
+</body>
+</html>

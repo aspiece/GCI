@@ -1,0 +1,28 @@
+/* Scholarship directory components — complements the shared site styles. */
+.eligibility-note,
+.detail-panel {
+  margin-bottom: var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid #a87747;
+  background: var(--color-surface);
+}
+
+.eligibility-note h2,
+.detail-panel h2 { margin: 0 0 var(--space-3); }
+.eligibility-note p,
+.detail-panel p { margin: 0; color: var(--color-text-muted); }
+
+.scholarship-card h2 a { text-decoration: underline; }
+.scholarship-deadline { margin: 0 0 var(--space-3) !important; color: var(--color-text) !important; }
+.learn-more { display: inline-block; margin-top: var(--space-4); font-weight: 700; }
+.detail-panel ul { margin: 0; padding-left: 1.4rem; color: var(--color-text-muted); }
+.detail-panel li + li { margin-top: var(--space-3); }
+.source-note,.detail-disclaimer { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.detail-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-6) 0; }
+.detail-actions .btn--primary { background: #b58a5d; border-color: #b58a5d; color: #172b39; }
+.detail-actions .btn--outline { color: #244759; border-color: #244759; }
+
+@media (max-width: 560px) {
+  .detail-actions { flex-direction: column; align-items: stretch; }
+}
