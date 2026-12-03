@@ -113,8 +113,8 @@
       "lastAttemptedDate": "2026-12-02",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "Official careers site links Indeed employer vacancy list. IT Service Center Analyst regional listing posted Nov 18 explicitly no longer accepting; older Indeed search snippets conflict, no current individual application verified. Info Tech Extern-PT<30 Indeed f41d02241d921438 names GCI IT students/alumni and has older company-site apply label; internship aggregator indicates closed October, current official vacancy not confirmed. IT Application Support Analyst indexed lead likewise unconfirmed. Prioritize all three in next reviews; do not list closed or stale leads.\nOfficial Hurley careers page links Oracle portal, which returned no vacancy content. Historical IT extern requisition 20250801 marked no longer accepting applications by Flint & Genesee Group; Indeed snapshot older. Official careers FAQ confirms paid IT externships as a recurring pathway; historical qualifications explicitly recognize GCI IT coursework plus degree enrollment/graduation or industry certification. Monitor new requisitions; do not publish historical listing.",
-      "lastAttemptedAt": "2026-12-03T02:52:11.335Z",
+      "notes": "Official careers site links Indeed employer vacancy list. IT Service Center Analyst regional listing posted Nov 18 explicitly no longer accepting; older Indeed search snippets conflict, no current individual application verified. Info Tech Extern-PT<30 Indeed f41d02241d921438 names GCI IT students/alumni and has older company-site apply label; internship aggregator indicates closed October, current official vacancy not confirmed. IT Application Support Analyst indexed lead likewise unconfirmed. Prioritize all three in next reviews; do not list closed or stale leads.\nOfficial Hurley careers page links Oracle portal, which returned no vacancy content. Historical IT extern requisition 20250801 marked no longer accepting applications by Flint & Genesee Group; Indeed snapshot older. Official careers FAQ confirms paid IT externships as a recurring pathway; historical qualifications explicitly recognize GCI IT coursework plus degree enrollment/graduation or industry certification. Monitor new requisitions; do not publish historical listing.\nFlint & Genesee Group IT Service Center Analyst posted November 18 explicitly no longer accepting applications on retrieved individual page; official vacancy status unresolved.",
+      "lastAttemptedAt": "2026-12-03T03:42:55.091Z",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": false,
@@ -123,14 +123,15 @@
     {
       "name": "INC Systems",
       "officialUrl": "https://inc-systems.com/contact/",
-      "lastAttemptedDate": "2026-11-28",
+      "lastAttemptedDate": "2026-12-02",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "Official contact page surfaced; no verified individual vacancy.",
+      "notes": "Official contact page surfaced; no verified individual vacancy.\nOfficial company site and local chamber membership corroborated. Tier 1 role found on disallowed Snagajob and other mirrors; ZipRecruiter search list only, no qualifying individual application route.",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": false,
-      "nextReviewPriority": "complete inventory"
+      "nextReviewPriority": "complete inventory",
+      "lastAttemptedAt": "2026-12-03T03:42:55.091Z"
     },
     {
       "name": "Structured Technologies",
@@ -269,12 +270,12 @@
       "lastAttemptedDate": "2026-12-02",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "Company LinkedIn result and broad Indeed search located; no specific current company vacancy or official career portal confirmed.",
+      "notes": "Company LinkedIn result and broad Indeed search located; no specific current company vacancy or official career portal confirmed.\nFenton level 2 support engineer indexed on Indeed search and third-party mirror; current individual detail not established.",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": true,
       "nextReviewPriority": "complete inventory",
-      "lastAttemptedAt": "2026-12-03T03:24:28.176Z"
+      "lastAttemptedAt": "2026-12-03T03:42:55.091Z"
     },
     {
       "name": "Cyberlink Computing",
@@ -600,12 +601,12 @@
       "lastAttemptedDate": "2026-12-02",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "Employer careers archive contains Software Developer I/II and specific email instructions, but undated archive crawled months ago does not establish current recruitment. Hold for current vacancy evidence.",
+      "notes": "Employer careers archive contains Software Developer I/II and specific email instructions, but undated archive crawled months ago does not establish current recruitment. Hold for current vacancy evidence.\nOfficial undated careers archive still indexed; current individual recruitment not established.",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": false,
       "nextReviewPriority": "complete inventory",
-      "lastAttemptedAt": "2026-12-03T03:40:56.938Z"
+      "lastAttemptedAt": "2026-12-03T03:42:55.091Z"
     },
     {
       "name": "Vector Tech Group",
@@ -2070,11 +2071,37 @@
       "lastSuccessfulReviewDate": null,
       "lastCompleteInventoryReviewDate": null,
       "lastAttemptedDate": "2026-12-02",
-      "lastAttemptedAt": "2026-12-03T03:40:56.938Z",
+      "lastAttemptedAt": "2026-12-03T03:42:55.091Z",
       "outcome": "partial",
       "inventoryScope": "partial",
-      "nextReviewPriority": "corroborate employer authorized ATS",
-      "notes": "Flint CATS 16873114 in branded inventory, individual Apply form visible; $35/ticket, 1099, prior hardware experience, free Dell/Lenovo certification. Employer primary website inaccessible, ATS authorization not independently corroborated. Hold until registry or approved individual platform route established."
+      "nextReviewPriority": "complete inventory",
+      "notes": "Flint CATS 16873114 in branded inventory, individual Apply form visible; $35/ticket, 1099, prior hardware experience, free Dell/Lenovo certification. Employer primary website inaccessible, ATS authorization not independently corroborated. Hold until registry or approved individual platform route established.\nRechecked Flint CATS 16873114, Apply Now visible and branded inventory lists role. SmartRecruiters branded page also located, but no primary website corroboration of ATS or approved individual platform listing; hold."
+    },
+    {
+      "name": "Hinduja Tech",
+      "officialUrl": null,
+      "portalDiscoveryNeeded": true,
+      "lastCompleteInventoryReviewDate": null,
+      "lastSuccessfulReviewDate": "2026-12-02",
+      "lastAttemptedDate": "2026-12-02",
+      "lastAttemptedAt": "2026-12-03T03:42:55.091Z",
+      "outcome": "qualifying openings",
+      "inventoryScope": "partial",
+      "nextReviewPriority": "complete inventory",
+      "notes": "Individual Indeed 099930bf68b46954 Apply visible; Auburn Hills junior data engineer published. Official careers route not established."
+    },
+    {
+      "name": "Disc Replay",
+      "officialUrl": "https://www.discreplay.com/career/",
+      "portalDiscoveryNeeded": false,
+      "lastCompleteInventoryReviewDate": null,
+      "lastSuccessfulReviewDate": null,
+      "lastAttemptedDate": "2026-12-02",
+      "lastAttemptedAt": "2026-12-03T03:42:55.091Z",
+      "outcome": "partial",
+      "inventoryScope": "partial",
+      "nextReviewPriority": "complete inventory",
+      "notes": "Official Flint store and corporate careers route located. Workstream repair role describes Clio repair office and $15/hr, but direct retrieval failed; Indeed company result redirects to generic inventory. Hold."
     }
   ],
   "baselineReview": {
