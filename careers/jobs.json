@@ -1831,9 +1831,54 @@
         "reviewBasis": "Official employer vacancy retrieved 2026-12-02",
         "equivalentAccepted": null
       }
+    },
+    {
+      "id": "job-oxford-19116",
+      "title": "Technology Specialist",
+      "employer": "Oxford Community Schools",
+      "location": "Oxford and Leonard, MI",
+      "area": "Nearby",
+      "category": "IT support",
+      "type": "Not specified",
+      "level": "Entry level – Skills required",
+      "pay": "$19.57/hour",
+      "description": "Maintain school computers and networks, troubleshoot software and equipment, assist users and manage inventory.",
+      "url": "https://www.applitrack.com/oaklandschools/onlineapp/1BrowseFile.aspx?id=209651",
+      "source": "Employer posting",
+      "checked": "2026-12-02",
+      "added": "2026-12-02",
+      "experience": "Technology experience required; duration not specified. Three years of technology experience and advanced technology education preferred. District proficiency test required.",
+      "education": "High school diploma minimum; associate degree or equivalent preferred. Board may approve alternatives.",
+      "certifications": [],
+      "status": "active",
+      "applicationMethod": "Official application instructions",
+      "applicationVerified": "2026-12-02",
+      "eligibility": [
+        "High school graduates"
+      ],
+      "features": [],
+      "details": "January 2027 start; Lakeville Elementary, Leonard Elementary and Transportation Department. In-person attendance and two evening board meetings per month. External applications until filled; December 4 at 4 PM deadline is internal only. Apply through OHRC per linked notice, job 19116.",
+      "verificationStatus": "verified",
+      "applicationEvidence": "official_instructions",
+      "verificationNote": "Current OHRC Technology inventory dated Dec 2 lists job 19116; official November 25 attachment retrieved via listing, both pages visually reviewed. Specific OHRC online application instructions in PDF. Final form not tested.",
+      "lastAttemptedDate": "2026-12-02",
+      "qualifications": {
+        "requiredYears": null,
+        "requiredGeneralYears": null,
+        "preferredYears": 3,
+        "experienceText": "Technology experience required; duration not specified. Three years of technology experience and advanced technology education preferred. District proficiency test required.",
+        "educationText": "High school diploma minimum; associate degree or equivalent preferred. Board may approve alternatives.",
+        "needsReview": true,
+        "reviewBasis": "Current official notice reviewed 2026-12-02; required technology experience duration unspecified.",
+        "equivalentAccepted": null,
+        "pathwayHints": [
+          "cte"
+        ],
+        "pathwayBasis": "Relevant technical duties and high school minimum; experience and proficiency test still required."
+      }
     }
   ],
-  "updatedAt": "2026-12-03T03:24:28.176Z",
+  "updatedAt": "2026-12-03T03:28:14.006Z",
   "schemaVersion": 2,
   "approvedHosts": {
     "Spectrum": [
@@ -1878,6 +1923,9 @@
     ],
     "Charles Stewart Mott Foundation": [
       "www.mott.org"
+    ],
+    "Oxford Community Schools": [
+      "www.applitrack.com"
     ]
   }
 }
