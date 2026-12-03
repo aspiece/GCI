@@ -108,10 +108,10 @@
       "status": "active",
       "applicationMethod": "Indeed application",
       "applicationVerified": "2026-12-02",
-      "verificationStatus": "verified",
+      "verificationStatus": "recheck_pending",
       "lastAttemptedDate": "2026-12-02",
       "manualAvailabilityConfirmed": "2026-12-02",
-      "verificationNote": "Availability confirmed manually by site owner; prior application review date retained. Current individual listing and Apply option reviewed; final form not independently tested.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed individual posting open and Apply option visible; final application form not independently tested.",
+      "verificationNote": "Availability confirmed manually by site owner; prior application review date retained. Current individual listing and Apply option reviewed; final form not independently tested.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed individual posting open and Apply option visible; final application form not independently tested.\n2026-12-02: Targeted individual posting retrieval unsuccessful; no closure established. Previous successful verification dates and application evidence retained; retry under seven-day grace rule.",
       "eligibility": [
         "Equivalent experience accepted"
       ],
@@ -153,10 +153,10 @@
       "status": "active",
       "applicationMethod": "Indeed application",
       "applicationVerified": "2026-12-02",
-      "verificationStatus": "verified",
+      "verificationStatus": "recheck_pending",
       "lastAttemptedDate": "2026-12-02",
       "manualAvailabilityConfirmed": "2026-12-02",
-      "verificationNote": "Availability confirmed manually by site owner; prior application review date retained. Latest automated individual page inaccessible; prior owner confirmation retained.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed individual posting open and Apply option visible; final application form not independently tested.",
+      "verificationNote": "Availability confirmed manually by site owner; prior application review date retained. Latest automated individual page inaccessible; prior owner confirmation retained.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed individual posting open and Apply option visible; final application form not independently tested.\n2026-12-02: Targeted individual posting retrieval unsuccessful; no closure established. Previous successful verification dates and application evidence retained; retry under seven-day grace rule.",
       "eligibility": [],
       "features": [],
       "id": "job-eqp8lb",
@@ -243,13 +243,14 @@
       "verificationStatus": "platform_listed",
       "lastAttemptedDate": "2026-12-02",
       "manualAvailabilityConfirmed": "2026-11-28",
-      "verificationNote": "Availability confirmed manually by site owner; prior application review date retained. Current individual listing and Apply option reviewed; final form not independently tested. Removed flexible-schedule tag because recorded on-call and extended hours do not establish applicant flexibility.\nDecember 1: individual Indeed detail and Apply with Indeed visible; final form not tested.\n2026-12-02: Exact individual Indeed posting 6e6fe938c1268ab1 and Apply with Indeed visible; final form not tested. Conditional education/experience alternatives retained.",
+      "verificationNote": "Availability confirmed manually by site owner; prior application review date retained. Current individual listing and Apply option reviewed; final form not independently tested. Removed flexible-schedule tag because recorded on-call and extended hours do not establish applicant flexibility.\nDecember 1: individual Indeed detail and Apply with Indeed visible; final form not tested.\n2026-12-02: Exact individual Indeed posting 6e6fe938c1268ab1 and Apply with Indeed visible; final form not tested. Conditional education/experience alternatives retained.\n2026-12-02: Targeted qualification recheck: Exact individual Indeed posting and Apply with Indeed visible (indexed yesterday); conditional education/experience wording remains unresolved. Final application form not tested.",
       "eligibility": [
         "College graduates",
         "Equivalent experience accepted"
       ],
       "features": [
-        "Travel required"
+        "Travel required",
+        "Driver's license required"
       ],
       "details": "Travel, extended hours, holidays and on-call duty; valid driver's license, electronics and electromechanical skills, and voltmeter proficiency. Confirm applicable education/experience route.",
       "applicationEvidence": "platform_apply_visible",
@@ -260,7 +261,7 @@
         "experienceText": "Prior ATM experience is preferred, not mandatory. The education/experience section describes an electronics associate degree or equivalent experience, or 3–5 years of field-service experience as an alternative. Employer uses conditional wording; confirm the applicable route.",
         "educationText": "Electronics associate degree or equivalent experience may be required; 3–5 years of field-service experience is an alternative.",
         "needsReview": true,
-        "reviewBasis": "2026-12-02: Individual Indeed posting 6e6fe938c1268ab1 qualification section reviewed; conditional wording and 3–5 year alternative preserved. Classification-only review; application freshness unchanged.",
+        "reviewBasis": "2026-12-02: Exact individual Indeed posting and Apply with Indeed visible (indexed yesterday); conditional education/experience wording remains unresolved.",
         "equivalentAccepted": true
       }
     },
@@ -398,7 +399,7 @@
       "added": "2026-11-28",
       "certifications": [],
       "status": "active",
-      "verificationStatus": "verified",
+      "verificationStatus": "recheck_pending",
       "source": "Employer posting",
       "applicationMethod": "Employer application portal",
       "applicationVerified": "2026-12-01",
@@ -414,7 +415,7 @@
       "url": "https://unitedsmarttech-1.betterteam.com/retail-technician-tech-repair-sales-17",
       "experience": "6–12+ months of retail, repair or customer service preferred, not required; smartphone hardware and OS knowledge.",
       "education": "Not specified in posting.",
-      "verificationNote": "Employer-branded Betterteam current openings list and individual application page reviewed; employer identity corroborated by company careers website.\nDecember 1: individual employer posting and job-specific Apply option visible; final form not tested.",
+      "verificationNote": "Employer-branded Betterteam current openings list and individual application page reviewed; employer identity corroborated by company careers website.\nDecember 1: individual employer posting and job-specific Apply option visible; final form not tested.\n2026-12-02: Targeted individual posting retrieval unsuccessful; no closure established. Previous successful verification dates and application evidence retained; retry under seven-day grace rule.",
       "eligibility": [],
       "features": [
         "Training provided",
@@ -423,7 +424,7 @@
       "details": "Retail hours include weekends; prior experience preferred, not required. Age and education not specified in recorded posting.",
       "id": "job-9md3f2",
       "applicationEvidence": "official_apply_visible",
-      "lastAttemptedDate": "2026-12-01",
+      "lastAttemptedDate": "2026-12-02",
       "qualifications": {
         "requiredYears": null,
         "preferredYears": 0.5,
@@ -503,10 +504,10 @@
       "education": "Associate degree preferred, not required in the vacancy notice.",
       "certifications": [],
       "status": "active",
-      "verificationStatus": "verified",
+      "verificationStatus": "recheck_pending",
       "applicationMethod": "Official application instructions",
       "applicationVerified": "2026-12-02",
-      "verificationNote": "Official district vacancy notice and authorized Frontline listing dated Nov 24 reviewed; notice has requisition-specific application instructions. Direct application page could not be independently opened; no application submitted.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed posting open and job-specific Apply option visible; final application form not independently tested.",
+      "verificationNote": "Official district vacancy notice and authorized Frontline listing dated Nov 24 reviewed; notice has requisition-specific application instructions. Direct application page could not be independently opened; no application submitted.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed posting open and job-specific Apply option visible; final application form not independently tested.\n2026-12-02: Targeted individual posting retrieval unsuccessful; no closure established. Previous successful verification dates and application evidence retained; retry under seven-day grace rule.",
       "eligibility": [
         "High school graduates"
       ],
@@ -583,13 +584,13 @@
     {
       "source": "Indeed",
       "applicationMethod": "Indeed application",
-      "verificationStatus": "verified",
+      "verificationStatus": "recheck_pending",
       "applicationEvidence": "manual_confirmed",
       "checked": "2026-12-02",
       "added": "2026-11-28",
       "applicationVerified": "2026-12-02",
       "status": "active",
-      "verificationNote": "Individual Indeed vacancy and job-specific Apply option reviewed; final form not independently tested.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed individual posting open and Apply option visible; final application form not independently tested.",
+      "verificationNote": "Individual Indeed vacancy and job-specific Apply option reviewed; final form not independently tested.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed individual posting open and Apply option visible; final application form not independently tested.\n2026-12-02: Targeted individual posting retrieval unsuccessful; no closure established. Previous successful verification dates and application evidence retained; retry under seven-day grace rule.",
       "title": "Field Service Technician",
       "employer": "Burroughs",
       "location": "Flint, MI",
@@ -1025,9 +1026,9 @@
       "status": "active",
       "applicationMethod": "Employer application portal",
       "applicationVerified": "2026-12-02",
-      "verificationStatus": "verified",
+      "verificationStatus": "recheck_pending",
       "applicationEvidence": "manual_confirmed",
-      "verificationNote": "Employer-authorized individual vacancy with a visible job-specific application option reviewed. Final application form not independently tested.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed individual posting open and Apply option visible; final application form not independently tested.",
+      "verificationNote": "Employer-authorized individual vacancy with a visible job-specific application option reviewed. Final application form not independently tested.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed individual posting open and Apply option visible; final application form not independently tested.\n2026-12-02: Targeted individual posting retrieval unsuccessful; no closure established. Previous successful verification dates and application evidence retained; retry under seven-day grace rule.",
       "pay": "Pay not disclosed",
       "certifications": [
         "SolidWorks professional certification or relevant CAD certification (preferred)",
@@ -1497,10 +1498,10 @@
         "Travel required",
         "Certification required"
       ],
-      "details": "Fixed-term 6–24 months, not permanent. Valid driver's license and satisfactory record; moderate travel, after-hours call-outs, outdoor/confined-space work, lifting up to 75 lb and pole-climbing certification with 275 lb clothed weight limit. No visa sponsorship. Required telecommunications experience duration not specified; confirm fit with employer.",
+      "details": "Fixed-term 6–24 months, not permanent. Valid driver's license and satisfactory record; moderate travel, after-hours call-outs, outdoor/confined-space work, lifting up to 75 lb and pole-climbing certification with 275 lb clothed weight limit. No visa sponsorship. Required telecommunications experience duration not specified; confirm fit with employer. CDL preferred.",
       "verificationStatus": "platform_listed",
       "applicationEvidence": "platform_apply_visible",
-      "verificationNote": "Individual Indeed requisition SALES014304 retrieved with Apply on company site visible, corroborated by Frontier official inventory. Official individual page inaccessible; final application form not tested.",
+      "verificationNote": "Individual Indeed requisition SALES014304 retrieved with Apply on company site visible, corroborated by Frontier official inventory. Official individual page inaccessible; final application form not tested.\n2026-12-02: Targeted qualification recheck: Exact Indeed individual listing with Apply on company site visible (indexed today); required telecommunications experience duration remains unspecified. CDL preferred. Final application form not tested.",
       "lastAttemptedDate": "2026-12-02",
       "qualifications": {
         "requiredYears": null,
@@ -1509,7 +1510,7 @@
         "experienceText": "Telecommunications installation and maintenance experience required; duration unspecified. Basic keyboard and software skills. Company training and standard tests required.",
         "educationText": "High school diploma or equivalent required.",
         "needsReview": true,
-        "reviewBasis": "Individual Indeed posting reviewed 2026-12-02; required technical experience duration unspecified",
+        "reviewBasis": "2026-12-02: Exact Indeed individual listing with Apply on company site visible (indexed today); required telecommunications experience duration remains unspecified. CDL preferred.",
         "equivalentAccepted": null,
         "pathwayHints": [
           "cte"
@@ -1814,9 +1815,9 @@
       ],
       "features": [],
       "details": "January 2027 start; Lakeville Elementary, Leonard Elementary and Transportation Department. In-person attendance and two evening board meetings per month. External applications until filled; December 4 at 4 PM deadline is internal only. Apply through OHRC per linked notice, job 19116.",
-      "verificationStatus": "verified",
+      "verificationStatus": "recheck_pending",
       "applicationEvidence": "official_instructions",
-      "verificationNote": "Current OHRC Technology inventory dated Dec 2 lists job 19116; official November 25 attachment retrieved via listing, both pages visually reviewed. Specific OHRC online application instructions in PDF. Final form not tested.",
+      "verificationNote": "Current OHRC Technology inventory dated Dec 2 lists job 19116; official November 25 attachment retrieved via listing, both pages visually reviewed. Specific OHRC online application instructions in PDF. Final form not tested.\n2026-12-02: Targeted individual posting retrieval unsuccessful; no closure established. Previous successful verification dates and application evidence retained; retry under seven-day grace rule.",
       "lastAttemptedDate": "2026-12-02",
       "qualifications": {
         "requiredYears": null,
@@ -2203,7 +2204,7 @@
     },
     {
       "area": "Nearby",
-      "type": "Full-time",
+      "type": "Apprenticeship",
       "level": "Entry level – Skills required",
       "source": "Indeed",
       "checked": "2026-12-02",
@@ -2231,14 +2232,14 @@
         "Travel required"
       ],
       "details": "Full-time travel position: 2–3 weeks away, then one week home. Reliable transportation and driver's license required. Employer does not specify registered apprenticeship status or education requirements.",
-      "verificationNote": "Individual Indeed detail and Apply with Indeed visible; employer name and Attica location corroborated by independent carrier directory (USDOT 4396433). Final form not tested.",
+      "verificationNote": "Individual Indeed detail and Apply with Indeed visible; employer name and Attica location corroborated by independent carrier directory (USDOT 4396433). Final form not tested.\n2026-12-02: Targeted qualification recheck: Exact Indeed individual listing and Apply with Indeed visible (indexed last week); explicitly apprentice, full-time travel, no stated minimum experience or education. Final application form not tested.",
       "qualifications": {
         "requiredYears": null,
         "preferredYears": null,
         "experienceText": "Apprentice vacancy; no specific prior experience duration stated.",
         "educationText": "Not specified in posting.",
         "needsReview": true,
-        "reviewBasis": "Individual Indeed apprenticeship posting reviewed 2026-12-02; education and experience duration unspecified.",
+        "reviewBasis": "2026-12-02: Exact Indeed individual listing and Apply with Indeed visible (indexed last week); explicitly apprentice, full-time travel, no stated minimum experience or education.",
         "equivalentAccepted": null,
         "pathwayHints": [
           "first",
@@ -2277,14 +2278,14 @@
         "Training provided"
       ],
       "details": "Day shift 6 a.m.–2:30 p.m., weekdays, possible overtime; 40–55 hours/week. Some hand or cordless tools required; mandatory drug screening. Posting lists relocation to Auburn Hills before starting as required; confirm whether commuting is accepted.",
-      "verificationNote": "Individual Indeed detail and Apply with Indeed visible; employer's official controls page and About page corroborate business and worksite. Final form not tested.",
+      "verificationNote": "Individual Indeed detail and Apply with Indeed visible; employer's official controls page and About page corroborate business and worksite. Final form not tested.\n2026-12-02: Targeted qualification recheck: Exact Indeed individual listing and Apply with Indeed visible (indexed last week); paid training, mandatory practical tool experience and relocation requirement reconfirmed. Final application form not tested.",
       "qualifications": {
         "requiredYears": null,
         "preferredYears": null,
         "experienceText": "Drilling and tapping experience required; familiarity with transformers, contactors or relays, or machine tool wiring experience. No minimum years stated.",
         "educationText": "Not specified in posting.",
         "needsReview": true,
-        "reviewBasis": "Individual Indeed posting reviewed 2026-12-02; required practical experience duration unspecified.",
+        "reviewBasis": "2026-12-02: Exact Indeed individual listing and Apply with Indeed visible (indexed last week); paid training, mandatory practical tool experience and relocation requirement reconfirmed.",
         "equivalentAccepted": null,
         "pathwayHints": [
           "cte"
@@ -2906,7 +2907,7 @@
       "details": "Onsite, 40 hours/week; employer lists temporary, temp-to-hire and full-time. IPC-A-610 knowledge or experience preferred, not a stated certification requirement. Confirm acceptable experience and education with employer.",
       "verificationStatus": "platform_listed",
       "applicationEvidence": "platform_apply_visible",
-      "verificationNote": "Exact individual Indeed 83a9b08fe8175288 detail and Apply with Indeed visible on 2026-12-02; official ITR company robotics and controls page previously corroborated Howell employer. Final application form not tested.",
+      "verificationNote": "Exact individual Indeed 83a9b08fe8175288 detail and Apply with Indeed visible on 2026-12-02; official ITR company robotics and controls page previously corroborated Howell employer. Final application form not tested.\n2026-12-02: Targeted qualification recheck: Exact Indeed individual listing and Apply with Indeed visible (indexed today); mandatory assembly/electronics experience duration not stated. Final application form not tested.",
       "lastAttemptedDate": "2026-12-02",
       "qualifications": {
         "requiredYears": null,
@@ -2915,7 +2916,7 @@
         "experienceText": "Assembly, electronics wiring, soldering and hand-tool experience required; knowledge of PLCs, electrical panels, PCBs and troubleshooting. No minimum professional experience duration stated. IPC-A-610 knowledge or experience preferred.",
         "educationText": "Not specified in posting.",
         "needsReview": true,
-        "reviewBasis": "Exact individual posting reviewed 2026-12-02; duration of required practical experience unspecified.",
+        "reviewBasis": "2026-12-02: Exact Indeed individual listing and Apply with Indeed visible (indexed today); mandatory assembly/electronics experience duration not stated.",
         "equivalentAccepted": null,
         "pathwayHints": [
           "cte"
@@ -3070,7 +3071,7 @@
       "applicationVerified": "2026-12-02",
       "lastAttemptedDate": "2026-12-02",
       "status": "active",
-      "verificationStatus": "platform_listed",
+      "verificationStatus": "recheck_pending",
       "applicationEvidence": "platform_apply_visible",
       "certifications": [],
       "features": [
@@ -3090,7 +3091,7 @@
       "experience": "Title says one year of experience required; body lists one year of assembly experience as preferred and contains incomplete manufacturing experience wording. Practical soldering, circuit board or surface-mount skills and diagnostics required; PCB or PLC experience advantageous.",
       "education": "Not specified in posting.",
       "details": "Onsite, 40 hours/week. Classified conservatively as early career using title's one-year requirement pending employer clarification; body conflicts. Confirm requirements before applying.",
-      "verificationNote": "Exact individual Indeed 3f5642287062fe94 and Apply with Indeed visible; current regional results and official https://www.lmicorporation.com/LMI_Home corroborate Fenton employer and address. Final form not tested.",
+      "verificationNote": "Exact individual Indeed 3f5642287062fe94 and Apply with Indeed visible; current regional results and official https://www.lmicorporation.com/LMI_Home corroborate Fenton employer and address. Final form not tested.\n2026-12-02: Targeted individual posting retrieval unsuccessful; no closure established. Previous successful verification dates and application evidence retained; retry under seven-day grace rule.",
       "qualifications": {
         "requiredYears": 1,
         "preferredYears": 1,
@@ -3181,7 +3182,7 @@
       "experience": "Entry-level and experienced operators welcomed; two years of work experience preferred, not mandatory. Microsoft Outlook, Word and Excel knowledge and basic machining/program adjustments are part of role.",
       "education": "Not specified in posting.",
       "details": "Monday–Friday 3–11:30 p.m., overtime and weekends as needed. Technical fit is minor CNC program changes and troubleshooting, not a full CNC programmer role. Older LinkedIn role with same title describes experienced setup operators; confirm requirements for exact Indeed posting.",
-      "verificationNote": "Exact Indeed 3f056f5aeedcc4dd (retrieved snapshot six days old) displays Apply with Indeed and entry-level description; existing employer careers hub previously established. Older LinkedIn posting 4467263628 differs; use exact Indeed requirements, flag discrepancy. Final form not tested.",
+      "verificationNote": "Exact Indeed 3f056f5aeedcc4dd (retrieved snapshot six days old) displays Apply with Indeed and entry-level description; existing employer careers hub previously established. Older LinkedIn posting 4467263628 differs; use exact Indeed requirements, flag discrepancy. Final form not tested.\n2026-12-02: Targeted qualification recheck: Exact Indeed individual listing and Apply with Indeed visible (indexed six days ago); two years general work experience preferred and minor CNC programming adjustments; earlier conflicting listing not resolved. Final application form not tested.",
       "qualifications": {
         "requiredYears": null,
         "preferredYears": null,
@@ -3193,7 +3194,7 @@
         "pathwayBasis": "Entry-level role with actual CNC adjustments; confirm prior experience due to differing older platform description.",
         "experienceText": "Entry-level and experienced operators welcomed; two years of work experience preferred, not mandatory. Microsoft Outlook, Word and Excel knowledge and basic machining/program adjustments are part of role.",
         "educationText": "Not specified in posting.",
-        "reviewBasis": "Exact individual Indeed qualifications reviewed 2026-12-02",
+        "reviewBasis": "2026-12-02: Exact Indeed individual listing and Apply with Indeed visible (indexed six days ago); two years general work experience preferred and minor CNC programming adjustments; earlier conflicting listing not resolved.",
         "preferredGeneralYears": 2
       }
     },
@@ -3240,7 +3241,7 @@
       }
     }
   ],
-  "updatedAt": "2026-12-03T04:30:54.472Z",
+  "updatedAt": "2026-12-03T04:32:56.165Z",
   "schemaVersion": 2,
   "approvedHosts": {
     "Spectrum": [
