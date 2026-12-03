@@ -87,12 +87,12 @@
       "lastAttemptedDate": "2026-12-02",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "Genesee County ApplicantPro current list shows IT Network Engineer 4135634 and IT Systems Engineer 4255814, but both individual pages expose no qualifications or Apply; other municipalities not exhaustively reviewed.",
+      "notes": "Genesee County ApplicantPro current list shows IT Network Engineer 4135634 and IT Systems Engineer 4255814, but both individual pages expose no qualifications or Apply; other municipalities not exhaustively reviewed.\n2026-12-02: Official Fenton job board https://www.cityoffenton.org/Jobs.aspx and Shiawassee County https://shiawassee.net/administration/job-postings/ retrieved; Livingston County HR https://milivcounty.gov/hr/ links applicantpool. No qualifying individual technical vacancy established. Shiawassee retrieved vacancy list lacks explicit IT/GIS job. Continue individual city/township reviews; aggregate remains incomplete.",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": true,
       "nextReviewPriority": "discover portal",
-      "lastAttemptedAt": "2026-12-03T03:40:56.938Z"
+      "lastAttemptedAt": "2026-12-03T04:25:09.719Z"
     },
     {
       "name": "McLaren",
@@ -784,12 +784,12 @@
       "lastAttemptedDate": "2026-12-02",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "Chamber staffing directory and local staffing search located; employer-specific coverage incomplete.",
+      "notes": "Chamber staffing directory and local staffing search located; employer-specific coverage incomplete.\n2026-12-02: Verified Express Flint inventory https://www.expresspros.com/us-michigan-flint/job-seeker/search-jobs (page 1 of 2); CNC Machinist Swartz Creek and industrial Maintenance Technician Burton leads, individual qualifications/application not reviewed. Flint & Genesee Chamber directory https://members.flintandgeneseechamber.org/list/category/employment-agencies-1223 is discovery only. Group remains incomplete; retain aggregate flag.",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": true,
       "nextReviewPriority": "discover portal",
-      "lastAttemptedAt": "2026-12-03T03:40:56.938Z"
+      "lastAttemptedAt": "2026-12-03T04:25:09.719Z"
     },
     {
       "name": "Flint & Genesee Area Human Resources Collaborative",
@@ -898,16 +898,16 @@
     },
     {
       "name": "LinkedIn",
-      "officialUrl": null,
-      "lastAttemptedDate": "2026-12-01",
+      "officialUrl": "https://www.linkedin.com/jobs/search/?location=Michigan",
+      "lastAttemptedDate": "2026-12-02",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "2026-12-01: Regional search returned mismatched geography and closed leads; no qualifying individual vacancy established.",
+      "notes": "2026-12-01: Regional search returned mismatched geography and closed leads; no qualifying individual vacancy established.\n2026-12-02: Approved platform's Michigan job search located; use precise local location/title filters, then verify each exact individual detail and Apply option. Search results alone do not qualify. This is a platform discovery route, not an employer inventory.",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
-      "portalDiscoveryNeeded": true,
-      "nextReviewPriority": "discover portal",
-      "lastAttemptedAt": "2026-12-01T15:11:42Z"
+      "portalDiscoveryNeeded": false,
+      "nextReviewPriority": "complete inventory",
+      "lastAttemptedAt": "2026-12-03T04:25:09.719Z"
     },
     {
       "name": "ZipRecruiter",
@@ -1753,12 +1753,12 @@
       "lastAttemptedDate": "2026-12-02",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "Holly, Ortonville, Brandon Township, Springfield Township, Clarkston, Oxford, Lake Orion and commutable local public-sector technology.\nOakland County application hub and Village of Holly official employment page located; no qualifying individual technology vacancy established. Other municipalities remain unreviewed.",
+      "notes": "Holly, Ortonville, Brandon Township, Springfield Township, Clarkston, Oxford, Lake Orion and commutable local public-sector technology.\nOakland County application hub and Village of Holly official employment page located; no qualifying individual technology vacancy established. Other municipalities remain unreviewed.\n2026-12-02: Official Village of Holly https://www.hollyvillage.org/index.php/government/employment retrieved; lists senior water operator, not qualifying technical vacancy based on available evidence. Remaining communities not reviewed.",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": true,
       "nextReviewPriority": "discover portal",
-      "lastAttemptedAt": "2026-12-03T03:40:56.938Z"
+      "lastAttemptedAt": "2026-12-03T04:25:09.719Z"
     },
     {
       "name": "Hartland and Byron municipal employers",
@@ -1766,12 +1766,12 @@
       "lastAttemptedDate": "2026-12-02",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "Township and village jobs, libraries, regional public services.\nHartland Township employment page identified; Byron specific route unresolved. No qualifying individual job established.",
+      "notes": "Township and village jobs, libraries, regional public services.\nHartland Township employment page identified; Byron specific route unresolved. No qualifying individual job established.\n2026-12-02: Official Hartland Township https://www.hartlandtwp.com/jobs retrieved, Livingston County HR https://milivcounty.gov/hr/ links authorized applicantpool; Byron route unresolved. Aggregate remains incomplete.",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": true,
       "nextReviewPriority": "discover portal",
-      "lastAttemptedAt": "2026-12-03T03:40:56.938Z"
+      "lastAttemptedAt": "2026-12-03T04:25:09.719Z"
     },
     {
       "name": "Northern Oakland private employers",
@@ -1897,8 +1897,9 @@
       "outcome": "partial",
       "inventoryScope": "partial",
       "nextReviewPriority": "discover portal",
-      "notes": "Flint Indeed vacancy a3e8463f01121539 individual snapshot seven months old; current search card alone not sufficient to establish current individual application. Description says 1099 contractor despite full-time listing.",
-      "lastSuccessfulReviewDate": null
+      "notes": "Flint Indeed vacancy a3e8463f01121539 individual snapshot seven months old; current search card alone not sufficient to establish current individual application. Description says 1099 contractor despite full-time listing.\n2026-12-02: Indexed regional IT/telecom field technician listings located; no corroborated official employer hiring portal or current specific Flint vacancy.",
+      "lastSuccessfulReviewDate": null,
+      "lastAttemptedAt": "2026-12-03T04:25:09.719Z"
     },
     {
       "name": "Avancez Assembly",
@@ -1933,24 +1934,24 @@
       "lastSuccessfulReviewDate": null,
       "portalDiscoveryNeeded": true,
       "lastAttemptedDate": "2026-12-02",
-      "lastAttemptedAt": "2026-12-03T04:23:08.918Z",
+      "lastAttemptedAt": "2026-12-03T04:25:09.719Z",
       "outcome": "partial",
       "inventoryScope": "partial",
       "nextReviewPriority": "discover portal",
-      "notes": "Lapeer paint robotics programmer lead: Indeed company profile links jk=064c64c6c27c1a9c, individual route inaccessible and newer company jobs view does not show role. No publication; check employer portal.\nOfficial https://albar.com/contact-us-albar confirms Lapeer employer; Indeed production/maintenance leads need individual technical relevance and current application verification.\n2026-12-02: Employer-specific Indeed results include maintenance technician and parts inspector; official careers portal not established. No specific qualifying new vacancy confirmed."
+      "notes": "Lapeer paint robotics programmer lead: Indeed company profile links jk=064c64c6c27c1a9c, individual route inaccessible and newer company jobs view does not show role. No publication; check employer portal.\nOfficial https://albar.com/contact-us-albar confirms Lapeer employer; Indeed production/maintenance leads need individual technical relevance and current application verification.\n2026-12-02: Employer-specific Indeed results include maintenance technician and parts inspector; official careers portal not established. No specific qualifying new vacancy confirmed.\n2026-12-02: Employer-specific Indeed inventory and maintenance, robotics and paint process engineering leads identified. No corroborated official hiring portal; no individual current application verified in this pass."
     },
     {
       "name": "ES MFG",
-      "officialUrl": null,
+      "officialUrl": "https://es-mfg.hiringthing.com/",
       "lastCompleteInventoryReviewDate": null,
       "lastSuccessfulReviewDate": null,
       "portalDiscoveryNeeded": true,
       "lastAttemptedDate": "2026-12-02",
-      "lastAttemptedAt": "2026-12-03T02:52:11.336Z",
+      "lastAttemptedAt": "2026-12-03T04:25:09.719Z",
       "outcome": "partial",
       "inventoryScope": "partial",
       "nextReviewPriority": "discover portal",
-      "notes": "Lapeer Paint Robotics Programmer Indeed jk=b99716b4d9c4a409 explicitly expired on individual page. Do not publish; monitor replacement openings."
+      "notes": "Lapeer Paint Robotics Programmer Indeed jk=b99716b4d9c4a409 explicitly expired on individual page. Do not publish; monitor replacement openings.\n2026-12-02: Employer-branded HiringThing inventory retrieved. Exact Lapeer Paint Robotics Programmer / Automation Technician 1074006 indexed individual detail accessible from older snapshot, but absent from retrieved current inventory; prior Indeed closure not overridden. Independent official employer-to-ATS authorization not established; retain flag and do not publish. Auburn Hills process technician and drone assembly leads require individual technical relevance and qualification review."
     },
     {
       "name": "GableTek",
@@ -1998,11 +1999,11 @@
       "lastSuccessfulReviewDate": null,
       "portalDiscoveryNeeded": true,
       "lastAttemptedDate": "2026-12-02",
-      "lastAttemptedAt": "2026-12-03T02:54:18.387Z",
+      "lastAttemptedAt": "2026-12-03T04:25:09.719Z",
       "outcome": "partial",
       "inventoryScope": "partial",
       "nextReviewPriority": "discover portal",
-      "notes": "Howell junior controls engineer lead; individual Indeed 8f40e3710488ef2a inaccessible and current search did not confirm."
+      "notes": "Howell junior controls engineer lead; individual Indeed 8f40e3710488ef2a inaccessible and current search did not confirm.\n2026-12-02: Official robotics and controls page https://www.itrsolutions.com/service/robotics-and-controls corroborates Howell site. Indeed employer and search lists show Junior Controls Engineer and Electromechanical Technician leads, but no official recruiting portal or current individual application established."
     },
     {
       "name": "RYENT",
@@ -2011,11 +2012,11 @@
       "lastSuccessfulReviewDate": null,
       "portalDiscoveryNeeded": true,
       "lastAttemptedDate": "2026-12-02",
-      "lastAttemptedAt": "2026-12-03T02:54:18.387Z",
+      "lastAttemptedAt": "2026-12-03T04:25:09.719Z",
       "outcome": "partial",
       "inventoryScope": "partial",
       "nextReviewPriority": "discover portal",
-      "notes": "Fenton field technician $22–28/hour part-time search card; individual application and technical duties unresolved."
+      "notes": "Fenton field technician $22–28/hour part-time search card; individual application and technical duties unresolved.\n2026-12-02: Fenton field technician search cards found; individual technical qualifications and official recruiting source not established."
     },
     {
       "name": "GP Reeves Inc.",
@@ -2032,16 +2033,16 @@
     },
     {
       "name": "HERCO LLC",
-      "officialUrl": null,
+      "officialUrl": "https://hercogroup.com/die-casting-mold-equipment-solutions/career/",
       "lastCompleteInventoryReviewDate": null,
       "lastSuccessfulReviewDate": "2026-12-02",
-      "portalDiscoveryNeeded": true,
+      "portalDiscoveryNeeded": false,
       "lastAttemptedDate": "2026-12-02",
-      "lastAttemptedAt": "2026-12-03T03:18:02.292Z",
+      "lastAttemptedAt": "2026-12-03T04:25:09.719Z",
       "outcome": "qualifying openings",
       "inventoryScope": "partial",
-      "nextReviewPriority": "discover portal",
-      "notes": "Auburn Hills field service technician Indeed 3fb4571f0a8f6e4b individual Apply visible; 3+ years required, employer-paid robotics training; published."
+      "nextReviewPriority": "complete inventory",
+      "notes": "Auburn Hills field service technician Indeed 3fb4571f0a8f6e4b individual Apply visible; 3+ years required, employer-paid robotics training; published.\n2026-12-02: Official company careers page retrieved, identifies Auburn Hills and provides general resume inquiry. No complete individual vacancy inventory. Use employer-specific Indeed/LinkedIn searches as supplemental discovery; existing vacancy freshness unchanged."
     },
     {
       "name": "Treva Workforce",
@@ -2167,11 +2168,11 @@
       "lastSuccessfulReviewDate": null,
       "lastCompleteInventoryReviewDate": null,
       "lastAttemptedDate": "2026-12-02",
-      "lastAttemptedAt": "2026-12-03T03:58:26.057Z",
+      "lastAttemptedAt": "2026-12-03T04:25:09.719Z",
       "outcome": "partial",
       "inventoryScope": "partial",
       "nextReviewPriority": "discover portal",
-      "notes": "MCC partner Corunna; maintenance/controls/electrician role found on non-approved mirrors only, official individual application unresolved.\nOfficial CIE facility directory confirms Corunna plant. Individual Indeed 0682c494a871c4df Maintenance/Controls/Electrician $30–40/hr, 3–5 years, snapshot two months old; no visible Apply. Hold."
+      "notes": "MCC partner Corunna; maintenance/controls/electrician role found on non-approved mirrors only, official individual application unresolved.\nOfficial CIE facility directory confirms Corunna plant. Individual Indeed 0682c494a871c4df Maintenance/Controls/Electrician $30–40/hr, 3–5 years, snapshot two months old; no visible Apply. Hold.\n2026-12-02: CIE official facility directory https://www.cieautomotive.com/en/locations?pais=1649623&sort=modified- corroborates Corunna facility; dedicated current recruitment route not identified. Indeed 0682c494a871c4df indexed older maintenance/controls detail; no current Apply confirmation."
     },
     {
       "name": "Daikin Applied",
@@ -2206,11 +2207,11 @@
       "lastSuccessfulReviewDate": null,
       "lastCompleteInventoryReviewDate": null,
       "lastAttemptedDate": "2026-12-02",
-      "lastAttemptedAt": "2026-12-03T04:23:08.918Z",
+      "lastAttemptedAt": "2026-12-03T04:25:09.719Z",
       "outcome": "partial",
       "inventoryScope": "partial",
       "nextReviewPriority": "discover portal",
-      "notes": "Auburn Hills Maintenance Technician Apprentice (1st shift) search result; refreshed search no longer shows individual listing. Hold pending official vacancy and Apply.\nOfficial employer https://www.iroquoisind.com/home.html corroborates company; no dedicated recruitment portal or current local technical vacancy verified.\n2026-12-02: Search for employer official careers portal returned no corroborated route; retain discovery flag."
+      "notes": "Auburn Hills Maintenance Technician Apprentice (1st shift) search result; refreshed search no longer shows individual listing. Hold pending official vacancy and Apply.\nOfficial employer https://www.iroquoisind.com/home.html corroborates company; no dedicated recruitment portal or current local technical vacancy verified.\n2026-12-02: Search for employer official careers portal returned no corroborated route; retain discovery flag.\n2026-12-02: Official corporate home and Indeed employer profile surfaced; no dedicated recruiting route corroborated."
     },
     {
       "name": "Essintial Enterprise Solutions LLC",
@@ -2593,10 +2594,10 @@
     "notes": "Plan dynamically at each daily run from fresh roster after required active listing and core checks. Group identical portal retrievals only; preserve each source’s own evidence. Prioritize approaching seven-day deadline in addition to overdue sources; do not count the metadata corrections as review attempts. Historical source yield and score components remain unestablished. Preserve latestReview as last recorded full-run summary; this audit is separate."
   },
   "portalDiscoveryAudit": {
-    "at": "2026-12-03T04:23:08.918Z",
-    "attempted": 17,
-    "resolved": 7,
-    "remaining": 32,
-    "definition": "Official recruiting route identified; may still have blocked or incomplete inventory. No active vacancy verification dates renewed."
+    "at": "2026-12-03T04:25:09.719Z",
+    "attempted": 13,
+    "resolved": 2,
+    "remaining": 30,
+    "definition": "Official recruiting or approved platform discovery route established. Aggregate sources remain open until their employer routes are mapped; employer-branded ATS without independent authorization is a lead only. No active vacancy verification dates renewed."
   }
 }
