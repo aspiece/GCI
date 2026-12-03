@@ -2830,5 +2830,57 @@
     "blocked": 1,
     "added": 1,
     "jobCommit": "99871fedf8ef156076783dd2193dfbf6daf457dd"
+  },
+  "automationEfficiencyAudit": {
+    "at": "2026-12-03T04:46:25.466Z",
+    "scope": "Internal comparison of saved scheduled task, recorded Dec 2 run result and current repository. No new live vacancy/source attempts.",
+    "scheduledRunObserved": {
+      "scheduledFor": "2026-12-02T15:00:00Z",
+      "startedAt": "2026-12-02T15:40:47.973664Z",
+      "completedAt": "2026-12-02T15:41:15.852080Z",
+      "schedulerStatus": "completed",
+      "maintenanceStatus": "incomplete",
+      "recordsInspected": 25,
+      "liveVacancyAttemptCount": null,
+      "sourceAttemptCount": null,
+      "added": 0,
+      "removed": 0,
+      "publication": "none",
+      "notes": "Recorded report explicitly states incomplete live verification and employer rotation; exact attempted IDs not reported. Do not infer historical attempt counts from current data."
+    },
+    "currentSnapshot": {
+      "vacancies": 74,
+      "statuses": {
+        "verified": 39,
+        "recheck_pending": 5,
+        "platform_listed": 30
+      },
+      "sources": 204,
+      "rotationPlanningTarget": 30,
+      "noSuccessfulSourceReview": 142,
+      "completeInventories": 6,
+      "unresolvedPortals": 35,
+      "overdue": 0,
+      "oldestAttemptDate": "2026-11-28",
+      "approachingDeadlineSources": [
+        "Brandon School District",
+        "Byron Area Schools",
+        "Corunna Public Schools",
+        "Durand Area Schools",
+        "Flint & Genesee Group job board",
+        "GISD school directory",
+        "Henry Ford Health / Genesys Hospital",
+        "Holly Area Schools",
+        "Laingsburg Community Schools",
+        "Michigan Talent Connect",
+        "Morrice Area Schools",
+        "New Lothrop Area Public Schools",
+        "North Branch Area Schools",
+        "Owosso Public Schools",
+        "Perry Public Schools"
+      ]
+    },
+    "policyCommit": "00a647edcdfd72757d09f3af2d25fe5e61719298",
+    "scheduleChanged": false
   }
 }
