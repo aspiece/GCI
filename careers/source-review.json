@@ -62,8 +62,8 @@
       "lastAttemptedDate": "2026-12-02",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "Employer list shows network and systems engineer roles; qualification evidence indicates extensive experience; excluded. Other roles not exhaustively reviewed.\nOfficial IT User Support Technician posting 3801669 explicitly closed. End User Computing Technician lead historical, current vacancy not confirmed.",
-      "lastAttemptedAt": "2026-12-03T02:52:11.336Z",
+      "notes": "Employer list shows network and systems engineer roles; qualification evidence indicates extensive experience; excluded. Other roles not exhaustively reviewed.\nOfficial IT User Support Technician posting 3801669 explicitly closed. End User Computing Technician lead historical, current vacancy not confirmed.\n2026-12-02: Current ApplicantPro jobsandemployment list retrieved, including network engineer 4135634 and systems engineer 4255814; exact pages shell without qualifications/Apply. Earlier network advertisement seven years required; current systems engineer third-party reproduction of 4255814 requires ten years with bachelor's or thirteen with associate degree. Both excluded. Other listed roles not relevant by title; no complete inventory claim.",
+      "lastAttemptedAt": "2026-12-03T04:41:06.064Z",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": false,
@@ -75,12 +75,12 @@
       "lastAttemptedDate": "2026-12-02",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "2026-12-01: Official HR page found; full vacancy inventory not reviewed.\n2026-12-02: Third-party November 19 Utilities Instrumentation Trainee lead; official exact 4038442 bulletin is internal-only with July 21, 2023 closing. Do not publish older official vacancy or assume third-party repost proves reopening. Current individual application not established.",
+      "notes": "2026-12-01: Official HR page found; full vacancy inventory not reviewed.\n2026-12-02: Third-party November 19 Utilities Instrumentation Trainee lead; official exact 4038442 bulletin is internal-only with July 21, 2023 closing. Do not publish older official vacancy or assume third-party repost proves reopening. Current individual application not established.\n2026-12-02: Official NEOGOV external inventory renders zero, conflicting with individual GIS Administrator 5245464 Apply button; GIS role supervises technician, has citywide administration, two years bachelor's pathway, four–six associate, six or more HS; held pending current inventory corroboration and hands-on vs supervisory fit. WPC Administrative Technician 5554611 primarily administration, excluded; state student assistant 5535785 clerical, excluded.",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": false,
       "nextReviewPriority": "complete inventory",
-      "lastAttemptedAt": "2026-12-03T04:38:48.790Z"
+      "lastAttemptedAt": "2026-12-03T04:41:06.064Z"
     },
     {
       "name": "Other municipalities",
@@ -2592,6 +2592,71 @@
       "outcome": "partial",
       "portalDiscoveryNeeded": true,
       "nextReviewPriority": "discover portal"
+    },
+    {
+      "name": "Livingston County",
+      "officialUrl": "https://livingston.applicantpool.com/jobs/",
+      "notes": "2026-12-02: Official indexed mapping/IT announcement corroborates exact LinkedIn 4454477597 Apply visible, older two-month snapshot, $31.81 start, two years GIS, HS plus college coursework, alternate combination discretionary. Published platform-listed early career. Direct employer announcement inaccessible; ApplicantPool shell, no complete review.",
+      "lastCompleteInventoryReviewDate": null,
+      "lastSuccessfulReviewDate": "2026-12-02",
+      "lastAttemptedDate": "2026-12-02",
+      "lastAttemptedAt": "2026-12-03T04:41:06.064Z",
+      "inventoryScope": "partial",
+      "outcome": "qualifying openings",
+      "portalDiscoveryNeeded": false,
+      "nextReviewPriority": "complete inventory"
+    },
+    {
+      "name": "Genesee County Road Commission",
+      "officialUrl": "https://gcrc.org/employment-opportunities",
+      "notes": "2026-12-02: Official Engineering Aide Office Tech 136 notice retrieved; five years road construction inspection, predominantly paperwork and construction records; not sufficiently technology-focused. Traffic-control Journeyman Electrician 162 detail inaccessible, indexed lead only. Main employment inventory blocked; no new qualifying posting.",
+      "lastCompleteInventoryReviewDate": null,
+      "lastSuccessfulReviewDate": null,
+      "lastAttemptedDate": "2026-12-02",
+      "lastAttemptedAt": "2026-12-03T04:41:06.064Z",
+      "inventoryScope": "partial",
+      "outcome": "partial",
+      "portalDiscoveryNeeded": false,
+      "nextReviewPriority": "complete inventory"
+    },
+    {
+      "name": "Lapeer County Road Commission",
+      "officialUrl": "https://www.lcrconline.com/about/employment/",
+      "notes": "2026-12-02: Official employment page retrieved today, complete visible available positions section: Accounts Payable Clerk only, excluded as accounting. Generic applications for seasonal, equipment and administrative/engineering positions are not vacancies.",
+      "lastCompleteInventoryReviewDate": "2026-12-02",
+      "lastSuccessfulReviewDate": "2026-12-02",
+      "lastAttemptedDate": "2026-12-02",
+      "lastAttemptedAt": "2026-12-03T04:41:06.064Z",
+      "inventoryScope": "complete",
+      "outcome": "no qualifying openings",
+      "portalDiscoveryNeeded": false,
+      "nextReviewPriority": "routine rotation"
+    },
+    {
+      "name": "City of Auburn Hills",
+      "officialUrl": "https://auburnhills.applicantpro.com/jobs/",
+      "notes": "2026-12-02: Official ApplicantPro inventory retrieval returns heading and refresh only; indexed eight jobs count not individual vacancy evidence. No completeness claim.",
+      "lastCompleteInventoryReviewDate": null,
+      "lastSuccessfulReviewDate": null,
+      "lastAttemptedDate": "2026-12-02",
+      "lastAttemptedAt": "2026-12-03T04:41:06.064Z",
+      "inventoryScope": "blocked",
+      "outcome": "inaccessible",
+      "portalDiscoveryNeeded": false,
+      "nextReviewPriority": "retry blocked inventory"
+    },
+    {
+      "name": "State of Michigan MDOT",
+      "officialUrl": "https://www.governmentjobs.com/careers/michigan/MDOT",
+      "notes": "2026-12-02: Traffic Operations Technician Taylor 5528680 closed November 16; Sterling Heights Transportation Technician 5558337 open until December 21, associate degree or alternative required; soil investigation and construction testing duties, outside ordinary scope and not established CTE beginner tech exception. No qualifying new vacancy.",
+      "lastCompleteInventoryReviewDate": null,
+      "lastSuccessfulReviewDate": null,
+      "lastAttemptedDate": "2026-12-02",
+      "lastAttemptedAt": "2026-12-03T04:41:06.064Z",
+      "inventoryScope": "partial",
+      "outcome": "partial",
+      "portalDiscoveryNeeded": false,
+      "nextReviewPriority": "complete inventory"
     }
   ],
   "baselineReview": {
@@ -2755,5 +2820,15 @@
     "complete": 0,
     "partial": 7,
     "jobCommit": "41451c0eaa8ffcf418adf558fb17b1c66d667c20"
+  },
+  "municipalReviewAudit": {
+    "at": "2026-12-03T04:41:06.064Z",
+    "scope": "Targeted municipal source review, not daily active vacancy maintenance",
+    "attempted": 7,
+    "complete": 1,
+    "partial": 5,
+    "blocked": 1,
+    "added": 1,
+    "jobCommit": "99871fedf8ef156076783dd2193dfbf6daf457dd"
   }
 }
