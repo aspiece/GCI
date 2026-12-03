@@ -1330,9 +1330,51 @@
         "reviewBasis": "Official employer posting reviewed 2026-12-02",
         "equivalentAccepted": null
       }
+    },
+    {
+      "id": "job-bestbuy-1056765br",
+      "title": "Geek Squad Agent (Retail Store)",
+      "employer": "Best Buy",
+      "location": "Auburn Hills, MI",
+      "area": "Nearby",
+      "category": "IT support",
+      "type": "Part-time",
+      "level": "Entry level – Skills required",
+      "pay": "$15.50–$20.15/hour",
+      "description": "Device setup, basic technical troubleshooting, service intake and customer support.",
+      "url": "https://sjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?PageType=JobDetails&jobid=3775488&partnerid=25632&siteid=5649",
+      "source": "Employer posting",
+      "checked": "2026-12-02",
+      "added": "2026-12-02",
+      "experience": "Three months of retail or customer service experience required; no prior IT employment specified. Technical training provided.",
+      "education": "Not specified.",
+      "certifications": [],
+      "status": "active",
+      "applicationMethod": "Employer application portal",
+      "applicationVerified": "2026-12-02",
+      "eligibility": [],
+      "features": [
+        "Training provided",
+        "Part-time schedule"
+      ],
+      "details": "Must be available nights, weekends and holidays. Posted November 18; employer states minimum five days from posting, not a fixed closing date.",
+      "verificationStatus": "verified",
+      "applicationEvidence": "official_apply_visible",
+      "verificationNote": "Best Buy branded BrassRing individual requisition 1056765BR, Quick Apply visible in previously reviewed indexed employer posting; final form not tested.",
+      "lastAttemptedDate": "2026-12-02",
+      "qualifications": {
+        "requiredYears": null,
+        "requiredGeneralYears": 0.25,
+        "preferredYears": null,
+        "experienceText": "Three months of retail or customer service experience required; no prior IT employment specified. Technical training provided.",
+        "educationText": "Not specified.",
+        "needsReview": false,
+        "reviewBasis": "Previously reviewed employer posting",
+        "equivalentAccepted": null
+      }
     }
   ],
-  "updatedAt": "2026-12-03T02:42:17.958Z",
+  "updatedAt": "2026-12-03T02:47:19.022Z",
   "schemaVersion": 2,
   "approvedHosts": {
     "Spectrum": [
@@ -1368,6 +1410,9 @@
     ],
     "Jabil": [
       "jobs.jabil.com"
+    ],
+    "Best Buy": [
+      "sjobs.brassring.com"
     ]
   }
 }
