@@ -53,7 +53,13 @@ test('Michigan deadlines and freshness remain correct across daylight saving',()
 test('Search paths, filters, saved jobs, shared job and pagination',()=>{
   const rows=S.activeJobs(board.jobs,now);
   const first=S.filterJobs(rows,{pathChoice:'first'},now);
-  assert.ok(first.every(j=>j.level==='Entry level'));
+  assert.ok(first.every(j=>(j.level.startsWith('Entry level')||j.level==='Early career')&&((j.eligibility||[]).includes('High school graduates')||(j.qualifications?.pathwayHints||[]).includes('first'))));
+  assert.ok(!first.some(j=>j.level==='Student'||j.level==='Experienced'));
+  const candidate={...baseline,level:'Entry level – Skills required',eligibility:[],qualifications:{...baseline.qualifications,pathwayHints:['cte'],pathwayBasis:'Documented technical skills; check requirements'}};
+  assert.ok(S.pathwayMatch(candidate,'cte'));
+  assert.ok(!S.pathwayMatch(candidate,'first'));
+  const graduate={...candidate,level:'Early career',eligibility:['College graduates']};
+  assert.ok(S.pathwayMatch(graduate,'graduate'));
   const college=S.filterJobs(rows,{pathChoice:'college'},now);
   assert.ok(college.every(j=>j.level==='Student'||['Internship','Student / work-study'].includes(j.type)));
   assert.equal(S.filterJobs(rows,{sharedId:baseline.id,q:'no match'},now)[0].id,baseline.id);
