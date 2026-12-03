@@ -256,3 +256,17 @@ test('Career toolkit and pathway explorer offer accessible preparation and relev
   assert.equal(await page.locator('#category').inputValue(),'Programming');
   assert.equal(await page.locator('.career-card').getAttribute('id'),'job-test-intern');
 }));
+
+
+test('Apprenticeship resources are separate from live vacancies',{timeout:30000},()=>withPage(async page=>{
+  const resources=page.getByRole('region',{name:'Apprenticeships & Training Pathways'});
+  assert.ok(await resources.isVisible());
+  assert.match(await resources.textContent(),/Training resources, not verified job openings/);
+  assert.equal(await resources.getByRole('link').count(),4);
+  assert.match(await resources.textContent(),/first work for a participating employer/);
+  assert.equal(await resources.locator('.career-card').count(),0);
+  assert.equal(await count(page),3);
+  await page.getByRole('link',{name:'Apprenticeships & training',exact:true}).click();
+  assert.match(page.url(),/#apprenticeship-pathways$/);
+  for(const link of await resources.getByRole('link').all())assert.match(await link.getAttribute('href'),/^https:\/\//);
+}));
