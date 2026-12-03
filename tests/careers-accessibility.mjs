@@ -270,3 +270,16 @@ test('Apprenticeship resources are separate from live vacancies',{timeout:30000}
   assert.match(page.url(),/#apprenticeship-pathways$/);
   for(const link of await resources.getByRole('link').all())assert.match(await link.getAttribute('href'),/^https:\/\//);
 }));
+
+
+test('Community job lead guidance does not collect or publish submissions',{timeout:30000},()=>withPage(async page=>{
+  const region=page.getByRole('region',{name:'Help us find local technology jobs'});
+  assert.ok(await region.isVisible());
+  assert.match(await region.textContent(),/Public job posting URL/);
+  assert.match(await region.textContent(),/independently check the vacancy/);
+  assert.match(await region.textContent(),/does not send or store referrals/);
+  assert.equal(await region.locator('form,input,textarea,button').count(),0);
+  assert.equal(await count(page),3);
+  await page.getByRole('link',{name:'Share a job lead',exact:true}).click();
+  assert.match(page.url(),/#share-a-job-lead$/);
+}));
