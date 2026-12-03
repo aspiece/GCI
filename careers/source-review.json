@@ -445,8 +445,8 @@
       "officialUrl": "https://jobs.bestbuy.com/bby?id=job_details&req_id=1048435BR",
       "lastAttemptedDate": "2026-12-02",
       "lastSuccessfulReviewDate": "2026-12-02",
-      "outcome": "qualifying openings",
-      "notes": "Official page returned minimal content, no Flint vacancy verified.\nGeek Squad Agent 1056765BR published; Flint vacancies remain to be reviewed.",
+      "outcome": "partial",
+      "notes": "Official page returned minimal content, no Flint vacancy verified.\nGeek Squad Agent 1056765BR published; Flint vacancies remain to be reviewed.\nFlint Geek Squad leads found in older index; current individual postings not confirmed.",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": false,
@@ -1789,6 +1789,54 @@
       "inventoryScope": "partial",
       "nextReviewPriority": "complete inventory",
       "notes": "Controls and Mechanical Engineering internships R0143858 and R0143857 published; full employer inventory not reviewed."
+    },
+    {
+      "name": "Bluebird Fiber",
+      "officialUrl": null,
+      "lastCompleteInventoryReviewDate": null,
+      "portalDiscoveryNeeded": true,
+      "lastAttemptedDate": "2026-12-02",
+      "outcome": "qualifying openings",
+      "inventoryScope": "partial",
+      "nextReviewPriority": "complete inventory",
+      "notes": "Flint Field Technician individual Indeed posting 81b80f8b8273677b published; equivalent technical training accepted. Official careers portal still to be corroborated.",
+      "lastSuccessfulReviewDate": "2026-12-02"
+    },
+    {
+      "name": "Frontier Communications",
+      "officialUrl": "https://careers.frontier.com/careers",
+      "lastCompleteInventoryReviewDate": null,
+      "portalDiscoveryNeeded": false,
+      "lastAttemptedDate": "2026-12-02",
+      "outcome": "partial",
+      "inventoryScope": "partial",
+      "nextReviewPriority": "complete inventory",
+      "notes": "Official inventory retrieved: Davison SALES014304 https://careers.frontier.com/careers/job/45388278 and Owosso SALES014302 https://careers.frontier.com/careers/job/45388270. Both detail routes inaccessible during review; application evidence unresolved.",
+      "lastSuccessfulReviewDate": null
+    },
+    {
+      "name": "Hardy Industries",
+      "officialUrl": null,
+      "lastCompleteInventoryReviewDate": null,
+      "portalDiscoveryNeeded": true,
+      "lastAttemptedDate": "2026-12-02",
+      "outcome": "partial",
+      "inventoryScope": "partial",
+      "nextReviewPriority": "complete inventory",
+      "notes": "Flint Indeed vacancy a3e8463f01121539 individual snapshot seven months old; current search card alone not sufficient to establish current individual application. Description says 1099 contractor despite full-time listing.",
+      "lastSuccessfulReviewDate": null
+    },
+    {
+      "name": "Avancez Assembly",
+      "officialUrl": null,
+      "lastCompleteInventoryReviewDate": null,
+      "portalDiscoveryNeeded": true,
+      "lastAttemptedDate": "2026-12-02",
+      "outcome": "partial",
+      "inventoryScope": "partial",
+      "nextReviewPriority": "complete inventory",
+      "notes": "Flint controls technician lead found in search snippet; individual vacancy not confirmed.",
+      "lastSuccessfulReviewDate": null
     }
   ],
   "baselineReview": {
