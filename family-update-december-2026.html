@@ -87,13 +87,51 @@ main h3 { font-size:1.2rem; color:var(--navy); margin:1.5rem 0 .6rem; }
 }
 @media(max-width:600px) { .previous-links { grid-template-columns:1fr; } .nav-inner { padding:0 1rem; gap:.5rem; } .nav-brand { font-size:1rem; gap:.5rem; } }
 @media print { .site-nav { display:none; } html { scroll-padding-top:0; } section { scroll-margin-top:0; } .take-action { break-inside:avoid; } }
+    .permission-tool { margin:1rem 0; }
+    .permission-tool > summary { cursor:pointer; }
+    .permission-tool > summary:focus-visible, .permission-tool button:focus-visible, .permission-tool input:focus-visible { outline:3px solid #85572f; outline-offset:3px; }
+    .permission-inner { padding-top:1rem; }
+    .permission-inner h3 { margin:.5rem 0 1rem; font:700 1.3rem/1.3 Georgia,serif; }
+    .permission-inner fieldset { min-width:0; border:1px solid var(--line); padding:1rem; margin:1rem 0; }
+    .permission-inner legend { padding:0 .3rem; font-weight:700; }
+    .permission-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+    .permission-grid label { display:block; font-weight:600; margin-bottom:.3rem; }
+    .permission-grid input { width:100%; min-width:0; min-height:44px; padding:.65rem; border:1px solid #73818a; border-radius:3px; background:white; color:var(--ink); font:inherit; }
+    .permission-grid small { display:block; color:var(--muted); line-height:1.4; margin-top:.3rem; }
+    .permission-full { grid-column:1 / -1; }
+    .permission-authorization { margin-top:1.5rem; }
+    #parent-signature { display:block; width:100%; height:180px; border:2px solid #53616b; border-radius:3px; background:#fff; touch-action:none; }
+    .permission-inner button { font:inherit; cursor:pointer; }
+    .permission-inner button:disabled { cursor:wait; opacity:.7; }
+    .permission-clear { min-height:44px; padding:.5rem .8rem; background:var(--paper); color:var(--navy); border:1px solid var(--navy); border-radius:3px; }
+    .permission-consent { display:flex; align-items:flex-start; gap:.7rem; margin:1.5rem 0; }
+    .permission-consent input { width:22px; height:22px; flex:none; margin-top:.3rem; }
+    .permission-error { color:#9b1c1c; font-weight:600; }
+    .permission-result { display:inline-block; min-height:44px; padding:.5rem 0; }
+    @media(max-width:600px) { .permission-grid { grid-template-columns:1fr; } .permission-inner fieldset { padding:.75rem; } }
+    @media print { .permission-tool { display:none; } }
+.deadline { margin:0 0 .6rem; font-size:.83rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#77502f; }
+.priority-title { font-family:Georgia,"Times New Roman",serif; font-size:1.35rem; line-height:1.3; color:var(--navy); }
+.resource-row { margin:1rem 0; }
+.resource-row ul { display:flex; flex-wrap:wrap; gap:0 1.2rem; list-style:none; margin:0; padding:0; }
+.resource-row li { margin:0; padding:0; }
+.resource-row a { display:inline-flex; align-items:center; min-height:44px; }
+.event-facts { background:#eeeae2; border:1px solid var(--line); padding:1rem 1rem 1rem 2.2rem; }
+@media(max-width:600px) {
+.header-art { display:none; }
+main { padding-top:1.25rem; }
+.contents { margin-top:1rem; }
+.take-action { margin-top:1rem; padding:1rem; }
+}
 </style>
+<script src="assets/js/mott-permission-pdf.js" defer></script>
+<script src="assets/js/mott-permission.js" defer></script>
 <noscript><style>
 @media(max-width:900px) { .site-nav { height:auto; position:relative; } .nav-inner { flex-wrap:wrap; padding-top:.75rem; padding-bottom:.75rem; } .site-nav .nav-toggle { display:none; } .site-nav .nav-links { display:flex; position:static; flex-direction:row; flex-wrap:wrap; width:100%; padding:0; border:0; } }
 </style></noscript>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><symbol id="icon-bus" viewBox="0 0 24 24"><path d="M6 17H4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11h-2M8 17h8M4 11h16M8 4v7M16 4v7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol><symbol id="icon-drone" viewBox="0 0 24 24"><path d="m8 8 8 8m0-8-8 8"/><rect x="9" y="9" width="6" height="6" rx="2"/><ellipse cx="5" cy="5" rx="4" ry="2"/><ellipse cx="19" cy="5" rx="4" ry="2"/><ellipse cx="5" cy="19" rx="4" ry="2"/><ellipse cx="19" cy="19" rx="4" ry="2"/><path d="m7 6 3 3m7-3-3 3m-7 9 3-3m7 3-3-3"/></symbol><symbol id="icon-progress" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16v-3m5 3V9m5 7V6"/></symbol><symbol id="icon-snacks" viewBox="0 0 24 24"><path d="M6 3h12l-1 4 1 10-1 4H7l-1-4L7 7Z"/><path d="M7 7h10M7 17h10"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="icon-helpdesk" viewBox="0 0 24 24"><rect x="2" y="3" width="15" height="11" rx="1"/><path d="M7 18h7m-4-4v4m9-8a4 4 0 0 0-5 5l-4 4 2 2 4-4a4 4 0 0 0 5-5l-3 2-2-2Z"/></symbol><symbol id="icon-printer" viewBox="0 0 24 24"><path d="M4 21V3h16v18ZM4 7h16M12 7v4m-2 0h4l-2 3ZM7 18h10m-8 0v-2h6v2"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden"><symbol id="icon-bus" viewBox="0 0 24 24"><path d="M6 17H4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11h-2M8 17h8M4 11h16M8 4v7M16 4v7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol><symbol id="icon-drone" viewBox="0 0 24 24"><path d="m8 8 8 8m0-8-8 8"/><rect x="9" y="9" width="6" height="6" rx="2"/><ellipse cx="5" cy="5" rx="4" ry="2"/><ellipse cx="19" cy="5" rx="4" ry="2"/><ellipse cx="5" cy="19" rx="4" ry="2"/><ellipse cx="19" cy="19" rx="4" ry="2"/><path d="m7 6 3 3m7-3-3 3m-7 9 3-3m7 3-3-3"/></symbol><symbol id="icon-progress" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16v-3m5 3V9m5 7V6"/></symbol><symbol id="icon-snacks" viewBox="0 0 24 24"><path d="M6 3h12l-1 4 1 10-1 4H7l-1-4L7 7Z"/><path d="M7 7h10M7 17h10"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="icon-helpdesk" viewBox="0 0 24 24"><rect x="2" y="3" width="15" height="11" rx="1"/><path d="M7 18h7m-4-4v4m9-8a4 4 0 0 0-5 5l-4 4 2 2 4-4a4 4 0 0 0 5-5l-3 2-2-2Z"/></symbol><symbol id="icon-printer" viewBox="0 0 24 24"><path d="M4 21V3h16v18ZM4 7h16M12 7v4m-2 0h4l-2 3ZM7 18h10m-8 0v-2h6v2"/></symbol><symbol id="icon-career" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12l9 4 9-4M10 14v3h4v-3"/></symbol><symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5v16M12 5C8 2 4 3 2 4v15c3-1 6-1 10 2 4-3 7-3 10-2V4c-2-1-6-2-10 1Z"/></symbol><symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3m-10 4h3"/></symbol></svg>
 <a class="skip" href="#main">Skip to family update</a>
 <nav class="site-nav" aria-label="Main navigation">
     <div class="nav-inner">
@@ -111,10 +149,9 @@ main h3 { font-size:1.2rem; color:var(--navy); margin:1.5rem 0 .6rem; }
       </ul>
     </div>
   </nav>
-<header class="masthead"><p>Genesee Career Institute · Computer Science</p></header>
 <main id="main" tabindex="-1">
 <header>
-<p class="eyebrow"><time datetime="2026-12-04">December 4, 2026</time> · Family update</p>
+<p class="eyebrow">GCI Computer Science · <time datetime="2026-12-04">December 4, 2026</time></p>
 <div class="heading-row"><h1>December family update</h1><svg class="header-art" viewBox="0 0 240 144" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
         <rect x="1" y="1" width="238" height="142" rx="8" fill="#eeeae2"/>
         <circle cx="183" cy="45" r="32" fill="#ddd1bc"/>
@@ -129,74 +166,127 @@ main h3 { font-size:1.2rem; color:var(--navy); margin:1.5rem 0 .6rem; }
         </g>
         <circle cx="35" cy="38" r="2" fill="#a87747"/><circle cx="43" cy="38" r="2" fill="#a87747"/>
       </svg></div>
-<p class="intro">Hello, GCI Computer Science families! As we approach the end of first semester, please review these reminders with your student. Let’s get permission slips returned, address missing work, and finish the semester strong.</p>
-<div class="take-action" aria-label="Priority actions for families">
-<p><strong>Three things to do now</strong></p>
-<ul>
-<li><a href="#mott">Return the December 11 field trip permission slip</a> with both required signatures.</li>
-<li><a href="#progress">Watch your email for progress reports</a> and review missing assignments together.</li>
-<li><a href="#drones">Software Engineering families: keep February 13 available</a> for the entire drone competition.</li>
-</ul>
+<p class="intro">Hello, GCI families! Please review these reminders with your student so we can finish first semester strong.</p>
+<div class="take-action" aria-label="Permission slip deadline">
+<p class="deadline">Due Wednesday, December 9</p>
+<p class="priority-title"><strong>Return your Mott permission slip</strong></p>
+<p>Our field trip is <strong>Friday, December 11</strong>, from 9:00 a.m. to 1:00 p.m. The slip requires <strong>both a parent or guardian’s and the home school principal’s signatures</strong>.</p>
+<p><a class="action" href="#mott">Complete your permission slip</a></p>
 </div>
+<ul>
+<li><a href="#progress">Watch your email for progress reports</a> and review missing work together.</li>
+<li><a href="#drones">Software Engineering families: reserve February 13</a> for the entire drone competition.</li>
+</ul>
+<nav class="resource-row" aria-label="Frequently used family resources"><ul>
+<li><a href="family-update-november-2026.html#parentvue">GCI ParentVUE</a></li>
+<li><a href="family-update-november-2026.html">Previous newsletter</a></li>
+<li><a href="#previous">All family resources</a></li>
+</ul></nav>
 </header>
-<details class="contents" id="quick-links" open>
-<summary>Quick links</summary>
+<details class="contents" id="quick-links">
+<summary>In this update</summary>
 <nav aria-label="In this update"><ul>
 <li><a href="#mott">Mott field trip</a></li>
 <li><a href="#progress">Grades &amp; coursework</a></li>
 <li><a href="#drones">Drone competition</a></li>
 <li><a href="#looking-ahead">Semester transition</a></li>
 <li><a href="#opportunities">Careers &amp; opportunities</a></li>
-<li><a href="#previous">Previous updates</a></li>
+<li><a href="#previous">Family resources</a></li>
 <li><a href="#instructor-contacts">Email instructors</a></li>
 </ul></nav>
 </details>
 <section id="mott" aria-labelledby="mott-heading">
-<h2 id="mott-heading"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#icon-bus"/></svg></span><span>Mott field trip · Friday, December 11</span></h2>
+<h2 id="mott-heading"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#icon-bus"/></svg></span><span>Mott field trip</span></h2>
 <ul>
 <li><strong>Who:</strong> First-year students in the program are expected to attend IT Day at Mott Community College.</li>
 <li><strong>When:</strong> <time datetime="2026-12-11">Friday, December 11, 2026</time>. GISD bus departure at 9:00 a.m.; return at 1:00 p.m.</li>
-<li><strong>What to do:</strong> Return the permission slip with <strong>both a parent or guardian’s signature and the home school principal’s signature</strong>.</li>
+<li><strong>Deadline:</strong> Return the permission slip by <strong><time datetime="2026-12-09">Wednesday, December 9</time></strong>, with both required signatures.</li>
 </ul>
 <p><strong>Many permission slips are still outstanding.</strong> Students need a completed slip to attend. Their home school office is familiar with obtaining the principal’s signature and can help with that step.</p>
 <p><strong>There will be no instructor at GCI for first or second session that day.</strong> Getting these forms returned is essential. Please contact your student’s instructor promptly if there is a barrier to attending.</p>
-<p><a class="action" href="family-update-november-2026.html#complete-permission">Complete and sign the permission slip</a></p>
-<p class="detail">Open the signing tool, enter the information, draw your signature, and download the PDF. Then print it for the principal’s signature and return it to GCI. You can also <a href="assets/forms/mott-it-day-permission-slip-2026.pdf" download>download the blank permission slip (PDF)</a> and sign it by hand. Provide a copy to your home school attendance office.</p>
-<p class="back"><a href="#quick-links">Back to quick links</a></p>
+<ol>
+<li><strong>Parent signs:</strong> Use the drawing tool below and download the completed PDF, or sign a printed blank slip by hand.</li>
+<li><strong>Print for the principal:</strong> Have your student take the slip to their home school office for the principal’s signature.</li>
+<li><strong>Return to GCI by Wednesday, December 9:</strong> Give the signed slip to your GCI instructor and provide a copy to your home school attendance office.</li>
+</ol>
+<p><strong>Signing online does not submit the permission slip.</strong> You must download, print, and return it with both signatures.</p>
+      <details id="complete-permission" class="permission-tool">
+        <summary class="action">Complete and sign permission slip</summary>
+        <div class="permission-inner">
+          <h3>Complete your Mott permission slip</h3>
+          <p>Enter the information below, draw your signature, and download the completed PDF. Then print it for your student’s home school principal to sign.</p>
+          <p class="detail">Your entries and signature stay in your browser. This form does not submit them to GCI or save them on this website.</p>
+          <noscript><p>Please enable JavaScript to use this tool, or download the blank slip below and sign it by hand.</p></noscript>
+          <form id="mott-permission-form" autocomplete="off" method="post" action="about:blank">
+            <fieldset id="permission-controls" disabled>
+              <legend>Student and parent information</legend>
+              <p class="detail">Fields marked “required” must be completed. Medical contact fields are optional.</p>
+              <div class="permission-grid">
+                <div><label for="permission-student">Student’s full name (required)</label><input id="permission-student" name="studentName" type="text" maxlength="70" required autocomplete="off"></div>
+                <div><label for="permission-guardian">Parent/guardian printed name (required)</label><input id="permission-guardian" name="guardianName" type="text" maxlength="70" required autocomplete="off"><small>This identifies the signer; it is not a typed signature.</small></div>
+                <div><label for="permission-phone">Student home phone number (required)</label><input id="permission-phone" name="homePhone" type="tel" maxlength="30" required autocomplete="off"></div>
+                <div><label for="permission-date">Date signed (required)</label><input id="permission-date" name="signatureDate" type="date" required></div>
+                <div><label for="permission-doctor">Doctor’s name (optional)</label><input id="permission-doctor" name="doctorName" type="text" maxlength="60" autocomplete="off"></div>
+                <div><label for="permission-doctor-phone">Doctor’s phone number (optional)</label><input id="permission-doctor-phone" name="doctorPhone" type="tel" maxlength="30" autocomplete="off"></div>
+                <div class="permission-full"><label for="permission-hospital">Hospital of preference (optional)</label><input id="permission-hospital" name="hospital" type="text" maxlength="100" autocomplete="off"></div>
+              </div>
+              <div class="permission-authorization">
+                <p><strong>Permission and authorization</strong></p>
+                <p>I give permission for the student named above to attend IT Day at Mott Community College on December 11, 2026, traveling by GISD bus, departing at 9:00 a.m. and returning at 1:00 p.m. This trip takes place during school hours; my child will arrive home at the usual time.</p>
+                <p>In case of illness or accident, I authorize the teacher or school official to seek medical assistance at my expense.</p>
+              </div>
+              <p id="signature-label"><strong>Draw your parent or guardian signature (required)</strong></p>
+              <p id="signature-help" class="detail">Use your finger, mouse, or stylus inside the box. Only drawn signatures are accepted here. If you cannot use the drawing pad, <a href="assets/forms/mott-it-day-permission-slip-2026.pdf" download>download the blank slip</a> and sign it by hand.</p>
+              <canvas id="parent-signature" width="1000" height="240" role="img" aria-labelledby="signature-label" aria-describedby="signature-help signature-status">Draw your signature here, or use the blank permission slip.</canvas>
+              <p id="signature-status" class="detail" role="status">No signature drawn yet.</p>
+              <button type="button" id="clear-signature" class="permission-clear">Clear signature</button>
+              <label class="permission-consent"><input type="checkbox" id="permission-consent" required><span>I am the parent or guardian named above. I have reviewed the permission slip and the authorization statements above, and I intend my drawn signature to sign this permission slip.</span></label>
+              <button type="button" id="download-signed-slip" class="action">Download completed PDF</button>
+            </fieldset>
+          </form>
+          <p id="permission-feedback" class="detail" role="status" aria-live="polite" tabindex="-1"></p>
+          <p class="detail">After downloading: save and print the PDF, obtain the principal’s signature, return it to your GCI instructor, and give a copy to your home school attendance office.</p>
+        </div>
+      </details>
+<p><a href="assets/forms/mott-it-day-permission-slip-2026.pdf" download="Mott-IT-Day-Permission-Slip-2026.pdf">Download the blank permission slip (PDF)</a> to complete and sign by hand.</p>
+<p class="back"><a href="#quick-links">Back to contents</a></p>
 </section>
 <section id="progress" aria-labelledby="progress-heading">
-<h2 id="progress-heading"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#icon-progress"/></svg></span><span>Progress reports &amp; finishing strong</span></h2>
-<p><strong>Progress reports are coming by email to parents and students.</strong> Students are instructed to check their grades every Monday morning and contact their instructor with questions. They should already know about missing work and be taking steps to address it.</p>
-<p>Please review the report together and have your student identify what needs attention. If they are behind, now is the time to make a plan with their instructor.</p>
+<h2 id="progress-heading"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#icon-progress"/></svg></span><span>Grades &amp; coursework</span></h2>
+<p><strong>Progress reports are coming by email to parents and students.</strong> Students check grades each Monday. Please ask your student to show you their progress and explain their plan for any missing work. If they are behind or have questions, they should contact their instructor now to make a plan.</p>
 <h3>Staying on pace through illnesses and schedule changes</h3>
-<p>Seasonal illnesses and different home school calendars can make staying on pace challenging. With students coming from more than 20 school districts, some work outside class is essential. <strong>About 90% of coursework is available from home.</strong> When students are well enough, they should use those resources and communicate about anything they cannot complete.</p>
+<p>Seasonal illnesses and different home school calendars can make staying on pace challenging. With students coming from more than 20 school districts, some work outside class is essential. <strong>About 90% of coursework is available from home.</strong> When students are well enough, they should review available assignments and contact their instructor to make a catch-up plan after an absence.</p>
 <p>Our goal is to help students catch up before holiday break so they can enjoy time away without a large backlog.</p>
-<p><strong>Career Essentials and Career Exploration:</strong> Students must complete <strong>every assignment</strong> and earn a score <strong>above 80% on each assignment</strong> to pass.</p>
+<p><strong>Career Essentials and Career Exploration:</strong> Students must complete <strong>every assignment</strong> and earn a score <strong>above 80%</strong> to pass.</p>
 <p><a href="family-update-november-2026.html#parentvue">Check grades and attendance through GCI ParentVUE</a>. GCI uses a separate login from your student’s home school district.</p>
-<p class="back"><a href="#quick-links">Back to quick links</a></p>
+<p class="back"><a href="#quick-links">Back to contents</a></p>
 </section>
 <section id="drones" aria-labelledby="drones-heading">
-<h2 id="drones-heading"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#icon-drone"/></svg></span><span>Software Engineering · February 13 competition</span></h2>
-<p>Students were asked and reminded to discuss <strong><time datetime="2027-02-13">Saturday, February 13, 2027</time></strong>, with their families. So far, all students have indicated that they intend to attend, and <strong>registration has been paid for all students and their teams</strong>.</p>
+<h2 id="drones-heading"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#icon-drone"/></svg></span><span>Drone competition</span></h2>
+<ul class="event-facts">
+<li><strong>Who:</strong> Software Engineering students.</li>
+<li><strong>When:</strong> <time datetime="2027-02-13">Saturday, February 13, 2027</time> — attendance is expected for the <strong>entire event</strong>.</li>
+<li><strong>Where:</strong> Meet at Kettering’s Connie and Jim John Recreation Center, 1700 University Avenue, Flint.</li>
+<li><strong>Arrival:</strong> Our exact meeting location and arrival instructions will be shared separately.</li>
+</ul>
+<p>Students were asked to discuss this date with their families, and all have indicated that they intend to attend. <strong>Registration has been paid for all students and their teams.</strong></p>
 <p>This competition is part of our classroom team project. <strong>Students are expected to attend the entire event</strong>, fulfill their team responsibilities, and communicate any scheduling conflicts with their instructor immediately. Teammates are counting on each person’s participation.</p>
 <ul>
-<li><strong>Location:</strong> Kettering’s Connie and Jim John Recreation Center, 1700 University Avenue, Flint. Everyone will meet at Kettering.</li>
-<li><strong>Arrival:</strong> We will share our exact meeting location and arrival instructions separately.</li>
 <li><a href="https://recfevents.org/Events/Details/383">Competition event page and agenda</a></li>
 <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Kettering+University+Connie+and+Jim+John+Recreation+Center+1700+University+Avenue+Flint+MI">Directions to the recreation center</a></li>
 <li><a href="https://recf.org/teams/competition/aerial-drone-competition/">About the Aerial Drone Competition</a></li>
 </ul>
-<p class="back"><a href="#quick-links">Back to quick links</a></p>
+<p class="back"><a href="#quick-links">Back to contents</a></p>
 </section>
 <section id="looking-ahead" aria-labelledby="looking-ahead-heading">
-<h2 id="looking-ahead-heading"><span>Looking ahead to second semester</span></h2>
+<h2 id="looking-ahead-heading"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#icon-calendar"/></svg></span><span>Planning for second semester</span></h2>
+<p>If your student is struggling or reconsidering next semester, please contact us early so we can discuss support, expectations, and next steps. We understand that some students may decide continuing in the program is not the right fit.</p>
 <p>We set high expectations and work hard to help students meet them. Asking for help, managing time, communicating, and following through are part of preparing for technology careers in a constantly changing world.</p>
-<p>As first semester ends, some students may decide that continuing in the program is not the right fit. We understand and welcome an early conversation about their plans. For students who are struggling, please reach out so we can discuss support and next steps together.</p>
-<p>Our goal is to build technology and future-ready skills while giving students as many opportunities as possible to explore their interests.</p>
-<p class="back"><a href="#quick-links">Back to quick links</a></p>
+<p>Our goal is to build technology and future-ready skills while giving students opportunities to explore their interests.</p>
+<p class="back"><a href="#quick-links">Back to contents</a></p>
 </section>
 <section id="opportunities" aria-labelledby="opportunities-heading">
-<h2 id="opportunities-heading"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#icon-helpdesk"/></svg></span><span>Careers, internships &amp; upcoming opportunities</span></h2>
+<h2 id="opportunities-heading"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#icon-career"/></svg></span><span>Careers &amp; opportunities</span></h2>
 <h3>Explore local technology careers</h3>
 <p>Our technology jobs and internships resource updates daily with opportunities for students finishing high school, attending college, or completing postsecondary education. Explore it together to see local career possibilities and the skills employers seek.</p>
 <p><a class="action" href="careers.html">Explore local technology jobs &amp; internships</a></p>
@@ -206,10 +296,10 @@ main h3 { font-size:1.2rem; color:var(--navy); margin:1.5rem 0 .6rem; }
 <h3>Kettering programming competition</h3>
 <p>We are in contact with Kettering University about a programming competition and expect more information soon. Our program did well at this event last year, and it gave students another opportunity to visit campus.</p>
 <p><strong>Stay tuned for more field trips and competition opportunities throughout the school year.</strong> These experiences help students explore careers, apply their skills, and connect with colleges and employers.</p>
-<p class="back"><a href="#quick-links">Back to quick links</a></p>
+<p class="back"><a href="#quick-links">Back to contents</a></p>
 </section>
 <section id="previous" aria-labelledby="previous-heading">
-<h2 id="previous-heading"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#icon-printer"/></svg></span><span>Quick links from previous communications</span></h2>
+<h2 id="previous-heading"><span class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#icon-book"/></svg></span><span>Family resources</span></h2>
 <p>Keep these links handy for account access, ways to support the program, and student services.</p>
 <ul class="previous-links">
 <li><a href="family-update-november-2026.html#parentvue">GCI ParentVUE: grades &amp; attendance</a></li>
@@ -219,13 +309,13 @@ main h3 { font-size:1.2rem; color:var(--navy); margin:1.5rem 0 .6rem; }
 <li><a href="family-update-november-2026.html">November family update</a></li>
 <li><a href="https://docs.google.com/document/d/e/2PACX-1vR_BJLpTcctce6iaLze3QmpaImA5D3RNQg61SzGJlK02fKH9S1Jm-vVFicbdpa7V6BJEf0QdHPTQuIO/pub">Earlier Computer Science program newsletter</a></li>
 </ul>
-<p class="back"><a href="#quick-links">Back to quick links</a></p>
+<p class="back"><a href="#quick-links">Back to contents</a></p>
 </section>
 <footer id="instructor-contacts" class="newsletter-footer" tabindex="-1" aria-label="Instructor contacts">
 <p>Thank you for helping your student stay informed, communicate early, and follow through. Please email us with questions.</p>
 <p><strong>Dominic Cascarelli</strong> · <a href="mailto:dcascarelli@geneseeisd.org">dcascarelli@geneseeisd.org</a><br>
 <strong>Andrew Spiece</strong> · <a href="mailto:aspiece@geneseeisd.org">aspiece@geneseeisd.org</a><br>GCI Computer Science Program</p>
-<p class="back"><a href="#quick-links">Back to quick links</a></p>
+<p class="back"><a href="#quick-links">Back to contents</a></p>
 </footer>
 </main>
 <script>
@@ -257,4 +347,5 @@ main h3 { font-size:1.2rem; color:var(--navy); margin:1.5rem 0 .6rem; }
   </script>
 </body>
 </html>
+
 
