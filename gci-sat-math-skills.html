@@ -26,7 +26,6 @@
     .sat-guide thead th { background: var(--color-surface-alt); }
     .sat-guide td.share { width: 7rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .sat-guide .domain-table { min-width: 38rem; }
-    .sat-guide .classroom-table { min-width: 38rem; }
     .sat-guide .sample-data { max-width: 30rem; }
     .sat-guide li + li { margin-top: var(--space-2); }
     .sat-guide details {
@@ -70,12 +69,24 @@
     .sat-guide .teacher-copy-status:empty { margin: 0; }
     @media print {
       body.print-student > :not(main),
-      body.print-student main > :not(#teacher-examples),
+      body.print-student main > :not(.guide-library),
+      body.print-student .guide-library > :not(.authoring-reference),
+      body.print-student .authoring-reference > :not(#teacher-examples),
       body.print-student #teacher-examples > :not(#worked-hvac-example),
       body.print-student #worked-hvac-example > :not(#hvac-student-prompt) { display: none !important; }
       body.print-student .sat-guide { max-width: none; margin: 0; padding: 0; }
       body.print-student #hvac-student-prompt { max-width: none; border: 0; padding: 0; color: #000; background: #fff; }
     }
+    .sat-guide-header { padding-block: var(--space-5); }
+    .sat-guide .quick-start { max-width: 78ch; }
+    .sat-guide .quick-card { margin-top: var(--space-2); }
+    .sat-guide .quick-card > summary, .sat-guide .quick-reference > summary { padding-block: var(--space-1); }
+    .sat-guide .quick-card > p { margin-block: var(--space-2); }
+    .sat-guide .quick-answer { margin-top: var(--space-2); background: var(--color-surface-alt); }
+    .sat-guide .quick-answer p { margin-block: var(--space-2) 0; }
+    .sat-guide .guide-library { margin-top: var(--space-8); }
+    .sat-guide .quick-reference { margin-top: var(--space-2); }
+    .sat-guide .quick-reference > section { margin-top: var(--space-4); }
   </style>
 </head>
 <body>
@@ -98,83 +109,68 @@
     </div>
   </nav>
 
-  <header class="page-header" aria-labelledby="guide-title">
+  <header class="page-header sat-guide-header" aria-labelledby="guide-title">
     <div class="container">
       <p><a href="gci-school-data-explorer.html">Back to GCI School Data Explorer</a></p>
       <h1 id="guide-title">SAT Math Skills</h1>
       <p>What SAT Math assesses, how those skills show up in GCI classes, and what classroom evidence can help identify where students need practice.</p>
-      <p><a href="#program-examples">Find examples for your GCI program</a> · <a href="#teacher-examples">Build your own example</a> · <a href="#classroom-use">Use it in class</a></p>
+      <p><a href="#classroom-use">Start a quick check</a> · <a href="#program-examples">Find your program</a></p>
     </div>
   </header>
 
   <main id="main-content" class="container sat-guide" tabindex="-1">
-    <section aria-labelledby="breakdown-heading">
-      <h2 id="breakdown-heading">What the test emphasizes</h2>
-      <p class="guide-note">Algebra and Advanced Math make up about 70% of scored questions. Students need to recognize when a relationship changes at a constant rate and when a model such as a quadratic or exponential function fits better. The remaining questions test quantitative reasoning, geometry, and trigonometry. For a practice set that reflects the test, include all four domains.</p>
-      <div class="table-scroll" role="region" tabindex="0" aria-label="SAT Math domain breakdown table">
-        <table class="domain-table">
-          <caption>Approximate share of scored SAT Math questions. Shares describe the test design.</caption>
-          <thead>
-            <tr><th scope="col">College Board domain</th><th scope="col">Share</th><th scope="col">What students need to do</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Algebra</th><td class="share">35%</td>
-              <td>Write, solve, and interpret linear equations, inequalities, functions, and systems. Connect equations to tables and graphs and explain the slope and starting value in context.</td>
-            </tr>
-            <tr>
-              <th scope="row">Advanced Math</th><td class="share">35%</td>
-              <td>Rewrite equivalent expressions and solve nonlinear equations and systems. Model and interpret nonlinear functions, including quadratics and exponentials.</td>
-            </tr>
-            <tr>
-              <th scope="row">Problem-Solving and Data Analysis</th><td class="share">15%</td>
-              <td>Use ratios, rates, units, and percentages. Interpret data displays and measures of center and spread. Use probability, interpret margins of error, and evaluate claims from samples and studies.</td>
-            </tr>
-            <tr>
-              <th scope="row">Geometry and Trigonometry</th><td class="share">15%</td>
-              <td>Use area, volume, and scale factors. Reason about lines, angles, similar triangles, and circles. Apply the Pythagorean theorem and trigonometric ratios.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p><a href="https://satsuite.collegeboard.org/k12-educators/about/alignment/math">College Board Math specifications</a> · <a href="https://satsuite.collegeboard.org/practice/student-question-bank/math">Official question types by skill</a></p>
-    </section>
-
-    <section aria-labelledby="evidence-heading">
-      <h2 id="evidence-heading">What the school data can tell us</h2>
-      <p class="guide-note">The GCI explorer reports the share of tested 11th graders at each school who met the Math benchmark. Those public results have no skill-level breakdown and describe the reporting schools’ test takers. To find out where your GCI students need practice, use recent work or a skill-aligned check in your class. Educators with access can also use the <a href="https://satsuite.collegeboard.org/k12-educators/tools-resources/question-bank/overview">College Board Instructional Planning Report and Educator Question Bank</a>.</p>
-    </section>
-
-    <section aria-labelledby="example-heading">
-      <h2 id="example-heading">Classroom example for a CTE lab</h2>
-      <p class="guide-note">A robotics team is testing prototype carts. Use these fictional results to check one skill from each domain. Ask students to show their setup and explain what their answer means.</p>
-      <div class="table-scroll" role="region" tabindex="0" aria-label="Prototype reliability table">
-        <table class="sample-data">
-          <caption>Example prototype reliability results</caption>
-          <thead><tr><th scope="col">Prototype</th><th scope="col">Runs finished</th><th scope="col">Runs attempted</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">A</th><td>5</td><td>8</td></tr>
-            <tr><th scope="row">B</th><td>7</td><td>8</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <ol class="guide-note">
-        <li><strong>Algebra.</strong> A cart waits 2 seconds before moving. It then travels at a steady pace of 0.5 seconds per meter. Write an equation for the total time <var>t</var> after traveling <var>d</var> meters. How far has the cart traveled after 12 seconds total?</li>
-        <li><strong>Advanced Math.</strong> A model predicts that the stopping distance <var>s</var> in meters is 0.25 times the square of the cart’s speed <var>v</var> in meters per second. What positive speed gives a stopping distance of 9 meters?</li>
-        <li><strong>Problem-Solving and Data Analysis.</strong> Using the table, how many percentage points higher was Prototype B’s completion rate than Prototype A’s?</li>
-        <li><strong>Geometry and Trigonometry.</strong> A test ramp is 5 meters long along its slope and rises 3 meters. What is the sine of the angle the ramp makes with the floor?</li>
-      </ol>
-      <details class="guide-note">
-        <summary>Show sample answers</summary>
-        <ol>
-          <li><var>t</var> = 2 + 0.5<var>d</var>. After subtracting the 2-second wait, divide 10 by 0.5 to get <strong>20 meters</strong>.</li>
-          <li>Set 0.25<var>v</var><sup>2</sup> = 9. Then <var>v</var><sup>2</sup> = 36, so the positive speed is <strong>6 meters per second</strong>.</li>
-          <li>B finished 87.5% of its runs and A finished 62.5%. The difference is <strong>25 percentage points</strong>.</li>
-          <li>The rise is opposite the angle and the sloped ramp is the hypotenuse. The sine is <strong>3/5, or 0.6</strong>.</li>
-        </ol>
+    <section class="quick-start" id="classroom-use" aria-labelledby="classroom-use-heading">
+      <h2 id="classroom-use-heading">Run a three-minute SAT check</h2>
+      <p class="guide-note"><strong>Use this page on your phone.</strong> Read one prompt aloud. Students can answer out loud or use a notebook or scratch paper.</p>
+      <h3>Pick a prompt for right now</h3>
+      <details name="quick-moment" class="quick-card" open>
+        <summary>Start a lab · Automotive</summary>
+        <p><strong>Read aloud.</strong> A shop estimate has a $48 parts charge and costs $24 for every half hour of labor. Which amount stays fixed, and what does the rate mean?</p>
+        <details class="quick-answer">
+          <summary>Show answer and what to listen for</summary>
+          <p>Look for the $48 fixed parts cost and the $24 charge per half-hour block. Check for students who describe $24 as an hourly rate.</p>
+        </details>
       </details>
+      <details name="quick-moment" class="quick-card">
+        <summary>Pause during a lab · HVAC</summary>
+        <p><strong>Read aloud.</strong> Two test rooms cool from 76°F to 72°F. Room A takes two hours and Room B takes one hour. Which room cools faster on average? Show both rates.</p>
+        <details class="quick-answer">
+          <summary>Show answer and what to listen for</summary>
+          <p>Room B, at −4°F per hour compared with −2°F per hour. Look for a comparison of rates with the same units.</p>
+        </details>
+      </details>
+      <details name="quick-moment" class="quick-card">
+        <summary>Try a partner check · Construction Trades</summary>
+        <p><strong>Read aloud.</strong> A 3-inch line uses a scale of 1 inch to 4 feet. One partner records 12 inches and another records 12 feet. Which is correct? Justify the unit.</p>
+        <details class="quick-answer">
+          <summary>Show answer and what to listen for</summary>
+          <p>12 feet. Have students label which quantity comes from the drawing and which describes the actual length.</p>
+        </details>
+      </details>
+      <details name="quick-moment" class="quick-card">
+        <summary>End class · Culinary</summary>
+        <p><strong>Read aloud.</strong> A recipe uses 3 cups of stock for 8 servings. How much stock do you need for 20 servings? Show how you scaled it.</p>
+        <details class="quick-answer">
+          <summary>Show answer and what to listen for</summary>
+          <p>7.5 cups. If students add the difference in servings to the cups, revisit the scale factor of 20 ÷ 8.</p>
+        </details>
+      </details>
+      <details class="quick-card">
+        <summary>Three-minute routine</summary>
+      <ol class="guide-note">
+        <li><strong>Think (30 seconds).</strong> Give everyone quiet time to solve it or choose evidence.</li>
+        <li><strong>Pair up (45 seconds).</strong> Ask each student to explain the detail, number, or step that supports their answer.</li>
+        <li><strong>Listen (45 seconds).</strong> Ask one pair to share. Open the teacher answer when you’re ready.</li>
+        <li><strong>Try again (1 minute).</strong> Have students correct or clarify one part of their response.</li>
+      </ol>
+      </details>
+      <p class="guide-note"><strong>Use today’s material instead.</strong> Read two measurements from the lab or shop and ask, “What changed, by how much, and in what units?”</p>
     </section>
 
+    <section class="guide-library" aria-labelledby="guide-library-heading">
+      <h2 id="guide-library-heading">More examples and teaching resources</h2>
+      <details class="quick-reference">
+        <summary>Examples by GCI program</summary>
     <section id="program-examples" aria-labelledby="program-examples-heading">
       <h2 id="program-examples-heading">SAT examples by GCI program</h2>
       <p class="guide-note">Open a program area to find a classroom prompt and sample answer for each offering. The scenarios use fictional data and are designed for a quick skills check. <a href="gci-sat-reading-writing-skills.html#program-examples">See the SAT Reading and Writing examples</a>.</p>
@@ -491,7 +487,9 @@
       </div>
       <p class="guide-note">Program listings checked against the <a href="https://gci.geneseeisd.org/programs">GCI program directory</a>, including the <a href="https://gci.geneseeisd.org/programs/construction-trades">Construction Trades offerings</a>, and the <a href="https://gci.geneseeisd.org/employers-partners/mi-apprentice-readiness-programship">MiARP partnership page</a>.</p>
     </section>
-
+      </details>
+      <details class="quick-reference authoring-reference">
+        <summary>Build your own prompt and see the worked HVAC example</summary>
     <section id="teacher-examples" class="teacher-tool" aria-labelledby="teacher-examples-heading">
       <h2 id="teacher-examples-heading">Build a five-minute SAT practice question</h2>
       <ol>
@@ -549,9 +547,11 @@ Submitted by (optional):</pre>
       </article>
       <p class="teacher-copy-status" id="teacher-copy-status" role="status"></p>
     </section>
-
-    <section id="classroom-use" aria-labelledby="classroom-use-heading">
-      <h2 id="classroom-use-heading">Using SAT practice in a GCI class</h2>
+      </details>
+      <details class="quick-reference">
+        <summary>Five-minute routine and two-week plan</summary>
+    <section aria-labelledby="extended-use-heading">
+      <h2 id="extended-use-heading">Five-minute routine and two-week practice plan</h2>
       <p class="guide-note">Use a prompt with work students are already doing. Post one success criterion so students know what their explanation should show.</p>
 
       <h3>A five-minute routine</h3>
@@ -562,20 +562,6 @@ Submitted by (optional):</pre>
         <li><strong>Revise and explain (2 minutes).</strong> Students revise one sentence or calculation and explain what they changed or why their original reasoning holds.</li>
       </ol>
 
-      <h3>Where it fits in a lesson</h3>
-      <div class="table-scroll" role="region" tabindex="0" aria-label="Classroom prompts by point in the lesson">
-        <table class="classroom-table">
-          <caption>SAT Math prompts using fictional GCI classroom materials</caption>
-          <thead><tr><th scope="col">When</th><th scope="col">Student prompt</th><th scope="col">What to look for</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Before a lab</th><td><strong>Automotive.</strong> A mock shop estimate is C = 48 + 24h, where h is the number of half-hour labor blocks. What do 48 and 24 represent?</td><td>Look for the $48 fixed parts cost and the $24 charge per half-hour block. Check for students who describe $24 as an hourly rate.</td></tr>
-            <tr><th scope="row">During a lab</th><td><strong>HVAC.</strong> Two test rooms cool from 76°F to 72°F. Room A takes two hours and Room B takes one hour. Which room cools faster on average? Show both rates.</td><td>Room B, at −4°F per hour compared with −2°F per hour. Look for a comparison of rates with the same units.</td></tr>
-            <tr><th scope="row">During peer review</th><td><strong>Construction Trades.</strong> A 3-inch line uses a scale of 1 inch to 4 feet. One partner records 12 inches and another records 12 feet. Which is correct? Justify the unit.</td><td>12 feet. Have students label which quantity comes from the drawing and which describes the actual length.</td></tr>
-            <tr><th scope="row">At the end of class</th><td><strong>Culinary.</strong> A recipe uses 3 cups of stock for 8 servings. How much stock do you need for 20 servings? Show how you scaled it.</td><td>7.5 cups. If students add the difference in servings to the cups, revisit the scale factor of 20 ÷ 8.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
       <h3>Practice one skill over two weeks</h3>
       <p class="guide-note"><strong>Skill.</strong> Interpret a rate of change with units. <strong>Student success criterion.</strong> I can divide the change in the measured quantity by the change in the input and explain what the result means.</p>
       <ol class="guide-note">
@@ -584,7 +570,79 @@ Submitted by (optional):</pre>
       </ol>
       <p class="guide-note"><strong>Use the responses.</strong> Look for the correct denominator, units, and interpretation. If students give the total change as the rate, have them label both changes before dividing on a fresh example.</p>
     </section>
-
+      </details>
+      <details class="quick-reference">
+        <summary>Practice activity with four sample questions</summary>
+    <section aria-labelledby="example-heading">
+      <h2 id="example-heading">Classroom example for a CTE lab</h2>
+      <p class="guide-note">A robotics team is testing prototype carts. Use these fictional results to check one skill from each domain. Ask students to show their setup and explain what their answer means.</p>
+      <div class="table-scroll" role="region" tabindex="0" aria-label="Prototype reliability table">
+        <table class="sample-data">
+          <caption>Example prototype reliability results</caption>
+          <thead><tr><th scope="col">Prototype</th><th scope="col">Runs finished</th><th scope="col">Runs attempted</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A</th><td>5</td><td>8</td></tr>
+            <tr><th scope="row">B</th><td>7</td><td>8</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ol class="guide-note">
+        <li><strong>Algebra.</strong> A cart waits 2 seconds before moving. It then travels at a steady pace of 0.5 seconds per meter. Write an equation for the total time <var>t</var> after traveling <var>d</var> meters. How far has the cart traveled after 12 seconds total?</li>
+        <li><strong>Advanced Math.</strong> A model predicts that the stopping distance <var>s</var> in meters is 0.25 times the square of the cart’s speed <var>v</var> in meters per second. What positive speed gives a stopping distance of 9 meters?</li>
+        <li><strong>Problem-Solving and Data Analysis.</strong> Using the table, how many percentage points higher was Prototype B’s completion rate than Prototype A’s?</li>
+        <li><strong>Geometry and Trigonometry.</strong> A test ramp is 5 meters long along its slope and rises 3 meters. What is the sine of the angle the ramp makes with the floor?</li>
+      </ol>
+      <details class="guide-note">
+        <summary>Show sample answers</summary>
+        <ol>
+          <li><var>t</var> = 2 + 0.5<var>d</var>. After subtracting the 2-second wait, divide 10 by 0.5 to get <strong>20 meters</strong>.</li>
+          <li>Set 0.25<var>v</var><sup>2</sup> = 9. Then <var>v</var><sup>2</sup> = 36, so the positive speed is <strong>6 meters per second</strong>.</li>
+          <li>B finished 87.5% of its runs and A finished 62.5%. The difference is <strong>25 percentage points</strong>.</li>
+          <li>The rise is opposite the angle and the sloped ramp is the hypotenuse. The sine is <strong>3/5, or 0.6</strong>.</li>
+        </ol>
+      </details>
+    </section>
+      </details>
+      <details class="quick-reference">
+        <summary>SAT skill breakdown and school data</summary>
+    <section aria-labelledby="breakdown-heading">
+      <h2 id="breakdown-heading">What the test emphasizes</h2>
+      <p class="guide-note">Algebra and Advanced Math make up about 70% of scored questions. Students need to recognize when a relationship changes at a constant rate and when a model such as a quadratic or exponential function fits better. The remaining questions test quantitative reasoning, geometry, and trigonometry. For a practice set that reflects the test, include all four domains.</p>
+      <div class="table-scroll" role="region" tabindex="0" aria-label="SAT Math domain breakdown table">
+        <table class="domain-table">
+          <caption>Approximate share of scored SAT Math questions. Shares describe the test design.</caption>
+          <thead>
+            <tr><th scope="col">College Board domain</th><th scope="col">Share</th><th scope="col">What students need to do</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Algebra</th><td class="share">35%</td>
+              <td>Write, solve, and interpret linear equations, inequalities, functions, and systems. Connect equations to tables and graphs and explain the slope and starting value in context.</td>
+            </tr>
+            <tr>
+              <th scope="row">Advanced Math</th><td class="share">35%</td>
+              <td>Rewrite equivalent expressions and solve nonlinear equations and systems. Model and interpret nonlinear functions, including quadratics and exponentials.</td>
+            </tr>
+            <tr>
+              <th scope="row">Problem-Solving and Data Analysis</th><td class="share">15%</td>
+              <td>Use ratios, rates, units, and percentages. Interpret data displays and measures of center and spread. Use probability, interpret margins of error, and evaluate claims from samples and studies.</td>
+            </tr>
+            <tr>
+              <th scope="row">Geometry and Trigonometry</th><td class="share">15%</td>
+              <td>Use area, volume, and scale factors. Reason about lines, angles, similar triangles, and circles. Apply the Pythagorean theorem and trigonometric ratios.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="https://satsuite.collegeboard.org/k12-educators/about/alignment/math">College Board Math specifications</a> · <a href="https://satsuite.collegeboard.org/practice/student-question-bank/math">Official question types by skill</a></p>
+    </section>
+    <section aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading">What the school data can tell us</h2>
+      <p class="guide-note">The GCI explorer reports the share of tested 11th graders at each school who met the Math benchmark. Those public results have no skill-level breakdown and describe the reporting schools’ test takers. To find out where your GCI students need practice, use recent work or a skill-aligned check in your class. Educators with access can also use the <a href="https://satsuite.collegeboard.org/k12-educators/tools-resources/question-bank/overview">College Board Instructional Planning Report and Educator Question Bank</a>.</p>
+    </section>
+      </details>
+      <details class="quick-reference">
+        <summary>Use student responses to plan practice</summary>
     <section aria-labelledby="planning-heading">
       <h2 id="planning-heading">Use the results to plan practice</h2>
       <ol class="guide-note">
@@ -592,6 +650,8 @@ Submitted by (optional):</pre>
         <li>Review setups for patterns. A student who gets 24 meters may have missed the 2-second wait. A student who gives 40% may have found the relative increase in completion rate. Use the work to decide whether to revisit starting values, the meaning of percentage points, or the calculation itself.</li>
         <li>Reteach the skill behind the recurring error, then check it again with a fresh passage or task. Use the lab example as a quick check and multiple items to judge progress.</li>
       </ol>
+    </section>
+      </details>
     </section>
   </main>
 
@@ -699,6 +759,21 @@ Submitted by (optional):</pre>
         window.addEventListener("afterprint", () => document.body.classList.remove("print-student"), {once: true});
         window.print();
       });
+    }());
+  </script>
+  <script>
+    (function () {
+      function revealReference() {
+        const referenceId = window.location.hash.slice(1);
+        const target = document.getElementById(referenceId);
+        const panel = target && target.closest("details.quick-reference");
+        if (panel && !panel.open) {
+          panel.open = true;
+          target.scrollIntoView();
+        }
+      }
+      window.addEventListener("hashchange", revealReference);
+      revealReference();
     }());
   </script>
 </body>
