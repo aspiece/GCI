@@ -160,8 +160,8 @@ html{scroll-padding-top:calc(var(--nav-height) + var(--space-4))}
       </div>
     </section>
     <section class="pane" aria-labelledby="detail-title">
-      <div class="row-head"><div><div class="detail-label" id="detail-label"></div><h2 id="detail-title" tabindex="-1">School details</h2></div><button type="button" class="small" id="pin">Add to comparison</button></div>
-      <div id="details"></div>
+      <div class="row-head"><div><div class="detail-label" id="detail-label"></div><h2 id="detail-title" tabindex="-1">School details</h2></div><button type="button" class="small" id="pin" hidden>Add to comparison</button></div>
+      <div id="details"><p class="muted">Select a school from the results.</p></div>
     </section>
   </div>
   <section class="pane comparison" id="comparison" hidden aria-labelledby="comparison-title">
@@ -275,7 +275,7 @@ const satBenchmarks = {
   "2025-26": [0.521, 0.265]
 };
 const labels = {name:"School",attendance:"Attendance",change:"Attendance change (pp)",reading:satMetrics[0].title,math:satMetrics[1].title,econ:"Econ. disadvantaged"};
-const state = {school:"00878",sort:"name",direction:1,metric:1,pins:new Set()};
+const state = {school:null,sort:"name",direction:1,metric:1,pins:new Set()};
 const numeric = value => typeof value === "number" && Number.isFinite(value);
 const clean = value => String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const yearLabel = year => year.replace("-","–");
@@ -374,7 +374,7 @@ function paintCompare(year){
 }
 function render(){
  const list=filtered(),year=ui.year.value;
- if(!list.some(s=>s.id===state.school))state.school=list[0]?.id??null;
+ if(state.school&&!list.some(s=>s.id===state.school))state.school=null;
  paintCards(list,year);paintTable(list,year);paintDetail(year);paintCompare(year);
 }
 ui["source-content"].innerHTML='<p>Public aggregate data snapshot compiled December 5, 2026. The explorer includes 53 coded schools and programs with verified high school grade coverage.</p><ul><li>'+sourceLink("https://mischooldata.org/report-builder/","MI School Data Report Builder")+' · '+sourceLink("https://mischooldata.org/student-attendance/","CEPI Student Attendance")+'</li><li>'+sourceLink("https://www.michigan.gov/cepi/pk-12/eem","CEPI Educational Entity Master")+' · '+sourceLink("https://gci.geneseeisd.org/about-us/reports","GCI reports and CEPD 29 Perkins measures")+'</li><li>Overall attendance is days attended divided by possible days. Chronic absenteeism measures students who missed at least 10% of their possible days. School-level chronic absenteeism is unavailable in the Report Builder data.</li><li>Grade 11 results show the share of tested students who met the SAT benchmark of 480 in Reading and Writing or 530 in Math. Year-to-year changes compare different groups of students and use percentage points. The building export contains benchmark rates and omits average section scores. Statewide figures for 2023–24 through 2025–26 come from the Michigan Department of Education. A published range such as &gt;95% is displayed as given.</li><li>'+sourceLink("https://mischooldata.org/college-readiness/","MI School Data SAT College Readiness")+' · '+sourceLink("https://www.michigan.gov/mde/-/media/Project/Websites/mde/top10/SBE-Presentation-State-Summative-Assessments-Sept-2026.pdf","MDE statewide results")+' · '+sourceLink("https://www.michigan.gov/mde/-/media/Project/Websites/mde/OEAA/MME/Interpretive_Guide_to_MME_Reports.pdf","MDE guide to SAT results")+'</li><li><strong>Suppressed</strong> means the state withheld the exact result to protect student privacy. A group may be small, or its result may reveal another group’s result. A dash (—) means the result was unavailable. The explorer excludes both from numeric rankings and calculations. Blank trend years can reflect missing records or a different reporting district. Attendance methodology changed in 2024–25.</li><li>GCI attendance and SAT fields are blank in the public building export. Outcomes for students enrolled at GCI and the SAT skill areas they need to practice require separate data. Area totals below describe CEPD 29 concentrators.</li></ul><h3>Genesee ISD attendance by economic disadvantage, 2025–26</h3><div class="table-scroll" tabindex="0" aria-label="Scrollable ISD subgroup rates"><table><thead><tr><th scope="col">Student group</th><th scope="col" class="num">Attendance</th><th scope="col" class="num">Chronic absenteeism</th></tr></thead><tbody>'+data.groups.map(g=>'<tr><td>'+clean(g[0])+'</td>'+cell(g[1])+cell(g[2])+'</tr>').join("")+'</tbody></table></div><h3>CTE attainment, 2024–25</h3><div class="table-scroll" tabindex="0" aria-label="Scrollable CTE attainment rates"><table><thead><tr><th scope="col">Perkins measure</th><th scope="col" class="num">CEPD 29</th><th scope="col" class="num">Michigan</th></tr></thead><tbody>'+data.cte.map(g=>'<tr><td>'+clean(g[0])+'</td>'+cell(g[2])+cell(g[1])+'</tr>').join("")+'</tbody></table></div>';
@@ -389,7 +389,7 @@ function updateContext(){
 ui["show-context"].addEventListener("change",()=>{updateContext();render();});
 ui.search.addEventListener("input",render);
 [ui.year,ui.district,ui.type].forEach(x=>x.addEventListener("change",render));
-ui.reset.addEventListener("click",()=>{ui.search.value="";ui.year.value=latest;ui.district.value="";ui.type.value="";state.school="00878";state.sort="name";state.direction=1;state.metric=1;ui["show-context"].checked=false;updateContext();render();ui.search.focus();});
+ui.reset.addEventListener("click",()=>{ui.search.value="";ui.year.value=latest;ui.district.value="";ui.type.value="";state.school=null;state.sort="name";state.direction=1;state.metric=1;ui["show-context"].checked=false;updateContext();render();ui.search.focus();});
 document.querySelectorAll("[data-sort]").forEach(b=>b.addEventListener("click",()=>{state.direction=state.sort===b.dataset.sort?-state.direction:(b.dataset.sort==="name"?1:-1);state.sort=b.dataset.sort;render();}));
 ui.results.addEventListener("click",e=>{
  const b=e.target.closest("[data-school]");if(!b)return;
