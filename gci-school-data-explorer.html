@@ -13,7 +13,7 @@ html{scroll-padding-top:calc(var(--nav-height) + var(--space-4))}
 .explorer :is(button, input, select){font:inherit;color:inherit}
 .explorer :focus-visible{outline:2px solid var(--color-accent-dark);outline-offset:2px}
 .explorer button:disabled{cursor:default;opacity:.55}
-.explorer .card-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4);margin:0 0 var(--space-6)}
+.explorer .card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin:0 0 var(--space-6)}
 .explorer .pane{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md)}
 .explorer .card{padding:var(--space-4);margin:0}
 .card strong{display:block;font-size:clamp(23px,3vw,32px);font-variant-numeric:tabular-nums;line-height:1.18;margin:5px 0}
@@ -79,11 +79,15 @@ html{scroll-padding-top:calc(var(--nav-height) + var(--space-4))}
 .sources ul{padding-left:21px}
 .sources li{margin:5px 0}
 .sources table{max-width:620px}
+.sat-only [data-context]{display:none}
+.context-choice{display:flex;align-items:center;gap:var(--space-2);font-size:var(--font-size-sm)}
+.explorer .context-choice input{width:auto;min-height:0;margin:0;accent-color:var(--color-primary)}
+.school-context summary{cursor:pointer;color:var(--color-primary);font-weight:650}
+.card .coverage-detail{display:block;margin-top:var(--space-1);color:var(--color-text-muted);font-size:var(--font-size-xs);font-weight:400}
 .status{color:var(--color-text-muted);font-size:13px;margin:0}
 @media(max-width:1120px){.content-grid{grid-template-columns:1fr}
 .table-scroll{max-height:510px}
-.trend{max-width:640px}
-.detail-metrics{grid-template-columns:repeat(4,1fr)}}
+.trend{max-width:640px}}
 @media(max-width:780px){.filters{grid-template-columns:1fr 1fr}
 .filters label:first-child{grid-column:1/-1}
 .explorer .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -117,13 +121,13 @@ html{scroll-padding-top:calc(var(--nav-height) + var(--space-4))}
   <header class="page-header" aria-labelledby="explorer-title">
     <div class="container">
       <h1 id="explorer-title">GCI School Data Explorer</h1>
-      <p>Explore attendance and SAT benchmarks for Genesee-area schools and programs that serve high school grades.</p>
+      <p>Compare grade 11 SAT Reading and Writing (ELA) and Math benchmark rates across Genesee-area schools and programs.</p>
       <a id="source-nav" href="#sources">Sources and definitions</a>
     </div>
   </header>
 
 <main class="container explorer" id="main-content" tabindex="-1">
-  <section class="card-grid" aria-label="ISD benchmarks and filtered data coverage" id="cards"></section>
+  <section class="card-grid" aria-label="SAT benchmarks and school data coverage" id="cards"></section>
   <section class="pane" aria-labelledby="filters-heading">
     <div class="row-head"><h2 id="filters-heading">Find a school</h2><button type="button" class="primary small" id="download">Download results as CSV</button></div>
     <div class="filters">
@@ -136,19 +140,20 @@ html{scroll-padding-top:calc(var(--nav-height) + var(--space-4))}
   </section>
   <div class="content-grid">
     <section class="pane" aria-labelledby="school-list">
-      <h2 id="school-list">School results</h2>
+      <h2 id="school-list">SAT results by school</h2>
       <p class="status" id="status" aria-live="polite"></p>
-      <p class="muted fine-print">Attendance and economic disadvantage cover the whole building. SAT benchmarks cover grade 11.</p>
+      <p class="muted fine-print">Percent of tested grade 11 students who met each benchmark. The school export contains benchmark rates and omits average SAT section scores.</p>
       <p class="muted fine-print" id="result-legend"><strong>Suppressed</strong> means the state withheld the exact result to protect student privacy. A dash (—) means the result was unavailable.</p>
-      <div class="table-scroll" tabindex="0" id="table-scroll" aria-label="Scrollable school results" aria-describedby="result-legend">
+      <label class="context-choice"><input type="checkbox" id="show-context" aria-controls="table-scroll"> Show attendance and economic disadvantage</label>
+      <div class="table-scroll sat-only" tabindex="0" id="table-scroll" aria-label="Scrollable school results" aria-describedby="result-legend">
       <table>
         <thead><tr>
           <th scope="col" aria-sort="ascending"><button class="sort-btn" data-sort="name">School ↑</button></th>
-          <th scope="col" class="num"><button class="sort-btn" data-sort="attendance">Attendance</button></th>
-          <th scope="col" class="num"><button class="sort-btn" data-sort="change">Change (pp)</button></th>
-          <th scope="col" class="num"><button class="sort-btn" data-sort="reading">SAT reading &amp; writing</button></th>
-          <th scope="col" class="num"><button class="sort-btn" data-sort="math">SAT math</button></th>
-          <th scope="col" class="num"><button class="sort-btn" data-sort="econ">Econ. disadvantaged</button></th>
+          <th scope="col" class="num"><button class="sort-btn" data-sort="reading">SAT Reading and Writing</button></th>
+          <th scope="col" class="num"><button class="sort-btn" data-sort="math">SAT Math</button></th>
+          <th scope="col" class="num" data-context><button class="sort-btn" data-sort="attendance">Attendance</button></th>
+          <th scope="col" class="num" data-context><button class="sort-btn" data-sort="change">Attendance change (pp)</button></th>
+          <th scope="col" class="num" data-context><button class="sort-btn" data-sort="econ">Econ. disadvantaged</button></th>
         </tr></thead>
         <tbody id="results"></tbody>
       </table>
@@ -160,7 +165,7 @@ html{scroll-padding-top:calc(var(--nav-height) + var(--space-4))}
     </section>
   </div>
   <section class="pane comparison" id="comparison" hidden aria-labelledby="comparison-title">
-    <div class="row-head"><h2 id="comparison-title">School comparison</h2><button class="small" type="button" id="clear">Clear comparison</button></div>
+    <div class="row-head"><h2 id="comparison-title">SAT school comparison</h2><button class="small" type="button" id="clear">Clear comparison</button></div>
     <p id="comparison-label" class="muted fine-print" aria-live="polite"></p>
     <div id="comparison-actions" class="compare-actions"></div>
     <div id="comparison-table" class="table-scroll" tabindex="0" aria-label="Scrollable school comparison"></div>
@@ -254,25 +259,31 @@ html{scroll-padding-top:calc(var(--nav-height) + var(--space-4))}
 const data = JSON.parse(document.getElementById("public-data").textContent);
 const byId = new Map(data.schools.map(s => [s.id, s]));
 const latest = data.years.at(-1);
-const ui = Object.fromEntries(["cards","search","year","district","type","reset","status","results","details","detail-label","detail-title","pin","comparison","comparison-label","comparison-actions","comparison-table","clear","download","sources","source-nav","source-content"].map(id=>[id,document.getElementById(id)]));
+const ui = Object.fromEntries(["cards","search","year","district","type","reset","status","results","details","detail-label","detail-title","pin","comparison","comparison-label","comparison-actions","comparison-table","clear","download","sources","source-nav","source-content","show-context","table-scroll"].map(id=>[id,document.getElementById(id)]));
 const numbers = new Intl.NumberFormat("en-US");
 const percent = new Intl.NumberFormat("en-US",{style:"percent",minimumFractionDigits:1,maximumFractionDigits:2});
 const metrics = [
   {key:"attendance", title:"Attendance", index:0},
-  {key:"reading", title:"SAT reading & writing", index:1},
-  {key:"math", title:"SAT math", index:2},
+  {key:"reading", title:"SAT Reading and Writing", index:1},
+  {key:"math", title:"SAT Math", index:2},
   {key:"econ", title:"Economically disadvantaged", index:3}
 ];
-const labels = {name:"School",attendance:"Attendance",change:"Change (pp)",reading:"SAT reading & writing",math:"SAT math",econ:"Econ. disadvantaged"};
-const state = {school:"00878",sort:"name",direction:1,metric:0,pins:new Set()};
+const satMetrics = [metrics[1], metrics[2]];
+const satBenchmarks = {
+  "2023-24": [0.513, 0.263],
+  "2024-25": [0.554, 0.275],
+  "2025-26": [0.521, 0.265]
+};
+const labels = {name:"School",attendance:"Attendance",change:"Attendance change (pp)",reading:satMetrics[0].title,math:satMetrics[1].title,econ:"Econ. disadvantaged"};
+const state = {school:"00878",sort:"name",direction:1,metric:1,pins:new Set()};
 const numeric = value => typeof value === "number" && Number.isFinite(value);
 const clean = value => String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const yearLabel = year => year.replace("-","–");
 const rate = value => numeric(value) ? percent.format(value) : value==="*" ? "Suppressed" : value??"Unavailable";
 const metricValue = (school,year,index) => school.v[year]?.[index]??null;
 const previous = year => data.years[data.years.indexOf(year)-1];
-function delta(school,year){
- const a=metricValue(school,year,0),b=metricValue(school,previous(year),0);
+function delta(school,year,index=0){
+ const a=metricValue(school,year,index),b=metricValue(school,previous(year),index);
  return numeric(a)&&numeric(b) ? Math.round((a-b)*10000)/100 : null;
 }
 const deltaLabel = x => x===null ? "Unavailable" : (x>0?"+":"")+x.toFixed(2);
@@ -298,19 +309,21 @@ function filtered(){
  });
 }
 function paintCards(list,year){
- const isd=data.isd[year]||[], mich=data.state[year]||[];
- const measured=list.filter(s=>metricValue(s,year,0)!==null), exact=measured.filter(s=>numeric(metricValue(s,year,0))).length;
- const stats=[
-  ["Genesee ISD attendance",rate(isd[0]),"Michigan "+rate(mich[0])],
-  ["Genesee ISD chronic absenteeism",rate(isd[1]),numeric(isd[3])?numbers.format(isd[3])+" students chronically absent":"Published ISD aggregate"],
-  ["Schools with an attendance result",measured.length+" / "+list.length,exact+" exact rates · "+(measured.length-exact)+" published ranges"],
-  ["SAT benchmarks available",list.filter(s=>numeric(metricValue(s,year,1))).length+" / "+list.filter(s=>numeric(metricValue(s,year,2))).length,"Schools with exact reading & writing / math rates"]
- ];
- ui.cards.innerHTML=stats.map(([label,x,note])=>'<article class="card"><span>'+clean(label)+'</span><strong>'+clean(x)+'</strong><small>'+clean(note)+'</small></article>').join("");
+ ui.cards.innerHTML=satMetrics.map((metric,i)=>{
+  const values=list.map(s=>metricValue(s,year,metric.index));
+  const exact=values.filter(numeric).length;
+  const suppressed=values.filter(value=>value==="*").length;
+  const unavailable=values.filter(value=>value===null).length;
+  const ranges=values.length-exact-suppressed-unavailable;
+  const extra=[ranges&&ranges+" ranges",suppressed&&suppressed+" suppressed",unavailable&&unavailable+" unavailable"].filter(Boolean).join(" · ");
+  const statewide=satBenchmarks[year]?.[i];
+  const reference=numeric(statewide)?"Michigan statewide: "+rate(statewide):"Michigan rate unavailable in this view";
+  return '<article class="card"><span>'+clean(metric.title)+'</span><strong>'+exact+' of '+list.length+'</strong><small>Schools and programs with an exact rate</small><span class="coverage-detail">'+clean(extra)+'</span><span class="coverage-detail">'+clean(reference)+'</span></article>';
+ }).join("");
 }
-function cell(value){
+function cell(value,context=false){
  const title=value===null?' title="Unavailable in this export"':value==="*"?' title="Exact result withheld to protect student privacy"':"";
- return '<td class="num'+(typeof value==="string"?" held":"")+'"'+title+'>'+clean(shortRate(value))+'</td>';
+ return '<td class="num'+(typeof value==="string"?" held":"")+'"'+(context?' data-context':'')+title+'>'+clean(shortRate(value))+'</td>';
 }
 function paintTable(list,year){
  const total=list.length;
@@ -319,9 +332,9 @@ function paintTable(list,year){
  ui.results.innerHTML=total?list.map(s=>{
  const ch=delta(s,year);
  const name='<button type="button" class="school-btn" data-school="'+s.id+'" aria-pressed="'+(s.id===state.school)+'">'+clean(s.name)+'</button><span class="district">'+clean(s.district)+' · '+clean(s.span)+'</span>';
- const trend='<td class="num '+(ch===null?"":ch<0?"down":"up")+'">'+clean(ch===null?"—":deltaLabel(ch))+'</td>';
- return '<tr class="'+(s.id===state.school?"active":"")+'"><td>'+name+'</td>'+cell(metricValue(s,year,0))+trend+[1,2,3].map(i=>cell(metricValue(s,year,i))).join("")+'</tr>';
- }).join(""):'<tr><td colspan="6" class="empty">No schools match these filters.</td></tr>';
+ const trend='<td data-context class="num '+(ch===null?"":ch<0?"down":"up")+'">'+clean(ch===null?"—":deltaLabel(ch))+'</td>';
+ return '<tr class="'+(s.id===state.school?"active":"")+'"><td>'+name+'</td>'+satMetrics.map(m=>cell(metricValue(s,year,m.index))).join("")+cell(metricValue(s,year,0),true)+trend+cell(metricValue(s,year,3),true)+'</tr>';
+ }).join(""):'<tr><td colspan="'+(ui["show-context"].checked?6:3)+'" class="empty">No schools match these filters.</td></tr>';
  document.querySelectorAll("[data-sort]").forEach(b=>{
   const chosen=b.dataset.sort===state.sort;
   b.textContent=labels[b.dataset.sort]+(chosen?(state.direction===1?" ↑":" ↓"):"");
@@ -336,33 +349,47 @@ function paintDetail(year){
  ui["detail-title"].textContent=s.name;ui["detail-label"].textContent=s.district+" · "+s.span+" · "+s.id;
  ui.pin.textContent=state.pins.has(s.id)?"Remove from comparison":state.pins.size===4?"Comparison full":"Add to comparison";
  ui.pin.disabled=state.pins.size===4&&!state.pins.has(s.id);
- const cards=metrics.map(item=>'<div class="mini"><span>'+clean(item.title)+'</span><strong>'+clean(rate(metricValue(s,year,item.index)))+'</strong></div>').join("");
+ const cards=satMetrics.map(item=>{
+  const change=delta(s,year,item.index);
+  const yearChange=change===null?"Change unavailable":deltaLabel(change)+" pp vs prior year";
+  return '<div class="mini"><span>'+clean(item.title)+'</span><strong>'+clean(rate(metricValue(s,year,item.index)))+'</strong><span>'+clean(yearChange)+'</span></div>';
+ }).join("");
  const count=metricValue(s,year,4), change=delta(s,year);
  const metric=data.years.map(y=>{
   const val=metricValue(s,y,state.metric);
   return '<div class="trend-row '+(y===year?"selected":"")+'"><span>'+yearLabel(y).slice(2)+'</span><span class="track" aria-hidden="true">'+(numeric(val)?'<span style="width:'+Math.max(0,Math.min(100,val*100))+'%"></span>':"")+'</span><strong>'+clean(shortRate(val))+'</strong></div>';
  }).join("");
- const summary="Fall enrollment "+(numeric(count)?numbers.format(count):rate(count))+" · Attendance change "+(change===null?"unavailable":deltaLabel(change)+" pp");
- ui.details.innerHTML='<p class="muted fine-print">'+clean(yearLabel(year)+" · "+summary)+'</p><div class="detail-metrics">'+cards+'</div><div class="trend-top"><h3>School trend</h3><label class="metric-select">Metric<select id="trend-metric">'+metrics.map(m=>option(m.index,m.title)).join("")+'</select></label></div><div class="trend" aria-label="Year-by-year '+clean(metrics[state.metric].title)+'">'+metric+'</div><p class="detail-link">'+sourceLink(s.source,"Grade-span source")+(s.note?" · "+clean(s.note):"")+"</p>";
+ const summary="Attendance "+rate(metricValue(s,year,0))+" · Attendance change "+(change===null?"unavailable":deltaLabel(change)+" pp")+" · Economically disadvantaged "+rate(metricValue(s,year,3))+" · Fall enrollment "+(numeric(count)?numbers.format(count):rate(count));
+ ui.details.innerHTML='<p class="muted fine-print">'+clean(yearLabel(year)+" · Grade 11 SAT benchmark rates")+'</p><div class="detail-metrics">'+cards+'</div><div class="trend-top"><h3>School trend</h3><label class="metric-select">Metric<select id="trend-metric">'+[...satMetrics,metrics[0],metrics[3]].map(m=>option(m.index,m.title)).join("")+'</select></label></div><div class="trend" aria-label="Year-by-year '+clean(metrics.find(item=>item.index===state.metric).title)+'">'+metric+'</div><details class="school-context"><summary>School context</summary><p class="muted fine-print">'+clean(summary)+'</p></details><p class="detail-link">'+sourceLink(s.source,"Grade-span source")+(s.note?" · "+clean(s.note):"")+"</p>";
  document.getElementById("trend-metric").value=String(state.metric);
  document.getElementById("trend-metric").addEventListener("change",e=>{state.metric=+e.target.value;paintDetail(year);document.getElementById("trend-metric").focus();});
 }
 function paintCompare(year){
+ const shown=ui["show-context"].checked?[...satMetrics,metrics[0],metrics[3]]:satMetrics;
  const pinned=[...state.pins].map(id=>byId.get(id));
  ui.comparison.hidden=!pinned.length;
  ui["comparison-label"].textContent=yearLabel(year)+" · "+pinned.length+" of 4 schools selected.";
  ui["comparison-actions"].innerHTML=pinned.map(s=>'<button type="button" data-remove="'+s.id+'" aria-label="Remove '+clean(s.name)+'">'+clean(s.name)+' ×</button>').join("");
- ui["comparison-table"].innerHTML='<table><thead><tr><th scope="col">School</th>'+metrics.map(m=>'<th scope="col" class="num">'+clean(m.title)+'</th>').join("")+'</tr></thead><tbody>'+pinned.map(s=>'<tr><td>'+clean(s.name)+'</td>'+metrics.map(m=>cell(metricValue(s,year,m.index))).join("")+'</tr>').join("")+'</tbody></table>';
+ ui["comparison-table"].innerHTML='<table><thead><tr><th scope="col">School</th>'+shown.map(m=>'<th scope="col" class="num">'+clean(m.title)+'</th>').join("")+'</tr></thead><tbody>'+pinned.map(s=>'<tr><td>'+clean(s.name)+'</td>'+shown.map(m=>cell(metricValue(s,year,m.index))).join("")+'</tr>').join("")+'</tbody></table>';
 }
 function render(){
  const list=filtered(),year=ui.year.value;
  if(!list.some(s=>s.id===state.school))state.school=list[0]?.id??null;
  paintCards(list,year);paintTable(list,year);paintDetail(year);paintCompare(year);
 }
-ui["source-content"].innerHTML='<p>Public aggregate data snapshot compiled December 5, 2026. The explorer includes 53 coded schools and programs with verified high school grade coverage.</p><ul><li>'+sourceLink("https://mischooldata.org/report-builder/","MI School Data Report Builder")+' · '+sourceLink("https://mischooldata.org/student-attendance/","CEPI Student Attendance")+'</li><li>'+sourceLink("https://www.michigan.gov/cepi/pk-12/eem","CEPI Educational Entity Master")+' · '+sourceLink("https://gci.geneseeisd.org/about-us/reports","GCI reports and CEPD 29 Perkins measures")+'</li><li>Overall attendance is days attended divided by possible days. Chronic absenteeism measures students who missed at least 10% of their possible days. School-level chronic absenteeism is unavailable in the Report Builder data.</li><li>SAT measures show grade 11 benchmark attainment. A published range such as &gt;95% is displayed as given.</li><li><strong>Suppressed</strong> means the state withheld the exact result to protect student privacy. A group may be small, or its result may reveal another group’s result. A dash (—) means the result was unavailable. The explorer excludes both from numeric rankings and calculations. Blank trend years can reflect missing records or a different reporting district. Attendance methodology changed in 2024–25.</li><li>GCI attendance and SAT fields are blank in the public building export. Outcomes for students enrolled at GCI and the SAT skill areas they need to practice require separate data. Area totals below describe CEPD 29 concentrators.</li></ul><h3>Genesee ISD attendance by economic disadvantage, 2025–26</h3><div class="table-scroll" tabindex="0" aria-label="Scrollable ISD subgroup rates"><table><thead><tr><th scope="col">Student group</th><th scope="col" class="num">Attendance</th><th scope="col" class="num">Chronic absenteeism</th></tr></thead><tbody>'+data.groups.map(g=>'<tr><td>'+clean(g[0])+'</td>'+cell(g[1])+cell(g[2])+'</tr>').join("")+'</tbody></table></div><h3>CTE attainment, 2024–25</h3><div class="table-scroll" tabindex="0" aria-label="Scrollable CTE attainment rates"><table><thead><tr><th scope="col">Perkins measure</th><th scope="col" class="num">CEPD 29</th><th scope="col" class="num">Michigan</th></tr></thead><tbody>'+data.cte.map(g=>'<tr><td>'+clean(g[0])+'</td>'+cell(g[2])+cell(g[1])+'</tr>').join("")+'</tbody></table></div>';
+ui["source-content"].innerHTML='<p>Public aggregate data snapshot compiled December 5, 2026. The explorer includes 53 coded schools and programs with verified high school grade coverage.</p><ul><li>'+sourceLink("https://mischooldata.org/report-builder/","MI School Data Report Builder")+' · '+sourceLink("https://mischooldata.org/student-attendance/","CEPI Student Attendance")+'</li><li>'+sourceLink("https://www.michigan.gov/cepi/pk-12/eem","CEPI Educational Entity Master")+' · '+sourceLink("https://gci.geneseeisd.org/about-us/reports","GCI reports and CEPD 29 Perkins measures")+'</li><li>Overall attendance is days attended divided by possible days. Chronic absenteeism measures students who missed at least 10% of their possible days. School-level chronic absenteeism is unavailable in the Report Builder data.</li><li>Grade 11 results show the share of tested students who met the SAT benchmark of 480 in Reading and Writing or 530 in Math. Year-to-year changes compare different groups of students and use percentage points. The building export contains benchmark rates and omits average section scores. Statewide figures for 2023–24 through 2025–26 come from the Michigan Department of Education. A published range such as &gt;95% is displayed as given.</li><li>'+sourceLink("https://mischooldata.org/college-readiness/","MI School Data SAT College Readiness")+' · '+sourceLink("https://www.michigan.gov/mde/-/media/Project/Websites/mde/top10/SBE-Presentation-State-Summative-Assessments-Sept-2026.pdf","MDE statewide results")+' · '+sourceLink("https://www.michigan.gov/mde/-/media/Project/Websites/mde/OEAA/MME/Interpretive_Guide_to_MME_Reports.pdf","MDE guide to SAT results")+'</li><li><strong>Suppressed</strong> means the state withheld the exact result to protect student privacy. A group may be small, or its result may reveal another group’s result. A dash (—) means the result was unavailable. The explorer excludes both from numeric rankings and calculations. Blank trend years can reflect missing records or a different reporting district. Attendance methodology changed in 2024–25.</li><li>GCI attendance and SAT fields are blank in the public building export. Outcomes for students enrolled at GCI and the SAT skill areas they need to practice require separate data. Area totals below describe CEPD 29 concentrators.</li></ul><h3>Genesee ISD attendance by economic disadvantage, 2025–26</h3><div class="table-scroll" tabindex="0" aria-label="Scrollable ISD subgroup rates"><table><thead><tr><th scope="col">Student group</th><th scope="col" class="num">Attendance</th><th scope="col" class="num">Chronic absenteeism</th></tr></thead><tbody>'+data.groups.map(g=>'<tr><td>'+clean(g[0])+'</td>'+cell(g[1])+cell(g[2])+'</tr>').join("")+'</tbody></table></div><h3>CTE attainment, 2024–25</h3><div class="table-scroll" tabindex="0" aria-label="Scrollable CTE attainment rates"><table><thead><tr><th scope="col">Perkins measure</th><th scope="col" class="num">CEPD 29</th><th scope="col" class="num">Michigan</th></tr></thead><tbody>'+data.cte.map(g=>'<tr><td>'+clean(g[0])+'</td>'+cell(g[2])+cell(g[1])+'</tr>').join("")+'</tbody></table></div>';
+function updateContext(){
+ const show=ui["show-context"].checked;
+ ui["table-scroll"].classList.toggle("sat-only",!show);
+ if(!show&&["attendance","change","econ"].includes(state.sort)){
+  state.sort="name";
+  state.direction=1;
+ }
+}
+ui["show-context"].addEventListener("change",()=>{updateContext();render();});
 ui.search.addEventListener("input",render);
 [ui.year,ui.district,ui.type].forEach(x=>x.addEventListener("change",render));
-ui.reset.addEventListener("click",()=>{ui.search.value="";ui.year.value=latest;ui.district.value="";ui.type.value="";state.school="00878";state.sort="name";state.direction=1;render();ui.search.focus();});
+ui.reset.addEventListener("click",()=>{ui.search.value="";ui.year.value=latest;ui.district.value="";ui.type.value="";state.school="00878";state.sort="name";state.direction=1;state.metric=1;ui["show-context"].checked=false;updateContext();render();ui.search.focus();});
 document.querySelectorAll("[data-sort]").forEach(b=>b.addEventListener("click",()=>{state.direction=state.sort===b.dataset.sort?-state.direction:(b.dataset.sort==="name"?1:-1);state.sort=b.dataset.sort;render();}));
 ui.results.addEventListener("click",e=>{
  const b=e.target.closest("[data-school]");if(!b)return;
@@ -380,8 +407,8 @@ function csvCell(value){
  return '"'+(/^[=+@-]/.test(s)&&!/^[-+]\d+(?:\.\d+)?$/.test(s)?"'":"")+s.replaceAll('"','""')+'"';
 }
 function csvRows(list,year){
- const header=["School","Building code","Reporting district","Grades served","School year","Overall attendance","Attendance change (pp)","SAT reading and writing benchmark","SAT math benchmark","Economically disadvantaged","Fall enrollment"];
- return [header,...list.map(s=>[s.name,s.id,s.district,s.span,year,rate(metricValue(s,year,0)),delta(s,year)??"",rate(metricValue(s,year,1)),rate(metricValue(s,year,2)),rate(metricValue(s,year,3)),metricValue(s,year,4)])];
+ const header=["School","Building code","Reporting district","Grades served","School year","Grade 11 SAT Reading and Writing met benchmark","Reading and Writing change (pp)","Grade 11 SAT Math met benchmark","Math change (pp)","Overall attendance","Attendance change (pp)","Economically disadvantaged","Fall enrollment"];
+ return [header,...list.map(s=>[s.name,s.id,s.district,s.span,year,rate(metricValue(s,year,1)),delta(s,year,1)??"",rate(metricValue(s,year,2)),delta(s,year,2)??"",rate(metricValue(s,year,0)),delta(s,year)??"",rate(metricValue(s,year,3)),metricValue(s,year,4)])];
 }
 ui.download.addEventListener("click",()=>{
  const year=ui.year.value,out=csvRows(filtered(),year).map(row=>row.map(csvCell).join(",")).join("\r\n");
