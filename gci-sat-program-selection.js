@@ -147,7 +147,8 @@
     if (value === null) {
       try { value = window.localStorage.getItem(storageKey); } catch {}
     }
-    showProgram(value);
+    // Keep links to the former Computer Science choice on its original examples.
+    showProgram(value === "computer-science" ? "software-engineering" : value);
   }
 
   select.addEventListener("change", () => {
