@@ -51,6 +51,30 @@
     .sat-guide .program-example p { margin: 0 0 var(--space-2); }
     .sat-guide .program-answer { margin-top: var(--space-2); background: var(--color-surface-alt); }
     .sat-guide .program-answer p { margin: var(--space-2) 0 0; }
+    .sat-guide .teacher-tool { max-width: 78ch; }
+    .sat-guide .teacher-tool h3 { margin: var(--space-6) 0 var(--space-2); }
+    .sat-guide .teacher-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-3); }
+    .sat-guide .teacher-actions button { cursor: pointer; font-family: inherit; }
+    .sat-guide .teacher-tool pre {
+      padding: var(--space-4);
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-alt);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: inherit;
+    }
+    .sat-guide .teacher-student-card { padding: var(--space-4); border: 1px solid var(--color-border); background: var(--color-surface); }
+    .sat-guide .teacher-student-card h4 { margin: 0 0 var(--space-2); font-size: var(--font-size-lg); }
+    .sat-guide .teacher-copy-status { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+    .sat-guide .teacher-copy-status:empty { margin: 0; }
+    @media print {
+      body.print-student > :not(main),
+      body.print-student main > :not(#teacher-examples),
+      body.print-student #teacher-examples > :not(#worked-hvac-example),
+      body.print-student #worked-hvac-example > :not(#hvac-student-prompt) { display: none !important; }
+      body.print-student .sat-guide { max-width: none; margin: 0; padding: 0; }
+      body.print-student #hvac-student-prompt { max-width: none; border: 0; padding: 0; color: #000; background: #fff; }
+    }
   </style>
 </head>
 <body>
@@ -78,7 +102,7 @@
       <p><a href="gci-school-data-explorer.html">Back to GCI School Data Explorer</a></p>
       <h1 id="guide-title">SAT Math Skills</h1>
       <p>What SAT Math assesses, how those skills show up in GCI classes, and what classroom evidence can help identify where students need practice.</p>
-      <p><a href="#program-examples">Find examples for your GCI program</a></p>
+      <p><a href="#program-examples">Find examples for your GCI program</a> · <a href="#teacher-examples">Build your own example</a></p>
     </div>
   </header>
 
@@ -467,6 +491,64 @@
       <p class="guide-note">Program listings checked against the <a href="https://gci.geneseeisd.org/programs">GCI program directory</a>, including the <a href="https://gci.geneseeisd.org/programs/construction-trades">Construction Trades offerings</a>, and the <a href="https://gci.geneseeisd.org/employers-partners/mi-apprentice-readiness-programship">MiARP partnership page</a>.</p>
     </section>
 
+    <section id="teacher-examples" class="teacher-tool" aria-labelledby="teacher-examples-heading">
+      <h2 id="teacher-examples-heading">Build a five-minute SAT practice question</h2>
+      <ol>
+        <li>Choose a report, work order, estimate, diagram, or small data set from your program.</li>
+        <li>Pick one SAT skill. Keep only the information students need for the question.</li>
+        <li>Write a sample answer and one common mistake to help you decide what to reteach.</li>
+      </ol>
+      <details>
+        <summary>Question stems for SAT Math</summary>
+        <ul>
+          <li><strong>Algebra.</strong> What does the starting value or rate in this equation represent in the shop or lab?</li>
+          <li><strong>Advanced Math.</strong> Which nonlinear equation fits these measurements, and what does its solution represent?</li>
+          <li><strong>Problem-Solving and Data Analysis.</strong> Which group had the higher rate? Show the denominator you used for each group.</li>
+          <li><strong>Geometry and Trigonometry.</strong> Use the plan’s scale or dimensions to find the requested length, area, or angle.</li>
+        </ul>
+      </details>
+
+      <h3>Reusable teacher template</h3>
+      <p>Copy this template to build an example or share one with another GCI teacher.</p>
+      <pre id="sat-teacher-template">Program or course:
+SAT domain and skill:
+Source material: [Paste a short excerpt or small data set. Use fictional or de-identified information.]
+
+Student prompt:
+[Ask one question. Specify what students should show, cite, or calculate.]
+
+Teacher key:
+Correct answer:
+Reasoning or calculation:
+Common mistake and what to check next:
+
+Attribution, if adapted:
+Submitted by (optional):</pre>
+      <div class="teacher-actions">
+        <button class="btn btn--outline" type="button" data-copy="sat-teacher-template" data-confirmation="Teacher template copied.">Copy teacher template</button>
+      </div>
+
+      <article id="worked-hvac-example" aria-labelledby="worked-hvac-heading">
+        <h3 id="worked-hvac-heading">Worked example from HVAC</h3>
+        <p><strong>SAT skill</strong> · Algebra · Linear functions and rate of change</p>
+        <div class="teacher-student-card" id="hvac-student-prompt">
+          <h4>HVAC · SAT Math practice</h4>
+            <p>An HVAC class records an indoor temperature of 76°F at the start of a two-hour observation and 72°F at the end.</p>
+            <p><strong>Prompt.</strong> What was the average rate of change of the indoor temperature over the two hours? Show your calculation, include units, and explain what the sign tells you.</p>
+        </div>
+        <div class="teacher-actions">
+          <button class="btn btn--outline" type="button" data-copy="hvac-student-prompt" data-confirmation="Student prompt copied.">Copy student prompt</button>
+          <button class="btn btn--outline" type="button" id="print-student-prompt">Print student prompt</button>
+        </div>
+        <details>
+          <summary>Show teacher notes and sample answer</summary>
+            <p><strong>Sample answer.</strong> (72 − 76) ÷ 2 = <strong>−2°F per hour</strong>. The negative sign indicates that the temperature fell over the observation period.</p>
+            <p><strong>Common mistake.</strong> An answer of −4°F gives the total change. Ask the student to identify the elapsed time and explain how dividing by two gives a rate per hour.</p>
+        </details>
+      </article>
+      <p class="teacher-copy-status" id="teacher-copy-status" role="status"></p>
+    </section>
+
     <section aria-labelledby="planning-heading">
       <h2 id="planning-heading">Use the results to plan practice</h2>
       <ol class="guide-note">
@@ -551,6 +633,35 @@
           toggle.setAttribute('aria-label', 'Open navigation menu');
           toggle.focus();
         }
+      });
+    }());
+  </script>
+  <script>
+    (function () {
+      const tools = document.getElementById("teacher-examples");
+      const status = document.getElementById("teacher-copy-status");
+      tools.querySelectorAll("[data-copy]").forEach(button => {
+        button.addEventListener("click", async () => {
+          const source = document.getElementById(button.dataset.copy);
+          try {
+            await navigator.clipboard.writeText(source.innerText.trim());
+            status.textContent = button.dataset.confirmation;
+          } catch {
+            const selection = window.getSelection();
+            if (selection) {
+              const range = document.createRange();
+              range.selectNodeContents(source);
+              selection.removeAllRanges();
+              selection.addRange(range);
+            }
+            status.textContent = "Select the template or prompt text and use your device’s Copy command.";
+          }
+        });
+      });
+      document.getElementById("print-student-prompt").addEventListener("click", () => {
+        document.body.classList.add("print-student");
+        window.addEventListener("afterprint", () => document.body.classList.remove("print-student"), {once: true});
+        window.print();
       });
     }());
   </script>
