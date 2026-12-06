@@ -10,8 +10,7 @@
   const skillPicker = get("program-skill-picker");
   const skillSelect = get("program-skill-select");
   const nextPrompt = get("pilot-next-prompt");
-  const firstPrompt = get("first-quick-prompt");
-  const secondPrompt = get("second-quick-prompt");
+  const promptPosition = get("quick-prompt-position");
   const groups = Array.from(document.querySelectorAll(".program-list > details"));
   const programs = new Map();
   const programMaterials = {
@@ -163,6 +162,26 @@
 
   let modifiedCard;
 
+  function visiblePrompts() {
+    return cards.filter(card => !card.panel.hidden);
+  }
+
+  function updatePromptPosition() {
+    if (!promptPosition) return;
+    const visible = visiblePrompts();
+    const index = visible.findIndex(card => card.panel.open);
+    promptPosition.textContent = index < 0
+      ? visible.length + " prompts"
+      : "Prompt " + (index + 1) + " of " + visible.length;
+  }
+
+  function openPrompt(card) {
+    for (const entry of cards) entry.panel.open = false;
+    card.disclosure.open = false;
+    card.panel.open = true;
+    updatePromptPosition();
+  }
+
   function showProgram(value, skillKey = "") {
     const program = programs.get(value);
     const pilot = program && pilots[value];
@@ -199,15 +218,11 @@
         skillSelect.value = active === pilot ? pilot.key : "";
       }
     }
-    if (nextPrompt) nextPrompt.hidden = !isPilotProgram;
-    if (isPilotProgram && firstPrompt && secondPrompt) {
-      secondPrompt.open = false;
-      firstPrompt.open = true;
-    }
+
     select.value = program ? value : "";
     get("program-status").textContent = program
       ? "Showing " + program.name + " examples throughout this guide."
-      : "Choose a program to tailor the classroom prompts and teacher resources.";
+      : "General prompts are ready to use. Choose a program to tailor the examples.";
     for (const group of groups) {
       group.hidden = Boolean(program) && group !== program.group;
       group.open = Boolean(program) && group === program.group;
@@ -217,6 +232,10 @@
       card.disclosure.open = false;
       card.panel.hidden = isPilotProgram && index > 1;
     }
+    const visible = visiblePrompts();
+    if (visible.length) openPrompt(visible[0]);
+    if (nextPrompt) nextPrompt.hidden = visible.length < 2;
+    if (promptPosition) promptPosition.hidden = !visible.length;
     get("selected-question-stems").hidden = !program;
     get("general-question-stems").hidden = Boolean(program);
     get("selected-planning-note").hidden = !program;
@@ -246,7 +265,7 @@
     get("practice-with-class-material").replaceChildren(
       ...labeled("Use today's material instead.", "Try " + material + ". Keep the same skill and swap in details from today’s lesson.").childNodes
     );
-    get("program-list-intro").textContent = "Classroom example for " + name + ". Choose All programs above to browse the full list.";
+    get("program-list-intro").textContent = "Classroom example for " + name + ". Choose General use above to browse the full list.";
     get("selected-model-stem").textContent = model[0];
     get("selected-transfer-stem").textContent = transfer[0];
     const authoringCue = get("authoring-source-cue");
@@ -314,11 +333,20 @@
       showProgram(select.value, skillKey);
     });
   }
-  if (nextPrompt && secondPrompt) {
+  if (nextPrompt) {
     nextPrompt.addEventListener("click", () => {
-      if (firstPrompt) firstPrompt.open = false;
-      secondPrompt.open = true;
-      secondPrompt.querySelector("summary").focus();
+      const visible = visiblePrompts();
+      if (!visible.length) return;
+      const current = visible.findIndex(card => card.panel.open);
+      const next = visible[(current + 1) % visible.length];
+      openPrompt(next);
+      next.title.focus();
+    });
+  }
+  for (const card of cards) {
+    card.panel.addEventListener("toggle", () => {
+      if (!card.panel.open) card.disclosure.open = false;
+      updatePromptPosition();
     });
   }
   window.addEventListener("popstate", restoreSelection);
