@@ -9,8 +9,6 @@
   const pilots = pilotReference ? JSON.parse(pilotReference.textContent) : {};
   const skillPicker = get("program-skill-picker");
   const skillSelect = get("program-skill-select");
-  const nextPrompt = get("pilot-next-prompt");
-  const promptPosition = get("quick-prompt-position");
   const groups = Array.from(document.querySelectorAll(".program-list > details"));
   const programs = new Map();
   const programMaterials = {
@@ -77,7 +75,15 @@
     title: card.querySelector("summary"),
     question: card.querySelector(":scope > p"),
     answer: card.querySelector(".quick-answer p"),
-    disclosure: card.querySelector(".quick-answer")
+    coaching: card.querySelector(".quick-coaching"),
+    transferCue: card.querySelector(".transfer-cue"),
+    disclosure: card.querySelector(".quick-answer"),
+    actions: card.querySelector(".quick-actions"),
+    position: card.querySelector(".prompt-position"),
+    next: card.querySelector("[data-next-prompt]"),
+    share: card.querySelector("[data-share-prompt]"),
+    shareStatus: card.querySelector(".quick-share-status"),
+    shareLink: card.querySelector(".quick-share-link")
   }));
   const ids = [
     "practice-with-class-material", "program-list-intro", "sat-teacher-template",
@@ -86,7 +92,7 @@
   ];
   const restored = new Map(ids.map(get).filter(Boolean).map(node => [node, node.innerHTML]));
   for (const card of cards) {
-    for (const node of [card.title, card.question, card.answer]) restored.set(node, node.innerHTML);
+    for (const node of [card.title, card.question, card.answer, card.coaching].filter(Boolean)) restored.set(node, node.innerHTML);
   }
 
   const subject = get("guide-title").textContent.replace(/ Skills$/, "");
@@ -121,10 +127,34 @@
   }
 
   function teacherFollowUp(skill) {
-    if (skill === "Boundaries") return "Ask students to identify which parts can stand alone as sentences and explain their punctuation choice.";
-    if (skill.includes("Subject–verb agreement")) return "Ask which noun is the subject and what would change if that subject were plural.";
-    if (subject.includes("Math")) return "Ask students to explain what each number or term represents in the scenario and check that the answer fits.";
-    return "Ask students to point to the words or numbers in the prompt that support their answer.";
+    const cues = [
+      ["Boundaries", "If students keep the comma by itself, ask which parts could stand alone as sentences."],
+      ["Subject–verb agreement", "If the verb agrees with a nearby noun, ask students to remove the words between the subject and verb and say the core sentence."],
+      ["Transitions", "If students pick a transition that sounds familiar, ask whether the second idea contrasts with, explains, or gives a result of the first."],
+      ["Rhetorical Synthesis", "If students include every note, ask which detail serves the stated writing goal."],
+      ["Central Ideas", "If students repeat one supporting detail, ask what most of the passage explains."],
+      ["Cross-Text", "If students describe just one account, ask which idea the other author would share or challenge."],
+      ["Text Structure", "If students restate the detail, ask what the reader would miss if the author left it out."],
+      ["Words in Context", "If students give a common meaning that does not fit, ask them to read the line again with their meaning substituted."],
+      ["Inferences", "If an answer goes beyond the evidence, ask which part of the prompt supports it and what remains unknown."],
+      ["Evidence", "If students cite only one figure or detail, ask what it needs to be compared with to support the claim."],
+      ["Percentages", "If students compare counts, ask what each count is out of before comparing the percentages."],
+      ["probability", "If students divide by the full group, ask which cases satisfy the stated condition and belong in the denominator."],
+      ["Rate of change", "If students give the total change, ask what interval they need to divide by to find the change for one unit."],
+      ["proportional", "If students add the same amount, ask whether the quantities must change by the same amount or by the same factor."],
+      ["One-variable", "If students confuse mean and median, ask them to point to the middle observation and explain what the mean shares equally."],
+      ["inequalities", "If a student goes past the limit, ask them to plug in that value and check whether it still fits the condition."],
+      ["Systems", "If students use only one equation, ask which other condition the result still needs to satisfy."],
+      ["Linear", "If students mix up the starting amount and the rate, ask what happens at zero and what one more unit adds."],
+      ["Exponential", "If students add the same amount each time, ask what happens when they multiply the current value by the given factor."],
+      ["Quadratics", "If students stop at the squared value, ask which operation gives the original quantity and which solution fits the context."],
+      ["Factoring", "If students combine the groups without accounting for their size, ask which factor is shared."],
+      ["Scale drawings", "If students give an answer in drawing units, ask them to convert each length before finding the area."],
+      ["Right triangles", "If students add the two side lengths, ask which sides form the right angle and which side the question asks for."],
+      ["Circles", "If students use the radius as the diameter, ask how many radii fit across the circle."]
+    ];
+    return cues.find(([name]) => skill.includes(name))?.[1]
+      || "Ask students to point to the information in the prompt that supports their answer.";
   }
 
   function renderLab(program, active, followUp) {
@@ -147,7 +177,7 @@
     get("program-lab-skill").replaceChildren(
       ...labeled("SAT skill.", [active.domain, active.skill].filter(Boolean).join(" · ")).childNodes
     );
-    prompts.replaceChildren(...[active.model, active.transfer].map(([prompt, answer, coaching]) => {
+    prompts.replaceChildren(...[active.model, active.transfer].map(([prompt, answer, coaching], index) => {
       const item = document.createElement("li");
       const reveal = document.createElement("details");
       reveal.append(
@@ -155,6 +185,7 @@
         labeled("Sample answer.", answer),
         labeled("Follow up.", coaching || followUp)
       );
+      if (index === 1) item.append(labeled("Independent check.", "Give students time to answer on their own before discussing."));
       item.append(labeled("Read aloud.", oralPrompt(prompt, active.skill)), reveal);
       return item;
     }));
@@ -167,22 +198,21 @@
   }
 
   function updatePromptPosition() {
-    if (!promptPosition) return;
     const visible = visiblePrompts();
-    const index = visible.findIndex(card => card.panel.open);
-    promptPosition.textContent = index < 0
-      ? visible.length + " prompts"
-      : "Prompt " + (index + 1) + " of " + visible.length;
+    for (const [index, card] of visible.entries()) {
+      if (card.position) card.position.textContent = "Prompt " + (index + 1) + " of " + visible.length;
+    }
   }
 
   function openPrompt(card) {
-    for (const entry of cards) entry.panel.open = false;
+    for (const entry of cards) entry.panel.open = entry === card;
     card.disclosure.open = false;
-    card.panel.open = true;
+    if (card.shareStatus) card.shareStatus.textContent = "";
+    if (card.shareLink) card.shareLink.hidden = true;
     updatePromptPosition();
   }
 
-  function showProgram(value, skillKey = "") {
+  function showProgram(value, skillKey = "", promptNumber = 1) {
     const program = programs.get(value);
     const pilot = program && pilots[value];
     const isPilotProgram = Boolean(pilot);
@@ -231,11 +261,11 @@
     for (const [index, card] of cards.entries()) {
       card.disclosure.open = false;
       card.panel.hidden = isPilotProgram && index > 1;
+      if (card.transferCue) card.transferCue.hidden = !program || index !== 1;
+      if (card.actions) card.actions.hidden = card.panel.hidden;
     }
     const visible = visiblePrompts();
-    if (visible.length) openPrompt(visible[0]);
-    if (nextPrompt) nextPrompt.hidden = visible.length < 2;
-    if (promptPosition) promptPosition.hidden = !visible.length;
+    if (visible.length) openPrompt(visible[Number(promptNumber) - 1] || visible[0]);
     get("selected-question-stems").hidden = !program;
     get("general-question-stems").hidden = Boolean(program);
     get("selected-planning-note").hidden = !program;
@@ -245,6 +275,7 @@
       if (program) destination.searchParams.set("program", value);
       else destination.searchParams.delete("program");
       destination.searchParams.delete("skill");
+      destination.searchParams.delete("prompt");
       link.href = destination.href;
     }
 
@@ -260,7 +291,13 @@
       const [moment, facilitation] = moments[index];
       card.title.textContent = isPilotProgram ? "Prompt " + (index + 1) + " · " + skill : moment + " · " + skill;
       card.question.replaceChildren(...labeled("Read aloud.", oralPrompt(prompt, skill)).childNodes);
-      card.answer.replaceChildren(answer, " ", coaching || followUp || facilitation);
+      const tip = coaching || followUp || facilitation;
+      if (card.coaching) {
+        card.answer.textContent = answer;
+        card.coaching.textContent = tip;
+      } else {
+        card.answer.replaceChildren(answer, " ", tip);
+      }
     }
     get("practice-with-class-material").replaceChildren(
       ...labeled("Use today's material instead.", "Try " + material + ". Keep the same skill and swap in details from today’s lesson.").childNodes
@@ -290,7 +327,7 @@
     get("two-week-plan").replaceChildren(
       heading("h3", "Two weeks of practice · " + skill),
       labeled("Week 1.", model[0]),
-      labeled("Week 2.", transfer[0]),
+      labeled("Week 2 · Independent check.", transfer[0]),
       labeled("What to look for.", check),
       labeled("For another check.", "Keep the skill and use " + material + ".")
     );
@@ -306,7 +343,7 @@
       try { value = window.localStorage.getItem(storageKey); } catch {}
     }
     // Keep links to the former Computer Science choice on its original examples.
-    showProgram(value === "computer-science" ? "software-engineering" : value, url.searchParams.get("skill"));
+    showProgram(value === "computer-science" ? "software-engineering" : value, url.searchParams.get("skill"), url.searchParams.get("prompt"));
   }
 
   select.addEventListener("change", () => {
@@ -315,6 +352,7 @@
     if (value) url.searchParams.set("program", value);
     else url.searchParams.delete("program");
     url.searchParams.delete("skill");
+    url.searchParams.delete("prompt");
     try { window.history.replaceState(null, "", url); } catch {}
     try {
       if (value) window.localStorage.setItem(storageKey, value);
@@ -329,21 +367,44 @@
       if (select.value) url.searchParams.set("program", select.value);
       if (skillKey) url.searchParams.set("skill", skillKey);
       else url.searchParams.delete("skill");
+      url.searchParams.delete("prompt");
       try { window.history.replaceState(null, "", url); } catch {}
       showProgram(select.value, skillKey);
     });
   }
-  if (nextPrompt) {
-    nextPrompt.addEventListener("click", () => {
-      const visible = visiblePrompts();
-      if (!visible.length) return;
-      const current = visible.findIndex(card => card.panel.open);
-      const next = visible[(current + 1) % visible.length];
-      openPrompt(next);
-      next.title.focus();
-    });
+  async function sharePrompt(card) {
+    const index = visiblePrompts().indexOf(card);
+    if (index < 0) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("program", select.value || "general");
+    if (skillSelect?.value) url.searchParams.set("skill", skillSelect.value);
+    else url.searchParams.delete("skill");
+    url.searchParams.set("prompt", String(index + 1));
+    url.hash = card.panel.id;
+    card.shareLink.hidden = true;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      card.shareStatus.textContent = "Prompt link copied.";
+    } catch {
+      card.shareLink.value = url.href;
+      card.shareLink.hidden = false;
+      card.shareStatus.textContent = "Copy the selected link.";
+      card.shareLink.select();
+      card.shareLink.focus();
+    }
   }
+
   for (const card of cards) {
+    if (card.next) {
+      card.next.addEventListener("click", () => {
+        const visible = visiblePrompts();
+        if (!visible.length) return;
+        const next = visible[(visible.indexOf(card) + 1) % visible.length];
+        openPrompt(next);
+        next.title.focus();
+      });
+    }
+    if (card.share) card.share.addEventListener("click", () => sharePrompt(card));
     card.panel.addEventListener("toggle", () => {
       if (!card.panel.open) card.disclosure.open = false;
       updatePromptPosition();
