@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="styles.css">
   <style>
     html { scroll-padding-top: calc(var(--nav-height) + var(--space-4)); }
-    .sat-guide { padding-block: var(--space-8) var(--space-12); }
     .sat-guide section + section { margin-top: var(--space-10); }
     .sat-guide h2 { margin: 0 0 var(--space-3); }
     .sat-guide .guide-note { max-width: 78ch; }
@@ -78,27 +77,18 @@
       body.print-student .sat-guide { max-width: none; margin: 0; padding: 0; }
       body.print-student #hvac-student-prompt { max-width: none; border: 0; padding: 0; color: #000; background: #fff; }
     }
-    .sat-guide-header { padding-block: var(--space-5); }
     .sat-guide .quick-start { max-width: 78ch; }
     .sat-guide .quick-card { margin-top: var(--space-2); }
-    .sat-guide .quick-card > summary, .sat-guide .quick-reference > summary { padding-block: var(--space-1); }
     .sat-guide .quick-card > p { margin-block: var(--space-2); }
     .sat-guide .quick-answer { margin-top: var(--space-2); background: var(--color-surface-alt); }
     .sat-guide .quick-answer p { margin-block: var(--space-2) 0; }
     .sat-guide .guide-library { margin-top: var(--space-8); }
     .sat-guide .quick-reference { margin-top: var(--space-2); }
     .sat-guide .quick-reference > section { margin-top: var(--space-4); }
-    .sat-guide .program-picker {
-      margin-bottom: var(--space-4);
-      padding: var(--space-3) var(--space-4);
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-    }
     .sat-guide .program-picker label { display: block; font-weight: 700; }
     .sat-guide .program-picker select {
       display: block;
       width: 100%;
-      max-width: 34rem;
       min-height: 44px;
       margin-top: var(--space-1);
       padding: var(--space-2);
@@ -108,9 +98,42 @@
       color: var(--color-text);
       font: inherit;
     }
-    .sat-guide #program-skill-picker { margin-top: var(--space-3); }
-    .sat-guide .pilot-next { margin-block: var(--space-2); }
     .sat-guide .program-picker p { margin: var(--space-2) 0 0; font-size: var(--font-size-sm); }
+    .sat-guide [hidden] { display: none !important; }
+    .sat-guide-header { padding-block: var(--space-4); }
+    .sat-guide { padding-block: var(--space-4) var(--space-10); }
+    .sat-guide .quick-instructions { margin: 0 0 var(--space-3); }
+    .sat-guide .program-picker {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2) var(--space-3);
+      margin-bottom: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+    }
+    .sat-guide #program-status { grid-column: 1 / -1; margin-top: 0; }
+    .sat-guide .quick-toolbar, .sat-guide .quick-paging { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+    .sat-guide .quick-toolbar { justify-content: space-between; }
+    .sat-guide .quick-toolbar h3 { margin: 0; }
+    .sat-guide #quick-prompt-position { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+    .sat-guide .quick-card, .sat-guide .quick-reference { padding-block: 0; }
+    .sat-guide .quick-card > summary, .sat-guide .quick-answer > summary, .sat-guide .quick-reference > summary {
+      box-sizing: border-box;
+      min-height: 44px;
+      align-content: center;
+      padding-block: var(--space-2);
+    }
+    .sat-guide .quick-card[open], .sat-guide .quick-reference[open] { padding-bottom: var(--space-3); }
+    .sat-guide .quick-card > p { font-size: var(--font-size-lg); }
+    .sat-guide .quick-answer { padding-block: 0; }
+    .sat-guide .quick-answer[open] { padding-bottom: var(--space-3); }
+    .sat-guide .quick-answer p { margin-top: 0; }
+    .sat-guide .answer-open, .sat-guide .quick-answer[open] > summary .answer-closed { display: none; }
+    .sat-guide .quick-answer[open] > summary .answer-open { display: inline; }
+    @media (max-width: 600px) {
+      .sat-guide .program-picker { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -137,62 +160,68 @@
     <div class="container">
       <p><a href="gci-school-data-explorer.html">Back to GCI School Data Explorer</a></p>
       <h1 id="guide-title">SAT Math Skills</h1>
-      <p>What SAT Math assesses, how those skills show up in GCI classes, and what classroom evidence can help identify where students need practice.</p>
-      <p><a href="#classroom-use">Start a quick check</a> · <a data-other-subject href="gci-sat-reading-writing-skills.html#classroom-use">SAT Reading and Writing guide</a></p>
+      <p><a href="#classroom-use">Quick check</a> · <a data-other-subject href="gci-sat-reading-writing-skills.html#classroom-use">SAT Reading and Writing guide</a></p>
     </div>
   </header>
 
   <main id="main-content" class="container sat-guide" tabindex="-1">
     <section class="quick-start" id="classroom-use" aria-labelledby="classroom-use-heading">
       <h2 id="classroom-use-heading">Run a three-minute SAT check</h2>
+      <p class="guide-note quick-instructions">Read the first prompt aloud or choose another. Give students 30 seconds to think, ask how they know, then reveal the answer. Students can answer aloud or jot down their reasoning.</p>
       <div class="program-picker" id="program-picker" hidden>
-        <label for="program-select">Your GCI program</label>
+        <div>
+          <label for="program-select">Classroom or GCI program</label>
         <select id="program-select" aria-describedby="program-status">
-          <option value="">All programs · browse examples</option>
+          <option value="">General use · any classroom</option>
         </select>
+        </div>
         <div id="program-skill-picker" hidden>
           <label for="program-skill-select">SAT skill</label>
           <select id="program-skill-select"></select>
         </div>
-        <p id="program-status" role="status">Choose a program to tailor the classroom prompts and teacher resources.</p>
+        <p id="program-status" role="status">General prompts are ready to use. Choose a program to tailor the examples.</p>
       </div>
-      <p class="guide-note"><strong>Use this page on your phone.</strong> Read one prompt aloud. Students can answer out loud or use a notebook or scratch paper.</p>
-      <h3>Pick a prompt for right now</h3>
-      <button class="btn btn--outline pilot-next" type="button" id="pilot-next-prompt" aria-controls="first-quick-prompt second-quick-prompt" hidden>Open second prompt</button>
+      <div class="quick-toolbar">
+        <h3>Prompts</h3>
+        <div class="quick-paging">
+          <span id="quick-prompt-position" hidden></span>
+          <button class="btn btn--outline" type="button" id="pilot-next-prompt" aria-controls="first-quick-prompt second-quick-prompt third-quick-prompt fourth-quick-prompt" hidden>Next prompt</button>
+        </div>
+      </div>
       <details name="quick-moment" class="quick-card" id="first-quick-prompt" open>
-        <summary>Start a lab · Automotive</summary>
-        <p><strong>Read aloud.</strong> A shop estimate has a $48 parts charge and costs $24 for every half hour of labor. Which amount stays fixed, and what does the rate mean?</p>
+        <summary>Compare rates</summary>
+        <p><strong>Read aloud.</strong> At one sign-up table, 12 of 20 students signed up. At another, 15 of 30 signed up. Which table had the higher percentage of students sign up?</p>
         <details class="quick-answer">
-          <summary>Reveal answer and teaching follow-up</summary>
-          <p>Look for the $48 fixed parts cost and the $24 charge per half-hour block. Check for students who describe $24 as an hourly rate.</p>
+          <summary><span class="answer-closed">Reveal answer</span><span class="answer-open">Hide answer</span></summary>
+          <p>The first table. 12 out of 20 is 60%, and 15 out of 30 is 50%. Ask why 15 sign-ups alone doesn’t settle the comparison.</p>
         </details>
       </details>
       <details name="quick-moment" class="quick-card" id="second-quick-prompt">
-        <summary>Pause during a lab · HVAC</summary>
-        <p><strong>Read aloud.</strong> Two test rooms cool from 76°F to 72°F. Room A takes two hours and Room B takes one hour. Which room cools faster on average? Show both rates.</p>
+        <summary>Interpret a rate</summary>
+        <p><strong>Read aloud.</strong> At 9 a.m., a container held 18 liters of water. At noon, it held 12 liters. What was the average change per hour?</p>
         <details class="quick-answer">
-          <summary>Reveal answer and teaching follow-up</summary>
-          <p>Room B, at −4°F per hour compared with −2°F per hour. Look for a comparison of rates with the same units.</p>
+          <summary><span class="answer-closed">Reveal answer</span><span class="answer-open">Hide answer</span></summary>
+          <p>−2 liters per hour. The change was −6 liters over 3 hours. The negative sign indicates the amount decreased.</p>
         </details>
       </details>
-      <details name="quick-moment" class="quick-card">
-        <summary>Try a partner check · Construction Trades</summary>
-        <p><strong>Read aloud.</strong> A 3-inch line uses a scale of 1 inch to 4 feet. One partner records 12 inches and another records 12 feet. Which is correct? Justify the unit.</p>
+      <details name="quick-moment" class="quick-card" id="third-quick-prompt">
+        <summary>Write an equation</summary>
+        <p><strong>Read aloud.</strong> A club has $40 to buy notebooks. Delivery costs $5, and each notebook costs $7. How many notebooks can the club buy with exactly $40, including delivery?</p>
         <details class="quick-answer">
-          <summary>Reveal answer and teaching follow-up</summary>
-          <p>12 feet. Have students label which quantity comes from the drawing and which describes the actual length.</p>
+          <summary><span class="answer-closed">Reveal answer</span><span class="answer-open">Hide answer</span></summary>
+          <p>Five notebooks. Start with 5 + 7n = 40, subtract 5 for delivery, and divide the remaining $35 by 7.</p>
         </details>
       </details>
-      <details name="quick-moment" class="quick-card">
-        <summary>End class · Culinary</summary>
-        <p><strong>Read aloud.</strong> A recipe uses 3 cups of stock for 8 servings. How much stock do you need for 20 servings? Show how you scaled it.</p>
+      <details name="quick-moment" class="quick-card" id="fourth-quick-prompt">
+        <summary>Scale a quantity</summary>
+        <p><strong>Read aloud.</strong> Three packs of supplies serve 12 students. At the same rate, how many packs serve 28 students?</p>
         <details class="quick-answer">
-          <summary>Reveal answer and teaching follow-up</summary>
-          <p>7.5 cups. If students add the difference in servings to the cups, revisit the scale factor of 20 ÷ 8.</p>
+          <summary><span class="answer-closed">Reveal answer</span><span class="answer-open">Hide answer</span></summary>
+          <p>Seven packs. One pack serves four students, and 28 divided by 4 is 7.</p>
         </details>
       </details>
       <details class="quick-card">
-        <summary>Three-minute routine</summary>
+        <summary>Full three-minute routine</summary>
       <ol class="guide-note">
         <li><strong>Think (30 seconds).</strong> Give everyone quiet time to solve it or choose evidence.</li>
         <li><strong>Pair up (45 seconds).</strong> Ask each student to explain the detail, number, or step that supports their answer.</li>
