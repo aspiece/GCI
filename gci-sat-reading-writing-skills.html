@@ -47,6 +47,7 @@
     .sat-guide .program-list > details > summary { padding-block: var(--space-1); }
     .sat-guide .program-example { padding-block: var(--space-3); }
     .sat-guide .program-example + .program-example { border-top: 1px solid var(--color-border); }
+    .sat-guide .program-domain { color: var(--color-text-muted); }
     .sat-guide .program-example h3 { margin: 0 0 var(--space-2); }
     .sat-guide .program-example p { margin: 0 0 var(--space-2); }
     .sat-guide .program-answer { margin-top: var(--space-2); background: var(--color-surface-alt); }
@@ -177,7 +178,7 @@
       </details>
       <details name="quick-moment" class="quick-card">
         <summary>End class · Culinary</summary>
-        <p><strong>Read aloud.</strong> Read this sentence with a pause at the blank. “The recipe made enough servings. [Blank], the portions varied in size.” Which word fits best: however, therefore, or likewise?</p>
+        <p><strong>Read aloud.</strong> “The recipe made enough servings. Blank, the portions varied in size.” Which word fits best: however, therefore, or likewise?</p>
         <details class="quick-answer">
           <summary>Show answer and what to listen for</summary>
           <p><em>However</em> signals a contrast. If students choose <em>therefore</em>, check whether they are treating the second sentence as a result.</p>
@@ -201,13 +202,14 @@
         <summary>Examples by GCI program</summary>
     <section id="program-examples" aria-labelledby="program-examples-heading">
       <h2 id="program-examples-heading">SAT examples by GCI program</h2>
-      <p class="guide-note"><span id="program-list-intro">Open a program area to find a classroom prompt and sample answer for each offering.</span> The scenarios use fictional data and are designed for a quick skills check. <a data-other-subject href="gci-sat-math-skills.html#program-examples">See the SAT Math examples</a>.</p>
+      <p class="guide-note"><span id="program-list-intro">Open a program area to find a classroom prompt and sample answer for each offering.</span> These original classroom prompts use fictional data and target the named SAT skills. The Question Bank has official test-format practice. <a data-other-subject href="gci-sat-math-skills.html#program-examples">See the SAT Math examples</a>.</p>
       <div class="program-list">
         <details>
           <summary>Agriscience &amp; Veterinary Medicine</summary>
           <div class="program-example">
             <h3>Agriculture, Food, and Natural Resources</h3>
-            <p><strong>Skill</strong> · Quantitative evidence</p>
+            <small class="program-domain">Information and Ideas</small>
+            <p data-sat-domain="Information and Ideas"><strong>Skill</strong> · Command of Evidence (Quantitative)</p>
             <p>Two plots produced 12 seedlings each. The drip-irrigated plot used 18 liters of water and the overhead-irrigated plot used 30 liters. Which evidence supports the claim that drip irrigation used less water for the same result?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -216,7 +218,8 @@
           </div>
           <div class="program-example">
             <h3>Veterinary Medicine</h3>
-            <p><strong>Skill</strong> · Transitions</p>
+            <small class="program-domain">Expression of Ideas</small>
+            <p data-sat-domain="Expression of Ideas"><strong>Skill</strong> · Transitions</p>
             <p>Plan A spreads mock clinic appointments across the morning. ____, Plan B brings all animals in during the first hour. Choose however, therefore, or similarly.</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -228,16 +231,18 @@
           <summary>Automotive &amp; Heavy Industrial</summary>
           <div class="program-example">
             <h3>Automotive Technology</h3>
-            <p><strong>Skill</strong> · Inference</p>
-            <p>A technician hears a rattle during two rough-road tests. The shop team hears nothing while the car sits still. What do these observations support?</p>
+            <small class="program-domain">Information and Ideas</small>
+            <p data-sat-domain="Information and Ideas"><strong>Skill</strong> · Inferences</p>
+            <p>A vehicle is quiet during two stationary checks but rattles during two rough-road tests. A teammate suggests starting the next check while the vehicle is parked. If the goal is to hear the rattle again, which type of test is more likely to help, and why?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
-              <p>The rattle occurred during the rough-road tests. The observations leave its cause open.</p>
+              <p>Another rough-road test is more likely to help. The rattle occurred in both rough-road runs and in neither stationary check.</p>
             </details>
           </div>
           <div class="program-example">
             <h3>Heavy Industrial Equipment</h3>
-            <p><strong>Skill</strong> · Word in context</p>
+            <small class="program-domain">Craft and Structure</small>
+            <p data-sat-domain="Craft and Structure"><strong>Skill</strong> · Words in Context</p>
             <p>A fleet report says equipment inspections will be “staggered” so some units remain available every day. What does “staggered” mean here?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -249,7 +254,8 @@
           <summary>Aviation Academy</summary>
           <div class="program-example">
             <h3>Aviation Academy</h3>
-            <p><strong>Skill</strong> · Text structure and purpose</p>
+            <small class="program-domain">Craft and Structure</small>
+            <p data-sat-domain="Craft and Structure"><strong>Skill</strong> · Text Structure and Purpose</p>
             <p>A simulator report compares the times for two routes. Why mention that both simulations used the same wind setting?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -261,7 +267,8 @@
           <summary>Computer Science</summary>
           <div class="program-example">
             <h3>Software Engineering</h3>
-            <p><strong>Skill</strong> · Central idea</p>
+            <small class="program-domain">Information and Ideas</small>
+            <p data-sat-domain="Information and Ideas"><strong>Skill</strong> · Central Ideas and Details</p>
             <p>Tests on ten school laptops found that shorter app animations reduced startup time. Saving a file took the same time as before. What is the main idea?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -270,7 +277,8 @@
           </div>
           <div class="program-example">
             <h3>Cybersecurity</h3>
-            <p><strong>Skill</strong> · Quantitative evidence</p>
+            <small class="program-domain">Information and Ideas</small>
+            <p data-sat-domain="Information and Ideas"><strong>Skill</strong> · Command of Evidence (Quantitative)</p>
             <p>A cybersecurity class tested two phishing-awareness lessons with simulated messages. In Group A, 14 of 20 students correctly flagged the message. In Group B, 9 of 20 did. Which results support the claim that more students in Group A recognized the message?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -282,7 +290,8 @@
           <summary>Construction Trades</summary>
           <div class="program-example">
             <h3>Construction Trades</h3>
-            <p><strong>Skill</strong> · Sentence boundaries</p>
+            <small class="program-domain">Standard English Conventions</small>
+            <p data-sat-domain="Standard English Conventions"><strong>Skill</strong> · Boundaries</p>
             <p>Correct the punctuation: “The prototype shelf is assembled, the team will check its dimensions tomorrow.”</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -291,16 +300,18 @@
           </div>
           <div class="program-example">
             <h3>Electrical Wiring</h3>
-            <p><strong>Skill</strong> · Textual evidence</p>
-            <p>A plan reviewer writes, “Confirm the drawing version before marking fixture locations. Two fixtures moved in the latest revision.” Why does the version matter?</p>
+            <small class="program-domain">Information and Ideas</small>
+            <p data-sat-domain="Information and Ideas"><strong>Skill</strong> · Command of Evidence (Textual)</p>
+            <p>A plan reviewer writes, “Confirm the drawing version before marking fixture locations. Two fixtures moved in the latest revision.” Which detail from the note best supports the instruction to check the drawing version?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
-              <p>The note says two fixtures moved, so an earlier drawing can show outdated locations.</p>
+              <p>“Two fixtures moved in the latest revision.” An earlier version could show outdated locations.</p>
             </details>
           </div>
           <div class="program-example">
             <h3>Heating, Ventilation, and Air Conditioning (HVAC)</h3>
-            <p><strong>Skill</strong> · Cross-text connections</p>
+            <small class="program-domain">Craft and Structure</small>
+            <p data-sat-domain="Craft and Structure"><strong>Skill</strong> · Cross-Text Connections</p>
             <p>One report credits a cooler classroom to a new thermostat schedule. A second report agrees the room cooled but points out that the outdoor temperature also fell. How would the second author respond to the first?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -312,7 +323,8 @@
           <summary>Cosmetology</summary>
           <div class="program-example">
             <h3>Cosmetology</h3>
-            <p><strong>Skill</strong> · Rhetorical synthesis</p>
+            <small class="program-domain">Expression of Ideas</small>
+            <p data-sat-domain="Expression of Ideas"><strong>Skill</strong> · Rhetorical Synthesis</p>
             <p>A salon flyer should highlight accessibility. Its notes list a step-free entrance, six styling stations, and Wednesday appointments. What sentence best meets the goal?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -324,7 +336,8 @@
           <summary>Culinary</summary>
           <div class="program-example">
             <h3>Culinary</h3>
-            <p><strong>Skill</strong> · Transitions</p>
+            <small class="program-domain">Expression of Ideas</small>
+            <p data-sat-domain="Expression of Ideas"><strong>Skill</strong> · Transitions</p>
             <p>“The first recipe test produced enough servings. ____, students reported that portions varied in size.” Choose however, therefore, or for example.</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -336,16 +349,18 @@
           <summary>Education</summary>
           <div class="program-example">
             <h3>Early Childhood Education</h3>
-            <p><strong>Skill</strong> · Inference</p>
-            <p>In two classroom observations, more children completed an activity independently on the day sorting trays had pictures. What conclusion does this evidence support?</p>
+            <small class="program-domain">Information and Ideas</small>
+            <p data-sat-domain="Information and Ideas"><strong>Skill</strong> · Inferences</p>
+            <p>When picture labels were absent, 4 of 10 children filed materials without help. With picture labels, 8 of 10 did. Which support should the teacher try first if the goal is more independent cleanup? Use the observations to justify the choice.</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
-              <p>More children worked independently with pictured trays in these observations. A later check could see whether the pattern repeats.</p>
+              <p>Try the picture labels first. Eight children filed materials independently with them, compared with four without them.</p>
             </details>
           </div>
           <div class="program-example">
             <h3>Teacher Cadet Academy</h3>
-            <p><strong>Skill</strong> · Text structure and purpose</p>
+            <small class="program-domain">Craft and Structure</small>
+            <p data-sat-domain="Craft and Structure"><strong>Skill</strong> · Text Structure and Purpose</p>
             <p>A reflection says many students solved a sample problem with help. It adds that only half solved a similar exit-ticket problem on their own. Why include that detail?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -357,7 +372,8 @@
           <summary>Forensic Science</summary>
           <div class="program-example">
             <h3>Forensic Science</h3>
-            <p><strong>Skill</strong> · Inference</p>
+            <small class="program-domain">Information and Ideas</small>
+            <p data-sat-domain="Information and Ideas"><strong>Skill</strong> · Inferences</p>
             <p>Two coded fiber samples look alike. A lab note says fibers from many sources can share that appearance. What conclusion is best supported?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -369,7 +385,8 @@
           <summary>Health Science &amp; Medical Careers</summary>
           <div class="program-example">
             <h3>Medical Career Foundations</h3>
-            <p><strong>Skill</strong> · Subject–verb agreement</p>
+            <small class="program-domain">Standard English Conventions</small>
+            <p data-sat-domain="Standard English Conventions"><strong>Skill</strong> · Form, Structure, and Sense · Subject–verb agreement</p>
             <p>Edit the sentence “The checklist of station tasks are posted by the door.”</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -378,16 +395,18 @@
           </div>
           <div class="program-example">
             <h3>Nursing (CNA or PCT)</h3>
-            <p><strong>Skill</strong> · Rhetorical synthesis</p>
-            <p>A mock handoff should explain who assisted in repositioning a training mannequin. The notes list two students assisting, a practice mat, and a start time of 10:15. Which detail serves that goal?</p>
+            <small class="program-domain">Expression of Ideas</small>
+            <p data-sat-domain="Expression of Ideas"><strong>Skill</strong> · Rhetorical Synthesis</p>
+            <p>A mock handoff should explain who assisted with a training mannequin. The notes list two students assisting, a practice mat, and a start time of 10:15. Say one sentence that meets the goal.</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
-              <p>Two students assisted. That detail answers who provided help in the simulation.</p>
+              <p>“Two students assisted with the training mannequin.” This identifies who helped.</p>
             </details>
           </div>
           <div class="program-example">
             <h3>Exercise Science</h3>
-            <p><strong>Skill</strong> · Quantitative evidence</p>
+            <small class="program-domain">Information and Ideas</small>
+            <p data-sat-domain="Information and Ideas"><strong>Skill</strong> · Command of Evidence (Quantitative)</p>
             <p>Group A’s average step count rose from 2,000 to 2,600. Group B’s rose from 2,500 to 2,900. Which figures support the claim that A gained more steps?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -396,7 +415,8 @@
           </div>
           <div class="program-example">
             <h3>Medical Assistant</h3>
-            <p><strong>Skill</strong> · Sentence boundaries</p>
+            <small class="program-domain">Standard English Conventions</small>
+            <p data-sat-domain="Standard English Conventions"><strong>Skill</strong> · Boundaries</p>
             <p>Correct this mock clinic note: “The intake form was complete, the student filed it for review.”</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -405,7 +425,8 @@
           </div>
           <div class="program-example">
             <h3>Emergency Medical Technician (EMT)</h3>
-            <p><strong>Skill</strong> · Central idea</p>
+            <small class="program-domain">Information and Ideas</small>
+            <p data-sat-domain="Information and Ideas"><strong>Skill</strong> · Central Ideas and Details</p>
             <p>Teams reported observations aloud in a simulation, then repeated it using a written template. In the second round, their reports covered more requested details. What is the main idea?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -417,7 +438,8 @@
           <summary>Marketing</summary>
           <div class="program-example">
             <h3>Marketing and Entrepreneurship</h3>
-            <p><strong>Skill</strong> · Rhetorical synthesis</p>
+            <small class="program-domain">Expression of Ideas</small>
+            <p data-sat-domain="Expression of Ideas"><strong>Skill</strong> · Rhetorical Synthesis</p>
             <p>A pitch should show that each product sells for more than it costs to make. Notes list a $9 selling price, a $4 unit cost, and three color options. What sentence would serve that goal?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -426,7 +448,8 @@
           </div>
           <div class="program-example">
             <h3>Branding and Marketing</h3>
-            <p><strong>Skill</strong> · Cross-text connections</p>
+            <small class="program-domain">Craft and Structure</small>
+            <p data-sat-domain="Craft and Structure"><strong>Skill</strong> · Cross-Text Connections</p>
             <p>One designer wants a short headline and places the product name first. Another wants a longer headline and also places the product name first. What do they agree on?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -438,7 +461,8 @@
           <summary>Mechatronics</summary>
           <div class="program-example">
             <h3>Mechatronics</h3>
-            <p><strong>Skill</strong> · Command of evidence</p>
+            <small class="program-domain">Information and Ideas</small>
+            <p data-sat-domain="Information and Ideas"><strong>Skill</strong> · Command of Evidence (Quantitative)</p>
             <p>A test log records six false stops in 20 cycles before a sensor adjustment and two in 20 afterward. What detail best supports the claim that false stops decreased?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -450,7 +474,8 @@
           <summary>Public Safety</summary>
           <div class="program-example">
             <h3>Public Safety and Homeland Security</h3>
-            <p><strong>Skill</strong> · Author’s purpose</p>
+            <small class="program-domain">Craft and Structure</small>
+            <p data-sat-domain="Craft and Structure"><strong>Skill</strong> · Text Structure and Purpose</p>
             <p>A mock event report lists where visitors asked for help and includes a map that marks the information booth. What does the map add?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -459,16 +484,18 @@
           </div>
           <div class="program-example">
             <h3>911 Dispatch (Public Safety Telecommunicator I)</h3>
-            <p><strong>Skill</strong> · Rhetorical synthesis</p>
-            <p>A summary needs to explain why a mock call required follow-up. The notes show a missing location, a recorded caller name, and a time of 2:10. Which detail supports the purpose?</p>
+            <small class="program-domain">Expression of Ideas</small>
+            <p data-sat-domain="Expression of Ideas"><strong>Skill</strong> · Rhetorical Synthesis</p>
+            <p>A training summary must explain why a mock call required follow-up. The notes include a missing location, a recorded caller name, and a time of 2:10. Say one sentence that meets that goal.</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
-              <p>The location was missing. It explains why more information was needed.</p>
+              <p>“The call required follow-up because the location was missing.” The missing location explains why more information was needed.</p>
             </details>
           </div>
           <div class="program-example">
             <h3>Fire Academy</h3>
-            <p><strong>Skill</strong> · Transitions</p>
+            <small class="program-domain">Expression of Ideas</small>
+            <p data-sat-domain="Expression of Ideas"><strong>Skill</strong> · Transitions</p>
             <p>“The team identified the correct room in a classroom mapping exercise. ____, its notes used two different names for it.” Choose however, therefore, or likewise.</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -480,7 +507,8 @@
           <summary>US Army JROTC</summary>
           <div class="program-example">
             <h3>US Army JROTC</h3>
-            <p><strong>Skill</strong> · Central idea</p>
+            <small class="program-domain">Information and Ideas</small>
+            <p data-sat-domain="Information and Ideas"><strong>Skill</strong> · Central Ideas and Details</p>
             <p>Cadets assigned roles and tracked donations for a community service project. After reviewing the event, they kept the role assignments and revised their supply checklist. What is the main idea?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -492,7 +520,8 @@
           <summary>Welding</summary>
           <div class="program-example">
             <h3>Welding</h3>
-            <p><strong>Skill</strong> · Subject–verb agreement</p>
+            <small class="program-domain">Standard English Conventions</small>
+            <p data-sat-domain="Standard English Conventions"><strong>Skill</strong> · Form, Structure, and Sense · Subject–verb agreement</p>
             <p>Edit “The measurements from the finished samples shows a consistent width.”</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -504,16 +533,18 @@
           <summary>College &amp; Apprenticeship Pathways</summary>
           <div class="program-example">
             <h3>Genesee County CTE Early Middle College</h3>
-            <p><strong>Skill</strong> · Rhetorical synthesis</p>
-            <p>A planning note should explain how a student intends to manage high school and a college course. Notes mention reserved study blocks, a favorite subject, and a campus tour. Which detail best serves the goal?</p>
+            <small class="program-domain">Expression of Ideas</small>
+            <p data-sat-domain="Expression of Ideas"><strong>Skill</strong> · Rhetorical Synthesis</p>
+            <p>A planning note should explain how a student intends to manage high school and a college course. The notes mention two reserved study blocks each week, a favorite subject, and a campus tour. Say one sentence that meets the goal.</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
-              <p>Reserved study blocks show how the student plans to manage the workload.</p>
+              <p>“I’ll use two study blocks each week to keep up with my high school and college coursework.” The study blocks show how the student plans to manage the workload.</p>
             </details>
           </div>
           <div class="program-example">
             <h3>Michigan Apprentice Readiness Program (MiARP)</h3>
-            <p><strong>Skill</strong> · Text structure and purpose</p>
+            <small class="program-domain">Craft and Structure</small>
+            <p data-sat-domain="Craft and Structure"><strong>Skill</strong> · Text Structure and Purpose</p>
             <p>A trainee used to ask for clarification after beginning tasks. A reflection describes how the trainee now repeats instructions back before starting. Why include the earlier habit?</p>
             <details class="program-answer">
               <summary>Show sample answer</summary>
@@ -828,7 +859,7 @@ Submitted by (optional):</pre>
       revealReference();
     }());
   </script>
-  <script type="application/json" id="program-transfer-prompts">{"Agriculture, Food, and Natural Resources":["Two seedling trays produced 20 plants each. A tray with mulch used 12 liters of water and the other used 16. Which figures help show that the mulch tray used less water for the same result?","It used 12 liters rather than 16, and both trays produced 20 plants."],"Veterinary Medicine":["One mock clinic uses a single check-in desk. [Blank], the other uses separate desks for scheduled visits and walk-ins. Choose however, therefore, or similarly.","However signals a difference between the two plans."],"Automotive Technology":["A technician records a vibration during three tests at the same speed. It disappears when the test speed drops. What conclusion do the observations support?","The vibration occurred at the higher test speed. These observations leave the cause open."],"Heavy Industrial Equipment":["A fleet note says two lifts will be “idle” during the demonstration because neither is scheduled for use. What does idle mean here?","Temporarily unused."],"Aviation Academy":["A simulator report says both teams used the same aircraft model before it compares their route times. Why mention the aircraft model?","It describes a condition that was held constant, helping readers interpret the time comparison."],"Software Engineering":["A tester says the new search filter reduced the number of clicks needed to find a record. It did not change the database load time. What is the main idea?","The filter made records easier to reach through fewer clicks, while database load time stayed the same."],"Cybersecurity":["In a practice exercise, students correctly sorted 12 of 18 simulated phishing messages before a lesson and 16 of 18 after it. Which figures support the claim that the class identified more of these messages after the lesson?","Students correctly sorted 16 of 18 after the lesson compared with 12 of 18 before it, an increase of four correct identifications."],"Construction Trades":["Fix the sentence boundary: “The frame is square, the team still needs to measure the opening.”","One fix is “The frame is square. The team still needs to measure the opening.” Both are complete sentences."],"Electrical Wiring":["A mock layout says, “Check the revision date before counting labels. The newest drawing adds two lighting zones.” Which detail explains why the date matters?","The newest drawing adds two lighting zones, so an older count may be incomplete."],"Heating, Ventilation, and Air Conditioning (HVAC)":["One team credits a cooler test room to a schedule change. A second team agrees the room cooled and says the room was empty during the later test. How would the second team qualify the claim?","It would agree the room cooled and question whether the schedule alone caused the drop, given the change in occupancy."],"Cosmetology":["A salon update should explain how visitors can plan arrival. Notes list online appointment confirmation, a side entrance marked for visitors, and three service stations. Which detail helps visitors find where to enter?","The side entrance is marked for visitors. It directly tells them where to go."],"Culinary":["The first batch browned evenly. [Blank], the second batch had pale centers. Choose however, therefore, or similarly.","However signals the contrasting results."],"Early Childhood Education":["In two observations, more children followed the cleanup routine independently after picture labels were added. What is supported by those observations?","More children worked independently on the picture-label day. The observations alone leave the cause open."],"Teacher Cadet Academy":["A teacher reports that most students could identify the answer in a pair discussion, then adds that fewer could explain why on their own. Why add the second detail?","It shows that recognizing an answer with support and independently explaining it are different levels of understanding."],"Forensic Science":["Two practice samples have the same color, and the notes say that many materials share that color. What conclusion can students draw?","The samples share an observed feature. The color alone gives insufficient evidence of a shared source."],"Medical Career Foundations":["Correct the agreement: “The schedule for the four practice stations list the start time.”","“The schedule for the four practice stations lists the start time.” The subject is schedule."],"Nursing (CNA or PCT)":["A mock handoff must describe what was completed. Notes list a recorded checklist review, the room number, and the time printed on the form. Which detail best meets the goal?","The checklist review was recorded. It identifies the completed work."],"Exercise Science":["Group A adds 350 steps in a practice interval while Group B adds 500. Which result supports the claim that Group B had the larger gain?","Group B gained 500 steps compared with Group A’s 350 steps."],"Medical Assistant":["Fix this mock chart note: “The form has a date, the signature line is blank.”","One fix is “The form has a date, but the signature line is blank.” The conjunction joins the clauses."],"Emergency Medical Technician (EMT)":["In a class simulation, teams repeated a report after adopting a consistent order for details. More teams included all required facts in the second round. What is the main idea?","In the second simulation round, more teams included the required facts while using a consistent reporting order."],"Marketing and Entrepreneurship":["A two-sentence pitch must illustrate the cost to make one item. Notes list a $3 unit cost, a spring launch, and a blue display. Which detail should appear?","The $3 unit cost directly answers what it costs to make one item."],"Branding and Marketing":["One designer wants a photo with little text. Another prefers a longer message. Both insist that the event date appear at the top. What do they agree on?","The event date should appear at the top."],"Mechatronics":["A team claims a revised sensor mount produced fewer rejected parts. It logged 8 rejects in 40 cycles before the change and 3 in 40 after. What supports the claim?","Rejects fell from 8 to 3 across the same number of cycles."],"Public Safety and Homeland Security":["A community-event report includes a diagram showing the help desk and entrances. Why did the author add it to a list of requests for directions?","The diagram helps readers connect the requests with the entrances and help desk location."],"911 Dispatch (Public Safety Telecommunicator I)":["A mock summary must say why a call log needed review. The notes mention conflicting location entries, the logged time, and a practice ID. Which detail matters?","The conflicting location entries explain why the log needed review."],"Fire Academy":["A team finished a training map on time. [Blank], two labels were missing. Choose however, therefore, or likewise.","However signals the difference between finishing on time and leaving labels incomplete."],"US Army JROTC":["Cadets planned a service event, tracked tasks, and noticed that setup was their biggest delay. Their next plan assigns a setup crew earlier. What is the main idea?","Cadets used what they learned from the event to improve the next plan."],"Welding":["Correct “The notes on each practice sample describes its finish.”","“The notes on each practice sample describe its finish.” The subject notes is plural."],"Genesee County CTE Early Middle College":["A planning note needs to show how a student gets help when college work conflicts with a high-school deadline. Notes list an advisor check-in, a favorite course, and a campus map. Which detail fits?","The advisor check-in specifies where the student can get help."],"Michigan Apprentice Readiness Program (MiARP)":["A reflection describes how a trainee used to skip the end-of-shift review before introducing a new review checklist. Why describe the earlier routine?","It gives a baseline for explaining what the checklist changed."]}</script>
+  <script type="application/json" id="program-transfer-prompts">{"Agriculture, Food, and Natural Resources":["Two seedling trays produced 20 plants each. A tray with mulch used 12 liters of water and the other used 16. Which figures help show that the mulch tray used less water for the same result?","It used 12 liters rather than 16, and both trays produced 20 plants."],"Veterinary Medicine":["The mock clinic needs more afternoon appointment slots. Blank, the class added a second afternoon session. Choose therefore, however, or similarly.","Therefore. Adding the second session is a response to the need for more afternoon slots."],"Automotive Technology":["A technician hears a vibration on three runs at 40 miles per hour and none on three runs at 25. Which speed would make more sense for a follow-up test aimed at reproducing the vibration?","40 miles per hour. The vibration was observed on all three runs at that speed and on none at 25 miles per hour."],"Heavy Industrial Equipment":["A fleet note says two lifts will be “idle” during the demonstration because neither is scheduled for use. What does idle mean here?","Temporarily unused."],"Aviation Academy":["A simulator report says both teams used the same aircraft model before it compares their route times. Why mention the aircraft model?","It describes a condition that was held constant, helping readers interpret the time comparison."],"Software Engineering":["A tester says the new search filter reduced the number of clicks needed to find a record. It did not change the database load time. What is the main idea?","The filter made records easier to reach through fewer clicks, while database load time stayed the same."],"Cybersecurity":["In a practice exercise, students correctly sorted 12 of 18 simulated phishing messages before a lesson and 16 of 18 after it. Which figures support the claim that the class identified more of these messages after the lesson?","Students correctly sorted 16 of 18 after the lesson compared with 12 of 18 before it, an increase of four correct identifications."],"Construction Trades":["Fix the sentence boundary: “The frame is square, the team still needs to measure the opening.”","One fix is “The frame is square. The team still needs to measure the opening.” Both are complete sentences."],"Electrical Wiring":["A mock layout says, “Check the revision date before counting labels. The newest drawing adds two lighting zones.” Which detail explains why the date matters?","The newest drawing adds two lighting zones, so an older count may be incomplete."],"Heating, Ventilation, and Air Conditioning (HVAC)":["One team credits a cooler test room to a schedule change. A second team agrees the room cooled and says the room was empty during the later test. How would the second team qualify the claim?","It would agree the room cooled and question whether the schedule alone caused the drop, given the change in occupancy."],"Cosmetology":["A salon update should help first-time visitors find the entrance. The notes mention online appointment confirmation, a side entrance marked for visitors, and three service stations. Say one sentence that meets the update’s goal.","“First-time visitors can use the marked side entrance.” The sentence uses the location detail that readers need."],"Culinary":["The kitchen team documented a few ways to reduce food waste. Blank, it planned to use leftover roasted vegetables in soup. Choose for example, however, or therefore.","For example. Using leftover roasted vegetables is one instance of the waste-reduction strategies."],"Early Childhood Education":["In two activities, children completed more matching tasks independently when the example stayed on the table. What support would the observations suggest trying in the next matching lesson?","Keep a model example visible. Children completed more tasks independently when they could refer to one."],"Teacher Cadet Academy":["A teacher reports that most students could identify the answer in a pair discussion, then adds that fewer could explain why on their own. Why add the second detail?","It shows that recognizing an answer with support and independently explaining it are different levels of understanding."],"Forensic Science":["Two practice samples have the same color, and the notes say that many materials share that color. What conclusion can students draw?","The samples share an observed feature. The color alone gives insufficient evidence of a shared source."],"Medical Career Foundations":["Correct the agreement: “The schedule for the four practice stations list the start time.”","“The schedule for the four practice stations lists the start time.” The subject is schedule."],"Nursing (CNA or PCT)":["A mock handoff should say what was completed. The notes list a completed checklist review, the room number, and a time printed on the form. Say one sentence that meets the goal.","“The team completed the checklist review.” This identifies the completed work."],"Exercise Science":["Group A adds 350 steps in a practice interval while Group B adds 500. Which result supports the claim that Group B had the larger gain?","Group B gained 500 steps compared with Group A’s 350 steps."],"Medical Assistant":["Fix this mock chart note: “The form has a date, the signature line is blank.”","One fix is “The form has a date, but the signature line is blank.” The conjunction joins the clauses."],"Emergency Medical Technician (EMT)":["In a class simulation, teams repeated a report after adopting a consistent order for details. More teams included all required facts in the second round. What is the main idea?","In the second simulation round, more teams included the required facts while using a consistent reporting order."],"Marketing and Entrepreneurship":["A two-sentence pitch needs a line about manufacturing cost. The notes list a $3 unit cost, a spring launch, and a blue display. Which sentence should the team include to meet the goal?","“Each item costs $3 to make.” The sentence uses the note about manufacturing cost."],"Branding and Marketing":["One designer wants a photo with little text. Another prefers a longer message. Both insist that the event date appear at the top. What do they agree on?","The event date should appear at the top."],"Mechatronics":["A team claims a revised sensor mount produced fewer rejected parts. It logged 8 rejects in 40 cycles before the change and 3 in 40 after. What supports the claim?","Rejects fell from 8 to 3 across the same number of cycles."],"Public Safety and Homeland Security":["A community-event report includes a diagram showing the help desk and entrances. Why did the author add it to a list of requests for directions?","The diagram helps readers connect the requests with the entrances and help desk location."],"911 Dispatch (Public Safety Telecommunicator I)":["A mock summary must say why a call log needed review. The notes list two conflicting locations, the time, and a practice ID. Say one sentence that meets that goal.","“The log needed review because it listed two conflicting locations.” That detail explains why review was necessary."],"Fire Academy":["One group used labels to make its practice map easier to read. Blank, the second group labeled the key locations on its map. Choose similarly, however, or therefore.","Similarly. Both groups used the same approach to improve their practice maps."],"US Army JROTC":["Cadets planned a service event, tracked tasks, and noticed that setup was their biggest delay. Their next plan assigns a setup crew earlier. What is the main idea?","Cadets used what they learned from the event to improve the next plan."],"Welding":["Correct “The notes on each practice sample describes its finish.”","“The notes on each practice sample describe its finish.” The subject notes is plural."],"Genesee County CTE Early Middle College":["A planning note should say how a student will get help if college work conflicts with a high school deadline. The notes list an advisor check-in, a favorite course, and a campus map. Say one sentence that meets the goal.","“If the deadlines conflict, I’ll ask my advisor for help during our check-in.” The sentence uses the source detail that supports the goal."],"Michigan Apprentice Readiness Program (MiARP)":["A reflection describes how a trainee used to skip the end-of-shift review before introducing a new review checklist. Why describe the earlier routine?","It gives a baseline for explaining what the checklist changed."]}</script>
   <script src="gci-sat-program-selection.js" defer></script>
 </body>
 </html>
