@@ -20,6 +20,7 @@
       const value = slug(name);
       programs.set(value, {
         name, card, group,
+        domain: skill.getAttribute("data-sat-domain") || "",
         skill: skill.textContent.trim().replace(/^Skill · /, ""),
         model: [prompt.textContent.trim(), card.querySelector(".program-answer p").textContent.trim()],
         transfer
@@ -100,12 +101,15 @@
       return;
     }
 
-    const {name, skill, model, transfer} = program;
+    const {name, domain, skill, model, transfer} = program;
     for (const [index, card] of cards.entries()) {
       const [prompt, answer] = index % 2 === 0 ? model : transfer;
       const [moment, facilitation] = moments[index];
       card.title.textContent = moment + " · " + skill;
-      card.question.replaceChildren(...labeled("Read aloud.", prompt).childNodes);
+      const readAloud = skill === "Boundaries"
+        ? "Say the punctuation mark aloud as you read the sentence so students can hear the original boundary. " + prompt
+        : prompt.replaceAll("[Blank]", "blank").replaceAll("____", "blank");
+      card.question.replaceChildren(...labeled("Read aloud.", readAloud).childNodes);
       card.answer.replaceChildren(answer, " ", facilitation);
     }
     get("practice-with-class-material").replaceChildren(
@@ -117,10 +121,10 @@
     const template = get("sat-teacher-template");
     template.textContent = restored.get(template)
       .replace("Program or course:", "Program or course: " + name)
-      .replace("SAT domain and skill:", "SAT skill: " + skill);
+      .replace("SAT domain and skill:", "SAT domain and skill: " + [domain, skill].filter(Boolean).join(" · "));
 
     get("worked-hvac-heading").textContent = "Worked example · " + name;
-    get("worked-example-skill").replaceChildren(...labeled("SAT skill.", skill).childNodes);
+    get("worked-example-skill").replaceChildren(...labeled("SAT skill.", [domain, skill].filter(Boolean).join(" · ")).childNodes);
     get("hvac-student-prompt").replaceChildren(heading("h4", name + " · " + subject + " practice"), labeled("Prompt.", model[0]));
     get("worked-example-answer").replaceChildren(
       labeled("Sample answer.", model[1]),
