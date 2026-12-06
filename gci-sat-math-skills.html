@@ -113,10 +113,6 @@
       border: 1px solid var(--color-border);
     }
     .sat-guide #program-status { grid-column: 1 / -1; margin-top: 0; }
-    .sat-guide .quick-toolbar, .sat-guide .quick-paging { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-    .sat-guide .quick-toolbar { justify-content: space-between; }
-    .sat-guide .quick-toolbar h3 { margin: 0; }
-    .sat-guide #quick-prompt-position { color: var(--color-text-muted); font-size: var(--font-size-sm); }
     .sat-guide .quick-card, .sat-guide .quick-reference { padding-block: 0; }
     .sat-guide .quick-card > summary, .sat-guide .quick-answer > summary, .sat-guide .quick-reference > summary {
       box-sizing: border-box;
@@ -134,6 +130,12 @@
     @media (max-width: 600px) {
       .sat-guide .program-picker { grid-template-columns: minmax(0, 1fr); }
     }
+    .sat-guide .quick-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-3); }
+    .sat-guide .prompt-position { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+    .sat-guide .quick-coaching { margin-top: var(--space-2); }
+    .sat-guide .transfer-cue, .sat-guide .quick-share-status { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+    .sat-guide .quick-share-status:empty { display: none; }
+    .sat-guide .quick-share-link { display: block; box-sizing: border-box; width: 100%; min-height: 44px; font: inherit; }
   </style>
 </head>
 <body>
@@ -167,7 +169,7 @@
   <main id="main-content" class="container sat-guide" tabindex="-1">
     <section class="quick-start" id="classroom-use" aria-labelledby="classroom-use-heading">
       <h2 id="classroom-use-heading">Run a three-minute SAT check</h2>
-      <p class="guide-note quick-instructions">Read the first prompt aloud or choose another. Give students 30 seconds to think, ask how they know, then reveal the answer. Students can answer aloud or jot down their reasoning.</p>
+      <p class="guide-note quick-instructions">Read the prompt aloud. Give students 30 seconds to think, ask for their reasoning, then reveal the answer.</p>
       <div class="program-picker" id="program-picker" hidden>
         <div>
           <label for="program-select">Program</label>
@@ -181,44 +183,73 @@
         </div>
         <p id="program-status" role="status">General prompts are ready to use. Choose a program to tailor the examples.</p>
       </div>
-      <div class="quick-toolbar">
-        <h3>Prompts</h3>
-        <div class="quick-paging">
-          <span id="quick-prompt-position" hidden></span>
-          <button class="btn btn--outline" type="button" id="pilot-next-prompt" aria-controls="first-quick-prompt second-quick-prompt third-quick-prompt fourth-quick-prompt" hidden>Next prompt</button>
-        </div>
-      </div>
       <details name="quick-moment" class="quick-card" id="first-quick-prompt" open>
         <summary>Compare rates</summary>
+        <p class="transfer-cue" hidden>Independent check. Have students answer on their own before discussing.</p>
         <p><strong>Read aloud.</strong> At one sign-up table, 12 of 20 students signed up. At another, 15 of 30 signed up. Which table had the higher percentage of students sign up?</p>
         <details class="quick-answer">
           <summary><span class="answer-closed">Reveal answer</span><span class="answer-open">Hide answer</span></summary>
-          <p>The first table. 12 out of 20 is 60%, and 15 out of 30 is 50%. Ask why 15 sign-ups alone doesn’t settle the comparison.</p>
+          <p>The first table. 12 out of 20 is 60%, and 15 out of 30 is 50%.</p>
+          <p class="quick-coaching">If students pick the second table because 15 is larger than 12, ask, “What was the total at each table? What fractions do we need to compare?”</p>
         </details>
+        <div class="quick-actions" hidden>
+          <button class="btn btn--outline" type="button" data-next-prompt>Next prompt</button>
+          <button class="btn btn--outline" type="button" data-share-prompt>Copy link to this prompt</button>
+          <span class="prompt-position"></span>
+        </div>
+        <p class="quick-share-status" role="status"></p>
+        <input class="quick-share-link" type="text" aria-label="Link to this prompt" readonly hidden>
       </details>
       <details name="quick-moment" class="quick-card" id="second-quick-prompt">
         <summary>Interpret a rate</summary>
+        <p class="transfer-cue" hidden>Independent check. Have students answer on their own before discussing.</p>
         <p><strong>Read aloud.</strong> At 9 a.m., a container held 18 liters of water. At noon, it held 12 liters. What was the average change per hour?</p>
         <details class="quick-answer">
           <summary><span class="answer-closed">Reveal answer</span><span class="answer-open">Hide answer</span></summary>
           <p>−2 liters per hour. The change was −6 liters over 3 hours. The negative sign indicates the amount decreased.</p>
+          <p class="quick-coaching">If students answer “−6 liters,” ask, “Is that the total change or the change per hour? How many hours passed?”</p>
         </details>
+        <div class="quick-actions" hidden>
+          <button class="btn btn--outline" type="button" data-next-prompt>Next prompt</button>
+          <button class="btn btn--outline" type="button" data-share-prompt>Copy link to this prompt</button>
+          <span class="prompt-position"></span>
+        </div>
+        <p class="quick-share-status" role="status"></p>
+        <input class="quick-share-link" type="text" aria-label="Link to this prompt" readonly hidden>
       </details>
       <details name="quick-moment" class="quick-card" id="third-quick-prompt">
         <summary>Write an equation</summary>
+        <p class="transfer-cue" hidden>Independent check. Have students answer on their own before discussing.</p>
         <p><strong>Read aloud.</strong> A club has $40 to buy notebooks. Delivery costs $5, and each notebook costs $7. How many notebooks can the club buy with exactly $40, including delivery?</p>
         <details class="quick-answer">
           <summary><span class="answer-closed">Reveal answer</span><span class="answer-open">Hide answer</span></summary>
           <p>Five notebooks. Start with 5 + 7n = 40, subtract 5 for delivery, and divide the remaining $35 by 7.</p>
+          <p class="quick-coaching">If students start with 40 ÷ 7, ask, “Which part of the budget has to pay for delivery first?”</p>
         </details>
+        <div class="quick-actions" hidden>
+          <button class="btn btn--outline" type="button" data-next-prompt>Next prompt</button>
+          <button class="btn btn--outline" type="button" data-share-prompt>Copy link to this prompt</button>
+          <span class="prompt-position"></span>
+        </div>
+        <p class="quick-share-status" role="status"></p>
+        <input class="quick-share-link" type="text" aria-label="Link to this prompt" readonly hidden>
       </details>
       <details name="quick-moment" class="quick-card" id="fourth-quick-prompt">
         <summary>Scale a quantity</summary>
+        <p class="transfer-cue" hidden>Independent check. Have students answer on their own before discussing.</p>
         <p><strong>Read aloud.</strong> Three packs of supplies serve 12 students. At the same rate, how many packs serve 28 students?</p>
         <details class="quick-answer">
           <summary><span class="answer-closed">Reveal answer</span><span class="answer-open">Hide answer</span></summary>
           <p>Seven packs. One pack serves four students, and 28 divided by 4 is 7.</p>
+          <p class="quick-coaching">If students add the same number of packs as students, ask, “How many students does one pack serve? How many groups of four are in 28?”</p>
         </details>
+        <div class="quick-actions" hidden>
+          <button class="btn btn--outline" type="button" data-next-prompt>Next prompt</button>
+          <button class="btn btn--outline" type="button" data-share-prompt>Copy link to this prompt</button>
+          <span class="prompt-position"></span>
+        </div>
+        <p class="quick-share-status" role="status"></p>
+        <input class="quick-share-link" type="text" aria-label="Link to this prompt" readonly hidden>
       </details>
       <details class="quick-card">
         <summary>Full three-minute routine</summary>
@@ -721,7 +752,7 @@ Submitted by (optional):</pre>
     <section id="program-lab-content" aria-labelledby="program-lab-heading" hidden>
       <h2 id="program-lab-heading"></h2>
       <p id="program-lab-skill"></p>
-      <p>Read one prompt aloud or have students work with a partner. Use the second prompt to see how students apply the same skill to fresh material.</p>
+      <p>Discuss the first prompt together. Have students answer the second independently before sharing, then compare how they applied the same skill.</p>
       <ol id="program-lab-prompts"></ol>
     </section>
       </details>
