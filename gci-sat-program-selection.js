@@ -38,10 +38,10 @@
     "public-safety-and-homeland-security": "a mock event map, directions log, or visitor survey",
     "911-dispatch-public-safety-telecommunicator-i": "a fictional call summary or classroom callback tally",
     "fire-academy": "a classroom floor plan or practice map notes",
-    "us-army-jrotc": "a service project reflection or a supply count",
+    "jrotc": "a service project reflection or a supply count",
     "welding": "a practice sample measurement or a fabrication report",
-    "genesee-county-cte-early-middle-college": "a fictional student planning note or study schedule",
-    "michigan-apprentice-readiness-program-miarp": "a practice reflection, assignment checklist, or training-hours log"
+    "early-college": "a fictional student planning note or study schedule",
+    "apprenticeship-readiness": "a practice reflection, assignment checklist, or training-hours log"
   };
   const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -104,6 +104,12 @@
     ["End class", "Ask students to say their answer and one reason before they leave."]
   ];
   const storageKey = "gci-sat-program";
+  const legacyProgramKeys = new Map([
+    ["computer-science", "software-engineering"],
+    ["genesee-county-cte-early-middle-college", "early-college"],
+    ["michigan-apprentice-readiness-program-miarp", "apprenticeship-readiness"],
+    ["us-army-jrotc", "jrotc"]
+  ]);
 
   function labeled(label, text) {
     const lead = document.createElement("strong");
@@ -217,7 +223,7 @@
     const pilot = program && pilots[value];
     const isPilotProgram = Boolean(pilot);
     const active = pilot && pilot.key === skillKey ? pilot : program;
-    const material = programMaterials[value] || "a short fictional classroom example";
+    const material = programMaterials[legacyProgramKeys.get(value) ?? value] || "a short fictional classroom example";
     const followUp = active && teacherFollowUp(active.skill);
     renderLab(program, active, followUp);
 
@@ -342,8 +348,9 @@
     if (value === null) {
       try { value = window.localStorage.getItem(storageKey); } catch {}
     }
-    // Keep links to the former Computer Science choice on its original examples.
-    showProgram(value === "computer-science" ? "software-engineering" : value, url.searchParams.get("skill"), url.searchParams.get("prompt"));
+    const canonical = legacyProgramKeys.get(value);
+    const key = canonical && programs.has(canonical) ? canonical : value;
+    showProgram(key, url.searchParams.get("skill"), url.searchParams.get("prompt"));
   }
 
   select.addEventListener("change", () => {
