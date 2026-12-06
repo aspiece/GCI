@@ -76,6 +76,7 @@
     question: card.querySelector(":scope > p"),
     answer: card.querySelector(".quick-answer p"),
     coaching: card.querySelector(".quick-coaching"),
+    response: card.querySelector(".quick-response"),
     transferCue: card.querySelector(".transfer-cue"),
     disclosure: card.querySelector(".quick-answer"),
     actions: card.querySelector(".quick-actions"),
@@ -92,7 +93,7 @@
   ];
   const restored = new Map(ids.map(get).filter(Boolean).map(node => [node, node.innerHTML]));
   for (const card of cards) {
-    for (const node of [card.title, card.question, card.answer, card.coaching].filter(Boolean)) restored.set(node, node.innerHTML);
+    for (const node of [card.title, card.question, card.answer, card.coaching, card.response].filter(Boolean)) restored.set(node, node.innerHTML);
   }
 
   const subject = get("guide-title").textContent.replace(/ Skills$/, "");
@@ -132,35 +133,38 @@
     return prompt.replaceAll("[Blank]", "blank").replaceAll("____", "blank");
   }
 
-  function teacherFollowUp(skill) {
+  function teachingCues(skill) {
     const cues = [
-      ["Boundaries", "If students keep the comma by itself, ask which parts could stand alone as sentences."],
-      ["Subject–verb agreement", "If the verb agrees with a nearby noun, ask students to remove the words between the subject and verb and say the core sentence."],
-      ["Transitions", "If students pick a transition that sounds familiar, ask whether the second idea contrasts with, explains, or gives a result of the first."],
-      ["Rhetorical Synthesis", "If students include every note, ask which detail serves the stated writing goal."],
-      ["Central Ideas", "If students repeat one supporting detail, ask what most of the passage explains."],
-      ["Cross-Text", "If students describe just one account, ask which idea the other author would share or challenge."],
-      ["Text Structure", "If students restate the detail, ask what the reader would miss if the author left it out."],
-      ["Words in Context", "If students give a common meaning that does not fit, ask them to read the line again with their meaning substituted."],
-      ["Inferences", "If an answer goes beyond the evidence, ask which part of the prompt supports it and what remains unknown."],
-      ["Evidence", "If students cite only one figure or detail, ask what it needs to be compared with to support the claim."],
-      ["Percentages", "If students compare counts, ask what each count is out of before comparing the percentages."],
-      ["probability", "If students divide by the full group, ask which cases satisfy the stated condition and belong in the denominator."],
-      ["Rate of change", "If students give the total change, ask what interval they need to divide by to find the change for one unit."],
-      ["proportional", "If students add the same amount, ask whether the quantities must change by the same amount or by the same factor."],
-      ["One-variable", "If students confuse mean and median, ask them to point to the middle observation and explain what the mean shares equally."],
-      ["inequalities", "If a student goes past the limit, ask them to plug in that value and check whether it still fits the condition."],
-      ["Systems", "If students use only one equation, ask which other condition the result still needs to satisfy."],
-      ["Linear", "If students mix up the starting amount and the rate, ask what happens at zero and what one more unit adds."],
-      ["Exponential", "If students add the same amount each time, ask what happens when they multiply the current value by the given factor."],
-      ["Quadratics", "If students stop at the squared value, ask which operation gives the original quantity and which solution fits the context."],
-      ["Factoring", "If students combine the groups without accounting for their size, ask which factor is shared."],
-      ["Scale drawings", "If students give an answer in drawing units, ask them to convert each length before finding the area."],
-      ["Right triangles", "If students add the two side lengths, ask which sides form the right angle and which side the question asks for."],
-      ["Circles", "If students use the radius as the diameter, ask how many radii fit across the circle."]
+      ["Boundaries", "If students keep the comma by itself, ask which parts could stand alone as sentences.", "Name the punctuation you’d use and say where you’d put it."],
+      ["Subject–verb agreement", "If the verb agrees with a nearby noun, ask students to remove the words between the subject and verb and say the core sentence.", "Say or jot the subject and the verb you chose."],
+      ["Transitions", "If students pick a transition that sounds familiar, ask whether the second idea contrasts with, explains, or gives a result of the first.", "Choose a transition and say how the two ideas relate."],
+      ["Rhetorical Synthesis", "If students include every note, ask which detail serves the stated writing goal.", "Say or jot the sentence you’d use and name the detail that serves the goal."],
+      ["Central Ideas", "If students repeat one supporting detail, ask what most of the passage explains.", "State the main idea in one sentence."],
+      ["Cross-Text", "If students describe just one account, ask which idea the other author would share or challenge.", "Say what the two accounts agree on or where they differ."],
+      ["Text Structure", "If students restate the detail, ask what the reader would miss if the author left it out.", "Say what the detail adds to the passage."],
+      ["Words in Context", "If students give a common meaning that does not fit, ask them to read the line again with their meaning substituted.", "Choose a meaning and say the phrase that helped you decide."],
+      ["Inferences", "If an answer goes beyond the evidence, ask which part of the prompt supports it and what remains unknown.", "Give your answer and name one clue that supports it."],
+      ["Evidence", "If students cite only one figure or detail, ask what it needs to be compared with to support the claim.", "Give the detail or numbers that support the claim."],
+      ["Percentages", "If students compare counts, ask what each count is out of before comparing the percentages.", "Jot or say what you divided and what the percentage means."],
+      ["probability", "If students divide by the full group, ask which cases satisfy the stated condition and belong in the denominator.", "Name the group you’re counting and what you’ll divide by."],
+      ["Rate of change", "If students give the total change, ask what interval they need to divide by to find the change for one unit.", "Jot or say both changes and the resulting units."],
+      ["proportional", "If students add the same amount, ask whether the quantities must change by the same amount or by the same factor.", "Give the ratio or rate you used and your result."],
+      ["One-variable", "If students confuse mean and median, ask them to point to the middle observation and explain what the mean shares equally.", "Jot or say the requested measure and the step you used to find it."],
+      ["inequalities", "If a student goes past the limit, ask them to plug in that value and check whether it still fits the condition.", "Say or jot the limit, then give a value that fits it."],
+      ["Systems", "If students use only one equation, ask which other condition the result still needs to satisfy.", "Jot or say the two conditions your answer satisfies."],
+      ["Linear", "If students mix up the starting amount and the rate, ask what happens at zero and what one more unit adds.", "Say what the key numbers represent or jot the equation you used."],
+      ["Exponential", "If students add the same amount each time, ask what happens when they multiply the current value by the given factor.", "Name the starting value and the repeated multiplier."],
+      ["Quadratics", "If students stop at the squared value, ask which operation gives the original quantity and which solution fits the context.", "Jot the equation and say which solution fits the situation."],
+      ["Factoring", "If students combine the groups without accounting for their size, ask which factor is shared.", "Say or jot the factor shared by both terms."],
+      ["Scale drawings", "If students give an answer in drawing units, ask them to convert each length before finding the area.", "Give the scale and the units of your answer."],
+      ["Right triangles", "If students add the two side lengths, ask which sides form the right angle and which side the question asks for.", "Name the sides you used and give the result with units."],
+      ["Circles", "If students use the radius as the diameter, ask how many radii fit across the circle.", "Name the measurement you were given and the rule you used."]
     ];
-    return cues.find(([name]) => skill.includes(name))?.[1]
-      || "Ask students to point to the information in the prompt that supports their answer.";
+    const cue = cues.find(([name]) => skill.includes(name));
+    return {
+      followUp: cue?.[1] || "Ask students to point to the information in the prompt that supports their answer.",
+      response: cue?.[2] || "Give your answer and one reason for it."
+    };
   }
 
   function renderLab(program, active, followUp) {
@@ -224,7 +228,7 @@
     const isPilotProgram = Boolean(pilot);
     const active = pilot && pilot.key === skillKey ? pilot : program;
     const material = programMaterials[legacyProgramKeys.get(value) ?? value] || "a short fictional classroom example";
-    const followUp = active && teacherFollowUp(active.skill);
+    const {followUp, response} = active ? teachingCues(active.skill) : {};
     renderLab(program, active, followUp);
 
     if (modifiedCard) {
@@ -297,6 +301,7 @@
       const [moment, facilitation] = moments[index];
       card.title.textContent = isPilotProgram ? "Prompt " + (index + 1) + " · " + skill : moment + " · " + skill;
       card.question.replaceChildren(...labeled("Read aloud.", oralPrompt(prompt, skill)).childNodes);
+      if (card.response) card.response.replaceChildren(...labeled("Everyone answers.", response).childNodes);
       const tip = coaching || followUp || facilitation;
       if (card.coaching) {
         card.answer.textContent = answer;
