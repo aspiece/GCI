@@ -108,6 +108,8 @@
       color: var(--color-text);
       font: inherit;
     }
+    .sat-guide #program-skill-picker { margin-top: var(--space-3); }
+    .sat-guide .pilot-next { margin-block: var(--space-2); }
     .sat-guide .program-picker p { margin: var(--space-2) 0 0; font-size: var(--font-size-sm); }
   </style>
 </head>
@@ -148,23 +150,28 @@
         <select id="program-select" aria-describedby="program-status">
           <option value="">All programs · browse examples</option>
         </select>
+        <div id="program-skill-picker" hidden>
+          <label for="program-skill-select">SAT skill</label>
+          <select id="program-skill-select"></select>
+        </div>
         <p id="program-status" role="status">Choose a program to tailor the classroom prompts and teacher resources.</p>
       </div>
       <p class="guide-note"><strong>Use this page on your phone.</strong> Read one prompt aloud. Students can answer out loud or use a notebook or scratch paper.</p>
       <h3>Pick a prompt for right now</h3>
-      <details name="quick-moment" class="quick-card" open>
+      <button class="btn btn--outline pilot-next" type="button" id="pilot-next-prompt" aria-controls="first-quick-prompt second-quick-prompt" hidden>Open second prompt</button>
+      <details name="quick-moment" class="quick-card" id="first-quick-prompt" open>
         <summary>Start a lab · Automotive</summary>
         <p><strong>Read aloud.</strong> A shop estimate has a $48 parts charge and costs $24 for every half hour of labor. Which amount stays fixed, and what does the rate mean?</p>
         <details class="quick-answer">
-          <summary>Show answer and what to listen for</summary>
+          <summary>Reveal answer and teaching follow-up</summary>
           <p>Look for the $48 fixed parts cost and the $24 charge per half-hour block. Check for students who describe $24 as an hourly rate.</p>
         </details>
       </details>
-      <details name="quick-moment" class="quick-card">
+      <details name="quick-moment" class="quick-card" id="second-quick-prompt">
         <summary>Pause during a lab · HVAC</summary>
         <p><strong>Read aloud.</strong> Two test rooms cool from 76°F to 72°F. Room A takes two hours and Room B takes one hour. Which room cools faster on average? Show both rates.</p>
         <details class="quick-answer">
-          <summary>Show answer and what to listen for</summary>
+          <summary>Reveal answer and teaching follow-up</summary>
           <p>Room B, at −4°F per hour compared with −2°F per hour. Look for a comparison of rates with the same units.</p>
         </details>
       </details>
@@ -172,7 +179,7 @@
         <summary>Try a partner check · Construction Trades</summary>
         <p><strong>Read aloud.</strong> A 3-inch line uses a scale of 1 inch to 4 feet. One partner records 12 inches and another records 12 feet. Which is correct? Justify the unit.</p>
         <details class="quick-answer">
-          <summary>Show answer and what to listen for</summary>
+          <summary>Reveal answer and teaching follow-up</summary>
           <p>12 feet. Have students label which quantity comes from the drawing and which describes the actual length.</p>
         </details>
       </details>
@@ -180,7 +187,7 @@
         <summary>End class · Culinary</summary>
         <p><strong>Read aloud.</strong> A recipe uses 3 cups of stock for 8 servings. How much stock do you need for 20 servings? Show how you scaled it.</p>
         <details class="quick-answer">
-          <summary>Show answer and what to listen for</summary>
+          <summary>Reveal answer and teaching follow-up</summary>
           <p>7.5 cups. If students add the difference in servings to the cups, revisit the scale factor of 20 ÷ 8.</p>
         </details>
       </details>
@@ -858,6 +865,7 @@ Submitted by (optional):</pre>
     }());
   </script>
   <script type="application/json" id="program-transfer-prompts">{"Agriculture, Food, and Natural Resources":["A mulched tray used 12 liters of water compared with 16 liters without mulch. What was the percent decrease?","25%. The reduction of 4 liters is one-fourth of the original 16 liters."],"Veterinary Medicine":["In a mock inventory, 28 sample containers are sorted in 7 minutes. At that pace, how many are sorted in 10 minutes?","40 containers. The unit rate is 4 containers per minute."],"Automotive Technology":["A mock shop charges $35 in parts and $45 per hour of labor. The total is $170. How many labor hours were billed?","3 hours. Subtract $35, then divide $135 by $45."],"Heavy Industrial Equipment":["A fleet has 15 units and needs at least 11 available. Two are unavailable. How many additional units can be taken out of service?","At most two. Starting from 13 available, the fleet can lose two and still have 11."],"Aviation Academy":["A simulator route covers 60 nautical miles in 45 minutes. Find the average speed in knots.","80 knots. Divide 60 nautical miles by 0.75 hours."],"Software Engineering":["A simulation starts with 30 records and triples the number after every cycle. How many records are there after three cycles?","810 records. Multiply 30 by 3 cubed."],"Cybersecurity":["In two phishing-awareness exercises, 8 of 80 students in the first group and 12 of 150 in the second group reported a simulated message. Which group reported it at a higher rate, and by how many percentage points?","The first group, by 2 percentage points. Its rate was 10%, compared with 8% for the second group."],"Construction Trades":["A rectangular wall is 2 inches by 3 inches on a drawing. Each inch represents 5 feet. Find the actual area.","150 square feet. The full-size dimensions are 10 feet by 15 feet."],"Electrical Wiring":["A display estimate is C = 10 + 3m, with m meters of sample material. What do 10 and 3 represent?","A $10 fixed cost and a rate of $3 per meter."],"Heating, Ventilation, and Air Conditioning (HVAC)":["A test room records 66, 68, 68, 70, and 73°F. Find the mean and median.","The mean is 69°F because the sum is 345. The median is 68°F, the middle reading."],"Cosmetology":["A classroom service costs $40. A 15% discount applies. What is the new price?","$34. The discount is $6."],"Culinary":["A recipe calls for 2 cups of flour for 12 portions. How many cups are needed for 30 portions?","5 cups. Multiply 2 by 30 divided by 12."],"Early Childhood Education":["One activity had 8 of 10 children finish independently. Another had 12 of 16. Which had the higher rate?","The first, at 80%. The second had a 75% rate."],"Teacher Cadet Academy":["Five exit-ticket scores are 2, 4, 6, 6, and 7. Find the mean and median.","The mean is 5 and the median is 6."],"Forensic Science":["A kit contains six red samples and four green samples. Two red samples have labels. If a red sample is selected at random, what is the probability it has a label?","2 out of 6, or one-third. The group being considered is the six red samples."],"Medical Career Foundations":["Four equally long lab stations plus 8 minutes of setup take 40 minutes. How long is each station?","8 minutes. Subtract 8 from 40 and divide by 4."],"Nursing (CNA or PCT)":["Lab A completes 14 of 20 checklists. Lab B completes 16 of 25. Which has the higher rate?","Lab A, at 70%, compared with 64% for Lab B."],"Exercise Science":["In a tracking activity, step totals rise from 1,000 at minute 5 to 1,750 at minute 15. What is the average rate of change?","75 steps per minute. Divide 750 steps by 10 minutes."],"Medical Assistant":["A mock clinic has 90 free minutes. Four 15-minute tasks are already scheduled. Write an inequality for the number of additional 9-minute tasks that fit and find the maximum.","60 + 9x ≤ 90, so x ≤ 3⅓. At most three complete tasks fit."],"Emergency Medical Technician (EMT)":["Simulation completion times are 4, 6, 8, 8, and 12 minutes. Find the median and range.","Median 8 minutes and range 8 minutes."],"Marketing and Entrepreneurship":["A product sells for $8, costs $3 per unit to make, and has $75 in fixed costs. Write cost and revenue equations and find where the totals match.","Cost is C = 75 + 3x and revenue is R = 8x. They match when 5x = 75, or x = 15 units."],"Branding and Marketing":["One design gets 18 clicks from 200 views. A second gets 28 clicks from 400 views. Which has the higher click rate?","The first, at 9% versus 7%."],"Mechatronics":["A simulated log shows 3, 9, and 27 entries in three successive intervals. What growth factor fits, and what comes next?","The factor is 3. The next interval would have 81 entries if the pattern continues."],"Public Safety and Homeland Security":["Nine out of 45 mock event questions are about accessibility. Give that fraction in simplest form and as a percent.","1/5, or 20%."],"911 Dispatch (Public Safety Telecommunicator I)":["Four of 16 training logs in the public-event category require follow-up. There are 25 logs across all categories. If a public-event log is selected at random, what is the probability it requires follow-up?","4/16, or 1/4. Use the 16 public-event logs as the denominator."],"Fire Academy":["On a training plan, two points are 9 meters apart east–west and 12 meters apart north–south. Find the straight-line distance.","15 meters. The squares add to 225, and the square root is 15."],"US Army JROTC":["Thirty service kits use 90 items total. Small kits use 2 items and large kits use 4. Write two equations and find how many large kits they assembled.","Use s + l = 30 and 2s + 4l = 90. Substituting s = 30 − l yields 2l = 30, so there were 15 large kits."],"Welding":["A circular practice fixture has a radius of 4 centimeters. Find its exact circumference.","8π centimeters. The diameter is 8 centimeters."],"Genesee County CTE Early Middle College":["A student has 9 hours for course work. Reading uses 3 hours and practice blocks take 1.5 hours each. Write an inequality and find the greatest number of complete blocks that fit.","3 + 1.5x ≤ 9, so x ≤ 4. Four complete blocks fit."],"Michigan Apprentice Readiness Program (MiARP)":["Two mock training totals are 8 + 5w and 14 + 3w after w weeks. After how many weeks are they equal?","Three weeks. Both totals then equal 23 hours."]}</script>
+  <script type="application/json" id="program-skill-pilots">{"heating-ventilation-and-air-conditioning-hvac":{"key":"exponential-growth-and-decay","label":"Advanced Math · Exponential decay","domain":"Advanced Math","skill":"Nonlinear functions · Exponential decay","model":["In a simulator, a room starts 16 degrees above its target temperature. The difference is cut in half every ten minutes. What is the difference after 30 minutes?","2 degrees. Thirty minutes is three intervals, so the difference is 16 × (1/2)³ = 2.","If someone subtracts the same amount every interval, ask them to halve the current difference at each step."],"transfer":["A simulator starts with a temperature difference of 27 degrees. After each interval, the difference is one-third of the previous value. How many intervals will it take to reach a difference of 1 degree?","Three intervals. The differences are 27, 9, 3, then 1 degree.","Ask students to identify the repeated multiplier and count the changes from the starting value."]},"software-engineering":{"key":"quadratic-equations","label":"Advanced Math · Quadratic equations","domain":"Advanced Math","skill":"Nonlinear equations in one variable · Quadratics","model":["In a software testing simulation, the predicted number of checks is n squared plus 20, where n is the number of test categories. The prediction is 69 checks. How many categories are there?","7 categories. Subtracting 20 gives n² = 49. Only the positive solution fits the count of categories.","If a student gets 49, ask what n squared represents and what operation finds n."],"transfer":["A model for a different test suite predicts 2 times n squared plus 8 checks. It predicts 80 checks. What positive value of n fits this model?","6. Subtract 8 and divide by 2 to obtain n² = 36, then take the positive square root.","Ask students to isolate n squared before taking the square root."]},"cybersecurity":{"key":"equivalent-expressions","label":"Advanced Math · Equivalent expressions","domain":"Advanced Math","skill":"Equivalent expressions · Factoring","model":["In a simulated alert-review lesson, one set contains n groups of n plus 4 records. A second set contains 3 groups of that same size. The total is n times the quantity n plus 4, plus 3 times the quantity n plus 4. What is the factored expression for the total?","The total is (n + 3)(n + 4). There are n + 3 groups, each with n + 4 records.","Ask students to identify what the two sets have in common and what each factor counts."],"transfer":["In a different simulation, two sets contain n groups and 2 groups. Each group has n plus 5 practice records. Factor the expression n times the quantity n plus 5, plus 2 times the quantity n plus 5.","(n + 2)(n + 5). The factor n + 5 is the common group size.","If students add the two group sizes, ask them which quantity is shared and which quantities must be added."]}}</script>
   <script src="gci-sat-program-selection.js" defer></script>
 </body>
 </html>
