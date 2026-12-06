@@ -14,6 +14,38 @@
   const secondPrompt = get("second-quick-prompt");
   const groups = Array.from(document.querySelectorAll(".program-list > details"));
   const programs = new Map();
+  const programMaterials = {
+    "agriculture-food-and-natural-resources": "a plant-growth log, water-use record, or plot comparison",
+    "veterinary-medicine": "a mock appointment schedule or clinic inventory",
+    "automotive-technology": "a shop estimate or a vehicle test note",
+    "heavy-industrial-equipment": "an equipment inspection plan or fleet availability log",
+    "aviation-academy": "a simulator route log or a comparison of flight times",
+    "software-engineering": "a bug report, release note, or software test log",
+    "cybersecurity": "a fictional incident report or simulated alert-review log",
+    "construction-trades": "a scale drawing, cut list, or project note",
+    "electrical-wiring": "a classroom layout revision or materials estimate",
+    "heating-ventilation-and-air-conditioning-hvac": "a temperature log, thermostat schedule, or equipment estimate",
+    "cosmetology": "a mock salon flyer, appointment schedule, or service price list",
+    "culinary": "a recipe, batch test note, or portion count",
+    "early-childhood-education": "a fictional classroom observation or activity completion tally",
+    "teacher-cadet-academy": "an anonymized lesson reflection or a fictional exit-ticket tally",
+    "forensic-science": "a comparison of classroom practice samples or a fictional lab log",
+    "medical-career-foundations": "a skills station checklist or schedule for a lab simulation",
+    "nursing-cna-or-pct": "a fictional handoff note or a skills-checklist tally",
+    "exercise-science": "a fictional step-count log or fitness activity record",
+    "medical-assistant": "a fictional intake note or a mock clinic schedule",
+    "emergency-medical-technician-emt": "a classroom simulation report or practice timing log",
+    "marketing-and-entrepreneurship": "a product pitch, unit-cost estimate, or school-store sales log",
+    "branding-and-marketing": "two draft headlines or a mock campaign results table",
+    "mechatronics": "a simulated test-cycle log or sensor trial summary",
+    "public-safety-and-homeland-security": "a mock event map, directions log, or visitor survey",
+    "911-dispatch-public-safety-telecommunicator-i": "a fictional call summary or classroom callback tally",
+    "fire-academy": "a classroom floor plan or practice map notes",
+    "us-army-jrotc": "a service project reflection or a supply count",
+    "welding": "a practice sample measurement or a fabrication report",
+    "genesee-county-cte-early-middle-college": "a fictional student planning note or study schedule",
+    "michigan-apprentice-readiness-program-miarp": "a practice reflection, assignment checklist, or training-hours log"
+  };
   const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   for (const group of groups) {
@@ -50,9 +82,10 @@
   }));
   const ids = [
     "practice-with-class-material", "program-list-intro", "sat-teacher-template",
-    "worked-hvac-heading", "worked-example-skill", "hvac-student-prompt", "worked-example-answer", "two-week-plan"
+    "worked-hvac-heading", "worked-example-skill", "hvac-student-prompt", "worked-example-answer", "two-week-plan",
+    "authoring-source-cue", "lab-practice-summary", "response-pattern-example"
   ];
-  const restored = new Map(ids.map(id => [get(id), get(id).innerHTML]));
+  const restored = new Map(ids.map(get).filter(Boolean).map(node => [node, node.innerHTML]));
   for (const card of cards) {
     for (const node of [card.title, card.question, card.answer]) restored.set(node, node.innerHTML);
   }
@@ -81,6 +114,53 @@
     return element;
   }
 
+  function oralPrompt(prompt, skill) {
+    if (skill === "Boundaries") {
+      return "Say the punctuation mark aloud so students can hear the original boundary. " + prompt;
+    }
+    return prompt.replaceAll("[Blank]", "blank").replaceAll("____", "blank");
+  }
+
+  function teacherFollowUp(skill) {
+    if (skill === "Boundaries") return "Ask students to identify which parts can stand alone as sentences and explain their punctuation choice.";
+    if (skill.includes("Subject–verb agreement")) return "Ask which noun is the subject and what would change if that subject were plural.";
+    if (subject.includes("Math")) return "Ask students to explain what each number or term represents in the scenario and check that the answer fits.";
+    return "Ask students to point to the words or numbers in the prompt that support their answer.";
+  }
+
+  function renderLab(program, active, followUp) {
+    const original = get("general-lab-content");
+    const customized = get("program-lab-content");
+    if (!original || !customized) {
+      get("general-lab-reference").hidden = Boolean(program);
+      return;
+    }
+    original.hidden = Boolean(program);
+    customized.hidden = !program;
+    const prompts = get("program-lab-prompts");
+    if (!program) {
+      prompts.replaceChildren();
+      return;
+    }
+
+    get("lab-practice-summary").textContent = "Two-prompt practice · " + program.name;
+    get("program-lab-heading").textContent = program.name + " practice";
+    get("program-lab-skill").replaceChildren(
+      ...labeled("SAT skill.", [active.domain, active.skill].filter(Boolean).join(" · ")).childNodes
+    );
+    prompts.replaceChildren(...[active.model, active.transfer].map(([prompt, answer, coaching]) => {
+      const item = document.createElement("li");
+      const reveal = document.createElement("details");
+      reveal.append(
+        heading("summary", "Reveal answer and teaching follow-up"),
+        labeled("Sample answer.", answer),
+        labeled("Follow up.", coaching || followUp)
+      );
+      item.append(labeled("Read aloud.", oralPrompt(prompt, active.skill)), reveal);
+      return item;
+    }));
+  }
+
   let modifiedCard;
 
   function showProgram(value, skillKey = "") {
@@ -88,6 +168,9 @@
     const pilot = program && pilots[value];
     const isPilotProgram = Boolean(pilot);
     const active = pilot && pilot.key === skillKey ? pilot : program;
+    const material = programMaterials[value] || "a short fictional classroom example";
+    const followUp = active && teacherFollowUp(active.skill);
+    renderLab(program, active, followUp);
 
     if (modifiedCard) {
       for (const [node, content] of modifiedCard) node.innerHTML = content;
@@ -123,7 +206,7 @@
     }
     select.value = program ? value : "";
     get("program-status").textContent = program
-      ? program.name + " is selected. Prompts and teacher resources are tailored to this program."
+      ? "Showing " + program.name + " examples throughout this guide."
       : "Choose a program to tailor the classroom prompts and teacher resources.";
     for (const group of groups) {
       group.hidden = Boolean(program) && group !== program.group;
@@ -136,7 +219,6 @@
     }
     get("selected-question-stems").hidden = !program;
     get("general-question-stems").hidden = Boolean(program);
-    get("general-lab-reference").hidden = Boolean(program);
     get("selected-planning-note").hidden = !program;
     get("teacher-copy-status").textContent = "";
     for (const link of related) {
@@ -155,34 +237,32 @@
     const {name} = program;
     const {domain, skill, model, transfer} = active;
     for (const [index, card] of cards.entries()) {
-      const [prompt, answer, followUp] = index % 2 === 0 ? model : transfer;
+      const [prompt, answer, coaching] = index % 2 === 0 ? model : transfer;
       const [moment, facilitation] = moments[index];
       card.title.textContent = isPilotProgram ? "Prompt " + (index + 1) + " · " + skill : moment + " · " + skill;
-      const readAloud = skill === "Boundaries"
-        ? "Say the punctuation mark aloud as you read the sentence so students can hear the original boundary. " + prompt
-        : prompt.replaceAll("[Blank]", "blank").replaceAll("____", "blank");
-      card.question.replaceChildren(...labeled("Read aloud.", readAloud).childNodes);
-      card.answer.replaceChildren(answer, " ", followUp || facilitation);
+      card.question.replaceChildren(...labeled("Read aloud.", oralPrompt(prompt, skill)).childNodes);
+      card.answer.replaceChildren(answer, " ", coaching || followUp || facilitation);
     }
     get("practice-with-class-material").replaceChildren(
-      ...labeled("Use today's material instead.", "Pick a short instruction, observation, or data set from " + name + ". Keep the skill and swap in details from today’s lesson.").childNodes
+      ...labeled("Use today's material instead.", "Try " + material + ". Keep the same skill and swap in details from today’s lesson.").childNodes
     );
     get("program-list-intro").textContent = "Classroom example for " + name + ". Choose All programs above to browse the full list.";
     get("selected-model-stem").textContent = model[0];
     get("selected-transfer-stem").textContent = transfer[0];
+    const authoringCue = get("authoring-source-cue");
+    if (authoringCue) authoringCue.textContent = "Start with " + material + ". Use fictional or de-identified information.";
     const template = get("sat-teacher-template");
     template.textContent = restored.get(template)
       .replace("Program or course:", "Program or course: " + name)
-      .replace("SAT domain and skill:", "SAT domain and skill: " + [domain, skill].filter(Boolean).join(" · "));
+      .replace("SAT domain and skill:", "SAT domain and skill: " + [domain, skill].filter(Boolean).join(" · "))
+      .replace(/^Source material:.*$/m, "Source material: [Use " + material + ". Paste fictional or de-identified information.]");
 
     get("worked-hvac-heading").textContent = "Worked example · " + name;
     get("worked-example-skill").replaceChildren(...labeled("SAT skill.", [domain, skill].filter(Boolean).join(" · ")).childNodes);
     get("hvac-student-prompt").replaceChildren(heading("h4", name + " · " + subject + " practice"), labeled("Prompt.", model[0]));
     get("worked-example-answer").replaceChildren(
       labeled("Sample answer.", model[1]),
-      labeled("Follow up.", model[2] || (subject.includes("Math")
-        ? "Ask students to name the quantities they used and explain how the result answers the question."
-        : "Ask students to point to the detail or language choice that makes their answer work."))
+      labeled("Follow up.", model[2] || followUp)
     );
 
     const check = subject.includes("Math")
@@ -192,9 +272,12 @@
       heading("h3", "Two weeks of practice · " + skill),
       labeled("Week 1.", model[0]),
       labeled("Week 2.", transfer[0]),
-      labeled("What to look for.", check)
+      labeled("What to look for.", check),
+      labeled("For another check.", "Keep the skill and use " + material + ".")
     );
-    get("selected-planning-note").textContent = "Start with the " + name + " prompts above. Compare the two responses for " + skill.toLowerCase() + ", then use the steps below to plan a follow-up.";
+    get("selected-planning-note").textContent = "Start with the " + name + " pair for " + skill.toLowerCase() + ".";
+    const responseExample = get("response-pattern-example");
+    if (responseExample) responseExample.textContent = (model[2] || followUp) + " Try the same skill with " + material + " once students have revised their work.";
   }
 
   function restoreSelection() {
