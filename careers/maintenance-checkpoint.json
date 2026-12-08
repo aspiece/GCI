@@ -683,7 +683,8 @@
         "previousApplicationVerified": "2026-12-02",
         "observedAt": "2026-12-08T21:17:31.934Z"
       }
-    }
+    },
+    "status": "all starting IDs attempted"
   },
   "discovery": {
     "attemptedSources": [
@@ -741,7 +742,17 @@
       "Livingston ESA",
       "Advanced Safety & Energy",
       "Albar Industries",
-      "Automotive suppliers"
+      "Automotive suppliers",
+      "Spud Software",
+      "Vector Tech Group",
+      "Triple D Computers",
+      "LMI Corporation",
+      "Tectonics Industries LLC",
+      "United CNC Machining",
+      "ROWE Professional Services Company",
+      "Best Buy",
+      "Flushing Community Schools",
+      "Communications Technologies Incorporated"
     ],
     "proposedAdditions": [
       {
@@ -1103,10 +1114,685 @@
       "McLaren Flint Hurley GCI IT externship McLaren clinical application Flint analyst site:careers.mclaren.org/jobs",
       "site:careers.henryford.com Grand Blanc Genesys biomedical support technology analyst",
       "site:careers.gm.com Milford Flint intern ADAS embedded December 2026"
+    ],
+    "sourceResults": {
+      "Indeed": {
+        "scope": "partial",
+        "query": "site:indeed.com/viewjob Michigan Flint Lapeer Fenton Davison Grand Blanc IT support field technician PLC apprentice",
+        "portal": "https://www.indeed.com/",
+        "firstSearchResult": "https://www.indeed.com/q-it-technician-l-lapeer%2C-mi-jobs.html",
+        "observation": "Individual Flint telecom/VoIP listing explicitly expired on direct retrieval, despite an indexed Apply button. Excluded.",
+        "publishedIds": []
+      },
+      "LinkedIn": {
+        "scope": "partial",
+        "query": "site:linkedin.com/jobs/view Michigan Howell Brighton Flint Auburn Hills technical support automation intern data cybersecurity",
+        "portal": "https://www.linkedin.com/jobs/search/?location=Michigan",
+        "firstSearchResult": "https://www.linkedin.com/jobs/view/robotics-automation-technical-support-specialist-at-aston-carter-4451649362",
+        "observation": "Aston Carter robotics support listing had an August 2026 anticipated deadline. The Brighton CAD internship redirected to unrelated jobs; no publication.",
+        "publishedIds": []
+      },
+      "GISD/GECS": {
+        "scope": "partial",
+        "query": "GISD/GECS Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.geneseeisd.org/inside-gisd/gisd-jobs",
+        "firstSearchResult": "https://www.geneseeisd.org/inside-gisd/gisd-jobs",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "GISD Red Rover": {
+        "scope": "blocked",
+        "query": "GISD Red Rover Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://jobs.redroverk12.com/org/GISD",
+        "firstSearchResult": "https://www.geneseeisd.org/inside-gisd/gisd-jobs",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "GECS Red Rover": {
+        "scope": "blocked",
+        "query": "GECS Red Rover Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://jobs.redroverk12.com/org/GECS",
+        "firstSearchResult": "https://jobs.redroverk12.com/org/GECS/opening/171788",
+        "observation": "Individual PC/Equipment Support Technician II 171788 displayed only the role title and department. Could not establish qualifications and application instructions for a distinct new vacancy.",
+        "publishedIds": []
+      },
+      "Mid-Michigan Area Public Schools Consortium": {
+        "scope": "partial",
+        "query": "Mid-Michigan Area Public Schools Consortium Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.applitrack.com/gcaps/onlineapp/default.aspx",
+        "firstSearchResult": "https://www.applitrack.com/gcaps/onlineapp/jobpostings/view.asp?embed=1",
+        "observation": "December 8 Frontline Technology inventory lists Flushing #34653. Category review does not establish a full all-district inventory.",
+        "publishedIds": []
+      },
+      "Shiawassee RESD": {
+        "scope": "partial",
+        "query": "Shiawassee RESD Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.sresd.org/about-us/departments/business-office/job-opportunities/",
+        "firstSearchResult": "https://sresd-cdn.fxbrt.com/about-us/departments/technology/",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Shiawassee County Employment Consortium": {
+        "scope": "blocked",
+        "query": "Shiawassee County Employment Consortium Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://jobs.redroverk12.com/org/1374",
+        "firstSearchResult": "https://www.sresd.org/about-us/departments/business-office/job-opportunities/",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Lapeer County ISD": {
+        "scope": "partial",
+        "query": "Lapeer County ISD Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.lapeerisd.org/page/employment-opportunities/",
+        "firstSearchResult": "https://www.lapeerisd.org/page/employment-opportunities/",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Oakland Human Resources Consortium": {
+        "scope": "partial",
+        "query": "Oakland Human Resources Consortium Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.oakland.k12.mi.us/careers/ohrc",
+        "firstSearchResult": "https://www.oakland.k12.mi.us/careers/ohrc",
+        "observation": "Reviewed Technology results and Oxford requisition 19116; confirmed continuing external until-filled vacancy.",
+        "publishedIds": []
+      },
+      "Livingston ESA Application Consortium": {
+        "scope": "partial",
+        "query": "Livingston ESA Application Consortium Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.applitrack.com/lesa/onlineapp/default.aspx",
+        "firstSearchResult": "https://phl.applitrack.com/lesa/onlineapp/default.aspx?choosedistrict=true",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "McLaren": {
+        "scope": "partial",
+        "query": "McLaren Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://careers.mclaren.org/",
+        "firstSearchResult": "https://careers.hitachi.com/controls-engineering-internship-co-op/job/R0143858",
+        "observation": "Individual electronic medical record clinical systems analyst lead explicitly closed. Flint Business Intelligence Developer already listed.",
+        "publishedIds": []
+      },
+      "Hurley": {
+        "scope": "partial",
+        "query": "Hurley Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://fa-evlb-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1",
+        "firstSearchResult": "https://www.indeed.com/q-it-technician-l-lapeer%2C-mi-jobs.html",
+        "observation": "Flint technical and GCI externship search did not establish a specific new vacancy with application evidence.",
+        "publishedIds": []
+      },
+      "Henry Ford Health / Genesys Hospital": {
+        "scope": "partial",
+        "query": "Henry Ford Health / Genesys Hospital Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://careers.henryford.com/jobs",
+        "firstSearchResult": "https://henryford.referrals.selectminds.com/landingpages/information-technology-8",
+        "observation": "Grand Blanc IS Specialist individual official page explicitly expired.",
+        "publishedIds": []
+      },
+      "Memorial Healthcare": {
+        "scope": "partial",
+        "query": "Memorial Healthcare Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://pm.healthcaresource.com/cs/mhcc",
+        "firstSearchResult": "https://www.indeed.com/q-information-systems-l-owosso%2C-mi-jobs.html",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Miller Industries": {
+        "scope": "partial",
+        "query": "Miller Industries Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://www.millc.com/careers/",
+        "firstSearchResult": "https://www.millc.com/apprenticeships-more/",
+        "observation": "Program inventory identified apprenticeships and co-ops as leads only. Four existing Fenton technical vacancies showed Apply on their individual Paycor pages.",
+        "publishedIds": []
+      },
+      "General Motors": {
+        "scope": "partial",
+        "query": "General Motors Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://search-careers.gm.com/early-careers",
+        "firstSearchResult": "https://search-careers.gm.com/en/jobs/jr-202624899/it-site-support-engineer/",
+        "observation": "New Flint JR-202624899: employer Apply and technical qualifications reviewed. Six older Milford internships aged out after access failures.",
+        "publishedIds": [
+          "job-gm-jr-202624899"
+        ]
+      },
+      "General Inspection": {
+        "scope": "partial",
+        "query": "General Inspection Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://geninsp.com/",
+        "firstSearchResult": "https://www.linkedin.com/jobs/view/amr-technician-trainee-at-gabletek-robotics-and-controls-solutions-4449210304",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "JR Automation": {
+        "scope": "partial",
+        "query": "JR Automation Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://careers.hitachi.com/",
+        "firstSearchResult": "https://careers.hitachi.com/controls-engineering-internship-co-op/job/R0143858",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "ZF": {
+        "scope": "partial",
+        "query": "ZF Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://jobs.zf.com/go/Division-R-%2528US%2529/8992901/",
+        "firstSearchResult": "https://jobs.zf.com/go/Alle-Jobs/3630901/600/?q=&sortColumn=sort_location&sortDirection=desc",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "BorgWarner": {
+        "scope": "partial",
+        "query": "BorgWarner Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://www.borgwarner.com/careers",
+        "firstSearchResult": "https://www.borgwarner.com/company/locations/auburn-hills/en/aboutus/related-jobs",
+        "observation": "Auburn Hills inventory and individual postings reviewed. Published six distinct new requisitions. Additional internship and engineering rows remain to review.",
+        "publishedIds": [
+          "job-bw-r2026-4037",
+          "job-bw-r2026-3599",
+          "job-bw-r2026-3583",
+          "job-bw-r2026-4211",
+          "job-bw-r2026-4316",
+          "job-bw-r2025-3905"
+        ]
+      },
+      "Michigan Talent Connect": {
+        "scope": "partial",
+        "query": "Michigan Talent Connect Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://jobs.mitalent.org/job-seeker/job-search",
+        "firstSearchResult": "https://jobs.mitalent.org/MiTC/Program/DownloadProgramDetails?apprStatus=0&approved=1&pc=2020000351#page=2",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Michigan registered apprenticeships": {
+        "scope": "partial",
+        "query": "Michigan registered apprenticeships Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://www.michigan.gov/leo/bureaus-agencies/wd/apprenticeships/career-seekers",
+        "firstSearchResult": "https://www.mcc.edu/apprentice/index.shtml",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "GST Michigan Works": {
+        "scope": "partial",
+        "query": "GST Michigan Works Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://gstmiworks.org/job-seekers/registered-apprenticeship/",
+        "firstSearchResult": "https://www.oaklandcc.edu/training-programs/robotics-technician",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "USAJOBS": {
+        "scope": "partial",
+        "query": "USAJOBS Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://www.usajobs.gov/",
+        "firstSearchResult": "https://search-careers.gm.com/en/jobs/jr-202624899/it-site-support-engineer/",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Genesee County Water & Waste Services": {
+        "scope": "complete",
+        "query": "Genesee County Water & Waste Services Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://www.gcdcwws.com/employment",
+        "firstSearchResult": "https://www.gcdcwws.com/employment",
+        "observation": "Reviewed all six current inventory entries and their official notices: two mechanics, two treatment operators, Montrose instrument technician and Flint Township O&M Staker. Published the Staker; the instrument technician was already listed. Operator and mechanic postings primarily concern plant operations and equipment maintenance.",
+        "publishedIds": [
+          "job-gcdcwws-flint-om-staker"
+        ]
+      },
+      "Genesee County government": {
+        "scope": "partial",
+        "query": "Genesee County government Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://geneseecountymi.applicantpro.com/jobs/",
+        "firstSearchResult": "https://cms7files.revize.com/genessecountymi/Document_Center/Department/Human%20Resources/Job%20Descriptions/IT%20User%20Support%20Technician.pdf#page=1",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "City of Flint": {
+        "scope": "partial",
+        "query": "City of Flint Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://www.cityofflint.com/department/human-resources-and-labor-relations/",
+        "firstSearchResult": "https://www.cityofflint.com/wp-content/uploads/2022/06/FlintOctoberReportToTheState.pdf#page=90",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "C-Tech IT Solutions": {
+        "scope": "partial",
+        "query": "C-Tech IT Solutions Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": null,
+        "firstSearchResult": "https://www.indeed.com/q-c-tech-it-solutions-l-fenton%2C-mi-jobs.html",
+        "observation": "Targeted employer search; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Cyberlink Computing": {
+        "scope": "partial",
+        "query": "Cyberlink Computing Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": null,
+        "firstSearchResult": "https://www.oaklandcc.edu/training-programs/robotics-technician",
+        "observation": "Targeted employer search; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Amigo Mobility International": {
+        "scope": "partial",
+        "query": "Amigo Mobility International Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://www.myamigo.com/careers/",
+        "firstSearchResult": "https://www.indeed.com/q-it-entry-level-l-genesee-county%2C-mi-jobs.html?l=genesee+county%2C+mi&q=it+entry+level",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Mott Community College": {
+        "scope": "partial",
+        "query": "Mott Community College Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://mcc.peopleadmin.com/postings/search",
+        "firstSearchResult": "https://www.oaklandcc.edu/training-programs/robotics-technician",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "UM-Flint": {
+        "scope": "partial",
+        "query": "UM-Flint Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://careers.umich.edu/browse-jobs/work_locations/2",
+        "firstSearchResult": "https://www.linkedin.com/jobs/view/amr-technician-trainee-at-gabletek-robotics-and-controls-solutions-4449210304",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Kettering University": {
+        "scope": "partial",
+        "query": "Kettering University Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://jobs.kettering.edu/",
+        "firstSearchResult": "https://www.indeed.com/m/jobs?l=Flint%2C+MI&q=Robotics",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Genesee County Road Commission": {
+        "scope": "partial",
+        "query": "Genesee County Road Commission Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://gcrc.org/employment-opportunities",
+        "firstSearchResult": "https://gcrc.org/employment-opportunities/136-engineering-aide-office-tech",
+        "observation": "2025 engineering aide notice says until filled but current vacancy inventory could not confirm it.",
+        "publishedIds": []
+      },
+      "GableTek": {
+        "scope": "partial",
+        "query": "GableTek Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://gabletek.com/services/careers.html",
+        "firstSearchResult": "https://gabletek.applytojob.com/apply",
+        "observation": "Auburn Hills AMR trainee matched an existing permanent ID. Replaced LinkedIn with active employer ATS. Troy robot trainee descriptions overlap, withheld as a possible duplicate.",
+        "publishedIds": []
+      },
+      "Spen-Tech Machine Co.": {
+        "scope": "partial",
+        "query": "Spen-Tech Machine Co. Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://www.spentechusa.com/careers-employment-spentech",
+        "firstSearchResult": "https://www.indeed.com/q-robotics-technician-l-columbiaville%2C-mi-jobs.html",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Brandon School District": {
+        "scope": "partial",
+        "query": "Brandon School District Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.brandonschooldistrict.org/index.php/job-opportunities",
+        "firstSearchResult": "https://brandonschooldistrict.org/index.php/job-postings",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Byron Area Schools": {
+        "scope": "partial",
+        "query": "Byron Area Schools Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.byron.k12.mi.us/district-information/employment",
+        "firstSearchResult": "https://www.byron.k12.mi.us/district-information/employment",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Corunna Public Schools": {
+        "scope": "blocked",
+        "query": "Corunna Public Schools Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://jobs.redroverk12.com/org/1376",
+        "firstSearchResult": "https://bidterrier.vercel.app/bid/corunna-public-school-district-e-rate-bid-request-for-68c810569f",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Durand Area Schools": {
+        "scope": "partial",
+        "query": "Durand Area Schools Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.durand.k12.mi.us/apps/pages/index.jsp?uREC_ID=1188259&type=d&pREC_ID=1451266",
+        "firstSearchResult": "https://www.durand.k12.mi.us/apps/pages/index.jsp?pREC_ID=1451266&type=d&uREC_ID=1188259",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Flint & Genesee Group job board": {
+        "scope": "partial",
+        "query": "Flint & Genesee Group job board Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://jobs.flintandgenesee.org/jobs",
+        "firstSearchResult": "https://www.indeed.com/q-robotics-technician-l-davison%2C-mi-jobs.html?l=davison%2C+mi&q=robotics+technician",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "GISD school directory": {
+        "scope": "partial",
+        "query": "GISD school directory Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.geneseeisd.org/county-schools/genesee-county-school-directory",
+        "firstSearchResult": "https://www.geneseeisd.org/inside-gisd/gisd-jobs",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Holly Area Schools": {
+        "scope": "partial",
+        "query": "Holly Area Schools Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.hask12.org/departments/human-resources/employment-opportunities/",
+        "firstSearchResult": "https://www.hask12.org/departments/human-resources/employment-opportunities/",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Laingsburg Community Schools": {
+        "scope": "partial",
+        "query": "Laingsburg Community Schools Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.laingsburg.k12.mi.us/page/employment-opportunities",
+        "firstSearchResult": "https://www.laingsburg.k12.mi.us/page/employment-opportunities",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Morrice Area Schools": {
+        "scope": "partial",
+        "query": "Morrice Area Schools Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.morrice.k12.mi.us/our-district/human-resources",
+        "firstSearchResult": "https://www.morrice.k12.mi.us/our-district/human-resources",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "New Lothrop Area Public Schools": {
+        "scope": "partial",
+        "query": "New Lothrop Area Public Schools Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.newlothrop.k12.mi.us/our-district/departments/human-resourcesjob-posting-clone",
+        "firstSearchResult": "https://www.newlothrop.k12.mi.us/our-district/departments/human-resourcesjob-posting-clone",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "North Branch Area Schools": {
+        "scope": "partial",
+        "query": "North Branch Area Schools Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.nbbroncos.net/about-nbas/employment",
+        "firstSearchResult": "https://www.applitrack.com/northbranch/OnlineApp/JobPostings/view.asp?embed=1",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Owosso Public Schools": {
+        "scope": "partial",
+        "query": "Owosso Public Schools Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.owosso.k12.mi.us/employopportunities",
+        "firstSearchResult": "https://www.owosso.k12.mi.us/employopportunities",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Perry Public Schools": {
+        "scope": "partial",
+        "query": "Perry Public Schools Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.perry.k12.mi.us/page/employment-opportunities/",
+        "firstSearchResult": "https://www.perry.k12.mi.us/page/employment-opportunities/",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Baker College": {
+        "scope": "partial",
+        "query": "Baker College Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://owosso.baker.edu/about/get-to-know-us/careers/",
+        "firstSearchResult": "https://www.oaklandcc.edu/training-programs/robotics-technician",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Livingston ESA": {
+        "scope": "partial",
+        "query": "Livingston ESA Michigan school technology technician computer support current vacancies December 2026",
+        "portal": "https://www.livingstonesa.org/o/lesa/page/join-our-team",
+        "firstSearchResult": "https://www.indeed.com/cmp/Livingston-Esa",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Advanced Safety & Energy": {
+        "scope": "partial",
+        "query": "Advanced Safety & Energy Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": null,
+        "firstSearchResult": "https://www.linkedin.com/jobs/view/machine-safety-controls-technician-at-advanced-safety-energy-4458964738",
+        "observation": "Targeted employer search; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Albar Industries": {
+        "scope": "partial",
+        "query": "Albar Industries Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": "https://albar.com/jobs-albar",
+        "firstSearchResult": "https://www.indeed.com/q-Robotics-%26-Automation-Technician-l-Michigan-jobs.html",
+        "observation": "Official recruiting page provides a general application without a named vacancy.",
+        "publishedIds": []
+      },
+      "Automotive suppliers": {
+        "scope": "partial",
+        "query": "Automotive suppliers Michigan Flint Fenton Lapeer Owosso Auburn Hills Brighton entry level technical support controls robotics technician data software internship apprenticeship",
+        "portal": null,
+        "firstSearchResult": "https://careers.stellantis.com/job/23891845/supplier-quality-student-program-auburn-hills-mi/",
+        "observation": "Targeted employer search; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Spud Software": {
+        "scope": "partial",
+        "query": "Spud Software Michigan official careers employment join our team jobs",
+        "portal": null,
+        "firstSearchResult": "https://tha-flint.com/portfolio/spud-software/",
+        "observation": "Targeted employer search; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "Vector Tech Group": {
+        "scope": "partial",
+        "query": "Vector Tech Group Michigan official careers employment join our team jobs",
+        "portal": "https://www.vtgus.com/careers",
+        "firstSearchResult": "https://vectortechgroup.com/contact/",
+        "observation": "Employer contact page links the VTG careers page. Regional vacancy inventory still requires a role-specific review.",
+        "publishedIds": []
+      },
+      "Triple D Computers": {
+        "scope": "partial",
+        "query": "Triple D Computers Michigan official careers employment join our team jobs",
+        "portal": null,
+        "firstSearchResult": "https://tripledcomputers.com/",
+        "observation": "Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "LMI Corporation": {
+        "scope": "partial",
+        "query": "LMI Corporation Michigan official careers employment join our team jobs",
+        "portal": null,
+        "firstSearchResult": "https://www.lmiweb.com/careers",
+        "observation": "Individual Indeed assembly technician posting explicitly expired. The LMI careers search also surfaced a different Ohio litigation company, which was excluded.",
+        "publishedIds": []
+      },
+      "Tectonics Industries LLC": {
+        "scope": "partial",
+        "query": "Tectonics Industries LLC Michigan official careers employment join our team jobs",
+        "portal": null,
+        "firstSearchResult": "https://www.indeed.com/q-production-control-l-yates%2C-mi-jobs.html",
+        "observation": "Targeted employer search; no qualifying new individual posting established. Full inventory unresolved.",
+        "publishedIds": []
+      },
+      "United CNC Machining": {
+        "scope": "partial",
+        "query": "United CNC Machining Michigan official careers employment join our team jobs",
+        "portal": "https://unitedcncmachining.com/careers/",
+        "firstSearchResult": "https://unitedcncmachining.com/careers/",
+        "observation": "Official Auburn Hills recruiting page corroborated. General resume instructions alone do not establish an individual role.",
+        "publishedIds": []
+      },
+      "ROWE Professional Services Company": {
+        "scope": "partial",
+        "query": null,
+        "portal": "https://rowepsc.hire.trakstar.com/",
+        "firstSearchResult": null,
+        "observation": "Flint summer surveying intern still unresolved. LinkedIn rate-limited; official careers and internships pages presented a verification screen.",
+        "publishedIds": []
+      },
+      "Best Buy": {
+        "scope": "partial",
+        "query": null,
+        "portal": "https://jobs.bestbuy.com/bby?id=job_details&req_id=1048435BR",
+        "firstSearchResult": null,
+        "observation": "Exact Auburn Hills BrassRing route showed a generic application shell. A different Advanced Repair Technician Indeed vacancy was explicitly expired.",
+        "publishedIds": []
+      },
+      "Flushing Community Schools": {
+        "scope": "partial",
+        "query": null,
+        "portal": "https://www.applitrack.com/gcaps/OnlineApp/JobPostings/view.asp?all=1&applitrackclient=725&embed=1&id=2129",
+        "firstSearchResult": null,
+        "observation": "December 8 Frontline Technology inventory lists #34653 with Apply. Linked district PDF gives external application instructions.",
+        "publishedIds": []
+      },
+      "Communications Technologies Incorporated": {
+        "scope": "partial",
+        "query": null,
+        "portal": null,
+        "firstSearchResult": null,
+        "observation": "Direct individual Indeed route e6fb311eab39abe4 explicitly expired. No new publishable role.",
+        "publishedIds": []
+      }
+    },
+    "status": "rotation attempted; incomplete inventories remain",
+    "regionalSearchResults": [
+      {
+        "query": "Flint Grand Blanc McLaren Hurley IT biomedical EHR data analyst technical support externship Flint hospital jobs December 2026",
+        "leads": [
+          "https://www.indeed.com/q-medical-records-l-grand-blanc%2C-mi-jobs.html",
+          "https://www.indeed.com/q-technical-analyst-l-grand-blanc%2C-mi-jobs.html",
+          "https://www.indeed.com/q-health-information-technology-l-flint%2C-mi-jobs.html",
+          "https://mclarenhlth.referrals.selectminds.com/landingpages/non-health-professional-opportunities-at-mclaren-10"
+        ]
+      },
+      {
+        "query": "Bridgeport Frankenmuth Vassar Caro Tuscola entry level field service IT computer technician apprenticeship Michigan",
+        "leads": [
+          "https://www.tuscolaisd.org/o/tisd/page/automotive-technology",
+          "https://www.indeed.com/q-service-technician-ii-l-caro-mi-jobs.html",
+          "https://www.indeed.com/q-desktop-support-technician-l-davison%2C-mi-jobs.html",
+          "https://www.careers-page.com/the-pivot-group-careers/job/X97454Y3"
+        ]
+      },
+      {
+        "query": "Holly Ortonville Brandon Davisburg Springfield Clarkston Oxford Lake Orion robotics PLC technical support jobs Michigan",
+        "leads": [
+          "https://ornatetech.com/career",
+          "https://www.indeed.com/viewjob?jk=6d8d2498790aa3dd",
+          "https://www.indeed.com/q-robotics-technician-l-davison%2C-mi-jobs.html?l=davison%2C+mi&q=robotics+technician",
+          "https://www.indeed.com/q-abb-l-lake-orion%2C-mi-jobs.html"
+        ]
+      },
+      {
+        "query": "Hartland Howell Brighton Fowlerville Milford engineering technician CAD IT internship manufacturing December Michigan",
+        "leads": [
+          "https://www.indeed.com/q-engineering-internships-l-howell%2C-mi-jobs.html",
+          "https://www.monster.com/job-openings/engineering-intern-autocad-design-facilities-brighton-mi--a6cf9ef0-c0a2-40f3-9e08-5b3907c9daf1",
+          "https://www.linkedin.com/jobs/view/engineering-intern-%E2%80%93-autocad-design-facilities-at-bryllan-llc-4451371222",
+          "https://www.careerbuilder.com/job-details/engineering-intern-autocad-design-facilities-brighton-mi--a6cf9ef0-c0a2-40f3-9e08-5b3907c9daf1"
+        ]
+      },
+      {
+        "query": "Byron Durand Owosso Corunna Shiawassee IT support PLC equipment technician Michigan",
+        "leads": [
+          "https://www.indeed.com/q-equipment-mechanic-l-shiawassee-county%2C-mi-jobs.html",
+          "https://www.indeed.com/q-plc-l-durand%2C-mi-jobs.html",
+          "https://www.sresd.org/career-college/career-technical-education/local-district-cte-programs/",
+          "https://www.indeed.com/q-field-service-l-corunna%2C-mi-jobs.html"
+        ]
+      },
+      {
+        "query": "Lapeer Imlay City Almont North Branch field service CAD robotics CNC programming Michigan job opening",
+        "leads": [
+          "https://www.linkedin.com/jobs/view/computer-numerical-control-programmer-at-surehire-recruiting-llc-4475119165",
+          "https://www.indeed.com/q-cnc-programmer-l-clifford%2C-mi-jobs.html",
+          "https://www.indeed.com/q-cnc-programmer-l-atlas%2C-mi-jobs.html",
+          "https://www.indeed.com/q-cnc-programmer-l-lapeer%2C-mi-jobs.html"
+        ]
+      },
+      {
+        "query": "Flint Genesee County Flint Township Grand Blanc Fenton Swartz Creek Mount Morris cybersecurity AI data analytics software junior GIS jobs Michigan",
+        "leads": [
+          "https://www.indeed.com/q-information-security-l-flint%2C-mi-jobs.html",
+          "https://www.indeed.com/q-cyber-l-flint%2C-mi-jobs.html",
+          "https://www.gcdcwws.com/_files/ugd/aeedb5_bb9d7918431840b5a47eaf8b3b32bccb.pdf#page=1",
+          "https://www.indeed.com/q-it-security-specialist-l-flint%2C-mi-jobs.html"
+        ]
+      },
+      {
+        "query": "site:governmentjobs.com Michigan Flint Lapeer Brighton GIS engineering technician IT careers",
+        "leads": [
+          "https://www.governmentjobs.com/careers/michigan/MDOT/jobs/5563091/transportation-technician-8-e10-construction-brighton-tsc",
+          "https://www.governmentjobs.com/careers/cityofflint/jobs/5245464-0/gis-administrator",
+          "https://www.governmentjobs.com/careers/michigan/jobs/newprint/5489166",
+          "https://www.governmentjobs.com/careers/cityofflint/jobs/newprint/5319239"
+        ]
+      },
+      {
+        "query": "site:jobs.mitalent.org/job-seeker Flint Michigan robotics technician apprenticeship CAD networking December",
+        "leads": [
+          "https://jobs.mitalent.org/MiTC/Program/DownloadProgramDetails?apprStatus=0&approved=1&pc=2020000351#page=2",
+          "https://jobs.mitalent.org/MiTC/Provider/ProviderDetails?LocationCodes=100307&instcode=E1cyFQ8Efjd%2Bjqd3racC0g%3D%3D",
+          "https://jobs.mitalent.org/job-seeker/jobsearch-results/260206",
+          "https://jobs.mitalent.org/MiTC/Provider/DownloadProviderDetails?lc=100307&pc=E1cyFQ8Efjd%2Bjqd3racC0g%3D%3D&sn=4D+Systems#page=1"
+        ]
+      },
+      {
+        "query": "site:apprenticeship.gov Michigan Flint Howell Lapeer IT apprenticeship telecom",
+        "leads": [
+          "https://www.apprenticeship.gov/sites/default/files/Telecommunication-Apprenticeship-Incentive-Fund-WIA-Occupation-List-2026.pdf#page=1",
+          "https://www.apprenticeship.gov/sites/default/files/Telecommunication-Apprenticeship-Incentive-Fund-WIA-Occupation-List-2026.pdf#page=2",
+          "https://www.apprenticeship.gov/apprenticeship-industries/telecommunications",
+          "https://www.apprenticeship.gov/help/how-do-i-find-open-apprenticeship-job-opportunities"
+        ]
+      },
+      {
+        "query": "site:indeed.com/viewjob technician networking apprentice Michigan Flint Hartland Lapeer Owosso",
+        "leads": [
+          "https://www.indeed.com/viewjob?jk=e6fb311eab39abe4",
+          "https://www.indeed.com/viewjob?jk=0c597e92bab254b2",
+          "https://www.indeed.com/q-pt-technician-l-flint%2C-mi-jobs.html",
+          "https://www.indeed.com/q-operations-technician-l-hemlock%2C-mi-jobs.html"
+        ]
+      },
+      {
+        "query": "site:linkedin.com/jobs/view December 2026 Flint Michigan support technician data intern",
+        "leads": [
+          "https://www.linkedin.com/jobs/view/biology-lab-support-technician-temp-at-university-of-michigan-4461270772",
+          "https://www.linkedin.com/jobs/view/computing-and-technology-support-technician-student-work-study-at-university-of-michigan-flint-school-of-management-4452246952",
+          "https://www.linkedin.com/jobs/view/it-desktop-support-technician-at-teksystems-4466483080",
+          "https://www.linkedin.com/jobs/view/desktop-service-technician-at-insight-4455370896"
+        ]
+      },
+      {
+        "query": "Troy Michigan paid technical training robot programmer no experience Michigan Gabletek",
+        "leads": [
+          "https://www.indeed.com/q-robot-programmer-l-sterling-heights%2C-mi-jobs.html",
+          "https://jobapplier.app/job/robot-programmer-trainee-gabletek-cmx4xa5b810x2sy2bjrcf38j0/",
+          "https://builtin.com/job/robot-programmer-trainee-no-experience-needed/7766025",
+          "https://movojobs.com/semca-michigan-works/jobs/robot-programmer-trainee-no-experience-required-paid-on-the-job-training-27439125"
+        ]
+      },
+      {
+        "query": "McLaren Flint Hurley GCI IT externship McLaren clinical application Flint analyst site:careers.mclaren.org/jobs",
+        "leads": [
+          "https://careers.mclaren.org/jobs/electronic-medical-record-clinical-systems-analyst-25727",
+          "https://careers.mclaren.org/page/clinical-allied-health-21",
+          "https://careers.mclaren.org/landingpages/non-health-professional-opportunities-at-mclaren-10",
+          "https://careers.mclaren.org/"
+        ]
+      },
+      {
+        "query": "site:careers.henryford.com Grand Blanc Genesys biomedical support technology analyst",
+        "leads": [
+          "https://careers.henryford.com/job/is-specialist-in-grand-blanc-mi-united-states-jid-3582",
+          "https://careers.henryford.com/job/emergency-department-tech-in-grand-blanc-mi-united-states-jid-4981",
+          "https://careers.henryford.com/job/medical-staff-services-coordinator-in-grand-blanc-mi-united-states-jid-4752",
+          "https://careers.henryford.com/job/administrator-pacs-in-grand-blanc-mi-united-states-jid-3203"
+        ]
+      },
+      {
+        "query": "site:careers.gm.com Milford Flint intern ADAS embedded December 2026",
+        "leads": []
+      }
     ]
   },
   "publication": {
-    "state": "validated_awaiting_readback",
+    "state": "verified_public",
     "basedOnJobsBlob": "0801b39c805ae59d20158a67eb6d3602fe235345",
     "intendedChanges": [
       {
@@ -1171,7 +1857,12 @@
       "job-bw-r2026-4211",
       "job-bw-r2026-4316",
       "job-bw-r2025-3905"
-    ]
+    ],
+    "jobsCommit": "6f7934a67b67983d91ee225ed477ac2a560515d0",
+    "jobsBlob": "0d24ffb9dbc9487a1e5f676ee6487f32bf2b80ee",
+    "publicBodyMatchesCommit": true,
+    "displayedCount": 62,
+    "at": "2026-12-08T21:22:04.989Z"
   },
-  "lastUpdatedAt": "2026-12-08T21:19:09.751Z"
+  "lastUpdatedAt": "2026-12-08T21:22:04.989Z"
 }
