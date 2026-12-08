@@ -52,7 +52,7 @@ if(typeof document!=='undefined'){
   function request(feed,date){
     return new Promise((resolve,reject)=>{
       const script=document.createElement('script'),id=String(++nextId);
-      const timer=setTimeout(()=>finish(),15000);
+      const timer=setTimeout(()=>finish(),90000);
       function finish(payload){
         if(!pending.delete(id))return;
         clearTimeout(timer);script.remove();
@@ -111,7 +111,9 @@ if(typeof document!=='undefined'){
     const token=++generation;inFlightKey=key;preview=false;
     if(result?.key!==key)result=null;
     render();
+    const slow=setTimeout(()=>{if(token===generation)status.textContent='Still loading from Google Classroom. You can use the Quick Links while you wait.';},15000);
     const windows=await Promise.allSettled([request(feed,ranges[0].start),request(feed,ranges[2].start)]);
+    clearTimeout(slow);
     if(token!==generation)return;
     inFlightKey='';
     if(windows.every(w=>w.status==='rejected')&&result)result.stale=true;
