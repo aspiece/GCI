@@ -6,12 +6,12 @@
   <meta name="color-scheme" content="dark">
   <title>Classroom Dashboard · GCI</title>
   <link rel="stylesheet" href="assets/dashboard/dashboard.css?v=20261118-debug-starter">
-  <script src="assets/dashboard/dashboard.js?v=20261118-debug-starter" defer></script>
+  <script src="assets/dashboard/dashboard-student.js?v=20261208-teacher-controls" defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="brand"><span class="brand-mark">GCI</span><strong id="app-title">Classroom Dashboard</strong></div>
-    <div class="header-right"><div id="date-label" class="full-date" aria-live="polite"></div><div class="header-actions"><nav class="date-navigation" aria-label="Browse activity dates"><button id="date-previous" aria-label="Previous day">‹</button><input id="date-picker" type="date" min="1900-01-01" max="2100-12-31" aria-label="Choose activity date"><button id="date-next" aria-label="Next day">›</button><button id="date-today">Today</button></nav><span id="clock" title="Current classroom time"></span><button id="timer-open" aria-haspopup="dialog" aria-controls="countdown-dialog" aria-expanded="false">Timer</button><button id="fullscreen" title="Toggle full screen">Full screen</button><a href="https://gci-teacher-dashboard-editor.aspiece.chatgpt.site" target="_blank" rel="noopener noreferrer" title="Owner sign-in required">Teacher Editor</a><button id="settings-open">Instructor</button></div></div>
+    <div class="header-right"><div id="date-label" class="full-date" aria-live="polite"></div><div class="header-actions"><nav class="date-navigation" aria-label="Browse activity dates"><button id="date-previous" aria-label="Previous day">‹</button><input id="date-picker" type="date" min="1900-01-01" max="2100-12-31" aria-label="Choose activity date"><button id="date-next" aria-label="Next day">›</button><button id="date-today">Today</button></nav><span id="clock" title="Current classroom time"></span><button id="timer-open" aria-haspopup="dialog" aria-controls="countdown-dialog" aria-expanded="false">Timer</button><button id="fullscreen" title="Toggle full screen">Full screen</button><a href="teacher-editor.html" target="_blank" rel="noopener noreferrer" title="Passcode required">Teacher Editor</a></div></div>
   </header>
   <section class="phase-strip" aria-label="Class progress">
     <div class="session-label" id="session-label">Outside class</div>
@@ -52,13 +52,6 @@
     <div class="countdown-actions"><button id="timer-toggle">Start</button><button id="timer-reset">Reset</button></div>
     <div class="countdown-add-time" aria-label="Add time"><button data-add-seconds="30">+30 sec</button><button data-add-seconds="60">+1 min</button></div>
     <p class="muted countdown-hint">Closing this window keeps the timer running. It will pop up when time is up.</p>
-  </dialog>
-  <dialog id="settings">
-    <form method="dialog"><div class="dialog-header"><h2>Instructor controls</h2><button aria-label="Close instructor controls">Close</button></div></form>
-    <div class="controls-grid">
-      <section><h3>Class transitions</h3><p class="muted">Phase announcements follow the class schedule. Content tabs stay under your control.</p><label for="session-choice">Session for manual controls</label><select id="session-choice"></select><label for="phase-choice">Phase</label><select id="phase-choice"></select><div class="button-row"><button id="set-phase">Start phase</button><button id="repeat-phase">Announce again</button><button id="auto-phase">Resume schedule</button></div><label><input type="checkbox" id="sound"> Play a soft transition chime</label><p class="muted" id="manual-note">Manual overrides expire at the end of the selected session.</p><h3>Assignment view</h3><button id="expand-courses" aria-pressed="false">Expand all sessions</button><p class="muted">Show all five courses, including both careers classes. Choose Current session to return to the class-time view.</p><h3>Session content</h3><label for="target-group">Session group</label><select id="target-group"><option value="auto">Automatic · current session</option><option value="shared">Intro</option><option value="third">AP</option></select><p class="muted">Automatic follows class times. Choose a group to preview its target and Focus plan.</p></section>
-      <section><h3>Content connection</h3><label for="feed-url">Apps Script feed URL</label><input id="feed-url" type="url" placeholder="https://script.google.com/macros/s/…/exec"><p class="muted">Use the dashboard feed deployment, not the existing dashboard URL.</p><button id="save-feed">Connect</button><p id="settings-message" role="status"></p><button id="demo">Preview with sample content</button><p class="muted">Preview uses fictional assignments and never represents live deadlines.</p></section>
-    </div>
   </dialog>
 </body>
 </html>
