@@ -134,3 +134,23 @@ dialog{background:#101e30;color:var(--ink);border:1px solid var(--line);border-r
 .dashboard-quick-links h2{font-size:17px;margin:0 0 8px}
 .dashboard-quick-links ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
 .dashboard-quick-links a{display:block;padding:5px 8px;border-radius:8px;background:var(--panel2);font-size:13px}
+
+/* Preview uses the regular dashboard. Only the opt-in teacher rail and dock add UI. */
+.dashboard-edit-rail{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 20px;background:#1c3542;color:var(--ink)}
+.dashboard-edit-rail [role=status]{font-size:13px}
+.dashboard-edit-pane{position:fixed;right:0;top:0;bottom:0;width:355px;z-index:90;overflow:auto;padding:16px;background:var(--panel);border-left:1px solid var(--line)}
+.dashboard-edit-pane h2{margin:0}.dashboard-edit-field{display:grid;gap:5px;margin:0 0 12px}
+.dashboard-edit-field label,.dashboard-edit-field input,.dashboard-edit-field textarea{width:100%}
+.dashboard-edit-field input,.dashboard-edit-field textarea,.dashboard-edit-rich,#dashboard-edit-html{border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px;font:inherit}
+.dashboard-edit-rich{min-height:76px;overflow-wrap:anywhere}.dashboard-edit-field textarea{min-height:70px;resize:vertical}
+.dashboard-edit-format,.dashboard-edit-actions{display:flex;gap:6px;flex-wrap:wrap}
+.dashboard-edit-format button{padding:5px 7px;font-size:13px}
+#dashboard-edit-source{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(660px,95vw)}
+#dashboard-edit-html{display:block;width:100%;margin:8px 0;font-family:monospace}
+@media (min-width:1001px){body.dashboard-editor-open{margin-right:355px}}
+@media (max-width:1000px){.dashboard-edit-pane{position:relative;width:auto;max-height:42vh;border:0;border-bottom:1px solid var(--line)}}
+:root:fullscreen .dashboard-edit-rail,:root:fullscreen .dashboard-edit-pane{display:none!important}
+:root:fullscreen body.dashboard-editor-open{margin-right:0}
+
+.dashboard-edit-rail[hidden],.dashboard-edit-pane[hidden]{display:none!important}
+.dashboard-edit-rich{white-space:pre-wrap}
