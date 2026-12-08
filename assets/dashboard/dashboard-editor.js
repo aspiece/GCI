@@ -68,7 +68,7 @@ const GCIEditor = (() => {
   }
   const clones=obj=>JSON.parse(JSON.stringify(obj));
   function build(host,options={}){
-    const mode=new URLSearchParams(location.search).get('edit')==='1';
+    const mode=document.querySelector('meta[name="gci-teacher-editor"]')?.content==='enabled';
     const pane=document.getElementById('dashboard-edit-pane'),rail=document.getElementById('dashboard-edit-rail');
     if(!mode||!pane||!rail)return null;
     const el=id=>document.getElementById(id),e=(tag,content)=>{const n=document.createElement(tag);if(content!==undefined)n.textContent=content;return n;};
