@@ -7,6 +7,20 @@ const path = require('node:path');
 const { isDeepStrictEqual } = require('node:util');
 require('./validation.js');
 
+const olderSuccessfulDate = job => job.checked < job.applicationVerified ? job.checked : job.applicationVerified;
+
+function effectiveCutoff(job, validator) {
+  // Refresh eligibility ends at Detroit midnight starting calendar day seven.
+  // Add six ISO calendar days, then reuse the validator's Detroit end-of-day
+  // conversion. Adding elapsed hours to Detroit midnight would be wrong on DST changes.
+  const finalVisibleDay = new Date(olderSuccessfulDate(job) + 'T00:00:00Z');
+  finalVisibleDay.setUTCDate(finalVisibleDay.getUTCDate() + 6);
+  const freshnessCutoff = validator.deadlineOrder({ deadline: finalVisibleDay.toISOString().slice(0, 10) });
+  const dateOnlyDeadline = validator.deadlineOrder({ deadline: job.deadline });
+  const exactDeadline = validator.deadlineOrder({ deadlineAt: job.deadlineAt });
+  return Math.min(freshnessCutoff, dateOnlyDeadline, exactDeadline);
+}
+
 function plan(board, journal, now = new Date()) {
   const validator = globalThis.CareerValidation;
   const today = validator.localDate(now);
@@ -43,8 +57,9 @@ function plan(board, journal, now = new Date()) {
     else if (sameDay) completed.add(job.id);
   }
   const queue = board.jobs.filter(job => !completed.has(job.id) && !reconcile.has(job.id));
-  queue.sort((a, b) => validator.deadlineOrder(a) - validator.deadlineOrder(b) ||
-    [a.checked, a.applicationVerified].sort()[0].localeCompare([b.checked, b.applicationVerified].sort()[0]) ||
+  const cutoffs = new Map(queue.map(job => [job.id, effectiveCutoff(job, validator)]));
+  queue.sort((a, b) => cutoffs.get(a.id) - cutoffs.get(b.id) ||
+    olderSuccessfulDate(a).localeCompare(olderSuccessfulDate(b)) ||
     a.id.localeCompare(b.id));
   return {
     date: today,
