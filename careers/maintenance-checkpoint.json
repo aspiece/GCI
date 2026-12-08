@@ -207,11 +207,11 @@
       },
       "job-17t4xe9": {
         "url": "https://www.applitrack.com/gcaps/onlineapp/1BrowseFile.aspx?id=570264",
-        "outcome": "recheck_pending",
-        "note": "Official PDF is accessible. The live consortium inventory did not establish that posting 34653 remains open.",
+        "outcome": "reverified",
+        "note": "December 8 consortium Technology inventory lists Computer Lab Manager JobID 34653 with Apply. Official Flushing vacancy notice gives application instructions; external applicants may apply until filled.",
         "previousChecked": "2026-12-02",
         "previousApplicationVerified": "2026-12-02",
-        "observedAt": "2026-12-08T21:17:22.338Z"
+        "observedAt": "2026-12-08T21:19:09.750Z"
       },
       "job-zyxi02": {
         "url": "https://www.indeed.com/viewjob?jk=f94d60a51f119a8d",
@@ -868,6 +868,222 @@
           "equivalentAccepted": null,
           "reviewBasis": "Classified for outside applicants. The one-year internal pathway requires employment in division O&M."
         }
+      },
+      {
+        "id": "job-bw-r2026-3599",
+        "employer": "BorgWarner",
+        "title": "IAM Security Engineer",
+        "location": "Auburn Hills, MI",
+        "area": "Nearby",
+        "category": "Cybersecurity",
+        "type": "Full-time",
+        "level": "Experienced",
+        "pay": "$92,800–$127,600",
+        "description": "Build identity governance and access controls, integrate applications and administer directory services.",
+        "experience": "3–5 years in cybersecurity, IT or a similar discipline, including at least 2 years of hands-on identity security and at least 3 years administering Active Directory.",
+        "education": "Related bachelor’s degree required. Equivalent professional experience may be considered.",
+        "details": "Hands-on IAM/IAG, provisioning, directory services and authentication protocols required. CISSP, SC-300, CCSP and Security+ highly preferred.",
+        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-3599",
+        "source": "Employer posting",
+        "applicationMethod": "Employer application portal",
+        "certifications": [
+          "CISSP (preferred)",
+          "Microsoft SC-300 (preferred)",
+          "CCSP (preferred)",
+          "CompTIA Security+ (preferred)"
+        ],
+        "status": "active",
+        "verificationStatus": "verified",
+        "applicationEvidence": "official_apply_visible",
+        "verificationNote": "Individual employer requisition and job-specific Apply link reviewed. Final form not tested.",
+        "checked": "2026-12-08",
+        "applicationVerified": "2026-12-08",
+        "added": "2026-12-08",
+        "lastAttemptedDate": "2026-12-08",
+        "eligibility": [
+          "Experienced professionals"
+        ],
+        "features": [
+          "Certification preferred"
+        ],
+        "qualifications": {
+          "requiredYears": 3,
+          "requiredGeneralYears": null,
+          "preferredYears": null,
+          "educationText": "Related bachelor’s degree required. Equivalent professional experience may be considered.",
+          "experienceText": "3–5 years in cybersecurity, IT or a similar discipline, including at least 2 years of hands-on identity security and at least 3 years administering Active Directory.",
+          "needsReview": false,
+          "equivalentAccepted": true,
+          "reviewBasis": "Official Auburn Hills employer inventory and individual requisition reviewed December 8. Apply leads to employer Workday."
+        }
+      },
+      {
+        "id": "job-bw-r2026-3583",
+        "employer": "BorgWarner",
+        "title": "Mechanical Engineering Co-op – Engine Solenoids",
+        "location": "Auburn Hills, MI",
+        "area": "Nearby",
+        "category": "Emerging technology",
+        "type": "Internship",
+        "level": "Student",
+        "pay": "Pay not disclosed",
+        "description": "Develop test tooling with CAD designers and support engine solenoid assembly, performance testing and validation.",
+        "experience": "Microsoft Office and communication skills required. CAD/CAE familiarity preferred. No minimum professional years specified.",
+        "education": "Full-time engineering student at an accredited college or university, minimum 3.0 GPA. Mechanical engineering preferred.",
+        "details": "January–August 2027. Description expects 40 hours per week onsite and at least three campus days. Portal header says part time; confirm schedule with employer. Must already be authorized to work full time in the United States.",
+        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-3583",
+        "source": "Employer posting",
+        "applicationMethod": "Employer application portal",
+        "certifications": [],
+        "status": "active",
+        "verificationStatus": "verified",
+        "applicationEvidence": "official_apply_visible",
+        "verificationNote": "Individual employer requisition and job-specific Apply link reviewed. Final form not tested.",
+        "checked": "2026-12-08",
+        "applicationVerified": "2026-12-08",
+        "added": "2026-12-08",
+        "lastAttemptedDate": "2026-12-08",
+        "eligibility": [
+          "College students"
+        ],
+        "features": [],
+        "qualifications": {
+          "requiredYears": null,
+          "requiredGeneralYears": null,
+          "preferredYears": null,
+          "educationText": "Full-time engineering student at an accredited college or university, minimum 3.0 GPA. Mechanical engineering preferred.",
+          "experienceText": "Microsoft Office and communication skills required. CAD/CAE familiarity preferred. No minimum professional years specified.",
+          "needsReview": false,
+          "equivalentAccepted": null,
+          "reviewBasis": "Official Auburn Hills employer inventory and individual requisition reviewed December 8. Apply leads to employer Workday."
+        }
+      },
+      {
+        "id": "job-bw-r2026-4211",
+        "employer": "BorgWarner",
+        "title": "Power Systems Control Engineer, Corporate Advanced Engineering",
+        "location": "Auburn Hills, MI",
+        "area": "Nearby",
+        "category": "AI & automation",
+        "type": "Full-time",
+        "level": "Experienced",
+        "pay": "$115,200–$162,000",
+        "description": "Integrate advanced industrial power systems, microgrid controllers, energy storage and SCADA.",
+        "experience": "5+ years in industrial power systems. Requires hands-on control-system integration, power-system tools and industrial or R&D engineering experience.",
+        "education": "Employer lists a master’s or PhD in engineering or science and names electrical, mechanical or computer engineering as preferred.",
+        "details": "Individual contributor. Occasional overnight domestic and international travel required.",
+        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4211",
+        "source": "Employer posting",
+        "applicationMethod": "Employer application portal",
+        "certifications": [],
+        "status": "active",
+        "verificationStatus": "verified",
+        "applicationEvidence": "official_apply_visible",
+        "verificationNote": "Individual employer requisition and job-specific Apply link reviewed. Final form not tested.",
+        "checked": "2026-12-08",
+        "applicationVerified": "2026-12-08",
+        "added": "2026-12-08",
+        "lastAttemptedDate": "2026-12-08",
+        "eligibility": [
+          "Experienced professionals"
+        ],
+        "features": [
+          "Travel required"
+        ],
+        "qualifications": {
+          "requiredYears": 5,
+          "requiredGeneralYears": null,
+          "preferredYears": null,
+          "educationText": "Employer lists a master’s or PhD in engineering or science and names electrical, mechanical or computer engineering as preferred.",
+          "experienceText": "5+ years in industrial power systems. Requires hands-on control-system integration, power-system tools and industrial or R&D engineering experience.",
+          "needsReview": false,
+          "equivalentAccepted": null,
+          "reviewBasis": "Official Auburn Hills employer inventory and individual requisition reviewed December 8. Apply leads to employer Workday."
+        }
+      },
+      {
+        "id": "job-bw-r2026-4316",
+        "employer": "BorgWarner",
+        "title": "Advanced Inverter Electrical Engineer",
+        "location": "Auburn Hills, MI",
+        "area": "Nearby",
+        "category": "Emerging technology",
+        "type": "Full-time",
+        "level": "Experienced",
+        "pay": "$77,600–$133,200",
+        "description": "Design and simulate inverter electronics, troubleshoot hardware and validate circuit performance.",
+        "experience": "3+ years of electronic design required, 5+ preferred. Power electronics, analog circuit design, testing and simulation skills required.",
+        "education": "Bachelor’s degree in electrical engineering required. Master’s preferred.",
+        "details": "Auburn Hills, MI or Kokomo, IN. Up to 10% domestic and international travel. Must be currently authorized to work full time in the United States.",
+        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4316",
+        "source": "Employer posting",
+        "applicationMethod": "Employer application portal",
+        "certifications": [],
+        "status": "active",
+        "verificationStatus": "verified",
+        "applicationEvidence": "official_apply_visible",
+        "verificationNote": "Individual employer requisition and job-specific Apply link reviewed. Final form not tested.",
+        "checked": "2026-12-08",
+        "applicationVerified": "2026-12-08",
+        "added": "2026-12-08",
+        "lastAttemptedDate": "2026-12-08",
+        "eligibility": [
+          "Experienced professionals"
+        ],
+        "features": [
+          "Travel required"
+        ],
+        "qualifications": {
+          "requiredYears": 3,
+          "requiredGeneralYears": null,
+          "preferredYears": 5,
+          "educationText": "Bachelor’s degree in electrical engineering required. Master’s preferred.",
+          "experienceText": "3+ years of electronic design required, 5+ preferred. Power electronics, analog circuit design, testing and simulation skills required.",
+          "needsReview": false,
+          "equivalentAccepted": null,
+          "reviewBasis": "Official Auburn Hills employer inventory and individual requisition reviewed December 8. Apply leads to employer Workday."
+        }
+      },
+      {
+        "id": "job-bw-r2025-3905",
+        "employer": "BorgWarner",
+        "title": "PMT Engineer - Analytics and Automation",
+        "location": "Auburn Hills, MI",
+        "area": "Nearby",
+        "category": "AI & automation",
+        "type": "Full-time",
+        "level": "Experienced",
+        "pay": "$100,800–$141,750",
+        "description": "Build analytics dashboards and develop AI-enabled workflows using Python, SQL and the Microsoft Power Platform.",
+        "experience": "4–6 years of development experience. Requires scripting, analytics and AI or process-automation tool experience.",
+        "education": "Computer science bachelor’s degree or equivalent required. Master’s preferred.",
+        "details": "Hands-on development, testing and integration of engineering data.",
+        "url": "https://www.borgwarner.com/careers/job-search?id=R2025-3905",
+        "source": "Employer posting",
+        "applicationMethod": "Employer application portal",
+        "certifications": [],
+        "status": "active",
+        "verificationStatus": "verified",
+        "applicationEvidence": "official_apply_visible",
+        "verificationNote": "Individual employer requisition and job-specific Apply link reviewed. Final form not tested.",
+        "checked": "2026-12-08",
+        "applicationVerified": "2026-12-08",
+        "added": "2026-12-08",
+        "lastAttemptedDate": "2026-12-08",
+        "eligibility": [
+          "Experienced professionals"
+        ],
+        "features": [],
+        "qualifications": {
+          "requiredYears": 4,
+          "requiredGeneralYears": null,
+          "preferredYears": null,
+          "educationText": "Computer science bachelor’s degree or equivalent required. Master’s preferred.",
+          "experienceText": "4–6 years of development experience. Requires scripting, analytics and AI or process-automation tool experience.",
+          "needsReview": false,
+          "equivalentAccepted": null,
+          "reviewBasis": "Official Auburn Hills employer inventory and individual requisition reviewed December 8. Apply leads to employer Workday."
+        }
       }
     ],
     "regionalQueries": [
@@ -891,298 +1107,71 @@
   },
   "publication": {
     "state": "validated_awaiting_readback",
-    "basedOnJobsBlob": "37f3f8ebbddaa30632828f9f8fd2e57340fc0a6e",
+    "basedOnJobsBlob": "0801b39c805ae59d20158a67eb6d3602fe235345",
     "intendedChanges": [
       {
-        "id": "job-stellantis-2022245",
-        "outcome": "removed_invalid_route",
-        "proposedRecord": null
-      },
-      {
-        "id": "job-hughes-58050141e63c6f79",
-        "outcome": "removed_expired",
-        "proposedRecord": null
-      },
-      {
-        "id": "job-shurestar-f12c290720cfbb61",
-        "outcome": "removed_expired",
-        "proposedRecord": null
-      },
-      {
-        "id": "job-cbre-4464678896",
+        "id": "job-17t4xe9",
         "outcome": "reverified",
         "proposedRecord": {
-          "employer": "CBRE",
-          "location": "Pontiac, MI",
-          "area": "Extended travel – beginner pathways",
-          "category": "AI & automation",
-          "pay": "Pay not disclosed",
-          "source": "LinkedIn",
-          "applicationMethod": "LinkedIn application",
+          "title": "Computer Lab Manager",
+          "employer": "Flushing Community Schools",
+          "location": "Elms Elementary, Flushing, MI",
+          "area": "Genesee County",
+          "category": "IT support",
+          "type": "Part-time",
+          "level": "Entry level – Skills required",
+          "pay": "$17.32/hour",
+          "description": "Assist elementary students and staff with computers and software, oversee the computer lab, troubleshoot minor hardware and software issues, and distribute reports. 25 hours per week, Monday–Thursday, 40–42 weeks per year. External applications accepted until filled. Open the official vacancy notice and follow the application instructions for job #34653.",
+          "url": "https://www.applitrack.com/gcaps/onlineapp/1BrowseFile.aspx?id=570264",
+          "source": "Employer posting",
           "checked": "2026-12-08",
-          "added": "2026-12-02",
-          "applicationVerified": "2026-12-08",
-          "lastAttemptedDate": "2026-12-08",
-          "status": "active",
-          "verificationStatus": "platform_listed",
-          "applicationEvidence": "platform_apply_visible",
+          "added": "2026-11-28",
+          "experience": "No minimum years specified; minor hardware/software troubleshooting and ability to work with students and staff.",
+          "education": "Associate degree preferred, not required in the vacancy notice.",
           "certifications": [],
+          "status": "active",
+          "verificationStatus": "verified",
+          "applicationMethod": "Official application instructions",
+          "applicationVerified": "2026-12-08",
+          "verificationNote": "Official district vacancy notice and authorized Frontline listing dated Nov 24 reviewed; notice has requisition-specific application instructions. Direct application page could not be independently opened; no application submitted.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed posting open and job-specific Apply option visible; final application form not independently tested.\n2026-12-02: Targeted individual posting retrieval unsuccessful; no closure established. Previous successful verification dates and application evidence retained; retry under seven-day grace rule.\n2026-12-02: District-specific consortium inventory dated November 28 lists exact job 34653; linked official June 1 notice visually reviewed, $17.32/hour, 25 hours Monday–Thursday, 40–42 weeks/year, external until filled. Specific application route in notice; direct destination inaccessible. Prior owner confirmation December 2 preserved.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: Official PDF is accessible. The live consortium inventory did not establish that posting 34653 remains open.\n2026-12-08: December 8 consortium Technology inventory lists Computer Lab Manager JobID 34653 with Apply. Official Flushing vacancy notice gives application instructions; external applicants may apply until filled.",
           "eligibility": [
             "High school graduates"
           ],
-          "id": "job-cbre-4464678896",
-          "title": "Reliability Maintenance & Engineering Operator (RME Operator)",
-          "type": "Full-time",
-          "level": "Entry level – No experience required",
-          "description": "Assist automated equipment maintenance, replace parts, document work using computers and learn troubleshooting alongside technicians; pathway into mechatronics and robotics apprenticeship.",
-          "url": "https://www.linkedin.com/jobs/view/rme-operator-at-cbre-4464678896",
-          "experience": "No prior electrical or mechanical experience required; technical education and 1+ year of warehouse/industrial, material handling and maintenance experience preferred.",
-          "education": "High school diploma or GED required.",
           "features": [
-            "Training provided"
+            "Part-time schedule"
           ],
-          "details": "Basic arithmetic assessment; availability for nights, weekends and holidays; lifting up to 50 lb and other physical tasks. US work authorization without visa sponsorship required. Apprenticeship progression is a pathway, not guaranteed admission. Pontiac is outside the ordinary scope; consider commuting feasibility.",
-          "verificationNote": "Individual LinkedIn posting 4464678896 retrieved with Apply visible on 2026-12-02; underlying indexed snapshot older, newer Unmudl listing corroborates role and location. CBRE official training page confirms beginner pathway. Final form and current official requisition not independently confirmed.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: Individual CBRE Pontiac RME Operator LinkedIn posting showed Apply beside the employer and role.",
+          "details": "25 hours per week, Monday–Thursday; 40–42 weeks per year. Associate degree preferred. External applications until filled; June 9 deadline is internal only. Frontline requisition 34653.",
+          "id": "job-17t4xe9",
+          "applicationEvidence": "official_instructions",
+          "lastAttemptedDate": "2026-12-08",
+          "manualAvailabilityConfirmed": "2026-12-02",
+          "manualApplicationConfirmed": "2026-12-02",
           "qualifications": {
-            "requiredYears": 0,
-            "preferredYears": 1,
-            "requiredGeneralYears": null,
-            "experienceText": "No prior electrical or mechanical experience required; technical education and 1+ year of warehouse/industrial, material handling and maintenance experience preferred.",
-            "educationText": "High school diploma or GED required.",
+            "requiredYears": null,
+            "preferredYears": null,
+            "experienceText": "No minimum years specified; minor hardware/software troubleshooting and ability to work with students and staff.",
+            "educationText": "Associate degree preferred, not required in the vacancy notice.",
             "needsReview": false,
-            "reviewBasis": "Individual LinkedIn role and CBRE official training program reviewed 2026-12-02",
+            "reviewBasis": "2026-12-02: District-specific consortium inventory dated November 28 lists exact job 34653; linked official June 1 notice visually reviewed, $17.32/hour, 25 hours Monday–Thursday, 40–42 weeks/year, external until filled. Specific application route in notice; direct destination inaccessible. Prior owner confirmation December 2 preserved.",
             "equivalentAccepted": null,
             "pathwayHints": [
-              "first",
               "cte"
             ],
-            "pathwayBasis": "Explicit no-experience pathway and high school minimum.",
-            "geographyException": "Pontiac, adjacent Oakland County, beyond usual scope but a potentially commutable I-75 corridor location for Genesee County graduates; explicit structured beginner pathway to robotics and technical maintenance. Individual commute not verified."
+            "pathwayBasis": "Potential fit from recorded education and technical duties; not confirmed eligibility. Check all employer requirements."
           }
         }
-      },
-      {
-        "id": "job-cbre-4464671984",
-        "outcome": "removed_invalid_route",
-        "proposedRecord": null
-      },
-      {
-        "id": "job-inteva-inf-26-00006",
-        "outcome": "reverified",
-        "proposedRecord": {
-          "area": "Nearby",
-          "category": "IT support",
-          "type": "Full-time",
-          "level": "Experienced",
-          "source": "Employer posting",
-          "applicationMethod": "Employer application portal",
-          "checked": "2026-12-08",
-          "added": "2026-12-02",
-          "applicationVerified": "2026-12-08",
-          "lastAttemptedDate": "2026-12-08",
-          "status": "active",
-          "verificationStatus": "verified",
-          "applicationEvidence": "official_apply_visible",
-          "eligibility": [
-            "College graduates",
-            "Experienced professionals"
-          ],
-          "id": "job-inteva-inf-26-00006",
-          "title": "IT Technician",
-          "employer": "Inteva Products",
-          "location": "Auburn Hills, MI",
-          "pay": "Pay not disclosed",
-          "description": "Support manufacturing execution systems, Windows servers, networks, SQL reporting and plant IT troubleshooting.",
-          "url": "https://www.appone.com/MainInfoReq.asp?Adid=&B_ID=5&CountryID=3&LanguageID=2&R_ID=7214197&SearchScreenID=311&fid=1",
-          "experience": "Minimum 3 years in IT support; production systems, Windows, networking and databases. 2+ years Cisco network administration preferred.",
-          "education": "Associate degree in IT, CS, MIS or computer engineering.",
-          "certifications": [],
-          "features": [],
-          "details": "On-call and off-shift support; may support both Troy and Auburn Hills locations. Work authorization required. Requisition INF-26-00006.",
-          "verificationNote": "Employer-branded AppOne current inventory lists Auburn Hills IT Technician; exact requisition 7214197 explicitly accepting applications and Apply Now visible 2026-12-02. Final form not tested.\n2026-12-08: Individual posting showed job-specific Indeed Apply option. Final form not tested.\n2026-12-08: Employer AppOne IT Technician requisition displayed Apply Now. Restored the official route.",
-          "qualifications": {
-            "requiredYears": 3,
-            "preferredYears": 2,
-            "requiredGeneralYears": null,
-            "experienceText": "Minimum 3 years in IT support; production systems, Windows, networking and databases. 2+ years Cisco network administration preferred.",
-            "educationText": "Associate degree in IT, CS, MIS or computer engineering.",
-            "needsReview": false,
-            "reviewBasis": "Official ATS requisition INF-26-00006 reviewed 2026-12-02",
-            "equivalentAccepted": null
-          }
-        }
-      },
-      {
-        "id": "job-stellantis-2021374",
-        "outcome": "removed_expired",
-        "proposedRecord": null
-      },
-      {
-        "id": "job-stellantis-2021345",
-        "outcome": "removed_expired",
-        "proposedRecord": null
-      },
-      {
-        "id": "job-gm-jr-202618863",
-        "outcome": "recheck_pending",
-        "proposedRecord": {
-          "location": "Flint, MI (also Orion and other sites)",
-          "area": "Genesee County",
-          "type": "Internship",
-          "level": "Student",
-          "pay": "Pay not disclosed",
-          "source": "LinkedIn",
-          "applicationMethod": "LinkedIn application",
-          "checked": "2026-12-02",
-          "added": "2026-12-02",
-          "applicationVerified": "2026-12-02",
-          "lastAttemptedDate": "2026-12-08",
-          "status": "active",
-          "verificationStatus": "recheck_pending",
-          "applicationEvidence": "platform_apply_visible",
-          "certifications": [],
-          "eligibility": [
-            "College students"
-          ],
-          "features": [],
-          "id": "job-gm-jr-202618863",
-          "title": "2027 Co-Op – Manufacturing Controls Engineer",
-          "employer": "General Motors",
-          "category": "AI & automation",
-          "url": "https://www.linkedin.com/jobs/view/4461298243",
-          "description": "Hands-on plant controls engineering, PLC and HMI programming, robotics, equipment troubleshooting and industrial electrical support.",
-          "experience": "No mandatory professional experience duration stated.",
-          "education": "Pursuing a bachelor’s degree in electrical engineering, electrical engineering technology, controls, computer engineering or computer science; enrolled in Kettering University or Rochester Institute of Technology co-op program.",
-          "details": "40 hours/week, onsite; graduation December 2027–June 2030. Start dates May 24 or June 14, 2027. Specify Flint or Orion preference; location not guaranteed. Physical plant work required. Requisition JR-202618863.",
-          "verificationNote": "Individual LinkedIn posting 4461298243 displays Apply 2026-12-02; employer requisition JR-202618863 indexed with matching location and start dates, direct employer and Workday detail inaccessible. Platform snapshot older; final form not tested.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: LinkedIn shows the Flint vacancy description but no job-specific Apply control in the retrieved page; Workday detail did not expose an application.",
-          "qualifications": {
-            "requiredYears": null,
-            "preferredYears": null,
-            "requiredGeneralYears": null,
-            "experienceText": "No mandatory professional experience duration stated.",
-            "educationText": "Pursuing a bachelor’s degree in electrical engineering, electrical engineering technology, controls, computer engineering or computer science; enrolled in Kettering University or Rochester Institute of Technology co-op program.",
-            "needsReview": false,
-            "reviewBasis": "Individual posting qualifications reviewed 2026-12-02",
-            "equivalentAccepted": null
-          }
-        }
-      },
-      {
-        "id": "job-rowe-4467959716",
-        "outcome": "recheck_pending",
-        "proposedRecord": {
-          "type": "Internship",
-          "level": "Student",
-          "pay": "Pay not disclosed",
-          "checked": "2026-12-02",
-          "added": "2026-12-02",
-          "applicationVerified": "2026-12-02",
-          "lastAttemptedDate": "2026-12-08",
-          "status": "active",
-          "certifications": [],
-          "eligibility": [
-            "College students"
-          ],
-          "source": "LinkedIn",
-          "applicationMethod": "LinkedIn application",
-          "verificationStatus": "recheck_pending",
-          "applicationEvidence": "platform_apply_visible",
-          "id": "job-rowe-4467959716",
-          "title": "Surveying Interns – Summer 2027",
-          "employer": "ROWE Professional Services Company",
-          "location": "Flint, MI (also Lapeer)",
-          "area": "Genesee County",
-          "category": "Emerging technology",
-          "url": "https://www.linkedin.com/jobs/view/surveying-interns-summer-2027-at-rowe-professional-services-company-4467959716",
-          "description": "Collect geospatial field data using surveying and photogrammetry tools and software, stationary and mobile LiDAR and drone-based LiDAR systems.",
-          "experience": "Prior surveying, AutoCAD Civil 3D or MicroStation experience preferred. No mandatory professional experience duration stated.",
-          "education": "Pursuing an associate, bachelor’s or master’s degree in surveying, civil engineering or related field.",
-          "features": [
-            "Flexible schedule",
-            "Tuition assistance"
-          ],
-          "details": "Full-time summer internship; outdoor project-site work required. Flexible scheduling and tuition reimbursement listed. Separate Lapeer posting also visible (LinkedIn 4467958677); grouped as a single multi-office program because separate employer requisitions not established.",
-          "verificationNote": "Exact Flint LinkedIn 4467959716 and Lapeer 4467958677 individual descriptions and Apply visible 2026-12-02; older indexed snapshots. Employer website corroborates surveying and internship program. Final forms and direct ATS requisitions not independently verified.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: LinkedIn returned HTTP 429. The alternate directory did not establish current authorized application evidence.",
-          "qualifications": {
-            "requiredYears": null,
-            "preferredYears": null,
-            "requiredGeneralYears": null,
-            "experienceText": "Prior surveying, AutoCAD Civil 3D or MicroStation experience preferred. No mandatory professional experience duration stated.",
-            "educationText": "Pursuing an associate, bachelor’s or master’s degree in surveying, civil engineering or related field.",
-            "needsReview": false,
-            "reviewBasis": "Individual posting requirements reviewed 2026-12-02",
-            "equivalentAccepted": null
-          }
-        }
-      },
-      {
-        "id": "job-wadetrim-3027",
-        "outcome": "reverified",
-        "proposedRecord": {
-          "type": "Internship",
-          "level": "Student",
-          "pay": "Pay not disclosed",
-          "checked": "2026-12-08",
-          "added": "2026-12-02",
-          "applicationVerified": "2026-12-08",
-          "lastAttemptedDate": "2026-12-08",
-          "status": "active",
-          "certifications": [],
-          "eligibility": [
-            "College students"
-          ],
-          "source": "Employer posting",
-          "applicationMethod": "Employer application portal",
-          "verificationStatus": "verified",
-          "applicationEvidence": "official_apply_visible",
-          "id": "job-wadetrim-3027",
-          "title": "Engineer Summer Intern – #3027",
-          "employer": "Wade Trim",
-          "location": "Flint, MI",
-          "area": "Genesee County",
-          "category": "Data science & analytics",
-          "url": "https://jobs.lever.co/wadetrim/17a7ff4f-46fd-4ab2-b988-9700648d2d7f",
-          "description": "Analyze flow and rainfall data, develop spreadsheet tools and support civil design, drawings and infrastructure engineering.",
-          "experience": "Microsoft Office familiarity required; GIS, AutoCAD, MicroStation or Revit knowledge preferred. No mandatory professional experience duration stated.",
-          "education": "Pursuing a bachelor’s degree in civil or environmental engineering; sophomore or junior standing preferred.",
-          "features": [
-            "Driver's license required"
-          ],
-          "details": "Onsite, short-term summer internship in Community Design; valid driver's license required. Technology duties include analysis and spreadsheet development; broader civil engineering duties also included.",
-          "verificationNote": "Employer-branded Lever individual 3027 listing with Apply for this job retrieved 2026-12-02; current employer Lever inventory corroborates vacancy. Final form not tested.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: Individual Wade Trim Flint #3027 posting displays Apply for this job.",
-          "qualifications": {
-            "requiredYears": null,
-            "preferredYears": null,
-            "requiredGeneralYears": null,
-            "experienceText": "Microsoft Office familiarity required; GIS, AutoCAD, MicroStation or Revit knowledge preferred. No mandatory professional experience duration stated.",
-            "educationText": "Pursuing a bachelor’s degree in civil or environmental engineering; sophomore or junior standing preferred.",
-            "needsReview": false,
-            "reviewBasis": "Individual posting requirements reviewed 2026-12-02",
-            "equivalentAccepted": null
-          }
-        }
-      },
-      {
-        "id": "job-ase-67d37c966e00aba2",
-        "outcome": "removed_expired",
-        "proposedRecord": null
-      },
-      {
-        "id": "job-lmi-3f5642287062fe94",
-        "outcome": "removed_expired",
-        "proposedRecord": null
-      },
-      {
-        "id": "job-livingston-4454477597",
-        "outcome": "removed_invalid_route",
-        "proposedRecord": null
       }
     ],
     "addedIds": [
       "job-gm-jr-202624899",
       "job-bw-r2026-4037",
-      "job-gcdcwws-flint-om-staker"
+      "job-gcdcwws-flint-om-staker",
+      "job-bw-r2026-3599",
+      "job-bw-r2026-3583",
+      "job-bw-r2026-4211",
+      "job-bw-r2026-4316",
+      "job-bw-r2025-3905"
     ]
   },
-  "lastUpdatedAt": "2026-12-08T21:17:31.934Z"
+  "lastUpdatedAt": "2026-12-08T21:19:09.751Z"
 }
