@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Classroom Dashboard · GCI</title>
-  <link rel="stylesheet" href="assets/dashboard/dashboard.css?v=20261208-assignment-weeks">
-  <script src="assets/dashboard/deadlines.js?v=20261208-assignment-weeks" defer></script>
-  <script src="assets/dashboard/dashboard.js?v=20261208-assignment-weeks" defer></script>
+  <link rel="stylesheet" href="assets/dashboard/dashboard.css?v=20261208-shared-editor">
+  <script src="assets/dashboard/deadlines.js?v=20261208-shared-editor" defer></script>
+  <script src="assets/dashboard/dashboard-editor.js?v=20261208-shared-editor" defer></script>
+  <script src="assets/dashboard/dashboard.js?v=20261208-shared-editor" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -20,6 +21,24 @@
     <div class="phase-time"><span id="phase-remaining">—</span><small id="phase-mode">Scheduled transitions</small></div>
   </section>
   <div id="connection" role="status" class="connection">Connecting to class content…</div>
+  <section id="dashboard-edit-rail" class="dashboard-edit-rail" aria-label="Teacher editor" hidden>
+    <button id="dashboard-edit-active" type="button">Edit this activity</button>
+    <button id="dashboard-edit-base" type="button">Compare with original</button>
+    <span id="dashboard-edit-status" role="status"></span>
+  </section>
+  <aside id="dashboard-edit-pane" class="dashboard-edit-pane" aria-labelledby="dashboard-edit-title" hidden>
+    <h2 id="dashboard-edit-title"></h2><p id="dashboard-edit-context"></p>
+    <form id="dashboard-edit-form"><div id="dashboard-edit-fields"></div>
+      <div class="dashboard-edit-actions"><button type="submit">Save draft locally</button><button id="dashboard-edit-dismiss" type="button">Discard changes</button></div>
+    </form>
+  </aside>
+  <dialog id="dashboard-edit-source" aria-labelledby="dashboard-edit-source-title">
+    <form id="dashboard-edit-source-form"><h2 id="dashboard-edit-source-title">Edit field HTML</h2>
+      <p>Basic formatting only. Scripts, embeds, styles, and unsafe links are stripped.</p>
+      <label for="dashboard-edit-html">HTML for this field</label><textarea id="dashboard-edit-html" rows="9" maxlength="16000"></textarea>
+      <div class="dashboard-edit-actions"><button id="dashboard-edit-source-cancel" type="button">Cancel</button><button type="submit">Apply HTML</button></div>
+    </form>
+  </dialog>
   <main class="layout">
     <section class="activity">
       <nav class="tabs" role="tablist" aria-label="Activity content">
