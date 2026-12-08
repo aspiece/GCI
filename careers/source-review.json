@@ -3260,10 +3260,11 @@
       "job-stellantis-2022245": {
         "originalUrl": "https://careers.stellantis.com/job/24041201/cyber-security-incident-response-team-analyst-auburn-hills-mi/",
         "url": "https://careers.stellantis.com/job/24041201/cyber-security-incident-response-team-analyst-auburn-hills-mi/",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "removed_invalid_route",
+        "note": "Stellantis returned HTTP 404 with a Page Not Found response for the requisition.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-avancez-4f5181d3ca0cea75": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=4f5181d3ca0cea75",
@@ -3284,18 +3285,20 @@
       "job-hughes-58050141e63c6f79": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=58050141e63c6f79",
         "url": "https://www.indeed.com/viewjob?jk=58050141e63c6f79",
-        "outcome": "reverified",
-        "note": "Individual posting showed job-specific Indeed Apply option. Final form not tested.",
+        "outcome": "removed_expired",
+        "note": "Direct individual Indeed page explicitly states this job has expired on Indeed.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-shurestar-f12c290720cfbb61": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=f12c290720cfbb61",
         "url": "https://www.indeed.com/viewjob?jk=f12c290720cfbb61",
-        "outcome": "reverified",
-        "note": "Individual posting showed job-specific Indeed Apply option. Final form not tested.",
+        "outcome": "removed_expired",
+        "note": "Direct individual Indeed page explicitly states this job has expired on Indeed.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-gabletek-bdihyxehwy": {
         "originalUrl": "https://gabletek.applytojob.com/apply/BdIhyxeHwy/Robot-Programmer-Trainee-No-Experience-Needed",
@@ -3308,18 +3311,20 @@
       "job-cbre-4464678896": {
         "originalUrl": "https://www.linkedin.com/jobs/view/rme-operator-at-cbre-4464678896",
         "url": "https://www.linkedin.com/jobs/view/rme-operator-at-cbre-4464678896",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "reverified",
+        "note": "Individual CBRE Pontiac RME Operator LinkedIn posting showed Apply beside the employer and role.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-cbre-4464671984": {
         "originalUrl": "https://www.linkedin.com/jobs/view/mechatronic-apprentice-at-cbre-4464671984",
         "url": "https://www.linkedin.com/jobs/view/mechatronic-apprentice-at-cbre-4464671984",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "removed_invalid_route",
+        "note": "The stored LinkedIn vacancy returned HTTP 404. Alternate discovery did not establish a replacement route.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-whisker-6a11c5c8f1158420": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=6a11c5c8f1158420",
@@ -3331,11 +3336,12 @@
       },
       "job-inteva-inf-26-00006": {
         "originalUrl": "https://www.appone.com/MainInfoReq.asp?Adid=&B_ID=5&CountryID=3&LanguageID=2&R_ID=7214197&SearchScreenID=311&fid=1",
-        "url": "https://www.indeed.com/viewjob?jk=5ff54c9789aa4aeb",
+        "url": "https://www.appone.com/MainInfoReq.asp?Adid=&B_ID=5&CountryID=3&LanguageID=2&R_ID=7214197&SearchScreenID=311&fid=1",
         "outcome": "reverified",
-        "note": "Individual posting showed job-specific Indeed Apply option. Final form not tested.",
+        "note": "Employer AppOne IT Technician requisition displayed Apply Now. Restored the official route.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-jdb-64003a9bc15d0be1": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=64003a9bc15d0be1",
@@ -3348,18 +3354,20 @@
       "job-stellantis-2021374": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=88a98317ed3f22a9",
         "url": "https://www.indeed.com/viewjob?jk=88a98317ed3f22a9",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "removed_expired",
+        "note": "Direct individual Indeed page explicitly states this job has expired on Indeed.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-stellantis-2021345": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=b52ebc2139a9937a",
         "url": "https://www.indeed.com/viewjob?jk=b52ebc2139a9937a",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "removed_expired",
+        "note": "Direct individual Indeed page explicitly states this job has expired on Indeed.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-guardian-3abaa2c56f457a8c": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=3abaa2c56f457a8c",
@@ -3373,9 +3381,10 @@
         "originalUrl": "https://www.linkedin.com/jobs/view/4461298243",
         "url": "https://www.linkedin.com/jobs/view/4461298243",
         "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "note": "LinkedIn shows the Flint vacancy description but no job-specific Apply control in the retrieved page; Workday detail did not expose an application.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-fev-4600884": {
         "originalUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4600884",
@@ -3389,17 +3398,19 @@
         "originalUrl": "https://www.linkedin.com/jobs/view/surveying-interns-summer-2027-at-rowe-professional-services-company-4467959716",
         "url": "https://www.linkedin.com/jobs/view/surveying-interns-summer-2027-at-rowe-professional-services-company-4467959716",
         "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "note": "LinkedIn returned HTTP 429. The alternate directory did not establish current authorized application evidence.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-wadetrim-3027": {
         "originalUrl": "https://jobs.lever.co/wadetrim/17a7ff4f-46fd-4ab2-b988-9700648d2d7f",
         "url": "https://jobs.lever.co/wadetrim/17a7ff4f-46fd-4ab2-b988-9700648d2d7f",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "reverified",
+        "note": "Individual Wade Trim Flint #3027 posting displays Apply for this job.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-itr-83a9b08fe8175288": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=83a9b08fe8175288",
@@ -3412,10 +3423,11 @@
       "job-ase-67d37c966e00aba2": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=67d37c966e00aba2",
         "url": "https://www.indeed.com/viewjob?jk=67d37c966e00aba2",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "removed_expired",
+        "note": "Direct individual Indeed page explicitly states this job has expired on Indeed.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-zf-86767": {
         "originalUrl": "https://jobs.zf.com/job/Fenton-Automation-Maintenance-Technician-MI-48430/1385140433/",
@@ -3436,10 +3448,11 @@
       "job-lmi-3f5642287062fe94": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=3f5642287062fe94",
         "url": "https://www.indeed.com/viewjob?jk=3f5642287062fe94",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "removed_expired",
+        "note": "Direct individual Indeed page explicitly states this job has expired on Indeed.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-tectonics-6ebb15b0d0ad31b4": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=6ebb15b0d0ad31b4",
@@ -3476,13 +3489,18 @@
       "job-livingston-4454477597": {
         "originalUrl": "https://www.linkedin.com/jobs/view/business-support-mapping-technician-addressing-official-at-livingston-county-government-4454477597",
         "url": "https://www.linkedin.com/jobs/view/business-support-mapping-technician-addressing-official-at-livingston-county-government-4454477597",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "removed_invalid_route",
+        "note": "The individual LinkedIn URL and official Livingston County vacancy announcement both returned HTTP 404.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       }
     },
-    "newIds": [],
+    "newIds": [
+      "job-gm-jr-202624899",
+      "job-bw-r2026-4037",
+      "job-gcdcwws-flint-om-staker"
+    ],
     "removedIds": [
       "job-5hi8zr",
       "job-1og4byv",
@@ -3493,8 +3511,17 @@
       "job-109gznw",
       "job-y198as",
       "job-1mup7cg",
+      "job-stellantis-2022245",
+      "job-hughes-58050141e63c6f79",
+      "job-shurestar-f12c290720cfbb61",
+      "job-cbre-4464671984",
       "job-whisker-6a11c5c8f1158420",
-      "job-dauch-3bad8ecd32134a9a"
+      "job-stellantis-2021374",
+      "job-stellantis-2021345",
+      "job-ase-67d37c966e00aba2",
+      "job-lmi-3f5642287062fe94",
+      "job-dauch-3bad8ecd32134a9a",
+      "job-livingston-4454477597"
     ],
     "attemptedVacancyIds": [
       "job-5hi8zr",
@@ -3577,14 +3604,15 @@
       "removed_stale": 6,
       "reverified": 50,
       "removed_closed": 3,
-      "recheck_pending": 13,
-      "removed_expired": 2
+      "recheck_pending": 4,
+      "removed_invalid_route": 3,
+      "removed_expired": 8
     },
-    "lastCheckpointAt": "2026-12-08T21:17:22.338Z",
+    "lastCheckpointAt": "2026-12-08T21:17:31.934Z",
     "validation": {
       "fatal": null,
       "errors": 0,
-      "current": 63
+      "current": 57
     },
     "publication": "Validated proposal. Confirm board write by reading jobs.json before resuming."
   }
