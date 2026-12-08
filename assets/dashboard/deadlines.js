@@ -18,14 +18,14 @@ const DeadlinePlanner = (() => {
   function link(value){
     try{const u=new URL(value);return u.origin==='https://classroom.google.com'&&/^\/c\/[^/]+\/a\/[^/]+(?:\/|$)/.test(u.pathname)?u.href:'';}catch{return '';}
   }
-  function group(ranges,courses,session){
-    const names=[session,session==='3rd Session'?'Career Exploration':'Career Essentials'];
+  function group(ranges,courses,name){
+    const names=[name];
     const rows=new Map(),problem=[];
     for(const name of names){
       const entries=courses.map(window=>window.find(x=>x.name===name));
       if(entries.some(x=>!x||x.status!=='ready'||!Array.isArray(x.assignments)))problem.push(name);
       for(const course of entries){
-        for(const a of course?.assignments||[]){
+        for(const a of Array.isArray(course?.assignments)?course.assignments:[]){
           if(!a||typeof a.title!=='string')continue;
           const timestamp=Date.parse(a.dueAt),date=Number.isFinite(timestamp)?localDate(timestamp):a.dueDate;
           if(typeof date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(date))continue;
@@ -42,18 +42,14 @@ const DeadlinePlanner = (() => {
 if(typeof module!=='undefined')module.exports=DeadlinePlanner;
 if(typeof document!=='undefined'){
   const el=id=>document.getElementById(id);
-  const dropdown=el('session'),container=el('weeks'),status=el('planner-status'),reload=el('reload');
+  const dropdown=el('deadline-session'),student=el('deadline-weeks'),essentials=el('essentials-weeks'),status=el('deadline-status');
   const storageKey='gci.dashboard.studentSession';
   const allowed=['1st Session','2nd Session','3rd Session'];
   try{const stored=localStorage.getItem(storageKey);if(allowed.includes(stored))dropdown.value=stored;}catch{}
-  let nextId=0,generation=0,last=null;
+  let nextId=0,generation=0,result=null,inFlightKey='',preview=false;
   const pending=new Map();
-  window.gciDashboardCoursesFeed=payload=>{
-    if(!payload)return;
-    const handle=pending.get(payload.requestId);
-    if(handle)handle(payload);
-  };
-  function request(date){
+  window.gciDashboardCoursesFeed=payload=>{if(payload)pending.get(payload.requestId)?.(payload);};
+  function request(feed,date){
     return new Promise((resolve,reject)=>{
       const script=document.createElement('script'),id=String(++nextId);
       const timer=setTimeout(()=>finish(),15000);
@@ -65,7 +61,7 @@ if(typeof document!=='undefined'){
       }
       pending.set(id,finish);
       script.onerror=()=>finish();
-      const url=new URL(window.GCI_DASHBOARD_FEED);
+      const url=new URL(feed);
       url.search=new URLSearchParams({callback:'gciDashboardCoursesFeed',mode:'courses',requestId:id,date,t:String(Date.now())});
       script.src=url.href;
       document.head.appendChild(script);
@@ -74,47 +70,55 @@ if(typeof document!=='undefined'){
   const dateFormat=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric'});
   const dateLabel=date=>dateFormat.format(new Date(date+'T12:00:00Z'));
   const create=(tag,value)=>{const n=document.createElement(tag);n.textContent=value;return n;};
-  function render(ranges,courses,session){
-    const result=DeadlinePlanner.group(ranges,courses,session);
+  function renderCourse(container,name,ranges,courses,empty){
+    const grouped=DeadlinePlanner.group(ranges,courses||[],name);
     container.replaceChildren();
-    result.weeks.forEach((week,i)=>{
+    grouped.weeks.forEach((week,i)=>{
       const section=create('section','');
-      section.className='week-card'+(i===1?' current':'');
-      section.append(create('h2',week.label),create('p',dateLabel(week.start)+' to '+dateLabel(DeadlinePlanner.days(week.end,-1))));
-      if(!week.items.length)section.append(create('p',result.problem.length?'No deadlines could be confirmed for these dates.':'No assignments due.'));
+      section.className='planner-week'+(i===1?' current':'');
+      section.append(create('h4',week.label),create('small',dateLabel(week.start)+' to '+dateLabel(DeadlinePlanner.days(week.end,-1))));
+      if(!week.items.length)section.append(create('p',empty||((grouped.problem.length||!courses)?'Check Google Classroom for deadlines.':'No assignments due.')));
       else{
         const list=create('ul','');
         for(const item of week.items){
-          const li=create('li','');
-          const title=create(item.url?'a':'span',item.title);
+          const li=create('li',''),title=create(item.url?'a':'span',item.title);
           if(item.url){title.href=item.url;title.target='_blank';title.rel='noopener noreferrer';}
-          li.append(title,create('small',dateLabel(item.date)+' · '+item.name));
-          list.append(li);
+          li.append(title,create('small','Due '+dateLabel(item.date)));list.append(li);
         }
         section.append(list);
       }
       container.append(section);
     });
-    return result.problem;
+    return grouped.problem.length>0;
   }
-  async function refresh(){
-    const token=++generation,session=dropdown.value,ranges=DeadlinePlanner.weeks(DeadlinePlanner.localDate(new Date()));
-    reload.disabled=!allowed.includes(session);
-    if(!allowed.includes(session)){container.replaceChildren();status.textContent='Choose a session to see deadlines.';return;}
-    if(last?.session!==session||last?.week!==ranges[1].start)container.replaceChildren();
-    status.textContent='Loading published Classroom deadlines…';
-    const windows=await Promise.allSettled([request(ranges[0].start),request(ranges[2].start)]);
+  function render(){
+    const ranges=DeadlinePlanner.weeks(DeadlinePlanner.localDate(new Date()));
+    const ready=result?.week===ranges[1].start?result:null;
+    const session=allowed.includes(dropdown.value)?dropdown.value:'';
+    el('deadline-session-title').textContent=session?session+' assignments':'Session assignments';
+    let sessionIncomplete=false;
+    if(session)sessionIncomplete=renderCourse(student,session,ranges,ready?.courses,preview?'Deadlines are not shown in preview.':inFlightKey&&!ready?'Loading…':'');
+    else student.replaceChildren(create('p','Choose your session to see its assignments.'));
+    const essentialsIncomplete=renderCourse(essentials,'Career Essentials',ranges,ready?.courses,preview?'Deadlines are not shown in preview.':inFlightKey&&!ready?'Loading…':'');
+    status.textContent=preview?'Preview mode':inFlightKey?'Updating Classroom deadlines…':ready?.stale?'Could not refresh. Showing previously loaded deadlines.':
+      essentialsIncomplete||sessionIncomplete?'Some deadlines are unavailable. Check Google Classroom directly.':'Published assignments with due dates.';
+  }
+  async function refresh(feed,isPreview){
+    const ranges=DeadlinePlanner.weeks(DeadlinePlanner.localDate(new Date()));
+    const key=feed+'|'+ranges[1].start;
+    if(isPreview||!feed){++generation;inFlightKey='';result=null;preview=!!isPreview;render();return;}
+    if(inFlightKey===key)return;
+    const token=++generation;inFlightKey=key;preview=false;
+    if(result?.key!==key)result=null;
+    render();
+    const windows=await Promise.allSettled([request(feed,ranges[0].start),request(feed,ranges[2].start)]);
     if(token!==generation)return;
-    if(windows.every(w=>w.status==='rejected')){
-      status.textContent=container.childElementCount?'Could not refresh. Showing previously loaded deadlines.':'Could not load deadlines. Try Refresh or open Google Classroom directly.';
-      return;
-    }
-    const problem=render(ranges,windows.map(w=>w.status==='fulfilled'?w.value:[]),session);
-    last={session,week:ranges[1].start};
-    status.textContent=problem.length?'Some deadlines could not be loaded. Check Google Classroom for '+problem.join(' and ')+'.':'Deadlines for '+session+'.';
+    inFlightKey='';
+    if(windows.every(w=>w.status==='rejected')&&result)result.stale=true;
+    else result={key,week:ranges[1].start,courses:windows.map(w=>w.status==='fulfilled'?w.value:[]),stale:false};
+    render();
   }
-  dropdown.addEventListener('change',()=>{try{localStorage.setItem(storageKey,dropdown.value);}catch{}refresh();});
-  reload.addEventListener('click',refresh);
-  setInterval(()=>{if(!document.hidden&&dropdown.value)refresh();},300000);
-  refresh();
+  dropdown.addEventListener('change',()=>{try{localStorage.setItem(storageKey,dropdown.value);}catch{}render();});
+  window.GCIDeadlines={refresh};
+  render();
 }
