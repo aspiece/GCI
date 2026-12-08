@@ -113,6 +113,18 @@ const GCI = (() => {
 if(typeof module!=='undefined')module.exports=GCI;
 if(typeof document!=='undefined'){
   const $=id=>document.getElementById(id),esc=GCI.escape;
+  let basePayload=null;
+  const editor=window.GCIEditor?.build({
+    current:()=>basePayload,
+    scope:()=>feedUrl,
+    activity:()=>tab==='starter'?'qotd':tab,
+    group:()=>viewedSession()==='3rd Session'?'third':'shared',
+    redraw:()=>{if(basePayload)applyDisplay(basePayload);}
+  });
+  function richBlock(obj,key,css){
+    const safe=obj?.__editorRich?.[key]&&editor?window.GCIEditor.sanitize(obj.__editorRich[key]):'';
+    return safe?`<div class="${css}">${safe}</div>`:`<p class="${css}">${esc(obj?.[key])}</p>`;
+  }
   const defaultFeedUrl='https://script.google.com/macros/s/AKfycbw4Rj6Xqlz61dI8N8jg9v8ehWSgkbLsCLF1ZSUZHk1RzSGf_s5ZDutLj4KfqQYLzQ/exec';
   let data=null,tab='starter',preview=false,feedUrl='',inflight=false,lastKey=null,manual=null,lastSession=null,announcementTimer=null,soundContext=null,generation=0,lastAttempt=0,selectedDate='',targetGroup='auto',focusPanel='task',focusContext='';
   const store={get(key){try{return localStorage.getItem(key)||'';}catch{return '';}},set(key,value){try{localStorage.setItem(key,value);}catch{}}};
@@ -183,7 +195,7 @@ if(typeof document!=='undefined'){
     let content='';
     if(focusPanel==='criteria')content=`<h1>Success criteria</h1><ul class="focus-criteria">${criteria.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`;
     else if(focusPanel==='support')content=`<h1>Stuck? Start here</h1><ol class="focus-criteria"><li>Reread the instructions and error message.</li><li>Trace your code or test one input.</li><li>Explain what you tried to a partner.</li><li>Ask your instructor with your expected and actual results.</li></ol>${plan.hint?`<p class="focus-hint"><strong>Lesson hint:</strong> ${esc(plan.hint)}</p>`:''}${plan.helpRoutine?`<p class="focus-hint">${esc(plan.helpRoutine)}</p>`:''}`;
-    else content=`<h1>${esc(plan.title||'Focus')}</h1>${plan.task?`<p class="focus-task">${esc(plan.task)}</p>`:''}${steps.length?`<h2 class="focus-subheading">Today's checklist</h2><ul class="focus-steps focus-checklist">${steps.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`:''}${resourceHtml}`;
+    else content=`<h1>${esc(plan.title||'Focus')}</h1>${plan.task?richBlock(plan,'task','focus-task'):''}${steps.length?`<h2 class="focus-subheading">Today's checklist</h2><ul class="focus-steps focus-checklist">${steps.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`:''}${resourceHtml}`;
     $('activity-panel').innerHTML=`<div class="focus-topline"><div class="eyebrow">FOCUS</div><div class="focus-controls" role="group" aria-label="Focus supports">${controls.map(([key,label])=>`<button data-focus-panel="${key}" aria-pressed="${focusPanel===key}">${esc(label)}</button>`).join('')}</div></div><div class="focus-view">${content}</div>`;
   }
   let qotdStage=0,qotdDate='';
@@ -193,7 +205,7 @@ if(typeof document!=='undefined'){
     const sourceUrl=GCI.safeUrl(q.sourceUrl);
     const title=mode==='codehs'?'CODEHS · QUESTION OF THE DAY':'PYTHON · DEBUGGING CHALLENGE';
     const choices=Array.isArray(q.choices)?q.choices:[];
-    $('activity-panel').innerHTML=`<div class="qotd"><div class="eyebrow">${title}</div><h1>${esc(q.title||'Daily Python Challenge')}</h1><p class="qotd-question">${esc(q.question)}</p>${q.code?`<pre class="qotd-code"><code>${esc(q.code)}</code></pre>`:''}${choices.length?`<div class="qotd-choices">${choices.map((choice,i)=>`<div class="${revealed&&i===correctIndex?'qotd-choice-correct':''}">${String.fromCharCode(65+i)}. ${esc(choice)}${revealed&&i===correctIndex?' ✓':''}</div>`).join('')}</div>`:''}<div class="qotd-stages"><button type="button" data-qotd-stage="0" aria-pressed="${!revealed}">Predict</button><button type="button" data-qotd-stage="1" aria-pressed="${revealed}">Reveal</button></div><p class="qotd-prompt">${revealed?'Compare your prediction, explain the bug or behavior, and discuss the correction.':'Predict the behavior on your whiteboard. Discuss possible errors and fixes with your table.'}</p>${revealed?`<div class="qotd-answer"><strong>${q.answer?'Answer: '+esc(q.answer):'Solution'}</strong><p>${esc(q.explanation||'Explain the result and how you would verify it.')}</p></div>`:''}${sourceUrl&&mode==='codehs'?`<div class="qotd-actions">${link(sourceUrl,'Open CodeHS QOTD')}</div>`:''}</div>`;
+    $('activity-panel').innerHTML=`<div class="qotd"><div class="eyebrow">${title}</div><h1>${esc(q.title||'Daily Python Challenge')}</h1>${richBlock(q,'question','qotd-question')}${q.code?`<pre class="qotd-code"><code>${esc(q.code)}</code></pre>`:''}${choices.length?`<div class="qotd-choices">${choices.map((choice,i)=>`<div class="${revealed&&i===correctIndex?'qotd-choice-correct':''}">${String.fromCharCode(65+i)}. ${esc(choice)}${revealed&&i===correctIndex?' ✓':''}</div>`).join('')}</div>`:''}<div class="qotd-stages"><button type="button" data-qotd-stage="0" aria-pressed="${!revealed}">Predict</button><button type="button" data-qotd-stage="1" aria-pressed="${revealed}">Reveal</button></div><p class="qotd-prompt">${revealed?'Compare your prediction, explain the bug or behavior, and discuss the correction.':'Predict the behavior on your whiteboard. Discuss possible errors and fixes with your table.'}</p>${revealed?`<div class="qotd-answer"><strong>${q.answer?'Answer: '+esc(q.answer):'Solution'}</strong><p>${esc(q.explanation||'Explain the result and how you would verify it.')}</p></div>`:''}${sourceUrl&&mode==='codehs'?`<div class="qotd-actions">${link(sourceUrl,'Open CodeHS QOTD')}</div>`:''}</div>`;
     $('activity-panel').querySelectorAll('[data-qotd-stage]').forEach(button=>button.onclick=()=>{qotdStage=Number(button.dataset.qotdStage);renderQotd(q);});
   }
   function renderContent(){
@@ -236,7 +248,7 @@ if(typeof document!=='undefined'){
       $('arcade-reset').onclick=()=>{brainOverride=null;brainTimer=null;renderContent();};
       updateArcade();
     }else{
-      $('activity-panel').innerHTML=`<div class="eyebrow">REFLECT & CONNECT</div><h1>${esc(s.title||'Exit Ticket')}</h1><div class="prompt">${esc(s.prompt)}</div>${s.instructions?`<p class="context">${esc(s.instructions)}</p>`:''}${link(s.responseUrl,'Open response form')}`;
+      $('activity-panel').innerHTML=`<div class="eyebrow">REFLECT & CONNECT</div><h1>${esc(s.title||'Exit Ticket')}</h1>${richBlock(s,'prompt','prompt')}${s.instructions?`<p class="context">${esc(s.instructions)}</p>`:''}${link(s.responseUrl,'Open response form')}`;
     }
   }
   function shortDate(date,options={month:'short',day:'numeric'}){return new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US',{...options,timeZone:'UTC'});}
@@ -342,7 +354,11 @@ if(typeof document!=='undefined'){
     if(data&&(data.today||data.date)!==local.date&&!inflight&&Date.now()-lastAttempt>60000)refresh();
   }
   function apply(next){
-    data=GCI.validate(next);$('app-title').textContent=data.title||'Classroom Dashboard';$('content-date').textContent=shortDate(data.date);
+    basePayload=GCI.validate(next);editor?.onContext();
+    applyDisplay(basePayload);
+  }
+  function applyDisplay(next){
+    data=editor?.overlay(next)||next;$('app-title').textContent=data.title||'Classroom Dashboard';$('content-date').textContent=shortDate(data.date);
     const selectedSession=$('session-choice').value,selectedPhase=$('phase-choice').value;
     $('session-choice').innerHTML=data.sessions.map(s=>`<option>${esc(s.name)}</option>`).join('');
     $('session-choice').value=selectedSession||currentPhase()?.session||data.sessions[0]?.name||'';
@@ -401,7 +417,7 @@ if(typeof document!=='undefined'){
   $('date-today').onclick=()=>chooseDate(GCI.localParts(new Date(),data?.timezone||'America/Detroit').date);
   $('date-picker').onchange=()=>chooseDate($('date-picker').value);
   $('settings-open').onclick=()=>{$('feed-url').value=feedUrl;$('sound').checked=sound;$('settings').showModal();};
-  $('save-feed').onclick=()=>{const next=GCI.validFeed($('feed-url').value.trim());if(!next){$('settings-message').textContent='Enter a Google Apps Script /exec deployment URL.';return;}if(inflight){$('settings-message').textContent='Wait for the current refresh to finish.';return;}feedUrl=next;preview=false;data=null;manual=null;lastKey=null;store.set('gci.dashboard.feed',next);$('settings-message').textContent='Connection saved on this browser.';refresh();};
+  $('save-feed').onclick=()=>{const next=GCI.validFeed($('feed-url').value.trim());if(!next){$('settings-message').textContent='Enter a Google Apps Script /exec deployment URL.';return;}if(inflight){$('settings-message').textContent='Wait for the current refresh to finish.';return;}feedUrl=next;preview=false;data=null;basePayload=null;editor?.onContext();manual=null;lastKey=null;store.set('gci.dashboard.feed',next);$('settings-message').textContent='Connection saved on this browser.';refresh();};
   $('demo').onclick=()=>{if(inflight)return;preview=true;manual=null;lastKey=null;refresh();$('settings').close();};
   $('refresh').onclick=()=>{if(selectedDate&&!preview)window.GCIDeadlines?.refresh(feedUrl,false);refresh();};
   $('timer-open').onclick=()=>{renderCountdown();openCountdown();};
