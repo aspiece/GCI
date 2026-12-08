@@ -114,3 +114,18 @@ dialog{background:#101e30;color:var(--ink);border:1px solid var(--line);border-r
 .focus-resource a{padding:6px 10px;border:1px solid #648d91;border-radius:7px}
 .focus-criteria{font-size:clamp(20px,1.7vw,28px);line-height:1.35;margin:12px 0}
 .focus-hint{white-space:pre-wrap;font-size:clamp(17px,1.4vw,22px);line-height:1.35}
+
+/* Student deadlines stay visible independently of the classroom bell schedule. */
+.planner{padding:0 16px 14px;font-size:14px}
+.planner label{display:grid;gap:5px;font-weight:700}
+.planner select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--ink)}
+.planner h3{margin:16px 0 6px}
+.planner [role=status]{margin:8px 0}
+.planner-week{padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.planner-week h4{margin:0 0 3px}
+.planner-week.current h4{color:var(--accent)}
+.planner-week p,.planner-week ul{margin:3px 0 0}
+.planner-week ul{padding-left:16px}
+.planner-week li{margin:5px 0}
+.planner-week small{display:block;color:var(--muted)}
+#essentials-deadlines{margin-top:14px;border-top:2px solid var(--line)}
