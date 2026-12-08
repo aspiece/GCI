@@ -3019,11 +3019,11 @@
       },
       "job-17t4xe9": {
         "url": "https://www.applitrack.com/gcaps/onlineapp/1BrowseFile.aspx?id=570264",
-        "outcome": "recheck_pending",
-        "note": "Official PDF is accessible. The live consortium inventory did not establish that posting 34653 remains open.",
+        "outcome": "reverified",
+        "note": "December 8 consortium Technology inventory lists Computer Lab Manager JobID 34653 with Apply. Official Flushing vacancy notice gives application instructions; external applicants may apply until filled.",
         "previousChecked": "2026-12-02",
         "previousApplicationVerified": "2026-12-02",
-        "observedAt": "2026-12-08T21:17:22.338Z"
+        "observedAt": "2026-12-08T21:19:09.750Z"
       },
       "job-zyxi02": {
         "url": "https://www.indeed.com/viewjob?jk=f94d60a51f119a8d",
@@ -3499,7 +3499,12 @@
     "newIds": [
       "job-gm-jr-202624899",
       "job-bw-r2026-4037",
-      "job-gcdcwws-flint-om-staker"
+      "job-gcdcwws-flint-om-staker",
+      "job-bw-r2026-3599",
+      "job-bw-r2026-3583",
+      "job-bw-r2026-4211",
+      "job-bw-r2026-4316",
+      "job-bw-r2025-3905"
     ],
     "removedIds": [
       "job-5hi8zr",
@@ -3602,17 +3607,17 @@
     "unattemptedVacancyIds": [],
     "vacancyOutcomeCounts": {
       "removed_stale": 6,
-      "reverified": 50,
+      "reverified": 51,
       "removed_closed": 3,
-      "recheck_pending": 4,
+      "recheck_pending": 3,
       "removed_invalid_route": 3,
       "removed_expired": 8
     },
-    "lastCheckpointAt": "2026-12-08T21:17:31.934Z",
+    "lastCheckpointAt": "2026-12-08T21:19:09.751Z",
     "validation": {
       "fatal": null,
       "errors": 0,
-      "current": 57
+      "current": 62
     },
     "publication": "Validated proposal. Confirm board write by reading jobs.json before resuming."
   }
