@@ -129,3 +129,8 @@ dialog{background:#101e30;color:var(--ink);border:1px solid var(--line);border-r
 .planner-week li{margin:5px 0}
 .planner-week small{display:block;color:var(--muted)}
 #essentials-deadlines{margin-top:14px;border-top:2px solid var(--line)}
+
+.dashboard-quick-links{padding:14px 16px;border-bottom:1px solid var(--line)}
+.dashboard-quick-links h2{font-size:17px;margin:0 0 8px}
+.dashboard-quick-links ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}
+.dashboard-quick-links a{display:block;padding:5px 8px;border-radius:8px;background:var(--panel2);font-size:13px}
