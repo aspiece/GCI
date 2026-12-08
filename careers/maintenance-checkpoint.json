@@ -448,10 +448,11 @@
       "job-stellantis-2022245": {
         "originalUrl": "https://careers.stellantis.com/job/24041201/cyber-security-incident-response-team-analyst-auburn-hills-mi/",
         "url": "https://careers.stellantis.com/job/24041201/cyber-security-incident-response-team-analyst-auburn-hills-mi/",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "removed_invalid_route",
+        "note": "Stellantis returned HTTP 404 with a Page Not Found response for the requisition.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-avancez-4f5181d3ca0cea75": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=4f5181d3ca0cea75",
@@ -472,18 +473,20 @@
       "job-hughes-58050141e63c6f79": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=58050141e63c6f79",
         "url": "https://www.indeed.com/viewjob?jk=58050141e63c6f79",
-        "outcome": "reverified",
-        "note": "Individual posting showed job-specific Indeed Apply option. Final form not tested.",
+        "outcome": "removed_expired",
+        "note": "Direct individual Indeed page explicitly states this job has expired on Indeed.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-shurestar-f12c290720cfbb61": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=f12c290720cfbb61",
         "url": "https://www.indeed.com/viewjob?jk=f12c290720cfbb61",
-        "outcome": "reverified",
-        "note": "Individual posting showed job-specific Indeed Apply option. Final form not tested.",
+        "outcome": "removed_expired",
+        "note": "Direct individual Indeed page explicitly states this job has expired on Indeed.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-gabletek-bdihyxehwy": {
         "originalUrl": "https://gabletek.applytojob.com/apply/BdIhyxeHwy/Robot-Programmer-Trainee-No-Experience-Needed",
@@ -496,18 +499,20 @@
       "job-cbre-4464678896": {
         "originalUrl": "https://www.linkedin.com/jobs/view/rme-operator-at-cbre-4464678896",
         "url": "https://www.linkedin.com/jobs/view/rme-operator-at-cbre-4464678896",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "reverified",
+        "note": "Individual CBRE Pontiac RME Operator LinkedIn posting showed Apply beside the employer and role.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-cbre-4464671984": {
         "originalUrl": "https://www.linkedin.com/jobs/view/mechatronic-apprentice-at-cbre-4464671984",
         "url": "https://www.linkedin.com/jobs/view/mechatronic-apprentice-at-cbre-4464671984",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "removed_invalid_route",
+        "note": "The stored LinkedIn vacancy returned HTTP 404. Alternate discovery did not establish a replacement route.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-whisker-6a11c5c8f1158420": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=6a11c5c8f1158420",
@@ -519,11 +524,12 @@
       },
       "job-inteva-inf-26-00006": {
         "originalUrl": "https://www.appone.com/MainInfoReq.asp?Adid=&B_ID=5&CountryID=3&LanguageID=2&R_ID=7214197&SearchScreenID=311&fid=1",
-        "url": "https://www.indeed.com/viewjob?jk=5ff54c9789aa4aeb",
+        "url": "https://www.appone.com/MainInfoReq.asp?Adid=&B_ID=5&CountryID=3&LanguageID=2&R_ID=7214197&SearchScreenID=311&fid=1",
         "outcome": "reverified",
-        "note": "Individual posting showed job-specific Indeed Apply option. Final form not tested.",
+        "note": "Employer AppOne IT Technician requisition displayed Apply Now. Restored the official route.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-jdb-64003a9bc15d0be1": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=64003a9bc15d0be1",
@@ -536,18 +542,20 @@
       "job-stellantis-2021374": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=88a98317ed3f22a9",
         "url": "https://www.indeed.com/viewjob?jk=88a98317ed3f22a9",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "removed_expired",
+        "note": "Direct individual Indeed page explicitly states this job has expired on Indeed.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-stellantis-2021345": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=b52ebc2139a9937a",
         "url": "https://www.indeed.com/viewjob?jk=b52ebc2139a9937a",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "removed_expired",
+        "note": "Direct individual Indeed page explicitly states this job has expired on Indeed.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-guardian-3abaa2c56f457a8c": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=3abaa2c56f457a8c",
@@ -561,9 +569,10 @@
         "originalUrl": "https://www.linkedin.com/jobs/view/4461298243",
         "url": "https://www.linkedin.com/jobs/view/4461298243",
         "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "note": "LinkedIn shows the Flint vacancy description but no job-specific Apply control in the retrieved page; Workday detail did not expose an application.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-fev-4600884": {
         "originalUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4600884",
@@ -577,17 +586,19 @@
         "originalUrl": "https://www.linkedin.com/jobs/view/surveying-interns-summer-2027-at-rowe-professional-services-company-4467959716",
         "url": "https://www.linkedin.com/jobs/view/surveying-interns-summer-2027-at-rowe-professional-services-company-4467959716",
         "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "note": "LinkedIn returned HTTP 429. The alternate directory did not establish current authorized application evidence.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-wadetrim-3027": {
         "originalUrl": "https://jobs.lever.co/wadetrim/17a7ff4f-46fd-4ab2-b988-9700648d2d7f",
         "url": "https://jobs.lever.co/wadetrim/17a7ff4f-46fd-4ab2-b988-9700648d2d7f",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "reverified",
+        "note": "Individual Wade Trim Flint #3027 posting displays Apply for this job.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-itr-83a9b08fe8175288": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=83a9b08fe8175288",
@@ -600,10 +611,11 @@
       "job-ase-67d37c966e00aba2": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=67d37c966e00aba2",
         "url": "https://www.indeed.com/viewjob?jk=67d37c966e00aba2",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "removed_expired",
+        "note": "Direct individual Indeed page explicitly states this job has expired on Indeed.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-zf-86767": {
         "originalUrl": "https://jobs.zf.com/job/Fenton-Automation-Maintenance-Technician-MI-48430/1385140433/",
@@ -624,10 +636,11 @@
       "job-lmi-3f5642287062fe94": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=3f5642287062fe94",
         "url": "https://www.indeed.com/viewjob?jk=3f5642287062fe94",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "removed_expired",
+        "note": "Direct individual Indeed page explicitly states this job has expired on Indeed.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       },
       "job-tectonics-6ebb15b0d0ad31b4": {
         "originalUrl": "https://www.indeed.com/viewjob?jk=6ebb15b0d0ad31b4",
@@ -664,10 +677,11 @@
       "job-livingston-4454477597": {
         "originalUrl": "https://www.linkedin.com/jobs/view/business-support-mapping-technician-addressing-official-at-livingston-county-government-4454477597",
         "url": "https://www.linkedin.com/jobs/view/business-support-mapping-technician-addressing-official-at-livingston-county-government-4454477597",
-        "outcome": "recheck_pending",
-        "note": "Individual route and targeted follow-up did not establish a current application option.",
+        "outcome": "removed_invalid_route",
+        "note": "The individual LinkedIn URL and official Livingston County vacancy announcement both returned HTTP 404.",
         "previousChecked": "2026-12-02",
-        "previousApplicationVerified": "2026-12-02"
+        "previousApplicationVerified": "2026-12-02",
+        "observedAt": "2026-12-08T21:17:31.934Z"
       }
     }
   },
@@ -877,727 +891,298 @@
   },
   "publication": {
     "state": "validated_awaiting_readback",
-    "basedOnJobsBlob": "76a524522910501a3b9f9d66740822076008b1db",
+    "basedOnJobsBlob": "37f3f8ebbddaa30632828f9f8fd2e57340fc0a6e",
     "intendedChanges": [
       {
-        "id": "job-9md3f2",
-        "outcome": "removed_closed",
+        "id": "job-stellantis-2022245",
+        "outcome": "removed_invalid_route",
         "proposedRecord": null
       },
       {
-        "id": "job-y198as",
-        "outcome": "removed_closed",
+        "id": "job-hughes-58050141e63c6f79",
+        "outcome": "removed_expired",
         "proposedRecord": null
       },
       {
-        "id": "job-6wovsb",
+        "id": "job-shurestar-f12c290720cfbb61",
+        "outcome": "removed_expired",
+        "proposedRecord": null
+      },
+      {
+        "id": "job-cbre-4464678896",
         "outcome": "reverified",
         "proposedRecord": {
-          "title": "IT Support Engineer – Tier 1+",
-          "employer": "Structured Technologies",
-          "location": "Flint, MI",
-          "area": "Genesee County",
+          "employer": "CBRE",
+          "location": "Pontiac, MI",
+          "area": "Extended travel – beginner pathways",
+          "category": "AI & automation",
+          "pay": "Pay not disclosed",
+          "source": "LinkedIn",
+          "applicationMethod": "LinkedIn application",
+          "checked": "2026-12-08",
+          "added": "2026-12-02",
+          "applicationVerified": "2026-12-08",
+          "lastAttemptedDate": "2026-12-08",
+          "status": "active",
+          "verificationStatus": "platform_listed",
+          "applicationEvidence": "platform_apply_visible",
+          "certifications": [],
+          "eligibility": [
+            "High school graduates"
+          ],
+          "id": "job-cbre-4464678896",
+          "title": "Reliability Maintenance & Engineering Operator (RME Operator)",
+          "type": "Full-time",
+          "level": "Entry level – No experience required",
+          "description": "Assist automated equipment maintenance, replace parts, document work using computers and learn troubleshooting alongside technicians; pathway into mechatronics and robotics apprenticeship.",
+          "url": "https://www.linkedin.com/jobs/view/rme-operator-at-cbre-4464678896",
+          "experience": "No prior electrical or mechanical experience required; technical education and 1+ year of warehouse/industrial, material handling and maintenance experience preferred.",
+          "education": "High school diploma or GED required.",
+          "features": [
+            "Training provided"
+          ],
+          "details": "Basic arithmetic assessment; availability for nights, weekends and holidays; lifting up to 50 lb and other physical tasks. US work authorization without visa sponsorship required. Apprenticeship progression is a pathway, not guaranteed admission. Pontiac is outside the ordinary scope; consider commuting feasibility.",
+          "verificationNote": "Individual LinkedIn posting 4464678896 retrieved with Apply visible on 2026-12-02; underlying indexed snapshot older, newer Unmudl listing corroborates role and location. CBRE official training page confirms beginner pathway. Final form and current official requisition not independently confirmed.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: Individual CBRE Pontiac RME Operator LinkedIn posting showed Apply beside the employer and role.",
+          "qualifications": {
+            "requiredYears": 0,
+            "preferredYears": 1,
+            "requiredGeneralYears": null,
+            "experienceText": "No prior electrical or mechanical experience required; technical education and 1+ year of warehouse/industrial, material handling and maintenance experience preferred.",
+            "educationText": "High school diploma or GED required.",
+            "needsReview": false,
+            "reviewBasis": "Individual LinkedIn role and CBRE official training program reviewed 2026-12-02",
+            "equivalentAccepted": null,
+            "pathwayHints": [
+              "first",
+              "cte"
+            ],
+            "pathwayBasis": "Explicit no-experience pathway and high school minimum.",
+            "geographyException": "Pontiac, adjacent Oakland County, beyond usual scope but a potentially commutable I-75 corridor location for Genesee County graduates; explicit structured beginner pathway to robotics and technical maintenance. Individual commute not verified."
+          }
+        }
+      },
+      {
+        "id": "job-cbre-4464671984",
+        "outcome": "removed_invalid_route",
+        "proposedRecord": null
+      },
+      {
+        "id": "job-inteva-inf-26-00006",
+        "outcome": "reverified",
+        "proposedRecord": {
+          "area": "Nearby",
           "category": "IT support",
           "type": "Full-time",
-          "level": "Entry level – Skills required",
-          "pay": "From $20/hour (job-board listing)",
-          "description": "Managed IT support, troubleshooting and exposure to cybersecurity. Review experience requirements before applying.",
-          "url": "https://www.indeed.com/viewjob?jk=41b3fad85bdc6ad1",
-          "source": "Indeed",
+          "level": "Experienced",
+          "source": "Employer posting",
+          "applicationMethod": "Employer application portal",
           "checked": "2026-12-08",
-          "added": "2026-11-28",
-          "experience": "2+ years preferred, not stated as required; technical skills and ticketing-system experience required.",
-          "education": "Technical education, certifications or equivalent hands-on experience.",
-          "certifications": [],
-          "status": "active",
-          "applicationMethod": "Indeed application",
+          "added": "2026-12-02",
           "applicationVerified": "2026-12-08",
-          "verificationStatus": "platform_listed",
           "lastAttemptedDate": "2026-12-08",
-          "manualAvailabilityConfirmed": "2026-12-02",
-          "verificationNote": "Availability confirmed manually by site owner; prior application review date retained. Current individual listing and Apply option reviewed; final form not independently tested.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed individual posting open and Apply option visible; final application form not independently tested.\n2026-12-02: Targeted individual posting retrieval unsuccessful; no closure established. Previous successful verification dates and application evidence retained; retry under seven-day grace rule.\n2026-12-02: Exact Indeed detail inaccessible; regional Indeed search still indexes Tier 1+ listing. No corroborated official hiring portal or fresh individual Apply. Prior dates retained.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: Direct response for the individual Indeed posting matched employer, title and worksite and displayed Apply with Indeed.",
+          "status": "active",
+          "verificationStatus": "verified",
+          "applicationEvidence": "official_apply_visible",
           "eligibility": [
-            "Equivalent experience accepted"
+            "College graduates",
+            "Experienced professionals"
           ],
-          "features": [
-            "Training provided",
-            "Driver's license required"
-          ],
-          "details": "Occasional on-call, weekend and after-hours work; technical education, certification or equivalent hands-on experience.",
-          "applicationEvidence": "platform_apply_visible",
-          "id": "job-6wovsb",
-          "manualApplicationConfirmed": "2026-12-02",
+          "id": "job-inteva-inf-26-00006",
+          "title": "IT Technician",
+          "employer": "Inteva Products",
+          "location": "Auburn Hills, MI",
+          "pay": "Pay not disclosed",
+          "description": "Support manufacturing execution systems, Windows servers, networks, SQL reporting and plant IT troubleshooting.",
+          "url": "https://www.appone.com/MainInfoReq.asp?Adid=&B_ID=5&CountryID=3&LanguageID=2&R_ID=7214197&SearchScreenID=311&fid=1",
+          "experience": "Minimum 3 years in IT support; production systems, Windows, networking and databases. 2+ years Cisco network administration preferred.",
+          "education": "Associate degree in IT, CS, MIS or computer engineering.",
+          "certifications": [],
+          "features": [],
+          "details": "On-call and off-shift support; may support both Troy and Auburn Hills locations. Work authorization required. Requisition INF-26-00006.",
+          "verificationNote": "Employer-branded AppOne current inventory lists Auburn Hills IT Technician; exact requisition 7214197 explicitly accepting applications and Apply Now visible 2026-12-02. Final form not tested.\n2026-12-08: Individual posting showed job-specific Indeed Apply option. Final form not tested.\n2026-12-08: Employer AppOne IT Technician requisition displayed Apply Now. Restored the official route.",
           "qualifications": {
-            "requiredYears": null,
+            "requiredYears": 3,
             "preferredYears": 2,
-            "experienceText": "2+ years preferred, not stated as required; technical skills and ticketing-system experience required.",
-            "educationText": "Technical education, certifications or equivalent hands-on experience.",
-            "needsReview": true,
-            "reviewBasis": "Stored vacancy requirements; not freshly reviewed",
-            "equivalentAccepted": true
-          }
-        }
-      },
-      {
-        "id": "job-eqp8lb",
-        "outcome": "reverified",
-        "proposedRecord": {
-          "title": "Computer Technician",
-          "employer": "Triple D Computers",
-          "location": "Flint, MI",
-          "area": "Genesee County",
-          "category": "IT support",
-          "type": "Full-time",
-          "level": "Entry level – Skills required",
-          "pay": "$14–$20/hour (job-board listing)",
-          "description": "Computer hardware installation, repair and troubleshooting. Check the employer's qualifications.",
-          "url": "https://www.indeed.com/viewjob?jk=4a72b316ef0d53cd",
-          "source": "Indeed",
-          "checked": "2026-12-08",
-          "added": "2026-11-28",
-          "experience": "No specific years stated; computer repair, network and Windows Server support duties.",
-          "education": "Check employer posting.",
-          "certifications": [],
-          "status": "active",
-          "applicationMethod": "Indeed application",
-          "applicationVerified": "2026-12-08",
-          "verificationStatus": "platform_listed",
-          "lastAttemptedDate": "2026-12-08",
-          "manualAvailabilityConfirmed": "2026-12-02",
-          "verificationNote": "Availability confirmed manually by site owner; prior application review date retained. Latest automated individual page inaccessible; prior owner confirmation retained.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed individual posting open and Apply option visible; final application form not independently tested.\n2026-12-02: Targeted individual posting retrieval unsuccessful; no closure established. Previous successful verification dates and application evidence retained; retry under seven-day grace rule.\n2026-12-02: Exact Indeed detail inaccessible; regional Indeed search lists employer and title, official company home page found, no job-specific employer route. Prior dates retained.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: Direct response for the individual Indeed posting matched employer, title and worksite and displayed Apply with Indeed.",
-          "eligibility": [],
-          "features": [],
-          "id": "job-eqp8lb",
-          "applicationEvidence": "platform_apply_visible",
-          "manualApplicationConfirmed": "2026-12-02",
-          "qualifications": {
-            "requiredYears": null,
-            "preferredYears": null,
-            "experienceText": "No specific years stated; computer repair, network and Windows Server support duties.",
-            "educationText": "Check employer posting.",
-            "needsReview": true,
-            "reviewBasis": "Stored technical duties reviewed Dec 2; mandatory duration and education unresolved. No freshness dates changed.",
-            "equivalentAccepted": null,
-            "pathwayHints": [
-              "first",
-              "cte"
-            ],
-            "pathwayBasis": "Potential fit from recorded education and technical duties; not confirmed eligibility. Check all employer requirements."
-          }
-        }
-      },
-      {
-        "id": "job-1hbv9h",
-        "outcome": "reverified",
-        "proposedRecord": {
-          "title": "IT Coordinator",
-          "employer": "3-Dimensional Services Group",
-          "location": "Lapeer, MI",
-          "area": "Nearby",
-          "category": "IT support",
-          "type": "Full-time",
-          "level": "Early career",
-          "pay": "See employer posting",
-          "description": "Entry-level support for hardware and application installation and troubleshooting.",
-          "url": "https://www.indeed.com/viewjob?jk=86ba182aec7bae65",
-          "source": "Indeed",
-          "checked": "2026-12-08",
-          "added": "2026-11-28",
-          "experience": "Minimum two years of relevant working experience required.",
-          "education": "High school diploma required; associate or bachelor’s degree preferred.",
-          "certifications": [],
-          "status": "active",
-          "applicationMethod": "Indeed application",
-          "applicationVerified": "2026-12-08",
-          "verificationStatus": "platform_listed",
-          "lastAttemptedDate": "2026-12-08",
-          "manualAvailabilityConfirmed": "2026-12-02",
-          "verificationNote": "Availability confirmed manually by site owner; prior application review date retained. Current individual listing and Apply option reviewed; final form not independently tested.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed individual posting open and Apply option visible; final application form not independently tested.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: Direct response for the individual Indeed posting matched employer, title and worksite and displayed Apply with Indeed.",
-          "eligibility": [
-            "High school graduates",
-            "Experienced professionals"
-          ],
-          "features": [],
-          "details": "Two years of relevant working experience required; college degree preferred.",
-          "applicationEvidence": "platform_apply_visible",
-          "id": "job-1hbv9h",
-          "manualApplicationConfirmed": "2026-12-02",
-          "qualifications": {
-            "requiredYears": 2,
-            "preferredYears": null,
-            "experienceText": "Minimum two years of relevant working experience required.",
-            "educationText": "High school diploma required; associate or bachelor’s degree preferred.",
+            "requiredGeneralYears": null,
+            "experienceText": "Minimum 3 years in IT support; production systems, Windows, networking and databases. 2+ years Cisco network administration preferred.",
+            "educationText": "Associate degree in IT, CS, MIS or computer engineering.",
             "needsReview": false,
-            "reviewBasis": "Stored vacancy requirements; not freshly reviewed",
+            "reviewBasis": "Official ATS requisition INF-26-00006 reviewed 2026-12-02",
             "equivalentAccepted": null
           }
         }
       },
       {
-        "id": "job-jdyfrf",
-        "outcome": "reverified",
-        "proposedRecord": {
-          "title": "IoT Systems Specialist (Entry Level)",
-          "employer": "Amigo Mobility International",
-          "location": "Bridgeport, MI",
-          "area": "Nearby",
-          "category": "Emerging technology",
-          "type": "Not specified",
-          "level": "Entry level – Skills required",
-          "pay": "Pay not disclosed",
-          "description": "Connected devices, firmware, testing, APIs and network troubleshooting. Relevant associate or bachelor's degree or equivalent hands-on experience accepted.",
-          "url": "https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d062b78ed40162c115c41f3266&id=8a7887a1a150293901a17e459a0a1d61&lang=en&source=",
-          "source": "Employer posting",
-          "checked": "2026-12-08",
-          "added": "2026-11-28",
-          "experience": "Relevant degree or equivalent hands-on experience; basic networking and cellular connectivity knowledge required. No mandatory professional experience duration stated.",
-          "education": "Relevant associate or bachelor’s degree or equivalent experience.",
-          "certifications": [],
-          "status": "active",
-          "applicationMethod": "Employer application portal",
-          "applicationVerified": "2026-12-08",
-          "verificationStatus": "verified",
-          "lastAttemptedDate": "2026-12-08",
-          "manualAvailabilityConfirmed": "2026-12-02",
-          "verificationNote": "Availability and working application route confirmed manually by site owner on November 28, 2026. Latest automated individual page inaccessible; prior owner confirmation retained.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed posting open and job-specific Apply option visible; final application form not independently tested.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: Employer Paycor requisition matched title and location, listed an opening and displayed Apply for this Position.",
-          "eligibility": [
-            "College graduates",
-            "Equivalent experience accepted"
-          ],
-          "features": [],
-          "details": "Relevant degree or equivalent hands-on experience. Posting asks applicants to confirm age 18 or older, US work authorization, sponsorship needs, full-time onsite availability in Bridgeport and consent to background screening.",
-          "id": "job-jdyfrf",
-          "applicationEvidence": "official_apply_visible",
-          "manualApplicationConfirmed": "2026-12-02",
-          "qualifications": {
-            "requiredYears": null,
-            "preferredYears": null,
-            "experienceText": "Relevant degree or equivalent hands-on experience; basic networking and cellular connectivity knowledge required. No mandatory professional experience duration stated.",
-            "educationText": "Relevant associate or bachelor’s degree or equivalent experience.",
-            "needsReview": false,
-            "reviewBasis": "2026-12-02: Same employer/title/location individual Indeed posting a3ef2a8b1d723c69; explicit degree or hands-on alternative and entry growth pathway reviewed. Classification-only review; application freshness unchanged.",
-            "equivalentAccepted": true
-          }
-        }
+        "id": "job-stellantis-2021374",
+        "outcome": "removed_expired",
+        "proposedRecord": null
       },
       {
-        "id": "job-17t4xe9",
+        "id": "job-stellantis-2021345",
+        "outcome": "removed_expired",
+        "proposedRecord": null
+      },
+      {
+        "id": "job-gm-jr-202618863",
         "outcome": "recheck_pending",
         "proposedRecord": {
-          "title": "Computer Lab Manager",
-          "employer": "Flushing Community Schools",
-          "location": "Elms Elementary, Flushing, MI",
+          "location": "Flint, MI (also Orion and other sites)",
           "area": "Genesee County",
-          "category": "IT support",
-          "type": "Part-time",
-          "level": "Entry level – Skills required",
-          "pay": "$17.32/hour",
-          "description": "Assist elementary students and staff with computers and software, oversee the computer lab, troubleshoot minor hardware and software issues, and distribute reports. 25 hours per week, Monday–Thursday, 40–42 weeks per year. External applications accepted until filled. Open the official vacancy notice and follow the application instructions for job #34653.",
-          "url": "https://www.applitrack.com/gcaps/onlineapp/1BrowseFile.aspx?id=570264",
-          "source": "Employer posting",
+          "type": "Internship",
+          "level": "Student",
+          "pay": "Pay not disclosed",
+          "source": "LinkedIn",
+          "applicationMethod": "LinkedIn application",
           "checked": "2026-12-02",
-          "added": "2026-11-28",
-          "experience": "No minimum years specified; minor hardware/software troubleshooting and ability to work with students and staff.",
-          "education": "Associate degree preferred, not required in the vacancy notice.",
-          "certifications": [],
+          "added": "2026-12-02",
+          "applicationVerified": "2026-12-02",
+          "lastAttemptedDate": "2026-12-08",
           "status": "active",
           "verificationStatus": "recheck_pending",
-          "applicationMethod": "Official application instructions",
-          "applicationVerified": "2026-12-02",
-          "verificationNote": "Official district vacancy notice and authorized Frontline listing dated Nov 24 reviewed; notice has requisition-specific application instructions. Direct application page could not be independently opened; no application submitted.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed posting open and job-specific Apply option visible; final application form not independently tested.\n2026-12-02: Targeted individual posting retrieval unsuccessful; no closure established. Previous successful verification dates and application evidence retained; retry under seven-day grace rule.\n2026-12-02: District-specific consortium inventory dated November 28 lists exact job 34653; linked official June 1 notice visually reviewed, $17.32/hour, 25 hours Monday–Thursday, 40–42 weeks/year, external until filled. Specific application route in notice; direct destination inaccessible. Prior owner confirmation December 2 preserved.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: Official PDF is accessible. The live consortium inventory did not establish that posting 34653 remains open.",
-          "eligibility": [
-            "High school graduates"
-          ],
-          "features": [
-            "Part-time schedule"
-          ],
-          "details": "25 hours per week, Monday–Thursday; 40–42 weeks per year. Associate degree preferred. External applications until filled; June 9 deadline is internal only. Frontline requisition 34653.",
-          "id": "job-17t4xe9",
-          "applicationEvidence": "official_instructions",
-          "lastAttemptedDate": "2026-12-08",
-          "manualAvailabilityConfirmed": "2026-12-02",
-          "manualApplicationConfirmed": "2026-12-02",
-          "qualifications": {
-            "requiredYears": null,
-            "preferredYears": null,
-            "experienceText": "No minimum years specified; minor hardware/software troubleshooting and ability to work with students and staff.",
-            "educationText": "Associate degree preferred, not required in the vacancy notice.",
-            "needsReview": false,
-            "reviewBasis": "2026-12-02: District-specific consortium inventory dated November 28 lists exact job 34653; linked official June 1 notice visually reviewed, $17.32/hour, 25 hours Monday–Thursday, 40–42 weeks/year, external until filled. Specific application route in notice; direct destination inaccessible. Prior owner confirmation December 2 preserved.",
-            "equivalentAccepted": null,
-            "pathwayHints": [
-              "cte"
-            ],
-            "pathwayBasis": "Potential fit from recorded education and technical duties; not confirmed eligibility. Check all employer requirements."
-          }
-        }
-      },
-      {
-        "id": "job-zyxi02",
-        "outcome": "reverified",
-        "proposedRecord": {
-          "source": "Indeed",
-          "applicationMethod": "Indeed application",
-          "verificationStatus": "platform_listed",
           "applicationEvidence": "platform_apply_visible",
-          "checked": "2026-12-08",
-          "added": "2026-11-28",
-          "applicationVerified": "2026-12-08",
-          "status": "active",
-          "verificationNote": "Individual Indeed vacancy and job-specific Apply option reviewed; final form not independently tested.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed individual posting open and Apply option visible; final application form not independently tested.\n2026-12-02: Targeted individual posting retrieval unsuccessful; no closure established. Previous successful verification dates and application evidence retained; retry under seven-day grace rule.\n2026-12-02: Exact Indeed f94d60a51f119a8d inaccessible. Alternate individual Flint requisition 10768 Indeed 6c849634984bbc2f shows Apply on company site and matching duties, pay, minimum age 21; same requisition not proven. Do not replace or duplicate pending record. Prior dates retained.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: Direct response for the individual Indeed posting matched employer, title and worksite and displayed Apply with Indeed.",
-          "title": "Field Service Technician",
-          "employer": "Burroughs",
-          "location": "Flint, MI",
-          "area": "Genesee County",
-          "category": "Emerging technology",
-          "type": "Full-time",
-          "level": "Entry level – Skills required",
-          "pay": "$18–$33/hour (range covers levels 1–3)",
-          "description": "Install, troubleshoot and repair ATMs, kiosks, payment automation and networking equipment. Training, tools and company vehicle provided.",
-          "url": "https://www.indeed.com/viewjob?jk=f94d60a51f119a8d",
-          "experience": "Technical aptitude or interest in electromechanical repair; prior ATM experience preferred.",
-          "education": "High school diploma or equivalent required; associate degree a plus.",
           "certifications": [],
           "eligibility": [
-            "High school graduates"
+            "College students"
           ],
-          "features": [
-            "Training provided",
-            "Minimum age specified",
-            "Driver's license required",
-            "Travel required"
-          ],
-          "details": "Must be 21 or older; driver's license and two years of driving history; gaming-license eligibility required; regular local travel, occasional overnight and on-call work.",
-          "id": "job-zyxi02",
-          "lastAttemptedDate": "2026-12-08",
-          "manualAvailabilityConfirmed": "2026-12-02",
-          "manualApplicationConfirmed": "2026-12-02",
-          "qualifications": {
-            "requiredYears": null,
-            "preferredYears": null,
-            "experienceText": "Technical aptitude or interest in electromechanical repair; prior ATM experience preferred.",
-            "educationText": "High school diploma or equivalent required; associate degree a plus.",
-            "needsReview": true,
-            "reviewBasis": "Stored vacancy requirements; not freshly reviewed",
-            "equivalentAccepted": null,
-            "pathwayHints": [
-              "cte"
-            ],
-            "pathwayBasis": "Potential fit from recorded education and technical duties; not confirmed eligibility. Check all employer requirements."
-          }
-        }
-      },
-      {
-        "id": "job-39uxlq",
-        "outcome": "reverified",
-        "proposedRecord": {
-          "source": "Employer posting",
-          "applicationMethod": "Employer application portal",
-          "verificationStatus": "verified",
-          "applicationEvidence": "official_apply_visible",
-          "checked": "2026-12-08",
-          "added": "2026-11-28",
-          "applicationVerified": "2026-12-08",
-          "status": "active",
-          "verificationNote": "Employer-authorized individual vacancy with a visible job-specific application option reviewed. Final application form not independently tested.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed posting open and job-specific Apply option visible; final application form not independently tested.\n2026-12-08: Individual posting showed job-specific Indeed Apply option. Final form not tested.\n2026-12-08: Employer Paycor requisition matched title and location, listed an opening and displayed Apply for this Position.",
-          "title": "Systems Support Administrator",
-          "employer": "Miller Industries",
-          "location": "Fenton, MI",
-          "area": "Genesee County",
-          "category": "IT support",
-          "type": "Not specified",
-          "level": "Early career",
-          "pay": "Pay not disclosed",
-          "description": "Resolve support tickets, deploy devices, support CAD workstations, Microsoft 365, Active Directory and Intune; troubleshoot connectivity across manufacturing sites.",
-          "url": "https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883c685eb8d25018602f8fc6b03fc&id=8a7883a8a1f5f44e01a1f9836185322e&lang=en&source=",
-          "experience": "Minimum 1–3 years in IT systems or help desk, as stated by employer.",
-          "education": "Bachelor's degree in relevant discipline or equivalent experience.",
-          "certifications": [
-            "CompTIA A+ (preferred)",
-            "CompTIA Network+ (preferred)",
-            "Microsoft 365 or similar certification (preferred)"
-          ],
-          "eligibility": [
-            "College graduates",
-            "Equivalent experience accepted"
-          ],
-          "features": [
-            "Certification preferred"
-          ],
-          "details": "Supports multiple locations; no pay or employment type stated.",
-          "id": "job-39uxlq",
-          "lastAttemptedDate": "2026-12-08",
-          "manualAvailabilityConfirmed": "2026-12-02",
-          "manualApplicationConfirmed": "2026-12-02",
-          "qualifications": {
-            "requiredYears": 1,
-            "preferredYears": null,
-            "experienceText": "Minimum 1–3 years in IT systems or help desk, as stated by employer.",
-            "educationText": "Bachelor's degree in relevant discipline or equivalent experience.",
-            "needsReview": false,
-            "reviewBasis": "Stored vacancy requirements; not freshly reviewed",
-            "equivalentAccepted": true
-          }
-        }
-      },
-      {
-        "id": "job-1empwh8",
-        "outcome": "reverified",
-        "proposedRecord": {
-          "area": "Genesee County",
-          "source": "Employer posting",
-          "checked": "2026-12-08",
-          "added": "2026-11-28",
-          "status": "active",
-          "applicationMethod": "Employer application portal",
-          "applicationVerified": "2026-12-08",
-          "verificationStatus": "verified",
-          "applicationEvidence": "official_apply_visible",
-          "verificationNote": "Employer-authorized individual vacancy with a visible job-specific application option reviewed. Final application form not independently tested.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed individual posting open and Apply option visible; final application form not independently tested.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: Employer Paycor requisition matched title and location, listed an opening and displayed Apply for this Position.",
-          "pay": "Pay not disclosed",
-          "certifications": [],
           "features": [],
-          "eligibility": [
-            "Experienced professionals"
-          ],
-          "title": "BIM Coordinator",
-          "employer": "Miller Industries",
-          "location": "Fenton, MI",
-          "category": "Emerging technology",
-          "type": "Not specified",
-          "level": "Experienced",
-          "description": "Coordinate digital building models, 3D design reviews, data sharing, version control and model QA using Revit, SolidWorks, Navisworks and Autodesk Construction Cloud.",
-          "url": "https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883c685eb8d25018602f8fc6b03fc&id=8a7883aca184742f01a19d07c6c950ea&lang=en&source=",
-          "experience": "Minimum three years of professional BIM coordination and modeling; proficiency in listed design software.",
-          "education": "Relevant associate degree preferred.",
-          "details": "Hourly rate not specified; employer job 728.",
-          "id": "job-1empwh8",
-          "lastAttemptedDate": "2026-12-08",
-          "manualAvailabilityConfirmed": "2026-12-02",
-          "manualApplicationConfirmed": "2026-12-02",
-          "qualifications": {
-            "requiredYears": 3,
-            "preferredYears": null,
-            "experienceText": "Minimum three years of professional BIM coordination and modeling; proficiency in listed design software.",
-            "educationText": "Relevant associate degree preferred.",
-            "needsReview": false,
-            "reviewBasis": "Stored vacancy requirements; not freshly reviewed",
-            "equivalentAccepted": null
-          }
-        }
-      },
-      {
-        "id": "job-8byo80",
-        "outcome": "reverified",
-        "proposedRecord": {
-          "area": "Genesee County",
-          "source": "Employer posting",
-          "checked": "2026-12-08",
-          "added": "2026-11-28",
-          "status": "active",
-          "applicationMethod": "Employer application portal",
-          "applicationVerified": "2026-12-08",
-          "verificationStatus": "verified",
-          "applicationEvidence": "official_apply_visible",
-          "verificationNote": "Employer-authorized individual vacancy with a visible job-specific application option reviewed. Final application form not independently tested.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed individual posting open and Apply option visible; final application form not independently tested.\n2026-12-02: Targeted individual posting retrieval unsuccessful; no closure established. Previous successful verification dates and application evidence retained; retry under seven-day grace rule.\n2026-12-02: Official employer careers hub followed to Paycor current vacancy inventory and exact Electrical Drafter requisition 718; Apply for this Position visible. Mandatory hands-on AutoCAD/Revit skills, no specified experience duration. Final form untested.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: Employer Paycor requisition matched title and location, listed an opening and displayed Apply for this Position.",
-          "pay": "Pay not disclosed",
-          "certifications": [
-            "SolidWorks professional certification or relevant CAD certification (preferred)",
-            "American Design Drafting Association (ADDA) certificate (preferred)"
-          ],
-          "features": [
-            "Certification preferred"
-          ],
-          "eligibility": [],
-          "title": "Electrical Drafter",
-          "employer": "Miller Industries",
-          "location": "Fenton, MI",
-          "category": "Emerging technology",
-          "type": "Not specified",
-          "level": "Entry level – Skills required",
-          "description": "Create and revise digital electrical drawings and 3D models using AutoCAD, Revit and SolidWorks for industrial power and controls projects.",
-          "url": "https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883c685eb8d25018602f8fc6b03fc&id=8a7887a1a150293901a154cf5e716063&lang=en&source=",
-          "experience": "Hands-on AutoCAD and Revit drafting proficiency and technical electrical/mechanical knowledge required; no minimum years specified.",
-          "education": "No degree stated.",
-          "details": "Employer job 718; skill-based opportunity, not guaranteed beginner eligibility.",
-          "id": "job-8byo80",
-          "lastAttemptedDate": "2026-12-08",
-          "manualAvailabilityConfirmed": "2026-12-02",
-          "manualApplicationConfirmed": "2026-12-02",
+          "id": "job-gm-jr-202618863",
+          "title": "2027 Co-Op – Manufacturing Controls Engineer",
+          "employer": "General Motors",
+          "category": "AI & automation",
+          "url": "https://www.linkedin.com/jobs/view/4461298243",
+          "description": "Hands-on plant controls engineering, PLC and HMI programming, robotics, equipment troubleshooting and industrial electrical support.",
+          "experience": "No mandatory professional experience duration stated.",
+          "education": "Pursuing a bachelor’s degree in electrical engineering, electrical engineering technology, controls, computer engineering or computer science; enrolled in Kettering University or Rochester Institute of Technology co-op program.",
+          "details": "40 hours/week, onsite; graduation December 2027–June 2030. Start dates May 24 or June 14, 2027. Specify Flint or Orion preference; location not guaranteed. Physical plant work required. Requisition JR-202618863.",
+          "verificationNote": "Individual LinkedIn posting 4461298243 displays Apply 2026-12-02; employer requisition JR-202618863 indexed with matching location and start dates, direct employer and Workday detail inaccessible. Platform snapshot older; final form not tested.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: LinkedIn shows the Flint vacancy description but no job-specific Apply control in the retrieved page; Workday detail did not expose an application.",
           "qualifications": {
             "requiredYears": null,
             "preferredYears": null,
-            "experienceText": "Hands-on AutoCAD and Revit drafting proficiency and technical electrical/mechanical knowledge required; no minimum years specified.",
-            "educationText": "No degree stated.",
-            "needsReview": true,
-            "reviewBasis": "2026-12-02: Official employer careers hub followed to Paycor current vacancy inventory and exact Electrical Drafter requisition 718; Apply for this Position visible. Mandatory hands-on AutoCAD/Revit skills, no specified experience duration. Final form untested.",
-            "equivalentAccepted": null,
-            "pathwayHints": [
-              "first",
-              "cte"
-            ],
-            "pathwayBasis": "Potential fit from recorded education and technical duties; not confirmed eligibility. Check all employer requirements."
-          }
-        }
-      },
-      {
-        "id": "job-1ygmr8v",
-        "outcome": "reverified",
-        "proposedRecord": {
-          "area": "Genesee County",
-          "source": "Employer posting",
-          "checked": "2026-12-08",
-          "added": "2026-11-28",
-          "status": "active",
-          "applicationMethod": "Employer application portal",
-          "applicationVerified": "2026-12-08",
-          "verificationStatus": "verified",
-          "applicationEvidence": "official_apply_visible",
-          "verificationNote": "Employer-authorized individual vacancy with a visible job-specific application option reviewed. Final application form not independently tested.\nDecember 1: individual URL inaccessible; previous evidence and successful dates retained.\nDecember 2: site owner manually confirmed individual posting open and Apply option visible; final application form not independently tested.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: Employer Paycor requisition matched title and location, listed an opening and displayed Apply for this Position.",
-          "pay": "Pay not disclosed",
-          "certifications": [
-            "ADDA certification (preferred)",
-            "NISD certification (preferred)",
-            "Autodesk Certified Professional (Revit for Structural Design) (preferred)"
-          ],
-          "features": [
-            "Certification preferred"
-          ],
-          "eligibility": [
-            "Experienced professionals"
-          ],
-          "title": "Structural Drafter",
-          "employer": "Miller Industries",
-          "location": "Fenton, MI",
-          "category": "Emerging technology",
-          "type": "Not specified",
-          "level": "Experienced",
-          "description": "Build Revit structural models and AutoCAD drawing sets for modular industrial buildings; coordinate design conflicts, model standards and revisions in PLM systems.",
-          "url": "https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883c685eb8d25018602f8fc6b03fc&id=8a7885aca18473fa01a1a37fca985575&lang=en&source=",
-          "experience": "3+ years structural drafting required; 5+ preferred; Revit and AutoCAD proficiency required.",
-          "education": "Associate degree in drafting, CAD or engineering technology preferred.",
-          "details": "Employer job 729.",
-          "id": "job-1ygmr8v",
-          "lastAttemptedDate": "2026-12-08",
-          "manualAvailabilityConfirmed": "2026-12-02",
-          "manualApplicationConfirmed": "2026-12-02",
-          "qualifications": {
-            "requiredYears": 3,
-            "preferredYears": 5,
-            "experienceText": "3+ years structural drafting required; 5+ preferred; Revit and AutoCAD proficiency required.",
-            "educationText": "Associate degree in drafting, CAD or engineering technology preferred.",
+            "requiredGeneralYears": null,
+            "experienceText": "No mandatory professional experience duration stated.",
+            "educationText": "Pursuing a bachelor’s degree in electrical engineering, electrical engineering technology, controls, computer engineering or computer science; enrolled in Kettering University or Rochester Institute of Technology co-op program.",
             "needsReview": false,
-            "reviewBasis": "Stored vacancy requirements; not freshly reviewed",
+            "reviewBasis": "Individual posting qualifications reviewed 2026-12-02",
             "equivalentAccepted": null
           }
         }
       },
       {
-        "id": "job-bestbuy-1056765br",
+        "id": "job-rowe-4467959716",
         "outcome": "recheck_pending",
         "proposedRecord": {
-          "id": "job-bestbuy-1056765br",
-          "title": "Geek Squad Agent (Retail Store)",
-          "employer": "Best Buy",
-          "location": "Auburn Hills, MI",
-          "area": "Nearby",
-          "category": "IT support",
-          "type": "Part-time",
-          "level": "Entry level – Skills required",
-          "pay": "$15.50–$20.15/hour",
-          "description": "Device setup, basic technical troubleshooting, service intake and customer support.",
-          "url": "https://sjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?PageType=JobDetails&jobid=3775488&partnerid=25632&siteid=5649",
-          "source": "Employer posting",
+          "type": "Internship",
+          "level": "Student",
+          "pay": "Pay not disclosed",
           "checked": "2026-12-02",
           "added": "2026-12-02",
-          "experience": "Three months of retail or customer service experience required; no prior IT employment specified. Technical training provided.",
-          "education": "Not specified.",
-          "certifications": [],
-          "status": "active",
-          "applicationMethod": "Employer application portal",
           "applicationVerified": "2026-12-02",
-          "eligibility": [],
-          "features": [
-            "Training provided",
-            "Part-time schedule"
-          ],
-          "details": "Must be available nights, weekends and holidays. Posted November 18; employer states minimum five days from posting, not a fixed closing date.",
-          "verificationStatus": "recheck_pending",
-          "applicationEvidence": "official_apply_visible",
-          "verificationNote": "Best Buy branded BrassRing individual requisition 1056765BR, Quick Apply visible in previously reviewed indexed employer posting; final form not tested.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: BrassRing returned an application shell with conflicting session and invalid-link messages; no job-specific details confirmed.",
           "lastAttemptedDate": "2026-12-08",
-          "qualifications": {
-            "requiredYears": null,
-            "requiredGeneralYears": 0.25,
-            "preferredYears": null,
-            "experienceText": "Three months of retail or customer service experience required; no prior IT employment specified. Technical training provided.",
-            "educationText": "Not specified.",
-            "needsReview": false,
-            "reviewBasis": "Previously reviewed employer posting",
-            "equivalentAccepted": null,
-            "pathwayHints": [
-              "first",
-              "cte"
-            ],
-            "pathwayBasis": "Potential fit from recorded education and technical duties; not confirmed eligibility. Check all employer requirements."
-          }
-        }
-      },
-      {
-        "id": "job-bluebird-81b80f8b8273677b",
-        "outcome": "reverified",
-        "proposedRecord": {
-          "id": "job-bluebird-81b80f8b8273677b",
-          "title": "Field Technician",
-          "employer": "Bluebird Fiber",
-          "location": "Flint, MI",
-          "area": "Genesee County",
-          "category": "Networking",
-          "type": "Full-time",
-          "level": "Entry level – Skills required",
-          "pay": "Pay not disclosed",
-          "description": "Install and maintain broadband and fiber network equipment, troubleshoot network faults and support emergency restoration.",
-          "url": "https://www.indeed.com/viewjob?jk=81b80f8b8273677b",
-          "source": "Indeed",
-          "checked": "2026-12-08",
-          "added": "2026-12-02",
-          "experience": "One year of telecommunications experience or equivalent technical training; broadband, DS1/DS3, SONET/DWDM, IP/MPLS fundamentals and test equipment proficiency. Telecommunications installation, VoIP and fiber splicing preferred.",
-          "education": "College or technical degree or equivalent preferred.",
-          "certifications": [
-            "Cisco or Alcatel Lucent IP certifications (preferred)"
-          ],
           "status": "active",
-          "applicationMethod": "Indeed application",
-          "applicationVerified": "2026-12-08",
-          "eligibility": [
-            "Equivalent experience accepted"
-          ],
-          "features": [
-            "Driver's license required",
-            "Certification preferred"
-          ],
-          "details": "Valid state driver's license and clean driving record required. Rotating on-call coverage; nights, weekends, holidays and overtime as needed. Employer must determine whether specific technical training is equivalent.",
-          "verificationStatus": "platform_listed",
-          "applicationEvidence": "platform_apply_visible",
-          "verificationNote": "Individual Indeed posting retrieved December 2 with Apply on company site visible; current search results also show job-specific Apply with Indeed. Individual page indexed four days earlier; final form not tested.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: Direct response for the individual Indeed posting matched employer, title and worksite and displayed Apply with Indeed.",
-          "lastAttemptedDate": "2026-12-08",
-          "qualifications": {
-            "requiredYears": null,
-            "requiredGeneralYears": null,
-            "preferredYears": null,
-            "experienceText": "One year of telecommunications experience or equivalent technical training; broadband, DS1/DS3, SONET/DWDM, IP/MPLS fundamentals and test equipment proficiency. Telecommunications installation, VoIP and fiber splicing preferred.",
-            "educationText": "College or technical degree or equivalent preferred.",
-            "needsReview": false,
-            "reviewBasis": "Individual Indeed vacancy and explicit technical training alternative reviewed 2026-12-02",
-            "equivalentAccepted": true,
-            "pathwayHints": [
-              "first"
-            ],
-            "pathwayBasis": "Potential fit from recorded education and technical duties; not confirmed eligibility. Check all employer requirements."
-          }
-        }
-      },
-      {
-        "id": "job-gabletek-yoovc3ymfe",
-        "outcome": "reverified",
-        "proposedRecord": {
-          "id": "job-gabletek-yoovc3ymfe",
-          "title": "AMR Technician Trainee",
-          "employer": "GableTek",
-          "location": "Auburn Hills, MI",
-          "area": "Nearby",
-          "category": "AI & automation",
-          "type": "Full-time",
-          "level": "Entry level – Skills required",
-          "pay": "Pay not disclosed",
-          "description": "Troubleshoot software and maintain automated mobile robots, combining programming knowledge with practical equipment repair.",
-          "url": "https://gabletek.applytojob.com/apply/YoOvc3YMfe/AMR-Technician-Trainee",
-          "source": "Employer posting",
-          "checked": "2026-12-08",
-          "added": "2026-12-02",
-          "experience": "Software background required; strong teamwork and communication skills. No minimum duration of professional experience specified.",
-          "education": "Computer science degree or equivalent preferred, not mandatory.",
           "certifications": [],
-          "status": "active",
-          "applicationMethod": "Employer application portal",
-          "applicationVerified": "2026-12-08",
-          "eligibility": [],
-          "features": [
-            "Travel required"
+          "eligibility": [
+            "College students"
           ],
-          "details": "All shifts available; travel as needed. Employer ATS describes full-time entry-level employment, while LinkedIn seniority metadata says internship; no enrollment requirement is stated in employer description. Confirm individual fit with employer.",
+          "source": "LinkedIn",
+          "applicationMethod": "LinkedIn application",
+          "verificationStatus": "recheck_pending",
+          "applicationEvidence": "platform_apply_visible",
+          "id": "job-rowe-4467959716",
+          "title": "Surveying Interns – Summer 2027",
+          "employer": "ROWE Professional Services Company",
+          "location": "Flint, MI (also Lapeer)",
+          "area": "Genesee County",
+          "category": "Emerging technology",
+          "url": "https://www.linkedin.com/jobs/view/surveying-interns-summer-2027-at-rowe-professional-services-company-4467959716",
+          "description": "Collect geospatial field data using surveying and photogrammetry tools and software, stationary and mobile LiDAR and drone-based LiDAR systems.",
+          "experience": "Prior surveying, AutoCAD Civil 3D or MicroStation experience preferred. No mandatory professional experience duration stated.",
+          "education": "Pursuing an associate, bachelor’s or master’s degree in surveying, civil engineering or related field.",
+          "features": [
+            "Flexible schedule",
+            "Tuition assistance"
+          ],
+          "details": "Full-time summer internship; outdoor project-site work required. Flexible scheduling and tuition reimbursement listed. Separate Lapeer posting also visible (LinkedIn 4467958677); grouped as a single multi-office program because separate employer requisitions not established.",
+          "verificationNote": "Exact Flint LinkedIn 4467959716 and Lapeer 4467958677 individual descriptions and Apply visible 2026-12-02; older indexed snapshots. Employer website corroborates surveying and internship program. Final forms and direct ATS requisitions not independently verified.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: LinkedIn returned HTTP 429. The alternate directory did not establish current authorized application evidence.",
+          "qualifications": {
+            "requiredYears": null,
+            "preferredYears": null,
+            "requiredGeneralYears": null,
+            "experienceText": "Prior surveying, AutoCAD Civil 3D or MicroStation experience preferred. No mandatory professional experience duration stated.",
+            "educationText": "Pursuing an associate, bachelor’s or master’s degree in surveying, civil engineering or related field.",
+            "needsReview": false,
+            "reviewBasis": "Individual posting requirements reviewed 2026-12-02",
+            "equivalentAccepted": null
+          }
+        }
+      },
+      {
+        "id": "job-wadetrim-3027",
+        "outcome": "reverified",
+        "proposedRecord": {
+          "type": "Internship",
+          "level": "Student",
+          "pay": "Pay not disclosed",
+          "checked": "2026-12-08",
+          "added": "2026-12-02",
+          "applicationVerified": "2026-12-08",
+          "lastAttemptedDate": "2026-12-08",
+          "status": "active",
+          "certifications": [],
+          "eligibility": [
+            "College students"
+          ],
+          "source": "Employer posting",
+          "applicationMethod": "Employer application portal",
           "verificationStatus": "verified",
           "applicationEvidence": "official_apply_visible",
-          "verificationNote": "LinkedIn individual job 4449210304 displays Apply. Same vacancy independently confirmed in GableTek current JazzHR openings and individual application form at https://gabletek.applytojob.com/apply/YoOvc3YMfe/AMR-Technician-Trainee (retrieved Dec 2); employer careers site links to LinkedIn. No personal data entered or application submitted.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: Employer ATS lists the Auburn Hills AMR Technician Trainee vacancy and displays its application form.",
-          "lastAttemptedDate": "2026-12-08",
-          "qualifications": {
-            "requiredYears": null,
-            "requiredGeneralYears": null,
-            "preferredYears": null,
-            "experienceText": "Software background required; strong teamwork and communication skills. No minimum duration of professional experience specified.",
-            "educationText": "Computer science degree or equivalent preferred, not mandatory.",
-            "needsReview": false,
-            "reviewBasis": "Employer ATS individual posting and matching LinkedIn vacancy reviewed 2026-12-02",
-            "equivalentAccepted": null,
-            "pathwayHints": [
-              "first",
-              "cte"
-            ],
-            "pathwayBasis": "Potential fit from recorded education and technical duties; not confirmed eligibility. Check all employer requirements."
-          }
-        }
-      },
-      {
-        "id": "job-gpreeves-387f88853fa795e9",
-        "outcome": "reverified",
-        "proposedRecord": {
-          "id": "job-gpreeves-387f88853fa795e9",
-          "title": "Field Service Technician",
-          "employer": "GP Reeves Inc.",
-          "location": "Lapeer, MI",
-          "category": "AI & automation",
-          "type": "Full-time",
-          "level": "Entry level – Skills required",
-          "pay": "$25–$35/hour",
-          "description": "Install, diagnose, repair and validate industrial dispensing and automation equipment; provide remote and onsite support.",
-          "url": "https://www.indeed.com/viewjob?jk=387f88853fa795e9",
-          "source": "Indeed",
-          "applicationMethod": "Indeed application",
-          "verificationStatus": "platform_listed",
-          "applicationEvidence": "platform_apply_visible",
-          "experience": "Electromechanical troubleshooting, fluid dynamics and mechanical/electrical/electronic skills required. 3–5 years industrial service or installation preferred; PLC programming preferred; robotics beneficial. Four years experience accepted in lieu of education.",
-          "education": "Associate degree or two-year technical certificate, or four years experience in lieu.",
-          "eligibility": [
-            "College graduates",
-            "Equivalent experience accepted"
-          ],
+          "id": "job-wadetrim-3027",
+          "title": "Engineer Summer Intern – #3027",
+          "employer": "Wade Trim",
+          "location": "Flint, MI",
+          "area": "Genesee County",
+          "category": "Data science & analytics",
+          "url": "https://jobs.lever.co/wadetrim/17a7ff4f-46fd-4ab2-b988-9700648d2d7f",
+          "description": "Analyze flow and rainfall data, develop spreadsheet tools and support civil design, drawings and infrastructure engineering.",
+          "experience": "Microsoft Office familiarity required; GIS, AutoCAD, MicroStation or Revit knowledge preferred. No mandatory professional experience duration stated.",
+          "education": "Pursuing a bachelor’s degree in civil or environmental engineering; sophomore or junior standing preferred.",
           "features": [
-            "Travel required",
             "Driver's license required"
           ],
-          "details": "Approximately 50% travel including international travel; passport or ability to obtain one, valid driver’s license, extended hours and infrequent lifting up to 75 lb. Not a direct high school graduate pathway without the required alternative.",
-          "area": "Nearby",
-          "checked": "2026-12-08",
-          "added": "2026-12-02",
-          "applicationVerified": "2026-12-08",
-          "certifications": [],
-          "status": "active",
-          "verificationNote": "Individual Indeed page 387f88853fa795e9 displays Apply with Indeed; index crawled two weeks ago, retrieved Dec 2; no closure displayed. Final form not tested.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: Direct response for the individual Indeed posting matched employer, title and worksite and displayed Apply with Indeed.",
-          "lastAttemptedDate": "2026-12-08",
+          "details": "Onsite, short-term summer internship in Community Design; valid driver's license required. Technology duties include analysis and spreadsheet development; broader civil engineering duties also included.",
+          "verificationNote": "Employer-branded Lever individual 3027 listing with Apply for this job retrieved 2026-12-02; current employer Lever inventory corroborates vacancy. Final form not tested.\n2026-12-08: Individual route and targeted follow-up did not establish a current application option.\n2026-12-08: Individual Wade Trim Flint #3027 posting displays Apply for this job.",
           "qualifications": {
             "requiredYears": null,
+            "preferredYears": null,
             "requiredGeneralYears": null,
-            "preferredYears": 3,
-            "experienceText": "Electromechanical troubleshooting, fluid dynamics and mechanical/electrical/electronic skills required. 3–5 years industrial service or installation preferred; PLC programming preferred; robotics beneficial. Four years experience accepted in lieu of education.",
-            "educationText": "Associate degree or two-year technical certificate, or four years experience in lieu.",
+            "experienceText": "Microsoft Office familiarity required; GIS, AutoCAD, MicroStation or Revit knowledge preferred. No mandatory professional experience duration stated.",
+            "educationText": "Pursuing a bachelor’s degree in civil or environmental engineering; sophomore or junior standing preferred.",
             "needsReview": false,
-            "reviewBasis": "Individual vacancy and visible Apply option retrieved 2026-12-02",
-            "equivalentAccepted": true
+            "reviewBasis": "Individual posting requirements reviewed 2026-12-02",
+            "equivalentAccepted": null
           }
         }
+      },
+      {
+        "id": "job-ase-67d37c966e00aba2",
+        "outcome": "removed_expired",
+        "proposedRecord": null
+      },
+      {
+        "id": "job-lmi-3f5642287062fe94",
+        "outcome": "removed_expired",
+        "proposedRecord": null
+      },
+      {
+        "id": "job-livingston-4454477597",
+        "outcome": "removed_invalid_route",
+        "proposedRecord": null
       }
     ],
-    "addedIds": []
+    "addedIds": [
+      "job-gm-jr-202624899",
+      "job-bw-r2026-4037",
+      "job-gcdcwws-flint-om-staker"
+    ]
   },
-  "lastUpdatedAt": "2026-12-08T21:17:22.338Z"
+  "lastUpdatedAt": "2026-12-08T21:17:31.934Z"
 }
