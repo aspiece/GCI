@@ -382,9 +382,10 @@ if(typeof document!=='undefined'){
     inflight=true;lastAttempt=Date.now();$('refresh').disabled=true;setDateBusy(true);status('Refreshing class content…');
     const token=++generation,requestDate=selectedDate,script=document.createElement('script');
     let finished=false;
-    function cleanup(){finished=true;clearTimeout(timeout);script.remove();inflight=false;$('refresh').disabled=false;setDateBusy(false);}
+    function cleanup(){finished=true;clearTimeout(timeout);clearTimeout(slow);script.remove();inflight=false;$('refresh').disabled=false;setDateBusy(false);}
     function fail(message){if(finished)return;cleanup();const today=GCI.localParts(new Date(),data?.timezone||'America/Detroit').date;selectedDate=data?.date&&data.date!==today?data.date:'';$('date-picker').value=data?.date||today;tick();status(typeof message==='string'?message:data?'Connection unavailable · Showing previously loaded content.':'Could not connect · Check the feed URL and deployment access in Instructor.','error');}
-    const timeout=setTimeout(fail,20000);
+    const timeout=setTimeout(fail,90000);
+    const slow=setTimeout(()=>{if(!finished)status('Still loading from the class spreadsheet…');},15000);
     window.gciDashboardFeed=payload=>{
       if(finished||token!==generation)return;
       if(payload.requestId!==String(token))return;
