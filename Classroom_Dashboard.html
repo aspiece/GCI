@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Classroom Dashboard · GCI</title>
-  <link rel="stylesheet" href="assets/dashboard/dashboard.css?v=20261118-debug-starter">
-  <script src="assets/dashboard/dashboard.js?v=20261118-debug-starter" defer></script>
+  <link rel="stylesheet" href="assets/dashboard/dashboard.css?v=20261208-shared-editor">
+  <script src="assets/dashboard/deadlines.js?v=20261208-shared-editor" defer></script>
+  <script src="assets/dashboard/dashboard.js?v=20261208-shared-editor" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -19,6 +20,24 @@
     <div class="phase-time"><span id="phase-remaining">—</span><small id="phase-mode">Scheduled transitions</small></div>
   </section>
   <div id="connection" role="status" class="connection">Connecting to class content…</div>
+  <section id="dashboard-edit-rail" class="dashboard-edit-rail" aria-label="Teacher editor" hidden>
+    <button id="dashboard-edit-active" type="button">Edit this activity</button>
+    <button id="dashboard-edit-base" type="button">Compare with original</button>
+    <span id="dashboard-edit-status" role="status"></span>
+  </section>
+  <aside id="dashboard-edit-pane" class="dashboard-edit-pane" aria-labelledby="dashboard-edit-title" hidden>
+    <h2 id="dashboard-edit-title"></h2><p id="dashboard-edit-context"></p>
+    <form id="dashboard-edit-form"><div id="dashboard-edit-fields"></div>
+      <div class="dashboard-edit-actions"><button type="submit">Save draft locally</button><button id="dashboard-edit-dismiss" type="button">Discard changes</button></div>
+    </form>
+  </aside>
+  <dialog id="dashboard-edit-source" aria-labelledby="dashboard-edit-source-title">
+    <form id="dashboard-edit-source-form"><h2 id="dashboard-edit-source-title">Edit field HTML</h2>
+      <p>Basic formatting only. Scripts, embeds, styles, and unsafe links are stripped.</p>
+      <label for="dashboard-edit-html">HTML for this field</label><textarea id="dashboard-edit-html" rows="9" maxlength="16000"></textarea>
+      <div class="dashboard-edit-actions"><button id="dashboard-edit-source-cancel" type="button">Cancel</button><button type="submit">Apply HTML</button></div>
+    </form>
+  </dialog>
   <main class="layout">
     <section class="activity">
       <nav class="tabs" role="tablist" aria-label="Activity content">
@@ -32,10 +51,22 @@
       <footer class="activity-footer"><span>Think · Share · Build</span><button id="deeper" hidden>Go deeper</button><span id="content-date"></span></footer>
     </section>
     <aside class="right-column" aria-label="Assignments, announcements, and school notices">
+    <nav class="dashboard-quick-links" aria-labelledby="quick-links-title">
+      <h2 id="quick-links-title">Quick Links</h2>
+      <ul><li><a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener noreferrer">Harvard CS50P</a></li><li><a href="https://student.classbank.com/" target="_blank" rel="noopener noreferrer">ClassBank student login</a></li><li><a href="https://studentvue.geneseeisd.org/gci/PXP2_Login.aspx" target="_blank" rel="noopener noreferrer">GCI StudentVUE</a></li></ul>
+    </nav>
     <section id="reminders" class="reminders" aria-labelledby="reminders-title" hidden></section>
     <section class="deadlines" aria-labelledby="due-title">
-      <div class="aside-heading"><div><div class="eyebrow">PLAN AHEAD</div><h2 id="due-title">Due This Week</h2><div id="week-label" class="muted"></div></div><button id="refresh" aria-label="Refresh content">↻</button></div>
-      <button id="current-session" class="current-session" hidden>Current session</button><div id="courses"></div><p class="aside-note">Deadlines from Google Classroom</p>
+      <div class="aside-heading"><div><div class="eyebrow">PLAN AHEAD</div><h2 id="due-title">Classroom deadlines</h2></div><button id="refresh" type="button" aria-label="Refresh class content and assignments">↻</button></div>
+      <div class="planner">
+        <label for="deadline-session">Your session
+          <select id="deadline-session"><option value="">Choose your session</option><option value="1st Session">1st Session</option><option value="2nd Session">2nd Session</option><option value="3rd Session">3rd Session</option></select>
+        </label>
+        <p id="deadline-status" class="muted" role="status">Loading Classroom deadlines…</p>
+        <section id="session-deadlines" aria-labelledby="deadline-session-title"><h3 id="deadline-session-title">Session assignments</h3><div id="deadline-weeks"></div></section>
+        <section id="essentials-deadlines" aria-labelledby="essentials-title"><h3 id="essentials-title">Career Essentials</h3><div id="essentials-weeks"></div></section>
+        <p class="muted">Select an assignment to open it in Google Classroom.</p>
+      </div>
     </section>
     <section id="school-notices" class="school-notices" aria-label="School calendar notices" hidden></section>
     </aside>
@@ -56,7 +87,7 @@
   <dialog id="settings">
     <form method="dialog"><div class="dialog-header"><h2>Instructor controls</h2><button aria-label="Close instructor controls">Close</button></div></form>
     <div class="controls-grid">
-      <section><h3>Class transitions</h3><p class="muted">Phase announcements follow the class schedule. Content tabs stay under your control.</p><label for="session-choice">Session for manual controls</label><select id="session-choice"></select><label for="phase-choice">Phase</label><select id="phase-choice"></select><div class="button-row"><button id="set-phase">Start phase</button><button id="repeat-phase">Announce again</button><button id="auto-phase">Resume schedule</button></div><label><input type="checkbox" id="sound"> Play a soft transition chime</label><p class="muted" id="manual-note">Manual overrides expire at the end of the selected session.</p><h3>Assignment view</h3><button id="expand-courses" aria-pressed="false">Expand all sessions</button><p class="muted">Show all five courses, including both careers classes. Choose Current session to return to the class-time view.</p><h3>Session content</h3><label for="target-group">Session group</label><select id="target-group"><option value="auto">Automatic · current session</option><option value="shared">Intro</option><option value="third">AP</option></select><p class="muted">Automatic follows class times. Choose a group to preview its target and Focus plan.</p></section>
+      <section><h3>Class transitions</h3><p class="muted">Phase announcements follow the class schedule. Content tabs stay under your control.</p><label for="session-choice">Session for manual controls</label><select id="session-choice"></select><label for="phase-choice">Phase</label><select id="phase-choice"></select><div class="button-row"><button id="set-phase">Start phase</button><button id="repeat-phase">Announce again</button><button id="auto-phase">Resume schedule</button></div><label><input type="checkbox" id="sound"> Play a soft transition chime</label><p class="muted" id="manual-note">Manual overrides expire at the end of the selected session.</p><h3>Session content</h3><label for="target-group">Session group</label><select id="target-group"><option value="auto">Automatic · current session</option><option value="shared">Intro</option><option value="third">AP</option></select><p class="muted">Automatic follows class times. Choose a group to preview its target and Focus plan.</p></section>
       <section><h3>Content connection</h3><label for="feed-url">Apps Script feed URL</label><input id="feed-url" type="url" placeholder="https://script.google.com/macros/s/…/exec"><p class="muted">Use the dashboard feed deployment, not the existing dashboard URL.</p><button id="save-feed">Connect</button><p id="settings-message" role="status"></p><button id="demo">Preview with sample content</button><p class="muted">Preview uses fictional assignments and never represents live deadlines.</p></section>
     </div>
   </dialog>

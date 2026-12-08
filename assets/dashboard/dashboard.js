@@ -113,9 +113,20 @@ const GCI = (() => {
 if(typeof module!=='undefined')module.exports=GCI;
 if(typeof document!=='undefined'){
   const $=id=>document.getElementById(id),esc=GCI.escape;
+  let basePayload=null;
+  const editor=window.GCIEditor?.build({
+    current:()=>basePayload,
+    scope:()=>feedUrl,
+    activity:()=>tab==='starter'?'qotd':tab,
+    group:()=>viewedSession()==='3rd Session'?'third':'shared',
+    redraw:()=>{if(basePayload)applyDisplay(basePayload);}
+  });
+  function richBlock(obj,key,css){
+    const safe=obj?.__editorRich?.[key]&&editor?window.GCIEditor.sanitize(obj.__editorRich[key]):'';
+    return safe?`<div class="${css}">${safe}</div>`:`<p class="${css}">${esc(obj?.[key])}</p>`;
+  }
   const defaultFeedUrl='https://script.google.com/macros/s/AKfycbw4Rj6Xqlz61dI8N8jg9v8ehWSgkbLsCLF1ZSUZHk1RzSGf_s5ZDutLj4KfqQYLzQ/exec';
-  let data=null,tab='starter',preview=false,feedUrl='',inflight=false,lastKey=null,manual=null,lastSession=null,announcementTimer=null,soundContext=null,generation=0,lastAttempt=0,selectedDate='',showAllCourses=false,targetGroup='auto',focusPanel='task',focusContext='';
-  const openCourses=new Map();
+  let data=null,tab='starter',preview=false,feedUrl='',inflight=false,lastKey=null,manual=null,lastSession=null,announcementTimer=null,soundContext=null,generation=0,lastAttempt=0,selectedDate='',targetGroup='auto',focusPanel='task',focusContext='';
   const store={get(key){try{return localStorage.getItem(key)||'';}catch{return '';}},set(key,value){try{localStorage.setItem(key,value);}catch{}}};
   let sound=store.get('gci.dashboard.sound')==='true';
   const countdown=GCI.createCountdown();
@@ -184,7 +195,7 @@ if(typeof document!=='undefined'){
     let content='';
     if(focusPanel==='criteria')content=`<h1>Success criteria</h1><ul class="focus-criteria">${criteria.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`;
     else if(focusPanel==='support')content=`<h1>Stuck? Start here</h1><ol class="focus-criteria"><li>Reread the instructions and error message.</li><li>Trace your code or test one input.</li><li>Explain what you tried to a partner.</li><li>Ask your instructor with your expected and actual results.</li></ol>${plan.hint?`<p class="focus-hint"><strong>Lesson hint:</strong> ${esc(plan.hint)}</p>`:''}${plan.helpRoutine?`<p class="focus-hint">${esc(plan.helpRoutine)}</p>`:''}`;
-    else content=`<h1>${esc(plan.title||'Focus')}</h1>${plan.task?`<p class="focus-task">${esc(plan.task)}</p>`:''}${steps.length?`<h2 class="focus-subheading">Today's checklist</h2><ul class="focus-steps focus-checklist">${steps.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`:''}${resourceHtml}`;
+    else content=`<h1>${esc(plan.title||'Focus')}</h1>${plan.task?richBlock(plan,'task','focus-task'):''}${steps.length?`<h2 class="focus-subheading">Today's checklist</h2><ul class="focus-steps focus-checklist">${steps.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`:''}${resourceHtml}`;
     $('activity-panel').innerHTML=`<div class="focus-topline"><div class="eyebrow">FOCUS</div><div class="focus-controls" role="group" aria-label="Focus supports">${controls.map(([key,label])=>`<button data-focus-panel="${key}" aria-pressed="${focusPanel===key}">${esc(label)}</button>`).join('')}</div></div><div class="focus-view">${content}</div>`;
   }
   let qotdStage=0,qotdDate='';
@@ -194,7 +205,7 @@ if(typeof document!=='undefined'){
     const sourceUrl=GCI.safeUrl(q.sourceUrl);
     const title=mode==='codehs'?'CODEHS · QUESTION OF THE DAY':'PYTHON · DEBUGGING CHALLENGE';
     const choices=Array.isArray(q.choices)?q.choices:[];
-    $('activity-panel').innerHTML=`<div class="qotd"><div class="eyebrow">${title}</div><h1>${esc(q.title||'Daily Python Challenge')}</h1><p class="qotd-question">${esc(q.question)}</p>${q.code?`<pre class="qotd-code"><code>${esc(q.code)}</code></pre>`:''}${choices.length?`<div class="qotd-choices">${choices.map((choice,i)=>`<div class="${revealed&&i===correctIndex?'qotd-choice-correct':''}">${String.fromCharCode(65+i)}. ${esc(choice)}${revealed&&i===correctIndex?' ✓':''}</div>`).join('')}</div>`:''}<div class="qotd-stages"><button type="button" data-qotd-stage="0" aria-pressed="${!revealed}">Predict</button><button type="button" data-qotd-stage="1" aria-pressed="${revealed}">Reveal</button></div><p class="qotd-prompt">${revealed?'Compare your prediction, explain the bug or behavior, and discuss the correction.':'Predict the behavior on your whiteboard. Discuss possible errors and fixes with your table.'}</p>${revealed?`<div class="qotd-answer"><strong>${q.answer?'Answer: '+esc(q.answer):'Solution'}</strong><p>${esc(q.explanation||'Explain the result and how you would verify it.')}</p></div>`:''}${sourceUrl&&mode==='codehs'?`<div class="qotd-actions">${link(sourceUrl,'Open CodeHS QOTD')}</div>`:''}</div>`;
+    $('activity-panel').innerHTML=`<div class="qotd"><div class="eyebrow">${title}</div><h1>${esc(q.title||'Daily Python Challenge')}</h1>${richBlock(q,'question','qotd-question')}${q.code?`<pre class="qotd-code"><code>${esc(q.code)}</code></pre>`:''}${choices.length?`<div class="qotd-choices">${choices.map((choice,i)=>`<div class="${revealed&&i===correctIndex?'qotd-choice-correct':''}">${String.fromCharCode(65+i)}. ${esc(choice)}${revealed&&i===correctIndex?' ✓':''}</div>`).join('')}</div>`:''}<div class="qotd-stages"><button type="button" data-qotd-stage="0" aria-pressed="${!revealed}">Predict</button><button type="button" data-qotd-stage="1" aria-pressed="${revealed}">Reveal</button></div><p class="qotd-prompt">${revealed?'Compare your prediction, explain the bug or behavior, and discuss the correction.':'Predict the behavior on your whiteboard. Discuss possible errors and fixes with your table.'}</p>${revealed?`<div class="qotd-answer"><strong>${q.answer?'Answer: '+esc(q.answer):'Solution'}</strong><p>${esc(q.explanation||'Explain the result and how you would verify it.')}</p></div>`:''}${sourceUrl&&mode==='codehs'?`<div class="qotd-actions">${link(sourceUrl,'Open CodeHS QOTD')}</div>`:''}</div>`;
     $('activity-panel').querySelectorAll('[data-qotd-stage]').forEach(button=>button.onclick=()=>{qotdStage=Number(button.dataset.qotdStage);renderQotd(q);});
   }
   function renderContent(){
@@ -237,48 +248,10 @@ if(typeof document!=='undefined'){
       $('arcade-reset').onclick=()=>{brainOverride=null;brainTimer=null;renderContent();};
       updateArcade();
     }else{
-      $('activity-panel').innerHTML=`<div class="eyebrow">REFLECT & CONNECT</div><h1>${esc(s.title||'Exit Ticket')}</h1><div class="prompt">${esc(s.prompt)}</div>${s.instructions?`<p class="context">${esc(s.instructions)}</p>`:''}${link(s.responseUrl,'Open response form')}`;
+      $('activity-panel').innerHTML=`<div class="eyebrow">REFLECT & CONNECT</div><h1>${esc(s.title||'Exit Ticket')}</h1>${richBlock(s,'prompt','prompt')}${s.instructions?`<p class="context">${esc(s.instructions)}</p>`:''}${link(s.responseUrl,'Open response form')}`;
     }
   }
   function shortDate(date,options={month:'short',day:'numeric'}){return new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US',{...options,timeZone:'UTC'});}
-  function renderCourses(){
-    const phase=data?GCI.scheduled(new Date(),data):null;
-    const active=phase?.session;
-    const activeCourses=GCI.sessionCourses(active);
-    const visibleCourses=showAllCourses?GCI.courses:activeCourses;
-    const visible=visibleCourses.length>0;
-    document.querySelector('.deadlines').hidden=!visible;
-    updateRightColumn();
-    $('current-session').hidden=!showAllCourses;
-    $('expand-courses').setAttribute('aria-pressed',String(showAllCourses));
-    if(active!==lastSession&&!showAllCourses){
-      openCourses.clear();
-      activeCourses.forEach(name=>openCourses.set(name,true));
-    }
-    lastSession=active;
-    if(!data){$('courses').innerHTML=visibleCourses.map(name=>`<details class="course" open><summary>${esc(name)}</summary><div class="course-body"><p class="none-due">Connect Classroom to load deadlines.</p></div></details>`).join('');return;}
-    const today=GCI.localParts(new Date(),data.timezone).date;
-    $('week-label').textContent='Next 14 days';
-    $('due-title').textContent='Upcoming Due Dates';
-    $('courses').innerHTML=visibleCourses.map(name=>{
-      const course=data.courses.find(c=>c.name===name)||{name,status:'unconfigured',assignments:[]};
-      const assignments=(course.assignments||[]).filter(a=>a.dueDate||a.dueAt)
-        .map(a=>({...a,displayDate:a.dueDate||GCI.localParts(new Date(a.dueAt),data.timezone).date}))
-        .sort((a,b)=>a.displayDate.localeCompare(b.displayDate)||a.title.localeCompare(b.title));
-      const endDate=new Date(today+'T12:00:00Z');endDate.setUTCDate(endDate.getUTCDate()+14);
-      const end=endDate.toISOString().slice(0,10);
-      const upcoming=assignments.filter(a=>a.displayDate>=today&&a.displayDate<end);
-      const overdue=[];
-      const renderItems=items=>items.map(a=>`<div class="assignment"><div class="assignment-heading"><span class="assignment-title">${GCI.safeUrl(a.url)?link(a.url,a.title):esc(a.title)}</span></div></div>`).join('');
-      const renderGroups=items=>[...new Set(items.map(a=>a.displayDate))].map(date=>`<section class="day-group"><div class="day-heading">${shortDate(date,{weekday:'short',month:'short',day:'numeric'})}</div>${renderItems(items.filter(a=>a.displayDate===date))}</section>`).join('');
-      let body='';
-      if(course.status!=='ready')body=`<p class="none-due">${course.status==='error'?'Deadlines unavailable. Try Refresh.':'Classroom connection not configured.'}</p>`;
-      else body=(upcoming.length?renderGroups(upcoming):'<p class="none-due">No upcoming dated assignments.</p>')
-        +(overdue.length?`<details class="overdue-assignments"><summary>Past due dates (${overdue.length})</summary>${renderGroups(overdue)}</details>`:'');
-      return `<details class="course ${activeCourses.includes(name)?'active':''}" data-course="${esc(name)}" ${openCourses.get(name)?'open':''}><summary>${esc(name)}<span class="course-count">${course.status==='ready'?upcoming.length:'—'}</span></summary><div class="course-body">${body}</div></details>`;
-    }).join('');
-    document.querySelectorAll('[data-course]').forEach(el=>el.addEventListener('toggle',()=>openCourses.set(el.dataset.course,el.open)));
-  }
   function updateRightColumn(){
     const hidden=document.querySelector('.deadlines').hidden&&$('reminders').hidden&&$('school-notices').hidden;
     document.querySelector('.right-column').hidden=hidden;
@@ -362,8 +335,9 @@ if(typeof document!=='undefined'){
     }
     updateArcade();
     if(lastKey!==null&&lastKey!==key&&phase)announce(phase);
-    const sessionChanged=lastSession!==(data?GCI.scheduled(now,data)?.session:undefined);
-    if(lastKey!==key||sessionChanged){lastKey=key;renderCourses();renderLearningTarget();if(tab==='focus'&&sessionChanged)renderContent();}
+    const scheduledSession=data?GCI.scheduled(now,data)?.session:undefined;
+    const sessionChanged=lastSession!==scheduledSession;
+    if(lastKey!==key||sessionChanged){lastKey=key;lastSession=scheduledSession;renderLearningTarget();if(tab==='focus'&&sessionChanged)renderContent();}
     $('session-label').textContent=phase?.session||(data&&!(data.todayInstructionalDay??data.instructionalDay)?'No class today':'Outside class');
     $('phases').innerHTML=(data?.phases||GCI.phases).map((p,i)=>`<li class="${phase?.index===i?'current':phase&&phase.index>i?'past':''}" ${phase?.index===i?'aria-current="step"':''}><span class="phase-number">${i+1}</span>${esc(p.name)}</li>`).join('');
     $('phase-remaining').textContent=phase?`${Math.floor(phase.remaining/60).toString().padStart(2,'0')}:${(phase.remaining%60).toString().padStart(2,'0')}`:'—';
@@ -380,13 +354,17 @@ if(typeof document!=='undefined'){
     if(data&&(data.today||data.date)!==local.date&&!inflight&&Date.now()-lastAttempt>60000)refresh();
   }
   function apply(next){
-    data=GCI.validate(next);$('app-title').textContent=data.title||'Classroom Dashboard';$('content-date').textContent=shortDate(data.date);
+    basePayload=GCI.validate(next);editor?.onContext();
+    applyDisplay(basePayload);
+  }
+  function applyDisplay(next){
+    data=editor?.overlay(next)||next;$('app-title').textContent=data.title||'Classroom Dashboard';$('content-date').textContent=shortDate(data.date);
     const selectedSession=$('session-choice').value,selectedPhase=$('phase-choice').value;
     $('session-choice').innerHTML=data.sessions.map(s=>`<option>${esc(s.name)}</option>`).join('');
     $('session-choice').value=selectedSession||currentPhase()?.session||data.sessions[0]?.name||'';
     $('phase-choice').innerHTML=data.phases.map((p,i)=>`<option value="${i}">${esc(p.name)}${i===1?' · first work block':i===3?' · second work block':''}</option>`).join('');
     $('phase-choice').value=selectedPhase||'0';
-    renderContent();renderCourses();renderReminders();renderSchoolNotices();tick();
+    renderContent();renderReminders();renderSchoolNotices();tick();
   }
   // Show a recent validated snapshot immediately while the live feed refreshes.
   const snapshotKey='gci.dashboard.snapshot.v1';
@@ -412,41 +390,23 @@ if(typeof document!=='undefined'){
       store.set(snapshotKey,JSON.stringify({feed:feedUrl,date:today,savedAt:Date.now(),payload:snapshot}));
     }catch{}
   }
-  let courseGeneration=0;
-  function refreshCoursework(date){
-    const token=++courseGeneration,script=document.createElement('script');
-    let finished=false;
-    const timeout=setTimeout(()=>{if(!finished){finished=true;script.remove();status('Activity ready · Classroom deadlines are taking longer to load.');}},20000);
-    window.gciDashboardCoursesFeed=payload=>{
-      if(finished||token!==courseGeneration||payload.requestId!==String(token))return;
-      finished=true;clearTimeout(timeout);script.remove();
-      if(!data||payload.error||payload.date!==data.date||!Array.isArray(payload.courses)){
-        status('Activity ready · Classroom deadlines unavailable.','error');return;
-      }
-      data.courses=payload.courses;
-      renderCourses();saveSnapshot(data);
-      const errors=payload.courses.some(c=>c.status==='error');
-      status(errors?'Activity ready · Some Classroom deadlines are unavailable.':'Connected · Activity and deadlines updated',errors?'error':'');
-    };
-    script.onerror=()=>{if(!finished){finished=true;clearTimeout(timeout);script.remove();status('Activity ready · Classroom deadlines unavailable.','error');}};
-    script.src=`${feedUrl}?callback=gciDashboardCoursesFeed&mode=courses&requestId=${token}&date=${encodeURIComponent(date)}&t=${Date.now()}`;
-    document.head.appendChild(script);
-  }
   function refresh(){
     if(inflight)return;
+    if(!selectedDate||preview)window.GCIDeadlines?.refresh(feedUrl,preview);
     if(preview){apply(GCI.sample(new Date(),selectedDate));status('PREVIEW · Sample activities and fictional assignments. Not connected to live data.','preview');return;}
-    if(!feedUrl){status('Not connected · Open Instructor to connect your spreadsheet feed.');renderContent();renderCourses();return;}
+    if(!feedUrl){status('Not connected · Open Instructor to connect your spreadsheet feed.');renderContent();return;}
     inflight=true;lastAttempt=Date.now();$('refresh').disabled=true;setDateBusy(true);status('Refreshing class content…');
     const token=++generation,requestDate=selectedDate,script=document.createElement('script');
-    ++courseGeneration;let finished=false;
-    function cleanup(){finished=true;clearTimeout(timeout);script.remove();inflight=false;$('refresh').disabled=false;setDateBusy(false);}
+    let finished=false;
+    function cleanup(){finished=true;clearTimeout(timeout);clearTimeout(slow);script.remove();inflight=false;$('refresh').disabled=false;setDateBusy(false);}
     function fail(message){if(finished)return;cleanup();const today=GCI.localParts(new Date(),data?.timezone||'America/Detroit').date;selectedDate=data?.date&&data.date!==today?data.date:'';$('date-picker').value=data?.date||today;tick();status(typeof message==='string'?message:data?'Connection unavailable · Showing previously loaded content.':'Could not connect · Check the feed URL and deployment access in Instructor.','error');}
-    const timeout=setTimeout(fail,20000);
+    const timeout=setTimeout(fail,90000);
+    const slow=setTimeout(()=>{if(!finished)status('Still loading from the class spreadsheet…');},15000);
     window.gciDashboardFeed=payload=>{
       if(finished||token!==generation)return;
       if(payload.requestId!==String(token))return;
       if(requestDate&&payload.date&&payload.date!==requestDate){fail('Update the Apps Script feed for date navigation. Showing the previously loaded date.');return;}
-      try{if(payload.error)throw new Error(payload.error);apply(payload);saveSnapshot(payload);cleanup();status('Activity ready · Loading Classroom deadlines…');refreshCoursework(data.date);}catch{fail();}
+      try{if(payload.error)throw new Error(payload.error);apply(payload);saveSnapshot(payload);cleanup();status('Connected · Class content updated');}catch{fail();}
     };
     script.onerror=fail;script.src=`${feedUrl}?callback=gciDashboardFeed&mode=content&requestId=${token}${requestDate?'&date='+encodeURIComponent(requestDate):''}&t=${Date.now()}`;document.head.appendChild(script);
   }
@@ -457,9 +417,9 @@ if(typeof document!=='undefined'){
   $('date-today').onclick=()=>chooseDate(GCI.localParts(new Date(),data?.timezone||'America/Detroit').date);
   $('date-picker').onchange=()=>chooseDate($('date-picker').value);
   $('settings-open').onclick=()=>{$('feed-url').value=feedUrl;$('sound').checked=sound;$('settings').showModal();};
-  $('save-feed').onclick=()=>{const next=GCI.validFeed($('feed-url').value.trim());if(!next){$('settings-message').textContent='Enter a Google Apps Script /exec deployment URL.';return;}if(inflight){$('settings-message').textContent='Wait for the current refresh to finish.';return;}feedUrl=next;preview=false;data=null;manual=null;lastKey=null;store.set('gci.dashboard.feed',next);$('settings-message').textContent='Connection saved on this browser.';refresh();};
+  $('save-feed').onclick=()=>{const next=GCI.validFeed($('feed-url').value.trim());if(!next){$('settings-message').textContent='Enter a Google Apps Script /exec deployment URL.';return;}if(inflight){$('settings-message').textContent='Wait for the current refresh to finish.';return;}feedUrl=next;preview=false;data=null;basePayload=null;editor?.onContext();manual=null;lastKey=null;store.set('gci.dashboard.feed',next);$('settings-message').textContent='Connection saved on this browser.';refresh();};
   $('demo').onclick=()=>{if(inflight)return;preview=true;manual=null;lastKey=null;refresh();$('settings').close();};
-  $('refresh').onclick=refresh;
+  $('refresh').onclick=()=>{if(selectedDate&&!preview)window.GCIDeadlines?.refresh(feedUrl,false);refresh();};
   $('timer-open').onclick=()=>{renderCountdown();openCountdown();};
   $('timer-close').onclick=()=>$('countdown-dialog').close();
   $('countdown-dialog').onclose=()=>{stopTimerDrag();$('timer-open').setAttribute('aria-expanded','false');$('timer-phase-notice').hidden=true;};
@@ -496,8 +456,6 @@ if(typeof document!=='undefined'){
     focusPanel=button.dataset.focusPanel;renderContent();
     $('activity-panel').querySelector(`[data-focus-panel="${focusPanel}"]`)?.focus();
   });
-  $('expand-courses').onclick=()=>{showAllCourses=true;GCI.courses.forEach(name=>openCourses.set(name,true));renderCourses();$('settings').close();};
-  $('current-session').onclick=()=>{showAllCourses=false;lastSession=null;renderCourses();};
   $('set-phase').onclick=()=>{
     if(!data)return;const now=new Date(),scheduled=GCI.scheduled(now,data),session=$('session-choice').value,index=Number($('phase-choice').value),duration=data.phases[index].minutes*60000;
     manual={session,index,key:`manual:${Date.now()}`,ends:now.getTime()+duration,expires:scheduled?.session===session?scheduled.sessionEnd:now.getTime()+duration};
