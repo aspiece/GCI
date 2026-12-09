@@ -1,4 +1,14 @@
 {
   "diagnosticOnly": true,
-  "execution": null
+  "execution": {
+    "date": "2026-12-09",
+    "status": "in_progress",
+    "primaryStarted": true,
+    "retryUsed": false,
+    "lease": {
+      "owner": "diagnostic-interactive-1796842834567",
+      "expiresAt": "2026-12-09T19:12:34.567Z"
+    },
+    "lastProgressAt": "2026-12-09T19:00:34.567Z"
+  }
 }
