@@ -10,7 +10,7 @@ require('./validation.js');
 const olderSuccessfulDate = job => job.checked < job.applicationVerified ? job.checked : job.applicationVerified;
 
 function effectiveCutoff(job, validator) {
-  // Refresh eligibility ends at Detroit midnight starting calendar day seven.
+  // Flag for priority recheck at Detroit midnight starting calendar day seven.
   // Add six ISO calendar days, then reuse the validator's Detroit end-of-day
   // conversion. Adding elapsed hours to Detroit midnight would be wrong on DST changes.
   const finalVisibleDay = new Date(olderSuccessfulDate(job) + 'T00:00:00Z');
@@ -65,7 +65,8 @@ function plan(board, journal, now = new Date()) {
     date: today,
     reconcileBeforePublication: [...reconcile],
     vacancyQueue: queue.map(job => job.id),
-    staleOrExpiredIds: board.jobs.filter(job => !validator.isCurrent(job, now)).map(job => job.id),
+    recheckIds: board.jobs.filter(job => validator.isVisible(job, now) && validator.needsRecheck(job, now)).map(job => job.id),
+    expiredIds: board.jobs.filter(job => !validator.isVisible(job, now)).map(job => job.id),
     discoverySourcesAlreadyAttempted: sameDay ? journal.discovery.attemptedSources || [] : []
   };
 }
