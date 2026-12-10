@@ -1872,7 +1872,8 @@
   "maintenance": {
     "attemptedIds": [
       "job-bestbuy-1056765br",
-      "job-gm-jr-202618863"
+      "job-gm-jr-202618863",
+      "job-rowe-4467959716"
     ],
     "unattemptedIds": [
       "job-6wovsb",
@@ -1919,7 +1920,6 @@
       "job-jdb-64003a9bc15d0be1",
       "job-guardian-3abaa2c56f457a8c",
       "job-fev-4600884",
-      "job-rowe-4467959716",
       "job-wadetrim-3027",
       "job-itr-83a9b08fe8175288",
       "job-zf-86767",
@@ -1952,6 +1952,13 @@
         "note": "Exact Workday route returned no readable lines; no current Apply evidence.",
         "previousChecked": "2026-12-02",
         "previousApplicationVerified": "2026-12-02"
+      },
+      "job-rowe-4467959716": {
+        "originalUrl": "https://www.linkedin.com/jobs/view/surveying-interns-summer-2027-at-rowe-professional-services-company-4467959716",
+        "outcome": "recheck_pending",
+        "note": "Exact LinkedIn route inaccessible; no closure established.",
+        "previousChecked": "2026-12-02",
+        "previousApplicationVerified": "2026-12-02"
       }
     }
   },
@@ -1961,7 +1968,7 @@
       "url": "https://jobs.redroverk12.com/org/GISD/opening/220858",
       "observedAt": "2026-12-10T16:57:00Z",
       "outcome": "inaccessible",
-      "note": "Direct web retrieval inaccessible; December 9 owner evidence retained separately; no fresh Apply evidence."
+      "note": "Direct web retrieval inaccessible; December 9 owner evidence retained separately; no fresh Apply evidence. Targeted search corroborates role and requirements on HiringCafe, not approved application evidence: https://hiringcafe.com/job/network-operations-technician-i-genesee-intermediate-school-district-qv9gngx94zo7r3rf"
     }
   },
   "publication": {
@@ -1969,13 +1976,20 @@
   },
   "execution": {
     "date": "2026-12-10",
-    "status": "in_progress",
+    "status": "incomplete",
     "primaryStarted": false,
     "retryUsed": true,
-    "lease": {
-      "owner": "aca40070-84f0-832a-b836-325596fe093f",
-      "expiresAt": "2026-12-10T17:09:00Z"
-    },
-    "lastProgressAt": "2026-12-10T16:57:00Z"
+    "lease": null,
+    "lastProgressAt": "2026-12-10T16:57:00Z",
+    "vacanciesComplete": false,
+    "coreSourcesComplete": false,
+    "validationPassed": false,
+    "publicationVerified": false,
+    "discoveryCheckpointed": false,
+    "blockers": [
+      "Three retained rows have December 2 evidence; owner prohibits deletion for age alone; no fresh qualifying evidence established.",
+      "GISD official route inaccessible; third-party corroboration only.",
+      "59 existing vacancy checks outstanding."
+    ]
   }
 }
