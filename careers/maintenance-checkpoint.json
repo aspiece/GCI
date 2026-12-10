@@ -1976,10 +1976,13 @@
   },
   "execution": {
     "date": "2026-12-10",
-    "status": "incomplete",
+    "status": "in_progress",
     "primaryStarted": false,
     "retryUsed": true,
-    "lease": null,
+    "lease": {
+      "owner": "owner-approved-transition-20261210-2026-12-10T23:04:19.733Z",
+      "expiresAt": "2026-12-10T23:16:19.733Z"
+    },
     "lastProgressAt": "2026-12-10T16:57:00Z",
     "vacanciesComplete": false,
     "coreSourcesComplete": false,
@@ -1990,6 +1993,10 @@
       "Three retained rows have December 2 evidence; owner prohibits deletion for age alone; no fresh qualifying evidence established.",
       "GISD official route inaccessible; third-party corroboration only.",
       "59 existing vacancy checks outstanding."
-    ]
+    ],
+    "ownerTransition": {
+      "startedAt": "2026-12-10T23:04:19.733Z",
+      "purpose": "Owner-approved policy correction and independent verified referral publication; not a scheduled primary or retry."
+    }
   }
 }
