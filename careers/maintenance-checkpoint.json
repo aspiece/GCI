@@ -1980,10 +1980,13 @@
   },
   "execution": {
     "date": "2026-12-10",
-    "status": "incomplete",
+    "status": "in_progress",
     "primaryStarted": false,
     "retryUsed": true,
-    "lease": null,
+    "lease": {
+      "owner": "owner-transition-readback-2026-12-10T23:11:50.157Z",
+      "expiresAt": "2026-12-10T23:23:50.157Z"
+    },
     "lastProgressAt": "2026-12-10T23:06:30.244Z",
     "vacanciesComplete": false,
     "coreSourcesComplete": false,
