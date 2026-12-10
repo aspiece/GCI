@@ -3,6 +3,7 @@
 // Read-only deployment and freshness monitor. Never mutates jobs or evidence.
 const fs=require('node:fs'), path=require('node:path'), crypto=require('node:crypto');
 require('./validation.js');const V=globalThis.CareerValidation;
+const {isComplete}=require('./maintenance-run-guard.cjs');
 const digest=x=>crypto.createHash('sha256').update(x).digest('hex');
 const board=JSON.parse(fs.readFileSync(path.join(__dirname,'jobs.json'),'utf8'));
 const checkpoint=JSON.parse(fs.readFileSync(path.join(__dirname,'maintenance-checkpoint.json'),'utf8'));
@@ -26,7 +27,7 @@ async function main(){
       report.deployment='matches_checked_out_board';
       report.publicVisibleIds=validated.jobs.filter(j=>V.isCurrent(j)).map(j=>j.id);
       console.log(JSON.stringify(report,null,2));
-      if(process.argv.includes('--require-maintenance-complete')&&(checkpoint.date!==V.localDate(now)||checkpoint.execution?.status!=='complete')){
+      if(process.argv.includes('--require-maintenance-complete')&&(checkpoint.date!==V.localDate(now)||!isComplete(checkpoint.execution))){
         console.error('Daily vacancy/core-source maintenance is not verified complete; deployment matches but maintenance needs attention.');
         process.exitCode=2;
       }
