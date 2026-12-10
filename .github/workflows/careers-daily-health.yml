@@ -1,0 +1,23 @@
+name: Careers daily health check
+on:
+  schedule:
+    - cron: '15 18 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: careers-health-monitor
+  cancel-in-progress: false
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check actual public deployment and daily maintenance completion
+        run: |
+          set -o pipefail
+          node careers/public-health.cjs --require-maintenance-complete | tee -a "$GITHUB_STEP_SUMMARY"
