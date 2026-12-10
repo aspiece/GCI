@@ -1972,7 +1972,9 @@
       "id": "job-gisd-rr-220858",
       "manualObservedDate": "2026-12-09",
       "jobsCommit": "67413117cd94df7eaaeb6dc7dc4f4e5977703c55",
-      "publicReadback": "inaccessible; deployment unconfirmed"
+      "publicReadback": "public_matches_commit",
+      "publicVerifiedAt": "2026-12-10T23:11:10.008Z",
+      "publicReadbackRun": 48669861777
     }
   },
   "publication": {
@@ -1980,13 +1982,10 @@
   },
   "execution": {
     "date": "2026-12-10",
-    "status": "in_progress",
+    "status": "incomplete",
     "primaryStarted": false,
     "retryUsed": true,
-    "lease": {
-      "owner": "owner-transition-readback-2026-12-10T23:11:50.157Z",
-      "expiresAt": "2026-12-10T23:23:50.157Z"
-    },
+    "lease": null,
     "lastProgressAt": "2026-12-10T23:06:30.244Z",
     "vacanciesComplete": false,
     "coreSourcesComplete": false,
@@ -1994,8 +1993,7 @@
     "publicationVerified": false,
     "discoveryCheckpointed": false,
     "blockers": [
-      "59 scheduled vacancy checks outstanding; owner transition did not repeat scheduled maintenance.",
-      "Public jobs.json and careers.html inaccessible to readback; deployment not established."
+      "59 scheduled vacancy checks outstanding; owner transition did not repeat scheduled maintenance."
     ],
     "ownerTransition": {
       "startedAt": "2026-12-10T23:04:19.733Z",
@@ -2005,7 +2003,9 @@
       "jobsCommit": "67413117cd94df7eaaeb6dc7dc4f4e5977703c55",
       "sourceReviewCommit": "7d5e1eca17c97ddd383653696cde03b49283083c",
       "validationPassed": true,
-      "publicReadback": false
+      "publicReadback": true,
+      "publicVerifiedAt": "2026-12-10T23:11:10.008Z",
+      "publicReadbackRun": 48669861777
     }
   }
 }
