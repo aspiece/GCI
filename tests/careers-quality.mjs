@@ -13,13 +13,24 @@ const board=JSON.parse(await read('careers/jobs.json'));
 const now=new Date(board.updatedAt);
 const baseline=board.jobs[0];
 
-test('Published data has valid schema, IDs, destinations and freshness at publication',()=>{
+test('Stored data has valid schema, IDs and destinations; stale records are not publicly visible',()=>{
   const result=V.validateBoard(board,now);
   assert.equal(result.fatal,null);
   assert.equal(result.errors.length,0,JSON.stringify(result.errors));
   assert.equal(result.jobs.length,board.jobs.length);
   assert.equal(new Set(result.jobs.map(V.jobId)).size,board.jobs.length);
-  assert.ok(result.jobs.every(j=>V.isCurrent(j,now)));
+  const visible=S.activeJobs(result.jobs,now);
+  const expected=result.jobs.filter(j=>{
+    const age=d=>(Date.parse(V.localDate(now))-Date.parse(d))/86400000;
+    return age(j.checked)>=0&&age(j.checked)<7&&age(j.applicationVerified)>=0&&age(j.applicationVerified)<7&&(!j.deadline||j.deadline>=V.localDate(now))&&(!j.deadlineAt||Date.parse(j.deadlineAt)>now.getTime());
+  });
+  assert.deepEqual(visible.map(j=>j.id),expected.map(j=>j.id));
+  const staleDate=new Date(Date.parse(V.localDate(now))-7*86400000).toISOString().slice(0,10);
+  const stale={...baseline,checked:staleDate,applicationVerified:staleDate,verificationStatus:'recheck_pending'};
+  const retained=V.validateBoard({...board,jobs:[stale]},now);
+  assert.equal(retained.errors.length,0);
+  assert.equal(retained.jobs.length,1);
+  assert.equal(S.activeJobs(retained.jobs,now).length,0);
 });
 
 test('Permanent IDs survive title and location changes',()=>{
