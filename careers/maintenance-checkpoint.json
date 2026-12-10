@@ -1870,7 +1870,10 @@
     "lastUpdatedAt": "2026-12-08T21:22:04.989Z"
   },
   "maintenance": {
-    "attemptedIds": [],
+    "attemptedIds": [
+      "job-bestbuy-1056765br",
+      "job-gm-jr-202618863"
+    ],
     "unattemptedIds": [
       "job-6wovsb",
       "job-eqp8lb",
@@ -1894,7 +1897,6 @@
       "job-jabil-j2472016",
       "job-bw-r2026-4129",
       "job-bw-r2026-4024",
-      "job-bestbuy-1056765br",
       "job-bluebird-81b80f8b8273677b",
       "job-frontier-sales014304",
       "job-gabletek-yoovc3ymfe",
@@ -1916,7 +1918,6 @@
       "job-inteva-inf-26-00006",
       "job-jdb-64003a9bc15d0be1",
       "job-guardian-3abaa2c56f457a8c",
-      "job-gm-jr-202618863",
       "job-fev-4600884",
       "job-rowe-4467959716",
       "job-wadetrim-3027",
@@ -1935,9 +1936,34 @@
       "job-bw-r2026-4316",
       "job-bw-r2025-3905"
     ],
-    "outcomes": {}
+    "outcomes": {
+      "job-bestbuy-1056765br": {
+        "originalUrl": "https://sjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?PageType=JobDetails&jobid=3775488&partnerid=25632&siteid=5649",
+        "observedAt": "2026-12-10T16:57:00Z",
+        "outcome": "recheck_pending",
+        "note": "Generic BrassRing shell with conflicting expired/session messages; no exact Apply evidence.",
+        "previousChecked": "2026-12-02",
+        "previousApplicationVerified": "2026-12-02"
+      },
+      "job-gm-jr-202618863": {
+        "originalUrl": "https://www.linkedin.com/jobs/view/4461298243",
+        "observedAt": "2026-12-10T16:57:00Z",
+        "outcome": "recheck_pending",
+        "note": "Exact Workday route returned no readable lines; no current Apply evidence.",
+        "previousChecked": "2026-12-02",
+        "previousApplicationVerified": "2026-12-02"
+      }
+    }
   },
-  "discovery": {},
+  "discovery": {
+    "priorityReferral": {
+      "requisition": "RR-220858",
+      "url": "https://jobs.redroverk12.com/org/GISD/opening/220858",
+      "observedAt": "2026-12-10T16:57:00Z",
+      "outcome": "inaccessible",
+      "note": "Direct web retrieval inaccessible; December 9 owner evidence retained separately; no fresh Apply evidence."
+    }
+  },
   "publication": {
     "state": "pending"
   },
@@ -1948,8 +1974,8 @@
     "retryUsed": true,
     "lease": {
       "owner": "aca40070-84f0-832a-b836-325596fe093f",
-      "expiresAt": "2026-12-10T17:08:24.000Z"
+      "expiresAt": "2026-12-10T17:09:00Z"
     },
-    "lastProgressAt": "2026-12-10T16:56:24.000Z"
+    "lastProgressAt": "2026-12-10T16:57:00Z"
   }
 }
