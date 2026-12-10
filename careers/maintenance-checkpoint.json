@@ -1967,8 +1967,12 @@
       "requisition": "RR-220858",
       "url": "https://jobs.redroverk12.com/org/GISD/opening/220858",
       "observedAt": "2026-12-10T16:57:00Z",
-      "outcome": "inaccessible",
-      "note": "Direct web retrieval inaccessible; December 9 owner evidence retained separately; no fresh Apply evidence. Targeted search corroborates role and requirements on HiringCafe, not approved application evidence: https://hiringcafe.com/job/network-operations-technician-i-genesee-intermediate-school-district-qv9gngx94zo7r3rf"
+      "outcome": "committed_manual_confirmed",
+      "note": "Owner-authorized manual evidence accepted under corrected live policy; independent retrieval failed December 10. Validator passed all 63 retained records, 60 current including referral, 3 stale retained and hidden.",
+      "id": "job-gisd-rr-220858",
+      "manualObservedDate": "2026-12-09",
+      "jobsCommit": "67413117cd94df7eaaeb6dc7dc4f4e5977703c55",
+      "publicReadback": "inaccessible; deployment unconfirmed"
     }
   },
   "publication": {
@@ -1976,27 +1980,29 @@
   },
   "execution": {
     "date": "2026-12-10",
-    "status": "in_progress",
+    "status": "incomplete",
     "primaryStarted": false,
     "retryUsed": true,
-    "lease": {
-      "owner": "owner-approved-transition-20261210-2026-12-10T23:04:19.733Z",
-      "expiresAt": "2026-12-10T23:16:19.733Z"
-    },
-    "lastProgressAt": "2026-12-10T16:57:00Z",
+    "lease": null,
+    "lastProgressAt": "2026-12-10T23:06:30.244Z",
     "vacanciesComplete": false,
     "coreSourcesComplete": false,
     "validationPassed": false,
     "publicationVerified": false,
     "discoveryCheckpointed": false,
     "blockers": [
-      "Three retained rows have December 2 evidence; owner prohibits deletion for age alone; no fresh qualifying evidence established.",
-      "GISD official route inaccessible; third-party corroboration only.",
-      "59 existing vacancy checks outstanding."
+      "59 scheduled vacancy checks outstanding; owner transition did not repeat scheduled maintenance.",
+      "Public jobs.json and careers.html inaccessible to readback; deployment not established."
     ],
     "ownerTransition": {
       "startedAt": "2026-12-10T23:04:19.733Z",
-      "purpose": "Owner-approved policy correction and independent verified referral publication; not a scheduled primary or retry."
+      "purpose": "Owner-approved policy correction and independent verified referral publication; not a scheduled primary or retry.",
+      "finishedAt": "2026-12-10T23:06:30.244Z",
+      "policyCommit": "5c409339d220bf9a76fe74fa40bddadac18f4032",
+      "jobsCommit": "67413117cd94df7eaaeb6dc7dc4f4e5977703c55",
+      "sourceReviewCommit": "7d5e1eca17c97ddd383653696cde03b49283083c",
+      "validationPassed": true,
+      "publicReadback": false
     }
   }
 }
