@@ -2013,19 +2013,39 @@
     }
   },
   "maintenance": {
-    "attemptedIds": [],
-    "unattemptedIds": [
-      "job-gisd-rr-220858",
+    "attemptedIds": [
+      "job-bestbuy-1056765br",
+      "job-gm-jr-202618863",
+      "job-rowe-4467959716",
       "job-6wovsb",
       "job-eqp8lb",
       "job-1hbv9h",
       "job-1cycdrk",
-      "job-jdyfrf",
-      "job-8jlboo",
       "job-bae7xb",
-      "job-17t4xe9",
       "job-cvi7u9",
       "job-zyxi02",
+      "job-bluebird-81b80f8b8273677b",
+      "job-frontier-sales014304",
+      "job-gpreeves-387f88853fa795e9",
+      "job-herco-3fb4571f0a8f6e4b",
+      "job-surf-170252",
+      "job-hinduja-099930bf68b46954",
+      "job-avancez-4f5181d3ca0cea75",
+      "job-essintial-a5f6efdcd4da9a65",
+      "job-cbre-4464678896",
+      "job-jdb-64003a9bc15d0be1",
+      "job-guardian-3abaa2c56f457a8c",
+      "job-itr-83a9b08fe8175288",
+      "job-bristol-674462ed7115c07f",
+      "job-tectonics-6ebb15b0d0ad31b4",
+      "job-3ds-3f056f5aeedcc4dd"
+    ],
+    "unattemptedIds": [
+      "job-ust-mobile-repair-burton-19",
+      "job-gisd-rr-220858",
+      "job-jdyfrf",
+      "job-8jlboo",
+      "job-17t4xe9",
       "job-39uxlq",
       "job-1vg1kro",
       "job-o3nqot",
@@ -2038,37 +2058,19 @@
       "job-jabil-j2472016",
       "job-bw-r2026-4129",
       "job-bw-r2026-4024",
-      "job-bestbuy-1056765br",
-      "job-bluebird-81b80f8b8273677b",
-      "job-frontier-sales014304",
       "job-gabletek-yoovc3ymfe",
-      "job-gpreeves-387f88853fa795e9",
       "job-lear-50258",
       "job-lear-49908",
-      "job-herco-3fb4571f0a8f6e4b",
       "job-mott-ai-fellow",
       "job-oxford-19116",
-      "job-surf-170252",
       "job-fasttek-1068731",
       "job-fpcu-4545775",
-      "job-hinduja-099930bf68b46954",
       "job-bw-r2026-3714",
-      "job-avancez-4f5181d3ca0cea75",
-      "job-essintial-a5f6efdcd4da9a65",
       "job-gabletek-bdihyxehwy",
-      "job-cbre-4464678896",
       "job-inteva-inf-26-00006",
-      "job-jdb-64003a9bc15d0be1",
-      "job-guardian-3abaa2c56f457a8c",
-      "job-gm-jr-202618863",
       "job-fev-4600884",
-      "job-rowe-4467959716",
       "job-wadetrim-3027",
-      "job-itr-83a9b08fe8175288",
       "job-zf-86767",
-      "job-bristol-674462ed7115c07f",
-      "job-tectonics-6ebb15b0d0ad31b4",
-      "job-3ds-3f056f5aeedcc4dd",
       "job-gcdcwws-montrose-instrument-tech",
       "job-gm-jr-202624899",
       "job-bw-r2026-4037",
@@ -2079,7 +2081,233 @@
       "job-bw-r2026-4316",
       "job-bw-r2025-3905"
     ],
-    "outcomes": {}
+    "outcomes": {
+      "job-bestbuy-1056765br": {
+        "url": "https://sjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?PageType=JobDetails&jobid=3775488&partnerid=25632&siteid=5649",
+        "originalUrl": "https://sjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?PageType=JobDetails&jobid=3775488&partnerid=25632&siteid=5649",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "recheck_pending",
+        "note": "Official exact BrassRing route returned unrendered template with invalid-link and session messages; no job-specific Apply established. Search result not sufficient; no closure inferred.",
+        "previousChecked": "2026-12-02",
+        "previousApplicationVerified": "2026-12-02"
+      },
+      "job-gm-jr-202618863": {
+        "url": "https://www.linkedin.com/jobs/view/4461298243",
+        "originalUrl": "https://www.linkedin.com/jobs/view/4461298243",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "recheck_pending",
+        "note": "Exact LinkedIn inaccessible; both alternate official Workday detail routes had zero readable lines. Search and state listing are insufficient; no closure inferred.",
+        "previousChecked": "2026-12-02",
+        "previousApplicationVerified": "2026-12-02"
+      },
+      "job-rowe-4467959716": {
+        "url": "https://www.linkedin.com/jobs/view/surveying-interns-summer-2027-at-rowe-professional-services-company-4467959716",
+        "originalUrl": "https://www.linkedin.com/jobs/view/surveying-interns-summer-2027-at-rowe-professional-services-company-4467959716",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "recheck_pending",
+        "note": "Exact LinkedIn Flint posting retrieved with Apply and degree enrollment requirements, but current official Trakstar inventory omitted the surveying internship. Conflicting evidence; absence alone is not confirmed closure. Preserve successful dates pending official detail.",
+        "previousChecked": "2026-12-02",
+        "previousApplicationVerified": "2026-12-02"
+      },
+      "job-6wovsb": {
+        "url": "https://www.indeed.com/viewjob?jk=41b3fad85bdc6ad1",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=41b3fad85bdc6ad1",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "recheck_pending",
+        "note": "Exact Indeed route inaccessible; no closure inferred.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-eqp8lb": {
+        "url": "https://www.indeed.com/viewjob?jk=4a72b316ef0d53cd",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=4a72b316ef0d53cd",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "recheck_pending",
+        "note": "Exact Indeed route inaccessible; no closure inferred.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-1hbv9h": {
+        "url": "https://www.indeed.com/viewjob?jk=86ba182aec7bae65",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=86ba182aec7bae65",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "recheck_pending",
+        "note": "Exact Indeed route inaccessible; no closure inferred.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-1cycdrk": {
+        "url": "https://www.indeed.com/viewjob?jk=6e6fe938c1268ab1",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=6e6fe938c1268ab1",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "apply_visible_review_pending",
+        "note": "Exact Indeed Flint ATM requisition 4726 and Apply with Indeed retrieved; qualification comparison remains.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-bae7xb": {
+        "url": "https://www.indeed.com/viewjob?jk=a36dfe6674970e21",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=a36dfe6674970e21",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "reverified",
+        "note": "Exact Indeed Flint posting and job-specific Apply with Indeed retrieved; associate degree preferred, A+/MCP or qualifying substitute and three years desktop support required. No explicit closing date found; final form not tested.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-cvi7u9": {
+        "url": "https://www.indeed.com/viewjob?jk=ac1db353cdb0e4cb",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=ac1db353cdb0e4cb",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "reverified",
+        "note": "Exact Indeed Davisburg posting with Apply with Indeed; high school minimum, electromechanical and Windows skills, driver's license and travel, no required professional years stated; salary $45k–60k. No explicit closing date found; final form not tested.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-zyxi02": {
+        "url": "https://www.indeed.com/viewjob?jk=f94d60a51f119a8d",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=f94d60a51f119a8d",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "recheck_pending",
+        "note": "Exact Indeed route inaccessible; no closure inferred.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-bluebird-81b80f8b8273677b": {
+        "url": "https://www.indeed.com/viewjob?jk=81b80f8b8273677b",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=81b80f8b8273677b",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "recheck_pending",
+        "note": "Exact Indeed route inaccessible; no closure inferred.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-frontier-sales014304": {
+        "url": "https://www.indeed.com/viewjob?jk=b03fda02815c51f4",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=b03fda02815c51f4",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "apply_visible_review_pending",
+        "note": "Exact Indeed Davison requisition SALES014304 and company-site Apply label retrieved; final route and qualification comparison remain.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-gpreeves-387f88853fa795e9": {
+        "url": "https://www.indeed.com/viewjob?jk=387f88853fa795e9",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=387f88853fa795e9",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "apply_visible_review_pending",
+        "note": "Exact Indeed Lapeer detail and Apply with Indeed retrieved; qualification comparison remains.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-herco-3fb4571f0a8f6e4b": {
+        "url": "https://www.indeed.com/viewjob?jk=3fb4571f0a8f6e4b",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=3fb4571f0a8f6e4b",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "apply_visible_review_pending",
+        "note": "Exact Indeed Auburn Hills detail and Apply with Indeed retrieved; qualification comparison remains.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-surf-170252": {
+        "url": "https://www.indeed.com/viewjob?jk=b359a57b190d5d2a",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=b359a57b190d5d2a",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "apply_visible_review_pending",
+        "note": "Exact Indeed Howell detail and Apply with Indeed retrieved; qualification comparison remains.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-hinduja-099930bf68b46954": {
+        "url": "https://www.indeed.com/viewjob?jk=099930bf68b46954",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=099930bf68b46954",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "apply_visible_review_pending",
+        "note": "Exact Indeed Auburn Hills detail and Apply with Indeed retrieved; qualification comparison remains.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-avancez-4f5181d3ca0cea75": {
+        "url": "https://www.indeed.com/viewjob?jk=4f5181d3ca0cea75",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=4f5181d3ca0cea75",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "apply_visible_review_pending",
+        "note": "Exact Indeed Flint detail and Apply with Indeed retrieved; qualification comparison remains.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-essintial-a5f6efdcd4da9a65": {
+        "url": "https://www.indeed.com/viewjob?jk=a5f6efdcd4da9a65",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=a5f6efdcd4da9a65",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "apply_visible_review_pending",
+        "note": "Exact Indeed Mount Morris detail and Apply with Indeed retrieved; qualification comparison remains.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-cbre-4464678896": {
+        "url": "https://www.linkedin.com/jobs/view/rme-operator-at-cbre-4464678896",
+        "originalUrl": "https://www.linkedin.com/jobs/view/rme-operator-at-cbre-4464678896",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "apply_visible_review_pending",
+        "note": "Exact LinkedIn Pontiac CBRE RME detail and Apply retrieved; qualification and geographic exception comparison remain.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-jdb-64003a9bc15d0be1": {
+        "url": "https://www.indeed.com/viewjob?jk=64003a9bc15d0be1",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=64003a9bc15d0be1",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "recheck_pending",
+        "note": "Exact Indeed Lapeer detail retrieved but job-specific Apply not established; no closure inferred.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-guardian-3abaa2c56f457a8c": {
+        "url": "https://www.indeed.com/viewjob?jk=3abaa2c56f457a8c",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=3abaa2c56f457a8c",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "apply_visible_review_pending",
+        "note": "Exact Indeed Auburn Hills internship and company-site Apply label retrieved; qualification and route comparison remain.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-itr-83a9b08fe8175288": {
+        "url": "https://www.indeed.com/viewjob?jk=83a9b08fe8175288",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=83a9b08fe8175288",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "apply_visible_review_pending",
+        "note": "Exact Indeed Howell detail and Apply with Indeed retrieved; qualification comparison remains.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-bristol-674462ed7115c07f": {
+        "url": "https://www.indeed.com/viewjob?jk=674462ed7115c07f",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=674462ed7115c07f",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "reverified",
+        "note": "Exact Indeed Davison detail with Apply with Indeed; high school minimum, CAD familiarity and optional internship/coursework confirmed. Detail now displays $20–24/hr. No explicit closing date found; final form not tested.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-tectonics-6ebb15b0d0ad31b4": {
+        "url": "https://www.indeed.com/viewjob?jk=6ebb15b0d0ad31b4",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=6ebb15b0d0ad31b4",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "apply_visible_review_pending",
+        "note": "Exact Indeed Auburn Hills detail and Apply with Indeed retrieved; qualification comparison remains.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      },
+      "job-3ds-3f056f5aeedcc4dd": {
+        "url": "https://www.indeed.com/viewjob?jk=3f056f5aeedcc4dd",
+        "originalUrl": "https://www.indeed.com/viewjob?jk=3f056f5aeedcc4dd",
+        "observedAt": "2026-12-11T15:26:37.998Z",
+        "outcome": "reverified",
+        "note": "Exact Indeed Lapeer detail and Apply with Indeed; entry-level operators accepted, two years general work experience preferred, minor program/offset changes and Office knowledge. No explicit closing date found; final form not tested.",
+        "previousChecked": "2026-12-08",
+        "previousApplicationVerified": "2026-12-08"
+      }
+    }
   },
   "discovery": {
     "reviewedBurton": {
@@ -2099,21 +2327,18 @@
   },
   "execution": {
     "date": "2026-12-11",
-    "status": "in_progress",
+    "status": "incomplete",
     "primaryStarted": false,
     "retryUsed": false,
-    "lease": {
-      "owner": "owner-maintenance-migration-2026-12-11T15:26:37.998Z",
-      "expiresAt": "2026-12-11T15:38:38.909Z"
-    },
-    "lastProgressAt": "2026-12-11T15:26:37.998Z",
+    "lease": null,
+    "lastProgressAt": "2026-12-11T15:26:50.520Z",
     "vacanciesComplete": false,
     "coreSourcesComplete": false,
     "validationPassed": false,
     "publicationVerified": false,
     "discoveryCheckpointed": false,
     "blockers": [
-      "Primary scheduler finished without acquiring lease; daily checks remain outstanding."
+      "Mandatory remaining vacancy and qualification reviews outstanding; public deployment not yet independently verified."
     ],
     "ownerTransition": {
       "startedAt": "2026-12-11T15:20:50.658Z",
@@ -2127,7 +2352,11 @@
     },
     "maintenanceMigration": {
       "startedAt": "2026-12-11T15:26:37.998Z",
-      "scope": "Existing vacancy evidence and publication only; not primary/retry"
+      "scope": "Existing vacancy evidence and publication only; not primary/retry",
+      "finishedAt": "2026-12-11T15:26:50.520Z",
+      "jobsCommit": "550cef1c4e42219e0fa634ae5830c6611405249e",
+      "sourceReviewCommit": "58064696a2588efe2827cbb1acca73254062c502",
+      "error": null
     }
   }
 }
