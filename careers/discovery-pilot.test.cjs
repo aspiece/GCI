@@ -25,3 +25,15 @@ test('unknown or modified roster routes are not automatically fetched',()=>{
  assert.equal(rows[0].config.kind,'school_route_audit');assert.equal(rows[1].skip,'route_not_supported');assert.equal(rows[2].skip,'missing_roster_route');assert.equal(rows[3].skip,'route_not_supported');
  assert.equal(routeKey('https://example.org:8888/'),null);
 });
+
+const {inspectRedRoverInventory}=require('./discovery-pilot.cjs');
+test('Red Rover full inventory requires exact distinct tenant links for every advertised public card',()=>{
+ const good={href:'/org/GISD/opening/220858',postingId:'220858',label:'Network Technician',context:'Flint, MI'};
+ const good2={href:'/org/GISD/opening/221001',postingId:'221001',label:'IT Apprentice',context:'Flint, MI'};
+ const s={advertised:2,cards:[good,good2],loading:false,hasMore:false};
+ assert.equal(inspectRedRoverInventory(s,rr,base).completeInventory,true);
+ for(const bad of [{advertised:null},{cards:[]},{cards:[good,good]},{hasMore:true},{loading:true},{cards:[good,{...good2,href:'/org/GECS/opening/221001'}]},{cards:[good,{...good2,postingId:'221002'}]},{cards:[good,{...good2,label:'Apply Now'}]}]){
+  assert.equal(inspectRedRoverInventory({...s,...bad},rr,base).completeInventory,false);
+ }
+ assert.equal(inspectRedRoverInventory({advertised:0,cards:[],hasMore:false,loading:false},rr,base).completeInventory,true);
+});

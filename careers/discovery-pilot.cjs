@@ -103,6 +103,37 @@ function classifyLinks(links,config,board,base){
  }
  return leads.sort((a,b)=>Number(b.localSignal)-Number(a.localSignal)||Number(b.geographySignal==='Nearby')-Number(a.geographySignal==='Nearby')||Number(a.geographySignal==='outside Michigan')-Number(b.geographySignal==='outside Michigan')||Number(b.possibleGraduatePath)-Number(a.possibleGraduatePath)||a.titleSignal.localeCompare(b.titleSignal));
 }
+function inspectRedRoverInventory(snapshot,c,base){
+ const ids=new Set(),links=[];
+ const advertised=snapshot.advertised;
+ for(const card of snapshot.cards||[]){
+  const url=canonical(card.href,base,c),id=String(card.postingId||'');
+  if(!url||!id||url.split('/').at(-1)!==id||ids.has(id)||!card.label||/^apply(?: now)?$/i.test(card.label))continue;
+  ids.add(id);links.push({...card,href:url});
+ }
+ return {links,advertised:advertised??null,completeInventory:Number.isSafeInteger(advertised)&&advertised>=0&&!snapshot.loading&&!snapshot.hasMore&&(snapshot.cards||[]).length===advertised&&ids.size===advertised};
+}
+async function readRedRoverInventory(page){
+ // Wait for the public vacancy cards, not an HTTP 200 or a fixed sleep.
+ await page.waitForFunction(()=>{
+  const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility==='visible';
+  const match=(document.body?.innerText||'').match(/Found\s+([\d,]+)\s+job openings?\b/i);
+  const loading=[...document.querySelectorAll('[role=progressbar]')].some(visible);
+  return !!match&&!loading&&[...document.querySelectorAll('[aria-label="job opening"]')].filter(visible).length===Number(match[1].replaceAll(',',''));
+ },{},{timeout:12000}).catch(()=>{});
+ return page.evaluate(()=>{
+  const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility==='visible';
+  const match=(document.body?.innerText||'').match(/Found\s+([\d,]+)\s+job openings?\b/i);
+  const loading=[...document.querySelectorAll('[role=progressbar]')].some(visible);
+  const hasMore=[...document.querySelectorAll('a,button,[role=button]')].filter(visible).some(e=>!e.disabled&&e.getAttribute('aria-disabled')!=='true'&&/^(?:next(?: page)?|go to next page|load more(?: jobs)?|show more jobs)$/i.test((e.getAttribute('aria-label')||e.innerText||'').trim()));
+  const cards=[...document.querySelectorAll('[aria-label="job opening"]')].filter(visible).slice(0,700).map(card=>{
+   const context=card.innerText||'', postingId=context.match(/Job ID:\s*RR-(\d+)\b/i)?.[1];
+   const link=[...card.querySelectorAll('a[href]')].filter(visible).find(a=>a.pathname.replace(/\/$/,'').endsWith('/opening/'+postingId)&&a.innerText.trim()&&!/^apply(?: now)?$/i.test(a.innerText.trim()));
+   return {href:link?.href,label:link?.innerText.trim(),context,postingId};
+  });
+  return {advertised:match?Number(match[1].replaceAll(',','')):null,loading,hasMore,cards};
+ });
+}
 async function run(board,sourcePlan){
  const {chromium}=require('playwright'),browser=await chromium.launch({headless:true});
  const results=[],observed=new Map();
@@ -116,10 +147,16 @@ async function run(board,sourcePlan){
   try{
    const page=await context.newPage(),response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:15000});
    const status=response?.status()??null;
-   if(status===200)await page.waitForTimeout(1000);
+   if(status===200&&c.kind!=='redrover')await page.waitForTimeout(1000);
    const finalUrl=page.url();
    if(status!==200||routeKey(finalUrl)!==url){
     save({status,outcome:status===403||status===429?'blocked_or_rate_limited':status===200?'unexpected_redirect':'requires_research',leads:[]});
+    continue;
+   }
+   if(c.kind==='redrover'){
+    const inv=inspectRedRoverInventory(await readRedRoverInventory(page),c,finalUrl);
+    const leads=classifyLinks(inv.links,c,board,finalUrl);
+    save({status,outcome:inv.completeInventory?'complete_inventory':inv.links.length?'partial_inventory':'inventory_not_observed',completeInventory:inv.completeInventory,advertisedOpenings:inv.advertised,visibleJobCards:inv.links.length,leads});
     continue;
    }
    const links=await page.evaluate(()=>[...document.querySelectorAll('a[href]')].filter(a=>a.getClientRects().length&&getComputedStyle(a).visibility==='visible').slice(0,700).map(a=>({href:a.href,label:(a.innerText||a.getAttribute('aria-label')||'').trim(),context:(()=>{let best=a.innerText||'';for(let el=a.parentElement,depth=0;el&&depth<5;el=el.parentElement,depth++){const t=(el.innerText||'').trim();if(t.length>500)break;const destinations=new Set([...el.querySelectorAll('a[href]')].map(x=>x.href));if(destinations.size>1)break;if(t.length>best.length)best=t;}return best.slice(0,350)})()})));
@@ -129,7 +166,7 @@ async function run(board,sourcePlan){
   }catch(e){save({outcome:'blocked_or_failed',errorType:e.name,leads:[]});}finally{await context.close()}
  }}finally{await browser.close()}
  const all=results.flatMap(x=>x.leads),unique=[...new Map(all.map(x=>[identity(x.url),x])).values()];
- return {date:sourcePlan.date,scope:'read-only planned public source checks; route reviews and leads are not complete inventories',sourceAttempts:results.filter(x=>x.attempted).length,networkAttempts:observed.size,completeInventories:0,distinctLeads:unique.length,unmatchedLeads:unique.filter(x=>!x.existingUrlMatch).length,graduateSignals:unique.filter(x=>x.possibleGraduatePath).length,localOrNearbySignals:unique.filter(x=>['Genesee County','Nearby'].includes(x.geographySignal)).length,outsideMichiganSignals:unique.filter(x=>x.geographySignal==='outside Michigan').length,qualifyingNewVacancies:0,results};
+ return {date:sourcePlan.date,scope:'read-only planned public source checks; a complete inventory means all advertised public cards were observed, not verified applications',sourceAttempts:results.filter(x=>x.attempted).length,networkAttempts:observed.size,completeInventories:results.filter(x=>x.completeInventory===true&&!x.sharedRouteOf).length,distinctLeads:unique.length,unmatchedLeads:unique.filter(x=>!x.existingUrlMatch).length,graduateSignals:unique.filter(x=>x.possibleGraduatePath).length,localOrNearbySignals:unique.filter(x=>['Genesee County','Nearby'].includes(x.geographySignal)).length,outsideMichiganSignals:unique.filter(x=>x.geographySignal==='outside Michigan').length,qualifyingNewVacancies:0,results};
 }
 if(require.main===module){const file=process.argv[2],read=p=>JSON.parse(fs.readFileSync(p,'utf8')),b=read(path.join(__dirname,'jobs.json'));const fallback=file?null:read(path.join(__dirname,'source-review.json'));const s=file?read(file):{date:V.localDate(),core:CONFIG.map(x=>({name:x.name,url:fallback.sources.find(a=>a.name===x.name)?.officialUrl})),rotation:[]};run(b,s).then(x=>console.log(JSON.stringify(x,null,2))).catch(e=>{console.error(e);process.exitCode=1});}
-module.exports={canonical,identity,classifyLinks,geography,CONFIG,sourceTasks,routeKey};
+module.exports={canonical,identity,classifyLinks,geography,CONFIG,sourceTasks,routeKey,inspectRedRoverInventory};
