@@ -37,7 +37,7 @@ jobs:
           npm install --save-exact playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: Read-only browser pilot
-        run: node /tmp/careers-browser/browser-evidence-adapters.cjs 8 | tee /tmp/careers-browser/out/browser-evidence.json
+        run: node /tmp/careers-browser/browser-evidence-adapters.cjs 12 | tee /tmp/careers-browser/out/browser-evidence.json
         shell: bash
       - uses: actions/upload-artifact@v4
         with:
