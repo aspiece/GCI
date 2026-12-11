@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: '22'
       - name: Data and search regression tests
-        run: node --test tests/careers-quality.mjs tests/careers-seo.mjs
+        run: node --test tests/careers-quality.mjs tests/careers-seo.mjs careers/maintenance-publisher-handoff.test.cjs
       - name: Install optional browser test dependencies
         run: npm install --no-save --package-lock=false playwright @axe-core/playwright
       - name: Install Chromium
