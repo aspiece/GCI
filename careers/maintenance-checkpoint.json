@@ -2463,14 +2463,24 @@
       "job-bw-r2026-4024": {
         "id": "job-bw-r2026-4024",
         "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4024",
-        "observedAt": "2026-12-11T15:24:32.836Z",
-        "outcome": "apply_visible_review_pending",
-        "note": "Exact posting and visible Apply captured; full qualification comparison outstanding. Successful dates retained.",
-        "runId": 48812983158,
-        "status": 200,
-        "diagnosticOutcome": "posting_and_apply_evidence_ready_for_review",
+        "outcome": "reverified",
+        "observedAt": "2026-12-11T15:33:56.414Z",
+        "note": "Exact official vacancy and visible requisition-specific Apply confirmed in collector run 48814747863; full official detail independently reviewed December 11. Current full-time accredited enrollment with specific undergraduate computer information systems or related field emphasis, strong Excel/Office, analytical skills, full-year May 2027 internship and three onsite days, US work authorization match stored record. No explicit closing deadline identified; final application form not tested.",
+        "runId": 48814747863,
         "previousChecked": "2026-12-08",
-        "previousApplicationVerified": "2026-12-08"
+        "previousApplicationVerified": "2026-12-08",
+        "priorObservation": {
+          "id": "job-bw-r2026-4024",
+          "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4024",
+          "observedAt": "2026-12-11T15:24:32.836Z",
+          "outcome": "apply_visible_review_pending",
+          "note": "Exact posting and visible Apply captured; full qualification comparison outstanding. Successful dates retained.",
+          "runId": 48812983158,
+          "status": 200,
+          "diagnosticOutcome": "posting_and_apply_evidence_ready_for_review",
+          "previousChecked": "2026-12-08",
+          "previousApplicationVerified": "2026-12-08"
+        }
       },
       "job-bw-r2026-4037": {
         "id": "job-bw-r2026-4037",
@@ -2509,26 +2519,46 @@
       "job-bw-r2026-4211": {
         "id": "job-bw-r2026-4211",
         "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4211",
-        "observedAt": "2026-12-11T15:24:38.787Z",
-        "outcome": "apply_visible_review_pending",
-        "note": "Exact posting and visible Apply captured; full qualification comparison outstanding. Successful dates retained.",
-        "runId": 48812983158,
-        "status": 200,
-        "diagnosticOutcome": "posting_and_apply_evidence_ready_for_review",
+        "outcome": "reverified",
+        "observedAt": "2026-12-11T15:34:01.864Z",
+        "note": "Exact official vacancy and visible requisition-specific Apply confirmed in collector run 48814747863; full official detail independently reviewed December 11. Graduate engineering/science education, at least five years industrial power systems, hands-on controls and integration, simulation tools and R&D experience, occasional travel, posted salary range match stored record. No explicit closing deadline identified; final application form not tested.",
+        "runId": 48814747863,
         "previousChecked": "2026-12-08",
-        "previousApplicationVerified": "2026-12-08"
+        "previousApplicationVerified": "2026-12-08",
+        "priorObservation": {
+          "id": "job-bw-r2026-4211",
+          "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4211",
+          "observedAt": "2026-12-11T15:24:38.787Z",
+          "outcome": "apply_visible_review_pending",
+          "note": "Exact posting and visible Apply captured; full qualification comparison outstanding. Successful dates retained.",
+          "runId": 48812983158,
+          "status": 200,
+          "diagnosticOutcome": "posting_and_apply_evidence_ready_for_review",
+          "previousChecked": "2026-12-08",
+          "previousApplicationVerified": "2026-12-08"
+        }
       },
       "job-bw-r2026-4316": {
         "id": "job-bw-r2026-4316",
         "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4316",
-        "observedAt": "2026-12-11T15:24:40.496Z",
-        "outcome": "apply_visible_review_pending",
-        "note": "Exact posting and visible Apply captured; full qualification comparison outstanding. Successful dates retained.",
-        "runId": 48812983158,
-        "status": 200,
-        "diagnosticOutcome": "posting_and_apply_evidence_ready_for_review",
+        "outcome": "reverified",
+        "observedAt": "2026-12-11T15:34:03.582Z",
+        "note": "Exact official vacancy and visible requisition-specific Apply confirmed in collector run 48814747863; full official detail independently reviewed December 11. Electrical engineering bachelor's required, master's preferred; three years electronic design required and five preferred, circuit analysis, hardware testing, Michigan or Indiana location, travel and work authorization, advertised salary match stored record. No explicit closing deadline identified; final application form not tested.",
+        "runId": 48814747863,
         "previousChecked": "2026-12-08",
-        "previousApplicationVerified": "2026-12-08"
+        "previousApplicationVerified": "2026-12-08",
+        "priorObservation": {
+          "id": "job-bw-r2026-4316",
+          "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4316",
+          "observedAt": "2026-12-11T15:24:40.496Z",
+          "outcome": "apply_visible_review_pending",
+          "note": "Exact posting and visible Apply captured; full qualification comparison outstanding. Successful dates retained.",
+          "runId": 48812983158,
+          "status": 200,
+          "diagnosticOutcome": "posting_and_apply_evidence_ready_for_review",
+          "previousChecked": "2026-12-08",
+          "previousApplicationVerified": "2026-12-08"
+        }
       },
       "job-bw-r2026-4385": {
         "id": "job-bw-r2026-4385",
@@ -2836,14 +2866,11 @@
   },
   "execution": {
     "date": "2026-12-11",
-    "status": "in_progress",
+    "status": "incomplete",
     "primaryStarted": false,
     "retryUsed": false,
-    "lease": {
-      "owner": "owner-guarded-publisher-2026-12-11T15:55:34.890Z",
-      "expiresAt": "2026-12-11T16:07:34.890Z"
-    },
-    "lastProgressAt": "2026-12-11T15:55:34.890Z",
+    "lease": null,
+    "lastProgressAt": "2026-12-11T15:55:50.533Z",
     "vacanciesComplete": false,
     "coreSourcesComplete": false,
     "validationPassed": false,
@@ -2881,15 +2908,15 @@
       "error": null
     },
     "publisherMode": "owner_authorized_migration",
-    "publisherHandoff": "reviewed-maintenance-2026-12-11-borgwarner-final-3",
+    "publisherHandoff": null,
     "deterministicPublication": {
-      "id": "reviewed-maintenance-2026-12-11-borgwarner-3",
+      "id": "reviewed-maintenance-2026-12-11-borgwarner-final-3",
       "date": "2026-12-11",
-      "finishedAt": "2026-12-11T15:38:39.166Z",
+      "finishedAt": "2026-12-11T15:55:50.533Z",
       "ids": [
-        "job-bw-r2026-4385",
-        "job-bw-r2026-3583",
-        "job-bw-r2026-4129"
+        "job-bw-r2026-4024",
+        "job-bw-r2026-4211",
+        "job-bw-r2026-4316"
       ],
       "publicReadback": "pending"
     }
