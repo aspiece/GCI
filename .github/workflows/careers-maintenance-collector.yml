@@ -1,0 +1,87 @@
+name: Careers maintenance evidence collector
+on:
+  schedule:
+    - cron: '15 13 * * *'
+    - cron: '15 14 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/careers-maintenance-collector.yml']
+permissions:
+  contents: read
+concurrency:
+  group: careers-maintenance-collector
+  cancel-in-progress: false
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    outputs:
+      collect: ${{ steps.time.outputs.collect }}
+    steps:
+      - id: time
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs');
+          const offset=new Intl.DateTimeFormat('en-US',{timeZone:'America/Detroit',timeZoneName:'shortOffset'}).formatToParts(new Date()).find(x=>x.type==='timeZoneName').value;
+          const expected=offset==='GMT-4'?'15 13 * * *':'15 14 * * *';
+          const collect=process.env.EVENT!=='schedule'||process.env.CRON===expected;
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,'collect='+collect+'\n');
+          NODE
+  collect:
+    needs: gate
+    if: needs.gate.outputs.collect == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare current production snapshot
+        run: |
+          mkdir -p /tmp/careers-maintenance/out
+          cp careers/{maintenance-planner,browser-evidence-adapters,route-diagnostics,maintenance-evidence-pass}.cjs /tmp/careers-maintenance/
+          cp careers/{jobs.json,maintenance-checkpoint.json,validation.js,OPERATING-POLICY.md} /tmp/careers-maintenance/
+          git rev-parse HEAD > /tmp/careers-maintenance/out/main-commit.txt
+          git hash-object careers/jobs.json > /tmp/careers-maintenance/out/jobs-blob.txt
+          cd /tmp/careers-maintenance
+          npm init -y
+          npm install --save-exact playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Existing vacancies only
+        run: node /tmp/careers-maintenance/maintenance-evidence-pass.cjs /tmp/careers-maintenance/out
+      - name: Readable maintenance evidence and unresolved queue
+        if: always()
+        run: |
+          if test -f /tmp/careers-maintenance/out/maintenance-evidence.json; then
+            cat /tmp/careers-maintenance/out/maintenance-evidence.json
+          else
+            for f in /tmp/careers-maintenance/out/batch-*.json; do test ! -f "$f" || cat "$f"; done
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: careers-maintenance-evidence
+          path: /tmp/careers-maintenance/out/
+          retention-days: 14
+  public-readback:
+    needs: gate
+    if: needs.gate.outputs.collect == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify public payload against production snapshot
+        run: |
+          set -o pipefail
+          node careers/public-health.cjs | tee -a "$GITHUB_STEP_SUMMARY"
