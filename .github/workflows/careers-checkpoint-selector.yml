@@ -1,0 +1,87 @@
+name: Careers automatic checkpoint selection rehearsal
+on:
+  push:
+    branches: [careers-publication-rebuild]
+    paths:
+      - .github/workflows/careers-checkpoint-selector.yml
+      - careers/shadow-checkpoint-selector.cjs
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: careers-checkpoint-selector
+  cancel-in-progress: false
+jobs:
+  selection:
+    if: github.ref == 'refs/heads/careers-publication-rebuild'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-snapshot
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Find compatible and unconsumed same-day checkpoints without replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/careers-checkpoints/out
+          cp careers/{shadow-checkpoint-selector,shadow-evidence-checkpoint}.cjs main-snapshot/careers/{jobs.json,validation.js} /tmp/careers-checkpoints/
+          git -C main-snapshot rev-parse HEAD > /tmp/careers-checkpoints/snapshot.txt
+          cd /tmp/careers-checkpoints
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=careers-publication-rebuild&per_page=50" > runs.json
+          node - <<'JS'
+          const fs=require('node:fs'),s=require('./shadow-checkpoint-selector.cjs');
+          const runs=require('./runs.json').workflow_runs.filter(r=>s.trusted(r,process.env.GITHUB_REPOSITORY));
+          fs.writeFileSync('trusted.json',JSON.stringify(runs));
+          for(const r of runs)console.log(r.id);
+          JS
+          node -e 'for(const r of require("./trusted.json"))console.log(r.id)' > ids.txt
+          while read -r id; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" > "artifacts-$id.json"
+          done < ids.txt
+          node - <<'JS' > download.txt
+          const fs=require('node:fs'),s=require('./shadow-checkpoint-selector.cjs'),runs=require('./trusted.json');
+          const index=s.findCheckpoints(runs,Object.fromEntries(runs.map(r=>[r.id,require('./artifacts-'+r.id+'.json').artifacts])),process.env.GITHUB_REPOSITORY);
+          fs.writeFileSync('index.json',JSON.stringify(index));
+          for(const r of index.producers)console.log(r.id+' '+s.PARTIAL);
+          for(const r of index.consumers)console.log(r.id+' '+s.PROOF);
+          JS
+          while read -r id name; do
+            gh run download "$id" --repo "$GITHUB_REPOSITORY" --name "$name" --dir "run-$id"
+          done < download.txt
+          node - <<'JS'
+          const s=require('./shadow-checkpoint-selector.cjs'),a=require('node:assert/strict'),fs=require('node:fs');
+          const index=require('./index.json'),board=require('./jobs.json');
+          const packets=index.producers.map(r=>({runId:r.id,origin:require('./run-'+r.id+'/origin.json'),plan:require('./run-'+r.id+'/plan.json'),checkpoint:require('./run-'+r.id+'/checkpoint.json')}));
+          const receipts=index.consumers.map(r=>({runId:r.id,proof:require('./run-'+r.id+'/resume-proof.json')}));
+          const historical=process.env.GITHUB_EVENT_NAME==='push'&&index.status==='ready'&&packets.length? s.selectCheckpoint({index,packets,receipts:[],board}):null;
+          const decision=s.selectCheckpoint({index,packets,receipts,board});
+          let mutationTest=null;
+          if(historical?.status==='ready_to_resume'){
+           const modified={...board,jobs:board.jobs.map((j,i)=>i?j:{...j,title:j.title+' (synthetic test only)'})};
+           mutationTest=s.selectCheckpoint({index,packets,receipts:[],board:modified});
+           a.equal(mutationTest.status,'no_eligible_checkpoint');
+           a.ok(mutationTest.rejections.some(x=>x.reason==='checkpoint_incompatible_with_live_board_or_plan'));
+          }
+          if(receipts.length&&historical?.selected){
+           const used=receipts.some(x=>x.proof.producerRunId===historical.selected.runId);
+           if(used)a.notEqual(decision.selected?.runId,historical.selected.runId);
+          }
+          const msg={currentMain:fs.readFileSync('snapshot.txt','utf8').trim(),located:{producers:index.producers.map(r=>r.id),consumers:index.consumers.map(r=>r.id)},historicalCompatibilityOnly:historical,simulatedChangedBoard:mutationTest,liveDecision:decision,employerRequests:0,productionWrites:0};
+          console.log(JSON.stringify(msg,null,2));fs.writeFileSync('out/selection-proof.json',JSON.stringify(msg,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: careers-checkpoint-selection-proof
+          path: /tmp/careers-checkpoints/out/
+          if-no-files-found: error
+          retention-days: 7
