@@ -1,4 +1,4 @@
-name: Careers evidence review shadow
+name: Careers GableTek evidence probe
 on:
   push:
     branches: [careers-evidence-apply-review]
@@ -13,7 +13,7 @@ jobs:
   shadow:
     if: github.ref == 'refs/heads/careers-evidence-apply-review'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,61 +26,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Prepare one isolated production snapshot
+      - name: Probe only the two GableTek listings on the snapshot
         run: |
-          mkdir -p /tmp/careers-shadow/out
-          cp careers/{maintenance-planner,source-planner,browser-evidence-adapters,discovery-pilot,discovery-detail-review,publication-engine,daily-shadow-summary}.cjs /tmp/careers-shadow/
-          cp live-snapshot/careers/{jobs.json,source-review.json,maintenance-checkpoint.json,validation.js} /tmp/careers-shadow/
-          git -C live-snapshot rev-parse HEAD > /tmp/careers-shadow/out/main-commit.txt
-          cd /tmp/careers-shadow
-          npm init -y
+          set -euo pipefail
+          work="$(mktemp -d)"
+          cp careers/browser-evidence-adapters.cjs live-snapshot/careers/{jobs.json,validation.js} "$work/"
+          cd "$work"
+          printf '%s\n' '["job-gabletek-bdihyxehwy","job-gabletek-yoovc3ymfe"]' > ids.json
+          npm init -y >/dev/null
           npm install --save-exact playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Plan required vacancies and sources
-        run: |
-          node /tmp/careers-shadow/maintenance-planner.cjs > /tmp/careers-shadow/out/vacancy-queue.json
-          node /tmp/careers-shadow/source-planner.cjs > /tmp/careers-shadow/out/source-queue.json
-      - name: Collect unresolved vacancy batches
-        run: |
-          cd /tmp/careers-shadow
-          node -e 'const p=require("./out/vacancy-queue.json"); p.batches.forEach((b,i)=>require("fs").writeFileSync("out/batch-"+i+".json",JSON.stringify(b)))'
-          for batch in out/batch-*.json; do
-            [ -f "$batch" ] || continue
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
-          done
-          node -e 'const fs=require("fs"); const results=fs.readdirSync("out").filter(f=>f.endsWith(".evidence.json")).flatMap(f=>JSON.parse(fs.readFileSync("out/"+f)).results); fs.writeFileSync("out/browser-evidence.json",JSON.stringify({results},null,2))'
-      - name: Test patched portals omitted by same-day reconciliation
-        run: |
-          cd /tmp/careers-shadow
-          node -e 'const a=require("./browser-evidence-adapters.cjs"), chosen=new Set(require("./out/browser-evidence.json").results.map(x=>x.id)), data=require("./jobs.json").jobs;process.stdout.write(JSON.stringify(data.filter(j=>!chosen.has(j.id)&&["jazzhr","gm","lear","betterteam"].includes(a.recipe(j)?.name)).map(j=>j.id)))' > out/adapter-probe-ids.json
-          if [ "$(cat out/adapter-probe-ids.json)" != "[]" ]; then
-            node browser-evidence-adapters.cjs --batch out/adapter-probe-ids.json > out/adapter-probes.json
-            node -e 'const p=require("./out/adapter-probes.json");console.log(JSON.stringify(p.results.map(({id,adapter,attempted,outcome})=>({id,adapter,attempted,outcome})),null,2));'
-          fi
-      - name: Summarize portal coverage without sensitive text
-        if: always()
-        run: |
-          cd /tmp/careers-shadow
-          if [ -f out/browser-evidence.json ]; then
-            node -e 'const records=require("./out/browser-evidence.json").results, summary={};for (const r of records){const k=r.adapter||"unsupported",s=summary[k]||={planned:0,attempted:0,ready:0};s.planned++;s.attempted+=Number(r.attempted===true);s.ready+=Number(r.outcome==="posting_and_apply_evidence_ready_for_review");}console.log(JSON.stringify(summary,null,2));'
-          fi
-      - name: Preserve vacancy batch evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: careers-shadow-vacancy-batches
-          path: /tmp/careers-shadow/out/
-          retention-days: 14
-      - name: Bounded official discovery trial
-        run: node /tmp/careers-shadow/discovery-pilot.cjs > /tmp/careers-shadow/out/discovery.json
-      - name: Review individual discovery leads
-        run: node /tmp/careers-shadow/discovery-detail-review.cjs /tmp/careers-shadow/out/discovery.json /tmp/careers-shadow/jobs.json | tee /tmp/careers-shadow/out/discovery-detail.json
-      - name: Report reviewed versus unresolved work
-        run: node /tmp/careers-shadow/daily-shadow-summary.cjs /tmp/careers-shadow/out
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: careers-daily-shadow
-          path: /tmp/careers-shadow/out/
-          retention-days: 14
+          node browser-evidence-adapters.cjs --batch ids.json > evidence.json
+          node - <<'JS'
+          const assert = require('node:assert/strict');
+          const data = require('./evidence.json');
+          const rows = data.results.map(({id,attempted,status,routeMatch,employerMatch,titleMatch,locationMatch,visibleApply,outcome,applicationVerified})=>({id,attempted,status,routeMatch,employerMatch,titleMatch,locationMatch,visibleApply,outcome,applicationVerified}));
+          console.log(JSON.stringify(rows, null, 2));
+          assert.equal(rows.length,2);
+          assert.equal(data.successfulVerifications,0);
+          assert.ok(rows.every(r=>r.attempted && r.status===200 && r.outcome==='posting_and_apply_evidence_ready_for_review' && r.applicationVerified===false),'Both job-specific forms must be recognized without verifying or publishing either listing');
+          JS
