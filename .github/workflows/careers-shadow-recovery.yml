@@ -1,0 +1,115 @@
+name: Careers staging recovery rehearsal
+on:
+  push:
+    branches: [careers-publication-rebuild]
+    paths:
+      - .github/workflows/careers-shadow-recovery.yml
+      - careers/shadow-evidence-checkpoint.cjs
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: careers-shadow-recovery
+  cancel-in-progress: false
+jobs:
+  interrupted:
+    if: github.ref == 'refs/heads/careers-publication-rebuild'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      snapshot: ${{ steps.pin.outputs.snapshot }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-snapshot
+          persist-credentials: false
+      - id: pin
+        run: echo "snapshot=$(git -C main-snapshot rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Collect first vacancy then stop the planned batch
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/careers-recovery/transfer
+          cp careers/{shadow-evidence-checkpoint,maintenance-planner,browser-evidence-adapters}.cjs /tmp/careers-recovery/
+          cp main-snapshot/careers/{jobs.json,maintenance-checkpoint.json,validation.js} /tmp/careers-recovery/
+          cd /tmp/careers-recovery
+          node - <<'JS'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const b=require('./jobs.json'),checkpoint=require('./maintenance-checkpoint.json');
+          const plan=require('./maintenance-planner.cjs').plan(b,checkpoint);
+          const {recipe}=require('./browser-evidence-adapters.cjs');
+          const supported=new Set(['betterteam','jazzhr','lear','redrover','hitachi','paycor','borgwarner']);
+          const ids=plan.batches.flat().filter(x=>supported.has(recipe(x)?.name)).slice(0,3).map(x=>x.id);
+          assert.equal(ids.length,3);
+          fs.writeFileSync('transfer/plan.json',JSON.stringify({date:plan.date,ids}));
+          fs.writeFileSync('first.json',JSON.stringify([ids[0]]));
+          JS
+          npm init -y >/dev/null
+          npm install --save-exact playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node browser-evidence-adapters.cjs --batch first.json > first-evidence.json
+          node shadow-evidence-checkpoint.cjs pack jobs.json transfer/plan.json first-evidence.json > transfer/checkpoint.tmp
+          mv transfer/checkpoint.tmp transfer/checkpoint.json
+          node -e 'const r=require("./transfer/checkpoint.json").results; if(r.length!==1||!r[0].attempted)process.exit(1);console.log(JSON.stringify({collectionStopped:true,attempted:r.map(x=>x.id),fullyReverified:0}));'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-interrupted-checkpoint
+          path: /tmp/careers-recovery/transfer/
+          retention-days: 7
+          if-no-files-found: error
+  resumed:
+    if: github.ref == 'refs/heads/careers-publication-rebuild'
+    needs: interrupted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.interrupted.outputs.snapshot }}
+          path: main-snapshot
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: careers-shadow-interrupted-checkpoint
+          path: /tmp/careers-recovery/transfer
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resume on a different runner without repeating the first request
+        run: |
+          set -euo pipefail
+          cp careers/{shadow-evidence-checkpoint,browser-evidence-adapters}.cjs /tmp/careers-recovery/
+          cp main-snapshot/careers/{jobs.json,validation.js} /tmp/careers-recovery/
+          cd /tmp/careers-recovery
+          node shadow-evidence-checkpoint.cjs resume jobs.json transfer/plan.json transfer/checkpoint.json > resumed.json
+          node -e 'const a=require("node:assert/strict"),r=require("./resumed.json"),p=require("./transfer/plan.json");a.equal(r.collected,1);a.deepEqual(r.remaining,p.ids.slice(1));require("node:fs").writeFileSync("remaining.json",JSON.stringify(r.remaining));'
+          npm init -y >/dev/null
+          npm install --save-exact playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node browser-evidence-adapters.cjs --batch remaining.json > second-evidence.json
+          node - <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs');
+          const api=require('./shadow-evidence-checkpoint.cjs'),b=require('./jobs.json'),p=require('./transfer/plan.json');
+          const first=require('./resumed.json'),second=require('./second-evidence.json').results;
+          assert.deepEqual(second.map(x=>x.id),first.remaining);
+          const packet=api.makeCheckpoint(b,p,[...first.results,...second]);
+          const proof=api.resume(b,p,packet);
+          assert.equal(proof.collected,3);assert.equal(proof.remaining.length,0);assert.equal(proof.fullyReverified,0);
+          const out={continuedOnAnotherRunner:true,reusedAttemptIds:first.results.map(x=>x.id),newAttemptIds:second.map(x=>x.id),repeatRequests:0,fullyReverified:0,productionWrites:0};
+          console.log(JSON.stringify(out,null,2));fs.writeFileSync('resume-proof.json',JSON.stringify(out,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-resume-proof
+          path: /tmp/careers-recovery/resume-proof.json
+          if-no-files-found: error
+          retention-days: 7
