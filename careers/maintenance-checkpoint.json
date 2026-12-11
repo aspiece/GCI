@@ -2836,11 +2836,14 @@
   },
   "execution": {
     "date": "2026-12-11",
-    "status": "incomplete",
+    "status": "in_progress",
     "primaryStarted": false,
     "retryUsed": false,
-    "lease": null,
-    "lastProgressAt": "2026-12-11T15:38:39.166Z",
+    "lease": {
+      "owner": "owner-guarded-publisher-2026-12-11T15:55:34.890Z",
+      "expiresAt": "2026-12-11T16:07:34.890Z"
+    },
+    "lastProgressAt": "2026-12-11T15:55:34.890Z",
     "vacanciesComplete": false,
     "coreSourcesComplete": false,
     "validationPassed": false,
@@ -2878,7 +2881,7 @@
       "error": null
     },
     "publisherMode": "owner_authorized_migration",
-    "publisherHandoff": null,
+    "publisherHandoff": "reviewed-maintenance-2026-12-11-borgwarner-final-3",
     "deterministicPublication": {
       "id": "reviewed-maintenance-2026-12-11-borgwarner-3",
       "date": "2026-12-11",
