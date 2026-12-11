@@ -58,7 +58,7 @@ test('Red Rover accepts an omitted printed number only with one unambiguous same
 test('Frontline matches exact tenant job links and scopes complete results to Technology',()=>{
  const {inspectFrontlineInventory}=require('./discovery-pilot.cjs');
  const [s]=sourceTasks({core:[{name:'Mid-Michigan Area Public Schools Consortium',url:'https://www.applitrack.com/gcaps/onlineapp/default.aspx'}]});
- assert.equal(new URL(s.url).searchParams.get('Category'),'Technology');
+ assert.equal(new URL(s.url).searchParams.get('category'),'Technology');assert.equal(new URL(s.url).pathname,'/gcaps/onlineapp/jobpostings/view.asp');
  const match='https://www.applitrack.com/gcaps/OnlineApp/JobPostings/view.asp?Category=Technology&AppliTrackJobId=34653_100&tracking=ignore';
  const row={id:'34653',title:'Computer Lab Manager',context:'Flushing, MI',links:[match,'https://www.applitrack.com/lesa/OnlineApp/JobPostings/view.asp?AppliTrackJobId=34653_100','https://www.applitrack.com/gcaps/onlineapp/default.aspx']};
  const page={technologyHeader:true,advertised:1,cards:[row],hasMore:false};

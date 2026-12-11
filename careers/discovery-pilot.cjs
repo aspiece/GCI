@@ -70,7 +70,13 @@ function sourceTasks(sourcePlan){
   const u=new URL(planned);
   const front=FRONTLINE.get(x.name);
   if(front){
-   if(front.category)u.searchParams.set('Category',front.category);
+   if(front.category){
+    // This is Frontline's ordinary public job-postings embed, not the landing page shell.
+    u.pathname='/'+front.tenant+'/onlineapp/jobpostings/view.asp';
+    u.search='';
+    u.searchParams.set('category',front.category);
+    u.searchParams.set('embed','1');
+   }
    return {name:x.name,scope,url:routeKey(u.href),config:{name:x.name,employer:x.name,host:u.hostname,inventory:u.pathname,kind:'frontline',tenant:front.tenant,category:front.category,local:front.tenant==='gcaps'}};
   }
   const config=c||(x.name==='Shiawassee County Employment Consortium'
@@ -182,7 +188,7 @@ async function readFrontlineInventory(page){
   const match=text.match(/All Types\s*(?:»|›|>)\s*Technology\s*\(([\d,]+)\s+openings?\)/i);
   const cards=[...document.querySelectorAll('.postingsList')].filter(visible).slice(0,700).map(e=>{
    const context=e.innerText||'',title=(e.querySelector('table.title td#wrapword, table.title td')?.innerText||'').trim();
-   return {title,id:context.match(/JobID:\s*(\d+)\b/i)?.[1],context,links:[...e.querySelectorAll('a[href]')].filter(visible).map(a=>a.href)};
+   return {title,id:context.match(/JobID:\s*(\d+)\b/i)?.[1]??e.id.match(/^p(\d+)(?:_\d+)?$/i)?.[1],context,links:[...e.querySelectorAll('a[href]')].map(a=>a.href)};
   });
   const hasMore=[...document.querySelectorAll('a,button,input[type=button]')].filter(visible).some(e=>!e.disabled&&e.getAttribute('aria-disabled')!=='true'&&/^(?:next(?: page)?|go to next page|load more(?: jobs)?|show more jobs)$/i.test((e.getAttribute('aria-label')||e.innerText||e.value||'').trim()));
   return {cards,hasMore,technologyHeader:!!match,advertised:match?Number(match[1].replaceAll(',','')):null};
