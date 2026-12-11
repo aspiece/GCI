@@ -1,0 +1,67 @@
+name: Careers guarded maintenance publication
+on:
+  push:
+    branches: [main]
+    paths: ['careers/maintenance-publication-handoff.json']
+permissions:
+  contents: write
+concurrency:
+  group: careers-guarded-maintenance-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require exact current head and explicit lease
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const {hash}=require('./careers/guarded-maintenance-publisher.cjs');
+          const {mayWrite}=require('./careers/maintenance-run-guard.cjs');
+          const packet=JSON.parse(fs.readFileSync('careers/maintenance-publication-handoff.json')),cp=JSON.parse(fs.readFileSync('careers/maintenance-checkpoint.json'));
+          assert(mayWrite(cp.execution,packet.leaseOwner,new Date()));
+          assert.equal(cp.execution.publisherHandoff,packet.id);
+          assert.equal(cp.execution.publisherMode,'owner_authorized_migration');
+          packet.reviews=packet.reviews.map(({expectedRecord,...r})=>({...r,expectedRecordFingerprint:hash(expectedRecord)}));
+          fs.writeFileSync('/tmp/careers-publication-packet.json',JSON.stringify(packet));
+          NODE
+      - name: Validate and atomically commit reviewed maintenance
+        run: |
+          set -euo pipefail
+          BASE="$(git rev-parse HEAD)"
+          node careers/guarded-maintenance-publisher.cjs careers /tmp/careers-publication-packet.json
+          git config user.name "Careers maintenance publisher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add careers/{jobs.json,source-review.json,maintenance-checkpoint.json}
+          git commit -m "Apply reviewed Careers maintenance evidence atomically"
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$BASE"
+          git show "$BASE:careers/maintenance-checkpoint.json" > /tmp/careers-active-lease.json
+          node - <<'NODE'
+          const assert=require('node:assert/strict'),fs=require('node:fs'),{mayWrite}=require('./careers/maintenance-run-guard.cjs');
+          const cp=JSON.parse(fs.readFileSync('/tmp/careers-active-lease.json')),p=JSON.parse(fs.readFileSync('/tmp/careers-publication-packet.json'));
+          assert(mayWrite(cp.execution,p.leaseOwner,new Date()));
+          assert.equal(cp.execution.publisherHandoff,p.id);
+          NODE
+          git push origin HEAD:refs/heads/main
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          for f in jobs.json source-review.json maintenance-checkpoint.json; do
+            git show "origin/main:careers/$f" | cmp - "careers/$f"
+          done
+          echo "Production commit and independent remote readback: $(git rev-parse HEAD)"
+      - name: Verify actual public deployment
+        run: |
+          set -o pipefail
+          node careers/public-health.cjs | tee -a "$GITHUB_STEP_SUMMARY"
