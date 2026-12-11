@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/careers-checkpoint-selector.yml
       - careers/shadow-checkpoint-selector.cjs
+      - careers/shadow-recovery-handoff.cjs
 permissions:
   contents: read
   actions: read
@@ -34,7 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/careers-checkpoints/out
-          cp careers/{shadow-checkpoint-selector,shadow-evidence-checkpoint}.cjs main-snapshot/careers/{jobs.json,validation.js} /tmp/careers-checkpoints/
+          cp careers/{shadow-checkpoint-selector,shadow-evidence-checkpoint,shadow-recovery-handoff,maintenance-planner}.cjs main-snapshot/careers/{jobs.json,validation.js,maintenance-checkpoint.json,maintenance-run-guard.cjs} /tmp/careers-checkpoints/
           git -C main-snapshot rev-parse HEAD > /tmp/careers-checkpoints/snapshot.txt
           cd /tmp/careers-checkpoints
           gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=careers-publication-rebuild&per_page=50" > runs.json
@@ -76,7 +77,25 @@ jobs:
            const used=receipts.some(x=>x.proof.producerRunId===historical.selected.runId);
            if(used)a.notEqual(decision.selected?.runId,historical.selected.runId);
           }
-          const msg={currentMain:fs.readFileSync('snapshot.txt','utf8').trim(),located:{producers:index.producers.map(r=>r.id),consumers:index.consumers.map(r=>r.id)},historicalCompatibilityOnly:historical,simulatedChangedBoard:mutationTest,liveDecision:decision,employerRequests:0,productionWrites:0};
+          const guard=require('./maintenance-run-guard.cjs'),bridge=require('./shadow-recovery-handoff.cjs');
+          const checkpoint=require('./maintenance-checkpoint.json'),now=new Date(),token='staging-rehearsal-never-persisted';
+          const ordinary={board,checkpoint,index,packets,receipts,now};
+          const liveGuard=bridge.prepareRecoveryHandoff({...ordinary,writerToken:''});
+          a.equal(liveGuard.reason,'no_admitted_writer');
+          const proposed=guard.admit({execution:checkpoint.execution,now,slot:'retry',token});
+          let simulated=null;
+          if(proposed.action==='claim'){
+           const simulatedInput={...ordinary,checkpoint:{...checkpoint,execution:proposed.execution},writerToken:token};
+           const withReceipt=bridge.prepareRecoveryHandoff(simulatedInput);
+           const wrongOwner=bridge.prepareRecoveryHandoff({...simulatedInput,writerToken:'not-the-writer'});
+           a.equal(wrongOwner.reason,'no_admitted_writer');
+           a.equal(bridge.prepareRecoveryHandoff({...simulatedInput,anotherRunActive:true}).reason,'another_run_active');
+           const withoutReceipt=historical?.selected?bridge.prepareRecoveryHandoff({...simulatedInput,receipts:[]}):null;
+           if(withoutReceipt?.status==='evidence_handoff_ready')a.equal(withoutReceipt.publicationAuthorized,false);
+           const summarize=x=>x&&({status:x.status,reason:x.reason,reusedAttemptCount:x.reusedAttemptIds.length,pendingCollectionCount:x.pendingCollectionIds.length,fullyReverified:x.fullyReverified,publicationAuthorized:x.publicationAuthorized});
+           simulated={withReceipt:summarize(withReceipt),withoutReceipt:summarize(withoutReceipt),wrongOwner:wrongOwner.reason};
+          }
+          const msg={recoveryGate:{live:liveGuard.reason,simulated},currentMain:fs.readFileSync('snapshot.txt','utf8').trim(),located:{producers:index.producers.map(r=>r.id),consumers:index.consumers.map(r=>r.id)},historicalCompatibilityOnly:historical,simulatedChangedBoard:mutationTest,liveDecision:decision,employerRequests:0,productionWrites:0};
           console.log(JSON.stringify(msg,null,2));fs.writeFileSync('out/selection-proof.json',JSON.stringify(msg,null,2));
           JS
       - uses: actions/upload-artifact@v4
