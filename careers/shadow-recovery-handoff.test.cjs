@@ -21,6 +21,7 @@ test('handoff keeps the entire remaining queue and never promotes an attempted c
  a.equal(Object.values(r).includes(token),false);
 });
 test('invalid or changed board cannot receive a recovery handoff',()=>{
- const changed={...board,updatedAt:'2026-12-11T23:49:59Z'};
- a.equal(exec({board:changed}).status,'no_handoff');
+ const changed={...board,jobs:board.jobs.map((j,i)=>i?j:{...j,title:j.title+' (synthetic)'})};
+ a.equal(exec({board:changed}).reason,'no_eligible_checkpoint');
+ a.equal(exec({board:null}).reason,'invalid_current_board_or_checkpoint');
 });

@@ -9,7 +9,9 @@ function prepareRecoveryHandoff({board,checkpoint,writerToken,index,packets=[],r
  const no=reason=>({status:'no_handoff',reason,reusedAttemptIds:[],qualificationReviewIds:[],stillNeedsReviewIds:[],pendingCollectionIds:[],fullyReverified:0,publicationAuthorized:false});
  if(anotherRunActive)return no('another_run_active');
  if(!guard.mayWrite(checkpoint?.execution,writerToken,now))return no('no_admitted_writer');
- const full=plan(board,checkpoint,now),pending=new Map(full.batches.flat().map(x=>[x.id,x]));
+ let full;
+ try{full=plan(board,checkpoint,now);}catch{return no('invalid_current_board_or_checkpoint');}
+ const pending=new Map(full.batches.flat().map(x=>[x.id,x]));
  const result=selectCheckpoint({index,packets,receipts,board,now});
  if(result.status!=='ready_to_resume')return no(result.status);
  const item=packets.find(x=>x.runId===result.selected.runId);
