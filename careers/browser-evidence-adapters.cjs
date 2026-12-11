@@ -79,4 +79,4 @@ async function run(board,{limit=8}={}){
  return {date:V.localDate(),scope:'staged browser evidence; no publication or confirmed qualification review',attempted:results.filter(x=>x.attempted).length,readyForReview:results.filter(x=>x.outcome==='posting_and_apply_evidence_ready_for_review').length,successfulVerifications:0,results};
 }
 if(require.main===module){const b=JSON.parse(fs.readFileSync(path.join(__dirname,'jobs.json'),'utf8'));run(b,{limit:Number(process.argv[2]||8)}).then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error(e);process.exitCode=1});}
-module.exports={recipe,sameRoute,evaluate};
+module.exports={recipe,sameRoute,evaluate,inspect};
