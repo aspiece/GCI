@@ -65,3 +65,31 @@ test('Frontline matches exact tenant job links and scopes complete results to Te
  const r=inspectFrontlineInventory(page,s.config,s.url);assert.equal(r.links.length,1);assert.equal(r.categoryComplete,true);assert(!r.links[0].href.includes('tracking='));
  for(const bad of [{technologyHeader:false},{advertised:0,cards:[]},{advertised:2},{hasMore:true},{cards:[{...row,id:'34652'}]},{cards:[{...row,links:[match+'&AppliTrackJobId=OTHER']}] }])assert.equal(inspectFrontlineInventory({...page,...bad},s.config,s.url).categoryComplete,false);
 });
+test('distinct Indeed openings and Frontline attachments never share a URL identity',()=>{
+ const i='https://www.indeed.com/viewjob?jk=41b3fad85bdc6ad1',j='https://www.indeed.com/viewjob?jk=a36dfe6674970e21';
+ assert.notEqual(identity(i),identity(j));assert.equal(identity(i),identity(i+'&from=search'));
+ const p='https://www.applitrack.com/gcaps/onlineapp/1BrowseFile.aspx?id=570264',q='https://www.applitrack.com/gcaps/onlineapp/1BrowseFile.aspx?id=570265';
+ assert.notEqual(identity(p),identity(q));assert.equal(identity(p),identity(p+'&ref=public'));
+ assert.notEqual(identity(p),identity(p.replace('/gcaps/','/lesa/')));
+ assert.equal(identity('https://www.linkedin.com/jobs/view/technical-role-12345678/?trk=sample'),identity('https://www.linkedin.com/jobs/view/12345678/'));
+});
+test('Frontline confirms a duplicate only with an unshared official attachment and matching district and title',()=>{
+ const {inspectFrontlineInventory,frontlineAttachmentKey}=require('./discovery-pilot.cjs');
+ const [s]=sourceTasks({core:[{name:'Mid-Michigan Area Public Schools Consortium',url:'https://www.applitrack.com/gcaps/onlineapp/default.aspx'}]});
+ const pdf='https://www.applitrack.com/gcaps/onlineapp/1BrowseFile.aspx?id=570264';
+ const board={jobs:[{id:'job-17t4xe9',title:'Computer Lab Manager',employer:'Flushing Community Schools',url:pdf}]};
+ const make=(id,district)=>({id,title:'Computer Lab Manager',context:'Flushing, MI',district,links:[pdf,'https://www.applitrack.com/gcaps/OnlineApp/JobPostings/view.asp?AppliTrackJobId='+id]});
+ const run=cards=>classifyLinks(inspectFrontlineInventory({cards},s.config,s.url).links,s.config,board,s.url);
+ const exact=run([make('34653','Flushing Community Schools')])[0];
+ assert.equal(exact.existingJobId,'job-17t4xe9');assert.equal(exact.existingUrlMatch,true);
+ for(const xs of [[make('34653','Different District')],[make('34653','Flushing Community Schools'),make('34654','Flushing Community Schools')]]){
+  assert(run(xs).every(l=>!l.existingUrlMatch&&l.duplicateBasis==='possible_same_vacancy'));
+ }
+ assert.equal(frontlineAttachmentKey(pdf,'lesa'),null);
+});
+test('same title and employer on a different platform is a possible duplicate, not a suppression',()=>{
+ const c=CONFIG[1],base='https://jobs.redroverk12.com/org/GECS';
+ const board={jobs:[{id:'known',title:'PC/Equipment Support Technician',employer:c.employer,url:'https://www.indeed.com/viewjob?jk=a36dfe6674970e21'}]};
+ const [l]=classifyLinks([{href:base+'/opening/216073',label:'PC/Equipment Support Technician',context:'Flint, MI'}],c,board,base);
+ assert.equal(l.existingUrlMatch,false);assert.deepEqual(l.possibleDuplicateJobIds,['known']);
+});

@@ -47,7 +47,7 @@ async function run(discovery,board,{limit=20}={}){
  const known=new Set(board.jobs.map(j=>identity(j.url))),seen=new Set(),leads=[];
  for(const x of discovery.results.flatMap(r=>r.leads||[])){
   const c=CONFIG.find(y=>y.name===x.source);
-  if(!c||!canonical(x.url,x.url,c)||known.has(identity(x.url))||seen.has(identity(x.url))||x.geographySignal==='outside Michigan')continue;
+  if(x.existingUrlMatch||!c||!canonical(x.url,x.url,c)||known.has(identity(x.url))||seen.has(identity(x.url))||x.geographySignal==='outside Michigan')continue;
   seen.add(identity(x.url));leads.push(x);
  }
  const priority=x=>x.geographySignal==='Genesee County'?0:x.geographySignal==='Nearby'?1:x.possibleGraduatePath?2:3;
