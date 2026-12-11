@@ -1,0 +1,44 @@
+name: Careers live read-only pilot
+on:
+  push:
+    branches: [careers-publication-rebuild]
+    paths: ['.github/workflows/careers-live-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: careers-live-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/careers-publication-rebuild'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: live-snapshot
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare isolated snapshot
+        run: |
+          mkdir -p /tmp/careers-pilot/out
+          cp careers/{maintenance-planner,source-planner,route-diagnostics}.cjs /tmp/careers-pilot/
+          cp live-snapshot/careers/{jobs.json,source-review.json,maintenance-checkpoint.json,validation.js} /tmp/careers-pilot/
+          git -C live-snapshot rev-parse HEAD > /tmp/careers-pilot/out/main-commit.txt
+          node /tmp/careers-pilot/maintenance-planner.cjs > /tmp/careers-pilot/out/vacancy-queue.json
+          node /tmp/careers-pilot/source-planner.cjs > /tmp/careers-pilot/out/source-queue.json
+      - name: Limited official vacancy route diagnostics
+        run: node /tmp/careers-pilot/route-diagnostics.cjs 5 | tee /tmp/careers-pilot/out/route-diagnostics.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: careers-live-pilot
+          path: /tmp/careers-pilot/out/
+          retention-days: 7
