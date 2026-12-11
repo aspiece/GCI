@@ -2099,11 +2099,14 @@
   },
   "execution": {
     "date": "2026-12-11",
-    "status": "incomplete",
+    "status": "in_progress",
     "primaryStarted": false,
     "retryUsed": false,
-    "lease": null,
-    "lastProgressAt": "2026-12-11T15:21:02.592Z",
+    "lease": {
+      "owner": "owner-maintenance-migration-2026-12-11T15:26:37.998Z",
+      "expiresAt": "2026-12-11T15:38:38.909Z"
+    },
+    "lastProgressAt": "2026-12-11T15:26:37.998Z",
     "vacanciesComplete": false,
     "coreSourcesComplete": false,
     "validationPassed": false,
@@ -2121,6 +2124,10 @@
       "sourceReviewCommit": "8a5bc52a539afcab41ce8ee7966e844985054b39",
       "publicationReadback": false,
       "error": null
+    },
+    "maintenanceMigration": {
+      "startedAt": "2026-12-11T15:26:37.998Z",
+      "scope": "Existing vacancy evidence and publication only; not primary/retry"
     }
   }
 }
