@@ -1,0 +1,46 @@
+name: Careers browser evidence pilot
+on:
+  push:
+    branches: [careers-publication-rebuild]
+    paths: ['.github/workflows/careers-browser-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: careers-browser-pilot
+  cancel-in-progress: false
+jobs:
+  browser-pilot:
+    if: github.ref == 'refs/heads/careers-publication-rebuild'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: live-snapshot
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare isolated browser runtime
+        run: |
+          mkdir -p /tmp/careers-browser/out
+          cp careers/browser-evidence-adapters.cjs /tmp/careers-browser/
+          cp live-snapshot/careers/{jobs.json,validation.js} /tmp/careers-browser/
+          git -C live-snapshot rev-parse HEAD > /tmp/careers-browser/out/main-commit.txt
+          cd /tmp/careers-browser
+          npm init -y
+          npm install --save-exact playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Read-only browser pilot
+        run: node /tmp/careers-browser/browser-evidence-adapters.cjs 8 | tee /tmp/careers-browser/out/browser-evidence.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: careers-browser-evidence
+          path: /tmp/careers-browser/out/
+          retention-days: 7
