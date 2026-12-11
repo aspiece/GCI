@@ -22,7 +22,7 @@ test('mandatory routes run before rotation, with blocked platforms marked for se
 });
 test('unknown or modified roster routes are not automatically fetched',()=>{
  const rows=sourceTasks({core:[{name:'Oakland Schools ISD',url:'https://www.applitrack.com/oaklandschools/onlineapp/default.aspx?Category=Technology'},{name:'Livingston ESA',url:'https://example.com/'},{name:'Lapeer County ISD',url:null}],rotation:[{name:'Unrecognized',url:'https://example.org/'}]});
- assert.equal(rows[0].config.kind,'school_route_audit');assert.equal(rows[1].skip,'route_not_supported');assert.equal(rows[2].skip,'missing_roster_route');assert.equal(rows[3].skip,'route_not_supported');
+ assert.equal(rows[0].config.kind,'frontline');assert.equal(rows[1].skip,'route_not_supported');assert.equal(rows[2].skip,'missing_roster_route');assert.equal(rows[3].skip,'route_not_supported');
  assert.equal(routeKey('https://example.org:8888/'),null);
 });
 
@@ -53,4 +53,15 @@ test('Red Rover accepts an omitted printed number only with one unambiguous same
   {candidates:[link],postingId:'221001'},
   {candidates:[{...link,label:'Apply Now'}]}
  ])assert.equal(run(bad).completeInventory,false);
+});
+
+test('Frontline matches exact tenant job links and scopes complete results to Technology',()=>{
+ const {inspectFrontlineInventory}=require('./discovery-pilot.cjs');
+ const [s]=sourceTasks({core:[{name:'Mid-Michigan Area Public Schools Consortium',url:'https://www.applitrack.com/gcaps/onlineapp/default.aspx'}]});
+ assert.equal(new URL(s.url).searchParams.get('Category'),'Technology');
+ const match='https://www.applitrack.com/gcaps/OnlineApp/JobPostings/view.asp?Category=Technology&AppliTrackJobId=34653_100&tracking=ignore';
+ const row={id:'34653',title:'Computer Lab Manager',context:'Flushing, MI',links:[match,'https://www.applitrack.com/lesa/OnlineApp/JobPostings/view.asp?AppliTrackJobId=34653_100','https://www.applitrack.com/gcaps/onlineapp/default.aspx']};
+ const page={technologyHeader:true,advertised:1,cards:[row],hasMore:false};
+ const r=inspectFrontlineInventory(page,s.config,s.url);assert.equal(r.links.length,1);assert.equal(r.categoryComplete,true);assert(!r.links[0].href.includes('tracking='));
+ for(const bad of [{technologyHeader:false},{advertised:0,cards:[]},{advertised:2},{hasMore:true},{cards:[{...row,id:'34652'}]},{cards:[{...row,links:[match+'&AppliTrackJobId=OTHER']}] }])assert.equal(inspectFrontlineInventory({...page,...bad},s.config,s.url).categoryComplete,false);
 });

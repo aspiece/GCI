@@ -48,6 +48,11 @@ const SCHOOL_ROUTES=new Map([
  ['Livingston ESA Application Consortium','https://www.applitrack.com/lesa/onlineapp/default.aspx'],
  ['Oakland Schools ISD','https://www.applitrack.com/oaklandschools/onlineapp/default.aspx?Category=Technology']
 ]);
+const FRONTLINE=new Map([
+ ['Mid-Michigan Area Public Schools Consortium',{tenant:'gcaps',category:'Technology'}],
+ ['Oakland Schools ISD',{tenant:'oaklandschools',category:'Technology'}],
+ ['Livingston ESA Application Consortium',{tenant:'lesa',category:null}]
+]);
 function routeKey(value){
  try{const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||u.port)return null;
  u.hash='';u.searchParams.sort();u.pathname=u.pathname.replace(/\/$/,'')||'/';return u.href;
@@ -63,6 +68,11 @@ function sourceTasks(sourcePlan){
   const expected=c?routeKey('https://'+c.host+c.inventory):routeKey(SCHOOL_ROUTES.get(x.name));
   if(!expected||!planned||expected!==planned)return {name:x.name,scope,skip:!planned?'missing_roster_route':'route_not_supported'};
   const u=new URL(planned);
+  const front=FRONTLINE.get(x.name);
+  if(front){
+   if(front.category)u.searchParams.set('Category',front.category);
+   return {name:x.name,scope,url:routeKey(u.href),config:{name:x.name,employer:x.name,host:u.hostname,inventory:u.pathname,kind:'frontline',tenant:front.tenant,category:front.category,local:front.tenant==='gcaps'}};
+  }
   const config=c||(x.name==='Shiawassee County Employment Consortium'
     ?{name:x.name,employer:x.name,host:u.hostname,inventory:u.pathname,kind:'redrover',local:false}
     :{name:x.name,employer:x.name,host:u.hostname,inventory:u.pathname,kind:'school_route_audit',local:false});
@@ -83,12 +93,18 @@ function canonical(href,base,config){
  else if(config.kind==='betterteam'){if(u.hostname!==config.host||!/^\/[a-z0-9][a-z0-9-]+\/?$/i.test(u.pathname)||/^\/(?:careers|jobs|apply|contact|about|privacy|terms)\/?$/i.test(u.pathname))return null;u.search='';u.pathname=u.pathname.replace(/\/$/,'');}
  else if(config.kind==='paycor'){if(u.hostname!=='recruitingbypaycor.com'||u.pathname!=='/career/JobIntroduction.action'||!u.searchParams.get('id')||!u.searchParams.get('clientId'))return null;for(const k of [...u.searchParams.keys()])if(!['id','clientId','lang','source'].includes(k))u.searchParams.delete(k);}
  else if(config.kind==='jazzhr'){if(u.hostname!=='gabletek.applytojob.com'||!/^\/apply\/[A-Za-z0-9]+\/[^/]+\/?$/.test(u.pathname))return null;u.search='';}
+ else if(config.kind==='frontline'){
+  if(u.hostname!=='www.applitrack.com'||u.pathname.toLowerCase().split('/')[1]!==config.tenant||!/^\/[^/]+\/onlineapp\/(?:jobpostings\/view\.asp|default\.aspx)$/i.test(u.pathname))return null;
+  const ids=[...u.searchParams].filter(([k])=>k.toLowerCase()==='applitrackjobid');
+  if(ids.length!==1||!/^\d+(?:_\d+)?$/.test(ids[0][1]))return null;
+  for(const k of [...u.searchParams.keys()])if(!['applitrackjobid','applitracklayoutmode','applitrackviewposting','embed','category','district'].includes(k.toLowerCase()))u.searchParams.delete(k);
+ }
  else return null;
  return u.href;
  }catch{return null}
 }
 function identity(url){
- try{const u=new URL(url);if(u.hostname==='jobs.redroverk12.com')return u.hostname+u.pathname.replace(/\/$/,'').toLowerCase();if(u.hostname==='recruitingbypaycor.com')return u.hostname+'|'+u.searchParams.get('clientId')+'|'+u.searchParams.get('id');if(u.hostname==='gabletek.applytojob.com')return u.hostname+'|'+u.pathname.split('/')[2];return u.hostname+u.pathname.replace(/\/$/,'').toLowerCase()}catch{return url}
+ try{const u=new URL(url);if(u.hostname==='jobs.redroverk12.com')return u.hostname+u.pathname.replace(/\/$/,'').toLowerCase();if(u.hostname==='recruitingbypaycor.com')return u.hostname+'|'+u.searchParams.get('clientId')+'|'+u.searchParams.get('id');if(u.hostname==='gabletek.applytojob.com')return u.hostname+'|'+u.pathname.split('/')[2];if(u.hostname==='www.applitrack.com'){const pair=[...u.searchParams].find(([k])=>k.toLowerCase()==='applitrackjobid');if(pair&&/^\d+(?:_\d+)?$/.test(pair[1]))return u.hostname+'|'+u.pathname.split('/')[1].toLowerCase()+'|'+pair[1].split('_')[0];}return u.hostname+u.pathname.replace(/\/$/,'').toLowerCase()}catch{return url}
 }
 function classifyLinks(links,config,board,base){
  const known=new Set(board.jobs.map(j=>identity(j.url))),seen=new Set(),leads=[];
@@ -97,7 +113,7 @@ function classifyLinks(links,config,board,base){
   const key=identity(url);if(seen.has(key))continue;seen.add(key);
   const title=String(a.label||'').trim().replace(/\s+/g,' ').slice(0,180);
   const context=String(a.context||'').trim().replace(/\s+/g,' ').slice(0,350);
-  if(!title||NONTECH.test(title)||!TECH.test(title+' '+context))continue;
+  if(!title||NONTECH.test(title)||/\b(?:test only|do not apply)\b/i.test(title)||!TECH.test(title+' '+context))continue;
   const geo=geography(context);const possibleGraduatePath=FIRST.test(title)&&!NONTECH.test(title),localSignal=geo.area==='Genesee County'||(config.local&&geo.area==='unknown');
   leads.push({source:config.name,employer:config.employer,url,titleSignal:title,localSignal,locationSignal:geo.location,geographySignal:geo.area,possibleGraduatePath,existingUrlMatch:known.has(key),qualificationStatus:'not reviewed',applicationStatus:'not reviewed',status:'lead_only'});
  }
@@ -142,6 +158,36 @@ async function readRedRoverInventory(page){
   return {advertised:match?Number(match[1].replaceAll(',','')):null,loading,hasMore,cards};
  });
 }
+function inspectFrontlineInventory(snapshot,c,base){
+ const links=[],seen=new Set();
+ for(const row of snapshot.cards||[]){
+  const id=String(row.id||'');
+  if(!/^\d+$/.test(id)||!row.title||seen.has(id))continue;
+  const matches=new Set((row.links||[]).map(href=>canonical(href,base,c)).filter(url=>{
+   if(!url)return false;
+   const pair=[...new URL(url).searchParams].find(([k])=>k.toLowerCase()==='applitrackjobid');
+   return pair?.[1].split('_')[0]===id;
+  }));
+  if(matches.size!==1)continue;
+  seen.add(id);links.push({href:[...matches][0],label:row.title,context:row.context});
+ }
+ const categoryComplete=!!c.category&&snapshot.technologyHeader===true&&Number.isSafeInteger(snapshot.advertised)&&snapshot.advertised>0&&!snapshot.hasMore&&(snapshot.cards||[]).length===snapshot.advertised&&seen.size===snapshot.advertised;
+ return {links,categoryComplete,advertised:snapshot.advertised??null};
+}
+async function readFrontlineInventory(page){
+ await page.waitForFunction(()=>Array.from(document.querySelectorAll('.postingsList')).some(e=>e.getClientRects().length&&/JobID:\s*\d+/i.test(e.innerText||'')),{},{timeout:8500}).catch(()=>{});
+ return page.evaluate(()=>{
+  const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility==='visible';
+  const text=document.body?.innerText||'';
+  const match=text.match(/All Types\s*(?:»|›|>)\s*Technology\s*\(([\d,]+)\s+openings?\)/i);
+  const cards=[...document.querySelectorAll('.postingsList')].filter(visible).slice(0,700).map(e=>{
+   const context=e.innerText||'',title=(e.querySelector('table.title td#wrapword, table.title td')?.innerText||'').trim();
+   return {title,id:context.match(/JobID:\s*(\d+)\b/i)?.[1],context,links:[...e.querySelectorAll('a[href]')].filter(visible).map(a=>a.href)};
+  });
+  const hasMore=[...document.querySelectorAll('a,button,input[type=button]')].filter(visible).some(e=>!e.disabled&&e.getAttribute('aria-disabled')!=='true'&&/^(?:next(?: page)?|go to next page|load more(?: jobs)?|show more jobs)$/i.test((e.getAttribute('aria-label')||e.innerText||e.value||'').trim()));
+  return {cards,hasMore,technologyHeader:!!match,advertised:match?Number(match[1].replaceAll(',','')):null};
+ });
+}
 async function run(board,sourcePlan){
  const {chromium}=require('playwright'),browser=await chromium.launch({headless:true});
  const results=[],observed=new Map();
@@ -155,10 +201,16 @@ async function run(board,sourcePlan){
   try{
    const page=await context.newPage(),response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:15000});
    const status=response?.status()??null;
-   if(status===200&&c.kind!=='redrover')await page.waitForTimeout(1000);
+   if(status===200&&!['redrover','frontline'].includes(c.kind))await page.waitForTimeout(1000);
    const finalUrl=page.url();
    if(status!==200||routeKey(finalUrl)!==url){
     save({status,outcome:status===403||status===429?'blocked_or_rate_limited':status===200?'unexpected_redirect':'requires_research',leads:[]});
+    continue;
+   }
+   if(c.kind==='frontline'){
+    const inv=inspectFrontlineInventory(await readFrontlineInventory(page),c,finalUrl);
+    const leads=classifyLinks(inv.links,c,board,finalUrl);
+    save({status,outcome:inv.categoryComplete?'complete_category_inventory':inv.links.length?'partial_inventory':'inventory_not_observed',completeInventory:false,categoryComplete:inv.categoryComplete,category:c.category,advertisedOpenings:inv.advertised,visibleJobCards:inv.links.length,leads});
     continue;
    }
    if(c.kind==='redrover'){
@@ -177,4 +229,4 @@ async function run(board,sourcePlan){
  return {date:sourcePlan.date,scope:'read-only planned public source checks; a complete inventory means all advertised public cards were observed, not verified applications',sourceAttempts:results.filter(x=>x.attempted).length,networkAttempts:observed.size,completeInventories:results.filter(x=>x.completeInventory===true&&!x.sharedRouteOf).length,distinctLeads:unique.length,unmatchedLeads:unique.filter(x=>!x.existingUrlMatch).length,graduateSignals:unique.filter(x=>x.possibleGraduatePath).length,localOrNearbySignals:unique.filter(x=>['Genesee County','Nearby'].includes(x.geographySignal)).length,outsideMichiganSignals:unique.filter(x=>x.geographySignal==='outside Michigan').length,qualifyingNewVacancies:0,results};
 }
 if(require.main===module){const file=process.argv[2],read=p=>JSON.parse(fs.readFileSync(p,'utf8')),b=read(path.join(__dirname,'jobs.json'));const fallback=file?null:read(path.join(__dirname,'source-review.json'));const s=file?read(file):{date:V.localDate(),core:CONFIG.map(x=>({name:x.name,url:fallback.sources.find(a=>a.name===x.name)?.officialUrl})),rotation:[]};run(b,s).then(x=>console.log(JSON.stringify(x,null,2))).catch(e=>{console.error(e);process.exitCode=1});}
-module.exports={canonical,identity,classifyLinks,geography,CONFIG,sourceTasks,routeKey,inspectRedRoverInventory};
+module.exports={canonical,identity,classifyLinks,geography,CONFIG,sourceTasks,routeKey,inspectRedRoverInventory,inspectFrontlineInventory};
