@@ -1,0 +1,135 @@
+name: Careers cross-run recovery rehearsal
+on:
+  push:
+    branches: [careers-publication-rebuild]
+    paths:
+      - .github/workflows/careers-cross-run-recovery.yml
+      - careers/staging-cross-run-request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: careers-cross-run-recovery
+  cancel-in-progress: false
+jobs:
+  transfer:
+    if: github.ref == 'refs/heads/careers-publication-rebuild'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate origin of any requested cross-run resume
+        id: request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          request=careers/staging-cross-run-request.json
+          if [ ! -f "$request" ]; then
+            echo "mode=producer" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          node -e 'const a=require("node:assert/strict"),r=require("./careers/staging-cross-run-request.json");a.equal(r.schemaVersion,1);a.ok(Number.isSafeInteger(r.runId)&&r.runId>0&&r.runId!==Number(process.env.GITHUB_RUN_ID));a.match(r.headSha,/^[a-f0-9]{40}$/);a.match(r.snapshotSha,/^[a-f0-9]{40}$/);' 
+          run_id="$(node -p 'require("./careers/staging-cross-run-request.json").runId')"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" > /tmp/careers-source-run.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" > /tmp/careers-source-artifacts.json
+          node - <<'JS'
+          const a=require('node:assert/strict'),r=require('./careers/staging-cross-run-request.json'),run=require('/tmp/careers-source-run.json'),items=require('/tmp/careers-source-artifacts.json').artifacts;
+          a.equal(run.id,r.runId);a.equal(run.repository.full_name,process.env.GITHUB_REPOSITORY);
+          a.equal(run.head_sha,r.headSha);a.equal(run.head_branch,'careers-publication-rebuild');
+          a.equal(run.path,'.github/workflows/careers-cross-run-recovery.yml');
+          a.equal(run.event,'push');a.equal(run.conclusion,'success');
+          a.equal(items.filter(x=>x.name==='careers-cross-run-partial'&&!x.expired).length,1);
+          JS
+          echo "mode=consumer" >> "$GITHUB_OUTPUT"
+          echo "source_run=$run_id" >> "$GITHUB_OUTPUT"
+          echo "snapshot=$(node -p 'require("./careers/staging-cross-run-request.json").snapshotSha')" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.request.outputs.snapshot || 'main' }}
+          path: main-snapshot
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        if: steps.request.outputs.mode == 'consumer'
+        with:
+          name: careers-cross-run-partial
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.request.outputs.source_run }}
+          path: /tmp/careers-cross-run/transfer
+      - name: Prepare read-only browser and exact board snapshot
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/careers-cross-run/transfer
+          cp careers/{shadow-evidence-checkpoint,maintenance-planner,browser-evidence-adapters}.cjs /tmp/careers-cross-run/
+          cp main-snapshot/careers/{jobs.json,maintenance-checkpoint.json,validation.js} /tmp/careers-cross-run/
+          git -C main-snapshot rev-parse HEAD > /tmp/careers-cross-run/snapshot.txt
+          cd /tmp/careers-cross-run
+          npm init -y >/dev/null
+          npm install --save-exact playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Stop after saving the first attempt
+        if: steps.request.outputs.mode == 'producer'
+        run: |
+          set -euo pipefail
+          cd /tmp/careers-cross-run
+          node - <<'JS'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const board=require('./jobs.json'),checkpoint=require('./maintenance-checkpoint.json');
+          const {recipe}=require('./browser-evidence-adapters.cjs'),p=require('./maintenance-planner.cjs').plan(board,checkpoint);
+          const earlier=new Set(['job-1empwh8','job-1ygmr8v','job-39uxlq']);
+          const supported=new Set(['betterteam','jazzhr','lear','redrover','hitachi','paycor','borgwarner']);
+          const ids=p.batches.flat().filter(j=>!earlier.has(j.id)&&supported.has(recipe(j)?.name)).slice(0,3).map(x=>x.id);
+          assert.equal(ids.length,3);
+          fs.writeFileSync('transfer/plan.json',JSON.stringify({date:p.date,ids}));
+          fs.writeFileSync('first.json',JSON.stringify(ids.slice(0,1)));
+          fs.writeFileSync('transfer/origin.json',JSON.stringify({runId:Number(process.env.GITHUB_RUN_ID),headSha:process.env.GITHUB_SHA,snapshotSha:fs.readFileSync('snapshot.txt','utf8').trim()}));
+          JS
+          node browser-evidence-adapters.cjs --batch first.json > first-evidence.json
+          node shadow-evidence-checkpoint.cjs pack jobs.json transfer/plan.json first-evidence.json > transfer/checkpoint.tmp
+          mv transfer/checkpoint.tmp transfer/checkpoint.json
+          node -e 'const a=require("node:assert/strict"),r=require("./transfer/checkpoint.json").results;a.equal(r.length,1);a.equal(r[0].attempted,true);console.log(JSON.stringify({origin:require("./transfer/origin.json"),reusedForNextRun:r.map(x=>x.id),productionWrites:0},null,2));'
+      - uses: actions/upload-artifact@v4
+        if: steps.request.outputs.mode == 'producer'
+        with:
+          name: careers-cross-run-partial
+          path: /tmp/careers-cross-run/transfer
+          retention-days: 7
+          if-no-files-found: error
+      - name: Reuse the saved attempt and collect only the remaining vacancy IDs
+        if: steps.request.outputs.mode == 'consumer'
+        env:
+          SOURCE_RUN_ID: ${{ steps.request.outputs.source_run }}
+        run: |
+          set -euo pipefail
+          cp careers/staging-cross-run-request.json /tmp/careers-cross-run/request.json
+          cd /tmp/careers-cross-run
+          node - <<'JS'
+          const a=require('node:assert/strict'),fs=require('node:fs'),r=require('./request.json'),o=require('./transfer/origin.json');
+          a.equal(o.runId,Number(process.env.SOURCE_RUN_ID));a.equal(o.runId,r.runId);a.notEqual(o.runId,Number(process.env.GITHUB_RUN_ID));
+          a.equal(o.headSha,r.headSha);a.equal(o.snapshotSha,r.snapshotSha);
+          a.equal(o.snapshotSha,fs.readFileSync('snapshot.txt','utf8').trim());
+          JS
+          node shadow-evidence-checkpoint.cjs resume jobs.json transfer/plan.json transfer/checkpoint.json > resumed.json
+          node -e 'const a=require("node:assert/strict"),r=require("./resumed.json"),p=require("./transfer/plan.json");a.equal(r.collected,1);a.deepEqual(r.remaining,p.ids.slice(1));require("node:fs").writeFileSync("remaining.json",JSON.stringify(r.remaining));'
+          node browser-evidence-adapters.cjs --batch remaining.json > second-evidence.json
+          node - <<'JS'
+          const a=require('node:assert/strict'),fs=require('node:fs'),api=require('./shadow-evidence-checkpoint.cjs');
+          const b=require('./jobs.json'),p=require('./transfer/plan.json'),first=require('./resumed.json'),second=require('./second-evidence.json').results;
+          a.deepEqual(second.map(x=>x.id),first.remaining);a.equal(second.filter(x=>x.attempted).length,2);
+          const packet=api.makeCheckpoint(b,p,[...first.results,...second]),done=api.resume(b,p,packet);
+          a.equal(done.collected,3);a.equal(done.remaining.length,0);a.equal(done.fullyReverified,0);
+          const out={producerRunId:Number(process.env.SOURCE_RUN_ID),consumerRunId:Number(process.env.GITHUB_RUN_ID),reusedAttemptIds:first.results.map(x=>x.id),newAttemptIds:second.map(x=>x.id),repeatedRequests:0,productionWrites:0,fullyReverified:0};
+          console.log(JSON.stringify(out,null,2));fs.writeFileSync('resume-proof.json',JSON.stringify(out,null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: steps.request.outputs.mode == 'consumer'
+        with:
+          name: careers-cross-run-proof
+          path: /tmp/careers-cross-run/resume-proof.json
+          retention-days: 7
+          if-no-files-found: error
