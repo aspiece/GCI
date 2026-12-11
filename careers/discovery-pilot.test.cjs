@@ -37,3 +37,20 @@ test('Red Rover full inventory requires exact distinct tenant links for every ad
  }
  assert.equal(inspectRedRoverInventory({advertised:0,cards:[],hasMore:false,loading:false},rr,base).completeInventory,false);
 });
+
+test('Red Rover accepts an omitted printed number only with one unambiguous same-tenant detail link',()=>{
+ const link={href:'/org/GISD/opening/220858',label:'Network Technician'};
+ const other={href:'/org/GISD/opening/221001',label:'Second vacancy'};
+ const run=card=>inspectRedRoverInventory({advertised:1,cards:[card],loading:false,hasMore:false},rr,base);
+ const yes=run({candidates:[link],context:'Flint, MI'});
+ assert.equal(yes.completeInventory,true);
+ assert.equal(yes.links[0].postingId,'220858');
+ assert.equal(yes.links[0].identitySource,'unique_same_tenant_link');
+ for(const bad of [
+  {candidates:[{...link,href:'/org/GECS/opening/220858'}]},
+  {candidates:[{...link,href:'https://example.org/org/GISD/opening/220858'}]},
+  {candidates:[link,other]},
+  {candidates:[link],postingId:'221001'},
+  {candidates:[{...link,label:'Apply Now'}]}
+ ])assert.equal(run(bad).completeInventory,false);
+});

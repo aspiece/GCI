@@ -107,9 +107,17 @@ function inspectRedRoverInventory(snapshot,c,base){
  const ids=new Set(),links=[];
  const advertised=snapshot.advertised;
  for(const card of snapshot.cards||[]){
-  const url=canonical(card.href,base,c),id=String(card.postingId||'');
-  if(!url||!id||url.split('/').at(-1)!==id||ids.has(id)||!card.label||/^apply(?: now)?$/i.test(card.label))continue;
-  ids.add(id);links.push({...card,href:url});
+  // Some public cards omit the printed RR number. Their unique same-tenant
+  // details link still identifies the vacancy. Never override a conflicting number.
+  const candidates=new Map();
+  for(const link of card.candidates||[card]){
+   const url=canonical(link.href,base,c),label=String(link.label||'').trim();
+   if(url&&label&&!/^apply(?: now)?$/i.test(label))candidates.set(url,label);
+  }
+  if(candidates.size!==1)continue;
+  const [[url,label]]=candidates,id=url.split('/').at(-1),printed=String(card.postingId||'');
+  if((printed&&printed!==id)||ids.has(id))continue;
+  ids.add(id);links.push({href:url,label,context:card.context,postingId:id,identitySource:printed?'visible_number_and_link':'unique_same_tenant_link'});
  }
  return {links,advertised:advertised??null,completeInventory:Number.isSafeInteger(advertised)&&advertised>0&&!snapshot.loading&&!snapshot.hasMore&&(snapshot.cards||[]).length===advertised&&ids.size===advertised};
 }
@@ -128,8 +136,8 @@ async function readRedRoverInventory(page){
   const hasMore=[...document.querySelectorAll('a,button,[role=button]')].filter(visible).some(e=>!e.disabled&&e.getAttribute('aria-disabled')!=='true'&&/^(?:next(?: page)?|go to next page|load more(?: jobs)?|show more jobs)$/i.test((e.getAttribute('aria-label')||e.innerText||'').trim()));
   const cards=[...document.querySelectorAll('[aria-label="job opening"]')].filter(visible).slice(0,700).map(card=>{
    const context=card.innerText||'', postingId=context.match(/Job ID:\s*RR-(\d+)\b/i)?.[1];
-   const link=[...card.querySelectorAll('a[href]')].filter(visible).find(a=>a.pathname.replace(/\/$/,'').endsWith('/opening/'+postingId)&&a.innerText.trim()&&!/^apply(?: now)?$/i.test(a.innerText.trim()));
-   return {href:link?.href,label:link?.innerText.trim(),context,postingId};
+   const candidates=[...card.querySelectorAll('a[href]')].filter(visible).map(a=>({href:a.href,label:a.innerText.trim()}));
+   return {candidates,context,postingId};
   });
   return {advertised:match?Number(match[1].replaceAll(',','')):null,loading,hasMore,cards};
  });
