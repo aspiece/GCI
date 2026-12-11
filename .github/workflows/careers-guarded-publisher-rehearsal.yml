@@ -1,0 +1,70 @@
+name: Careers guarded publisher rehearsal
+on:
+  push:
+    branches: [careers-publication-rebuild]
+    paths: ['.github/workflows/careers-guarded-publisher-rehearsal.yml']
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: live-snapshot
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rehearse guarded transaction with actual reviewed evidence
+        run: |
+          mkdir -p /tmp/careers-guarded/careers
+          cp careers/guarded-maintenance-publisher.cjs /tmp/careers-guarded/careers/
+          cp careers/reviewed-maintenance-packet-2026-12-11.json /tmp/careers-guarded/packet.json
+          cp live-snapshot/careers/{jobs.json,maintenance-checkpoint.json,source-review.json,validation.js,maintenance-run-guard.cjs} /tmp/careers-guarded/careers/
+          cd /tmp/careers-guarded
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const {prepare,hash}=require('./careers/guarded-maintenance-publisher.cjs');
+          const read=n=>fs.readFileSync('careers/'+n);
+          const raw=read('jobs.json'),cp=JSON.parse(read('maintenance-checkpoint.json')),sr=JSON.parse(read('source-review.json')),packet=JSON.parse(fs.readFileSync('packet.json')),now=new Date();
+          packet.leaseOwner='local-rehearsal-only';packet.reviews=packet.reviews.map(({expectedRecord,...x})=>({...x,expectedRecordFingerprint:hash(expectedRecord)}));
+          assert.throws(()=>prepare(raw,cp,sr,packet,now),/lease/);
+          cp.execution={...cp.execution,status:'in_progress',publisherHandoff:packet.id,lease:{owner:packet.leaseOwner,expiresAt:new Date(now.getTime()+720000).toISOString()}};
+          assert.throws(()=>prepare(raw,cp,sr,{...packet,expectedJobsBlob:'wrong'},now),/snapshot/);
+          const bad=structuredClone(packet);bad.reviews[0].evidence.qualificationsReviewed=false;assert.throws(()=>prepare(raw,cp,sr,bad,now),/Evidence/);
+          const expired=structuredClone(cp);expired.execution.lease.expiresAt=new Date(now.getTime()-1000).toISOString();assert.throws(()=>prepare(raw,expired,sr,packet,now),/lease/);
+          const result=prepare(raw,cp,sr,packet,now);
+          assert.equal(result.summary.changed.length,3);assert.equal(result.checkpoint.execution.lease,null);assert.equal(result.checkpoint.execution.retryUsed,cp.execution.retryUsed);
+          assert.equal(result.summary.dailyMaintenanceComplete,false);
+          assert.throws(()=>prepare(Buffer.from(JSON.stringify(result.board)),result.checkpoint,result.source,packet,now),/lease/);
+          fs.writeFileSync('candidate.json',JSON.stringify(result,null,2));
+          fs.writeFileSync('packet.json',JSON.stringify(packet,null,2));
+          fs.writeFileSync('careers/maintenance-checkpoint.json',JSON.stringify(cp,null,2)+'\n');
+          console.log(JSON.stringify({guardTests:'passed',summary:result.summary}));
+          NODE
+          git init -q
+          git config user.name "Careers rehearsal"
+          git config user.email "careers-rehearsal@example.invalid"
+          git add careers
+          git commit -qm baseline
+          test -z "$(git remote)"
+          node careers/guarded-maintenance-publisher.cjs careers packet.json
+          git add careers/{jobs.json,source-review.json,maintenance-checkpoint.json}
+          git commit -qm "Atomic three-file maintenance update"
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict'),cp=require('node:child_process');
+          const expected=JSON.parse(fs.readFileSync('candidate.json'));
+          for(const [name,key] of [['jobs.json','board'],['source-review.json','source'],['maintenance-checkpoint.json','checkpoint']]){
+            const actual=JSON.parse(cp.execFileSync('git',['show','HEAD:careers/'+name],{encoding:'utf8'}));
+            if(key==='board')actual.updatedAt=expected.board.updatedAt;
+            if(key==='checkpoint'){actual.execution.lastProgressAt=expected.checkpoint.execution.lastProgressAt;actual.execution.deterministicPublication.finishedAt=expected.checkpoint.execution.deterministicPublication.finishedAt;}
+            assert.deepEqual(actual,expected[key]);
+          }
+          console.log('Atomic committed readback matches reviewed candidate; no remote or production write.');
+          NODE
