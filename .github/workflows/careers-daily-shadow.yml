@@ -13,7 +13,7 @@ jobs:
   shadow:
     if: github.ref == 'refs/heads/careers-publication-rebuild'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,8 +40,23 @@ jobs:
         run: |
           node /tmp/careers-shadow/maintenance-planner.cjs > /tmp/careers-shadow/out/vacancy-queue.json
           node /tmp/careers-shadow/source-planner.cjs > /tmp/careers-shadow/out/source-queue.json
-      - name: Bounded employer verification trial
-        run: node /tmp/careers-shadow/browser-evidence-adapters.cjs 12 > /tmp/careers-shadow/out/browser-evidence.json
+      - name: Collect unresolved vacancy batches
+        run: |
+          cd /tmp/careers-shadow
+          node -e 'const p=require("./out/vacancy-queue.json"); p.batches.forEach((b,i)=>require("fs").writeFileSync("out/batch-"+i+".json",JSON.stringify(b)))'
+          for batch in out/batch-*.json; do
+            [ -f "$batch" ] || continue
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          done
+          node -e 'const fs=require("fs"); const results=fs.readdirSync("out").filter(f=>f.endsWith(".evidence.json")).flatMap(f=>JSON.parse(fs.readFileSync("out/"+f)).results); fs.writeFileSync("out/browser-evidence.json",JSON.stringify({results},null,2))'
+      - name: Preserve vacancy batch evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-vacancy-batches
+          path: /tmp/careers-shadow/out/
+          retention-days: 14
       - name: Bounded official discovery trial
         run: node /tmp/careers-shadow/discovery-pilot.cjs > /tmp/careers-shadow/out/discovery.json
       - name: Review individual discovery leads
