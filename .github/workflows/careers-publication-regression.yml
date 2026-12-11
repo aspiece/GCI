@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test careers/publication-engine.test.cjs careers/maintenance-planner.test.cjs careers/research-handoff.test.cjs careers/browser-evidence-adapters.test.cjs careers/browser-review-handoff.test.cjs
+      - run: node --test careers/publication-engine.test.cjs careers/maintenance-planner.test.cjs careers/research-handoff.test.cjs careers/browser-evidence-adapters.test.cjs careers/browser-review-handoff.test.cjs careers/discovery-pilot.test.cjs
       - run: node careers/publication-engine.cjs audit
 
       - name: Generate read-only maintenance queue
