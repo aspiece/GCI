@@ -2,7 +2,7 @@ name: Careers integrated daily shadow
 on:
   push:
     branches: [careers-publication-rebuild]
-    paths: ['.github/workflows/careers-daily-shadow.yml']
+    paths: ['.github/workflows/careers-daily-shadow.yml', 'careers/browser-evidence-adapters.cjs', 'careers/daily-shadow-summary.cjs']
   workflow_dispatch:
 permissions:
   contents: read
