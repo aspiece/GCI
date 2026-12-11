@@ -63,20 +63,23 @@ async function inspect(page,j,r){
   return {id:j.id,url:j.url,observedAt,attempted:true,status,finalUrl,...evidence};
  }catch(e){return {id:j.id,url:j.url,adapter:r.name,observedAt,attempted:true,outcome:'requires_research',applicationVerified:false,error:String(e).slice(0,300)}}
 }
-async function run(board,{limit=8}={}){
+async function run(board,{limit=8,ids=null}={}){
  if(!Number.isInteger(limit)||limit<1||limit>15)throw Error('limit must be 1–15');
  const val=V.validateBoard(board,new Date());if(val.fatal||val.errors.length)throw Error('Invalid board');
  const records=val.jobs.filter(j=>V.safeUrl(j,board.approvedHosts)&&recipe(j));
+ if(ids!==null&&(!Array.isArray(ids)||ids.length>20||new Set(ids).size!==ids.length||ids.some(id=>!val.jobs.some(j=>j.id===id))))throw Error('Invalid batch IDs');
  const prioritized=[];for(const type of ['redrover','borgwarner','paycor','frontline_notice','workday']){const j=records.find(x=>recipe(x).name===type);if(j)prioritized.push(j);}
  for(const j of records.filter(x=>recipe(x).name==='borgwarner'))if(!prioritized.includes(j))prioritized.push(j);
  for(const j of records)if(!prioritized.includes(j))prioritized.push(j);
  const {chromium}=require('playwright');const browser=await chromium.launch({headless:true});
  const results=[];
- try{for(const j of prioritized.slice(0,limit)){
+ const selected=ids===null?prioritized.slice(0,limit):ids.map(id=>val.jobs.find(j=>j.id===id));
+ try{for(const j of selected){
+  if(!V.safeUrl(j,board.approvedHosts)||!recipe(j)){results.push({id:j.id,url:j.url,attempted:false,outcome:'requires_research',applicationVerified:false});continue;}
   const context=await browser.newContext({acceptDownloads:false});
   try{const page=await context.newPage();results.push(await inspect(page,j,recipe(j)));}finally{await context.close()}
  }}finally{await browser.close()}
  return {date:V.localDate(),scope:'staged browser evidence; no publication or confirmed qualification review',attempted:results.filter(x=>x.attempted).length,readyForReview:results.filter(x=>x.outcome==='posting_and_apply_evidence_ready_for_review').length,successfulVerifications:0,results};
 }
-if(require.main===module){const b=JSON.parse(fs.readFileSync(path.join(__dirname,'jobs.json'),'utf8'));run(b,{limit:Number(process.argv[2]||8)}).then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error(e);process.exitCode=1});}
-module.exports={recipe,sameRoute,evaluate,inspect};
+if(require.main===module){const b=JSON.parse(fs.readFileSync(path.join(__dirname,'jobs.json'),'utf8'));run(b,process.argv[2]==='--batch'?{ids:JSON.parse(fs.readFileSync(process.argv[3],'utf8')).map(x=>typeof x==='string'?x:x.id)}:{limit:Number(process.argv[2]||8)}).then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error(e);process.exitCode=1});}
+module.exports={recipe,sameRoute,evaluate,inspect,run};
