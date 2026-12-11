@@ -5,6 +5,7 @@ on:
     paths: ['careers/maintenance-publication-handoff.json']
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: careers-guarded-maintenance-publisher
   cancel-in-progress: false
@@ -12,7 +13,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,7 +62,38 @@ jobs:
             git show "origin/main:careers/$f" | cmp - "careers/$f"
           done
           echo "Production commit and independent remote readback: $(git rev-parse HEAD)"
-      - name: Verify actual public deployment
+      - name: Request native Pages build after committed publication
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          set -o pipefail
-          node careers/public-health.cjs | tee -a "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          node - <<'NODE'
+          const assert=require('node:assert/strict');
+          async function main(){
+            const base='https://api.github.com/repos/'+process.env.GITHUB_REPOSITORY+'/pages';
+            const headers={Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+            const current=await fetch(base,{headers,signal:AbortSignal.timeout(15000)});
+            assert(current.ok,'Cannot inspect Pages configuration: HTTP '+current.status);
+            const cfg=await current.json();
+            assert.equal(cfg.build_type,'legacy','Unexpected Pages build type; do not change configuration');
+            assert.equal(cfg.source?.branch,'main','Unexpected publishing branch');
+            assert.equal(cfg.source?.path,'/','Unexpected publishing directory');
+            const response=await fetch(base+'/builds',{method:'POST',headers,signal:AbortSignal.timeout(15000)});
+            const result=await response.json().catch(()=>({}));
+            console.log(JSON.stringify({requestStatus:response.status,buildStatus:result.status||null,message:result.message||null}));
+            assert.equal(response.status,201,'Pages build request not accepted');
+          }
+          main().catch(e=>{console.error(e.message);process.exitCode=1});
+          NODE
+      - name: Verify actual public deployment with bounded retries
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6; do
+            if node careers/public-health.cjs | tee -a "$GITHUB_STEP_SUMMARY"; then
+              exit 0
+            fi
+            echo "Public payload not yet equal to committed data (attempt $attempt)"
+            if [ "$attempt" -lt 6 ]; then sleep 15; fi
+          done
+          echo "Production commit succeeded but public deployment remains unverified" >&2
+          exit 1
