@@ -11,6 +11,11 @@ function recipe(j){
  if(u.hostname==='recruitingbypaycor.com'&&u.pathname==='/career/JobIntroduction.action'&&u.searchParams.get('clientId')&&u.searchParams.get('id'))return {name:'paycor',req:u.searchParams.get('id'),host:u.hostname,path:u.pathname,client:u.searchParams.get('clientId')};
  if(u.hostname==='www.borgwarner.com'&&u.pathname==='/careers/job-search'&&/^R\d{4}-\d+$/.test(u.searchParams.get('id')||''))return {name:'borgwarner',req:u.searchParams.get('id'),host:u.hostname,path:u.pathname};
  if(u.hostname==='jobs.redroverk12.com'&&/^\/org\/[^/]+\/opening\/\d+\/?$/.test(u.pathname))return {name:'redrover',req:u.pathname.split('/').filter(Boolean).at(-1),host:u.hostname,path:u.pathname.replace(/\/$/,'')};
+ if(u.hostname==='unitedsmarttech-1.betterteam.com'&&/^\/[a-z0-9-]+\/?$/.test(u.pathname))return {name:'betterteam',host:u.hostname,path:u.pathname};
+ if(u.hostname==='gabletek.applytojob.com'&&/^\/apply\/[A-Za-z0-9]+\/[^/]+\/?$/.test(u.pathname))return {name:'jazzhr',host:u.hostname,path:u.pathname};
+ if(u.hostname==='search-careers.gm.com'&&/^\/en\/jobs\/jr-\d+\/[^/]+\/?$/i.test(u.pathname))return {name:'gm',host:u.hostname,path:u.pathname};
+ if(u.hostname==='careers.hitachi.com'&&/\/job\/R\d+\/?$/.test(u.pathname))return {name:'hitachi',host:u.hostname,path:u.pathname};
+ if(u.hostname==='jobs.lear.com'&&/^\/job\/.+\/\d+\/$/.test(u.pathname))return {name:'lear',host:u.hostname,path:u.pathname};
  if(/(?:^|\.)applitrack\.com$/.test(u.hostname))return {name:'frontline_notice',host:u.hostname,path:u.pathname};
  if(/\.myworkdayjobs\.com$/.test(u.hostname))return {name:'workday',host:u.hostname,path:u.pathname};
  return null;
@@ -38,7 +43,7 @@ function evaluate(j,r,snapshot){
  // For BorgWarner the requisition must also occur in visible detail text.
  const requisitionMatch=r.name==='borgwarner'?has(body,r.req):routeMatch;
  const identity=routeMatch&&titleMatch&&locationMatch&&employerMatch&&requisitionMatch;
- const supported=['paycor','borgwarner','redrover'].includes(r.name);
+ const supported=['paycor','borgwarner','redrover','betterteam','jazzhr','gm','hitachi','lear'].includes(r.name);
  const positive=snapshot.status===200&&supported&&identity&&!!apply&&!closedSignal;
  const qualificationLines=body.split('\n').map(x=>x.trim()).filter(x=>x&&/qualification|requirements|years of|years'|degree|certification|high school|experience|enroll|deadline|closing date|student|school|GPA|scripting|circuit|network/i.test(x)).filter(x=>!/@|https?:|(?:\b\d{3}[-. ]\d{3}[-. ]\d{4}\b)/i.test(x));
  const deadlineLines=body.split('\n').map(x=>x.trim()).filter(x=>/closing date|application deadline|apply by|posting (?:end|close)|until filled/i.test(x)).filter(x=>!/@|https?:/i.test(x));
