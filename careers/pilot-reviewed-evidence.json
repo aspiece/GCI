@@ -1,0 +1,174 @@
+{
+  "scope": "Development-only actual reviewed evidence; not a production change",
+  "runId": 48714820705,
+  "jobId": 149746644510,
+  "expectedJobsBlob": "2f1d2ff4c815c9ceae5c49b17df7ebc70a861785",
+  "pilot": {
+    "results": [
+      {
+        "id": "job-gisd-rr-220858",
+        "url": "https://jobs.redroverk12.com/org/GISD/opening/220858",
+        "observedAt": "2026-12-11T04:39:31.223Z",
+        "attempted": true,
+        "status": 200,
+        "finalUrl": "https://jobs.redroverk12.com/org/GISD/opening/220858",
+        "adapter": "redrover",
+        "routeMatch": true,
+        "titleMatch": true,
+        "locationMatch": true,
+        "employerMatch": true,
+        "requisitionMatch": true,
+        "visibleApply": true,
+        "applyLabel": "APPLY NOW",
+        "applyHref": null,
+        "closureSignal": false,
+        "qualificationCueCount": 15,
+        "qualificationEvidence": [
+          "Associate degree or consideration of relevant industry training and documented support experience; two recent years of relevant experience; entry-level networking certification; $54,964–$75,255 annually."
+        ],
+        "deadlineEvidence": [],
+        "qualificationReviewRequired": true,
+        "outcome": "posting_and_apply_evidence_ready_for_review",
+        "applicationVerified": false
+      },
+      {
+        "id": "job-bw-r2026-3714",
+        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-3714",
+        "observedAt": "2026-12-11T04:39:42.182Z",
+        "attempted": true,
+        "status": 200,
+        "finalUrl": "https://www.borgwarner.com/careers/job-search?id=R2026-3714",
+        "adapter": "borgwarner",
+        "routeMatch": true,
+        "titleMatch": true,
+        "locationMatch": true,
+        "employerMatch": true,
+        "requisitionMatch": true,
+        "visibleApply": true,
+        "applyLabel": "APPLY",
+        "applyHref": "https://borgwarner.wd5.myworkdayjobs.com/BorgWarner_Careers/job/Auburn-Hills---Michigan---USA/IT-Security-Analyst_R2026-3714/apply",
+        "closureSignal": false,
+        "qualificationCueCount": 12,
+        "qualificationEvidence": [
+          "Bachelor’s degree in related field; 2+ years IT security and incident response; enterprise security tools and AI; relevant security certifications preferred."
+        ],
+        "deadlineEvidence": [],
+        "qualificationReviewRequired": true,
+        "outcome": "posting_and_apply_evidence_ready_for_review",
+        "applicationVerified": false
+      }
+    ]
+  },
+  "reviews": [
+    {
+      "id": "job-gisd-rr-220858",
+      "observedAt": "2026-12-11T04:39:31.223Z",
+      "qualificationsUnchanged": true,
+      "deadlineUnchanged": true,
+      "note": "Public posting matches existing minimum associate-degree requirement or possible relevant training and documented support experience, two recent years of relevant experience, required entry-level networking certification and recorded salary. No explicit closing deadline found in captured vacancy text; retain unset.",
+      "expectedRecord": {
+        "id": "job-gisd-rr-220858",
+        "title": "Network Operations Technician I",
+        "employer": "Genesee Intermediate School District",
+        "location": "Flint, MI (2413 West Maple Avenue)",
+        "area": "Genesee County",
+        "category": "Networking",
+        "type": "Full-time",
+        "level": "Early career",
+        "pay": "$54,964–$75,255/year",
+        "description": "Technical networking position with GISD. Requires recent documented relevant technical experience and an entry-level networking certification. Review the official vacancy for full duties and requirements.",
+        "url": "https://jobs.redroverk12.com/org/GISD/opening/220858",
+        "source": "Employer posting",
+        "checked": "2026-12-09",
+        "added": "2026-12-10",
+        "experience": "Two recent documented years of relevant technical experience required.",
+        "education": "Associate degree; relevant industry training and documented technical support experience may be considered.",
+        "certifications": [
+          "Entry-level networking certification required; check the official posting for accepted certifications."
+        ],
+        "status": "active",
+        "verificationStatus": "verified",
+        "applicationMethod": "Employer application portal",
+        "applicationVerified": "2026-12-09",
+        "applicationEvidence": "manual_confirmed",
+        "manualAvailabilityConfirmed": "2026-12-09",
+        "manualApplicationConfirmed": "2026-12-09",
+        "lastAttemptedDate": "2026-12-10",
+        "verificationNote": "December 9 owner-reported interactive browser review of official GISD requisition RR-220858 confirmed exact posting, qualifications and visible job-specific APPLY NOW. Owner reiterated confirmation and authorized publication December 10. December 10 automated exact route inaccessible; prior actual successful dates retained. GISD official hiring hub and district Frontline notice corroborate Red Rover as authorized ATS (https://www.geneseeisd.org/inside-gisd/gisd-jobs and https://www.applitrack.com/gcaps/onlineapp/JobPostings/view.asp?AppliTrackJobId=34218&FromAdmin=true). Closing deadline not established; final form not tested.",
+        "eligibility": [
+          "Experienced professionals"
+        ],
+        "features": [
+          "Certification required"
+        ],
+        "details": "RR-220858. Early career; not a no-experience or immediate high-school graduate pathway. No confirmed closing date.",
+        "qualifications": {
+          "requiredYears": 2,
+          "preferredYears": null,
+          "experienceText": "Two recent documented years of relevant technical experience required.",
+          "educationText": "Associate degree; relevant industry training and documented technical support experience may be considered.",
+          "needsReview": false,
+          "reviewBasis": "Owner-confirmed official posting December 9; automated retrieval unsuccessful December 10.",
+          "equivalentAccepted": null
+        }
+      }
+    },
+    {
+      "id": "job-bw-r2026-3714",
+      "observedAt": "2026-12-11T04:39:42.182Z",
+      "qualificationsUnchanged": true,
+      "deadlineUnchanged": true,
+      "note": "Public posting matches existing bachelor’s degree, 2+ years in IT security/incident response, enterprise security tooling, AI/autonomous response and preferred certifications. No explicit closing deadline found in captured vacancy text; retain unset.",
+      "expectedRecord": {
+        "id": "job-bw-r2026-3714",
+        "title": "IT Security Analyst",
+        "employer": "BorgWarner",
+        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-3714",
+        "type": "Full-time",
+        "level": "Early career",
+        "pay": "$62,000–$85,250/year",
+        "description": "Monitor enterprise security alerts, investigate incidents and develop AI-assisted detection and response automation.",
+        "experience": "2+ years in IT security focused on incident response and security operations; experience with enterprise security tools, AI and automated response required.",
+        "education": "Bachelor's degree in computer science, cybersecurity, information technology or related field.",
+        "certifications": [
+          "Security+ (preferred)",
+          "GSEC (preferred)",
+          "GCIA (preferred)",
+          "CEH (preferred)",
+          "CISSP (preferred)"
+        ],
+        "features": [
+          "Certification preferred"
+        ],
+        "details": "Employer encourages applicants who meet most requirements to apply; no explicit waiver of experience minimum. English fluency required.",
+        "location": "Auburn Hills, MI",
+        "area": "Nearby",
+        "category": "Cybersecurity",
+        "source": "Employer posting",
+        "checked": "2026-12-08",
+        "added": "2026-12-02",
+        "applicationVerified": "2026-12-08",
+        "status": "active",
+        "applicationMethod": "Employer application portal",
+        "verificationStatus": "verified",
+        "applicationEvidence": "official_apply_visible",
+        "verificationNote": "Official requisition R2026-3714 retrieved with individual Workday Apply link visible; also listed in current Auburn Hills employer inventory. Final form not tested.\n2026-12-08: Individual posting showed job-specific employer application option. Final form not tested.",
+        "lastAttemptedDate": "2026-12-08",
+        "eligibility": [
+          "College graduates",
+          "Experienced professionals"
+        ],
+        "qualifications": {
+          "requiredYears": 2,
+          "requiredGeneralYears": null,
+          "preferredYears": null,
+          "experienceText": "2+ years in IT security focused on incident response and security operations; experience with enterprise security tools, AI and automated response required.",
+          "educationText": "Bachelor's degree in computer science, cybersecurity, information technology or related field.",
+          "needsReview": false,
+          "reviewBasis": "Official individual vacancy reviewed 2026-12-02",
+          "equivalentAccepted": null
+        }
+      }
+    }
+  ]
+}
