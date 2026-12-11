@@ -40,11 +40,12 @@ function evaluate(j,r,snapshot){
  const identity=routeMatch&&titleMatch&&locationMatch&&employerMatch&&requisitionMatch;
  const supported=['paycor','borgwarner','redrover'].includes(r.name);
  const positive=snapshot.status===200&&supported&&identity&&!!apply&&!closedSignal;
- const qualificationLines=body.split('\n').map(x=>x.trim()).filter(x=>x&&/qualification|requirements|years of|years'|degree|certification|high school|experience|enroll|deadline|closing date/i.test(x));
- return {adapter:r.name,routeMatch,titleMatch,locationMatch,employerMatch,requisitionMatch,visibleApply:!!apply,applyLabel:apply?.label||null,applyHref:apply?.href||null,closureSignal:closedSignal,qualificationCueCount:qualificationLines.length,qualificationReviewRequired:true,outcome:positive?'posting_and_apply_evidence_ready_for_review':'requires_research',applicationVerified:false};
+ const qualificationLines=body.split('\n').map(x=>x.trim()).filter(x=>x&&/qualification|requirements|years of|years'|degree|certification|high school|experience|enroll|deadline|closing date|student|school|GPA|scripting|circuit|network/i.test(x)).filter(x=>!/@|https?:|(?:\b\d{3}[-. ]\d{3}[-. ]\d{4}\b)/i.test(x));
+ const deadlineLines=body.split('\n').map(x=>x.trim()).filter(x=>/closing date|application deadline|apply by|posting (?:end|close)|until filled/i.test(x)).filter(x=>!/@|https?:/i.test(x));
+ return {adapter:r.name,routeMatch,titleMatch,locationMatch,employerMatch,requisitionMatch,visibleApply:!!apply,applyLabel:apply?.label||null,applyHref:apply?.href||null,closureSignal:closedSignal,qualificationCueCount:qualificationLines.length,qualificationEvidence:positive?qualificationLines.slice(0,24).map(x=>x.slice(0,400)):[],deadlineEvidence:positive?deadlineLines.slice(0,8).map(x=>x.slice(0,300)):[],qualificationReviewRequired:true,outcome:positive?'posting_and_apply_evidence_ready_for_review':'requires_research',applicationVerified:false};
 }
 async function inspect(page,j,r){
- const observedAt=new Date().toISOString();
+ let observedAt=new Date().toISOString();
  try{
   if(r.name==='frontline_notice')return {id:j.id,url:j.url,adapter:r.name,observedAt,attempted:false,outcome:'requires_current_inventory_and_notice_review',applicationVerified:false};
   const response=await page.goto(j.url,{waitUntil:'domcontentloaded',timeout:18000});
@@ -57,6 +58,7 @@ async function inspect(page,j,r){
    const visible=e=>!!(e.getClientRects().length)&&getComputedStyle(e).visibility==='visible'&&getComputedStyle(e).display!=='none';
    return {body:(document.body?.innerText||'').slice(0,100000),headings:[...document.querySelectorAll('h1,h2,h3,[role=heading]')].filter(visible).map(e=>e.innerText.trim()),controls:[...document.querySelectorAll('a[href],button,input[type=submit],input[type=button],[role=button]')].filter(visible).map(e=>({label:(e.innerText||e.value||e.getAttribute('aria-label')||'').trim(),href:e.getAttribute('href'),visible:true,enabled:!e.disabled&&e.getAttribute('aria-disabled')!=='true'})).filter(x=>/^apply\b/i.test(x.label))};
   });
+  observedAt=new Date().toISOString();
   const evidence=evaluate(j,r,{...snapshot,status,finalUrl});
   return {id:j.id,url:j.url,observedAt,attempted:true,status,finalUrl,...evidence};
  }catch(e){return {id:j.id,url:j.url,adapter:r.name,observedAt,attempted:true,outcome:'requires_research',applicationVerified:false,error:String(e).slice(0,300)}}
@@ -65,7 +67,8 @@ async function run(board,{limit=8}={}){
  if(!Number.isInteger(limit)||limit<1||limit>15)throw Error('limit must be 1–15');
  const val=V.validateBoard(board,new Date());if(val.fatal||val.errors.length)throw Error('Invalid board');
  const records=val.jobs.filter(j=>V.safeUrl(j,board.approvedHosts)&&recipe(j));
- const prioritized=[];for(const type of ['paycor','borgwarner','redrover','frontline_notice','workday']){const j=records.find(x=>recipe(x).name===type);if(j)prioritized.push(j);}
+ const prioritized=[];for(const type of ['redrover','borgwarner','paycor','frontline_notice','workday']){const j=records.find(x=>recipe(x).name===type);if(j)prioritized.push(j);}
+ for(const j of records.filter(x=>recipe(x).name==='borgwarner'))if(!prioritized.includes(j))prioritized.push(j);
  for(const j of records)if(!prioritized.includes(j))prioritized.push(j);
  const {chromium}=require('playwright');const browser=await chromium.launch({headless:true});
  const results=[];
