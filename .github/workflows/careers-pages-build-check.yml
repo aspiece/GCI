@@ -1,0 +1,48 @@
+name: Careers Pages build capability check
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/careers-pages-build-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+concurrency:
+  group: careers-pages-build-check
+  cancel-in-progress: false
+jobs:
+  build-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Inspect existing Pages configuration and request same-content rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{build_type,source,status,html_url}'
+          node - <<'NODE'
+          const assert=require('node:assert/strict');
+          async function main(){
+            const base='https://api.github.com/repos/'+process.env.GITHUB_REPOSITORY+'/pages';
+            const headers={Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+            const current=await fetch(base,{headers,signal:AbortSignal.timeout(15000)});
+            assert(current.ok,'Cannot inspect Pages configuration: HTTP '+current.status);
+            const cfg=await current.json();
+            assert.equal(cfg.build_type,'legacy','Not a branch-based Pages site; do not change configuration');
+            assert.equal(cfg.source?.branch,'main','Unexpected publishing branch');
+            const response=await fetch(base+'/builds',{method:'POST',headers,signal:AbortSignal.timeout(15000)});
+            const result=await response.json().catch(()=>({}));
+            console.log(JSON.stringify({requestStatus:response.status,buildStatus:result.status||null,message:result.message||null}));
+            assert.equal(response.status,201,'Pages build request not accepted');
+          }
+          main().catch(e=>{console.error(e.message);process.exitCode=1});
+          NODE
+      - name: Check actual public payload
+        run: node careers/public-health.cjs
