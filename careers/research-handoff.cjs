@@ -7,6 +7,7 @@ const {prepare,fingerprint}=require('./publication-engine.cjs');
 require('./validation.js');const V=globalThis.CareerValidation;
 const allowedMethods=new Set(['official_public_page','approved_platform_page','owner_confirmation','official_notice']);
 const allowedOutcomes=new Set(['partial','blocked','complete']);
+const exactDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(s)&&V.validDate(s.slice(0,10))&&Number.isFinite(Date.parse(s));
 function buildCandidate(board,roster,packet,now=new Date()){
  if(!packet||packet.schemaVersion!==1||packet.expectedBoardFingerprint!==fingerprint(board)||!Array.isArray(packet.changes)||!Array.isArray(packet.sourceReviews))throw Error('Research packet must match exact board snapshot');
  const known=new Set(roster.sources.map(x=>x.name)),reviewed=new Set();
@@ -19,7 +20,7 @@ function buildCandidate(board,roster,packet,now=new Date()){
  const ids=new Set();
  for(const c of packet.changes){
   const e=c.evidence;
-  if(!e||!allowedMethods.has(e.method)||!V.exactDate(e.observedAt)||Date.parse(e.observedAt)>now.getTime()||V.localDate(new Date(e.observedAt))!==e.observedDate)throw Error('Explicit dated observation required: '+c.id);
+  if(!e||!allowedMethods.has(e.method)||!exactDate(e.observedAt)||Date.parse(e.observedAt)>now.getTime()||V.localDate(new Date(e.observedAt))!==e.observedDate)throw Error('Explicit dated observation required: '+c.id);
   if(ids.has(c.id))throw Error('Duplicate change');ids.add(c.id);
   if(c.kind==='upsert'){
    if(e.individualPostingConfirmed!==true||e.applicationOptionConfirmed!==true||e.qualificationsReviewed!==true)throw Error('Missing vacancy-specific evidence: '+c.id);
