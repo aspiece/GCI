@@ -1,0 +1,46 @@
+name: Careers official discovery pilot
+on:
+  push:
+    branches: [careers-publication-rebuild]
+    paths: ['.github/workflows/careers-discovery-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: careers-discovery-pilot
+  cancel-in-progress: false
+jobs:
+  discovery:
+    if: github.ref == 'refs/heads/careers-publication-rebuild'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: live-snapshot
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare isolated browser runtime
+        run: |
+          mkdir -p /tmp/careers-discovery/out
+          cp careers/discovery-pilot.cjs /tmp/careers-discovery/
+          cp live-snapshot/careers/{jobs.json,source-review.json,validation.js} /tmp/careers-discovery/
+          git -C live-snapshot rev-parse HEAD > /tmp/careers-discovery/out/main-commit.txt
+          cd /tmp/careers-discovery
+          npm init -y
+          npm install --save-exact playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Discover public vacancy links
+        run: node /tmp/careers-discovery/discovery-pilot.cjs | tee /tmp/careers-discovery/out/discovery.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: careers-discovery-pilot
+          path: /tmp/careers-discovery/out/
+          retention-days: 7
