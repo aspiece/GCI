@@ -1,0 +1,54 @@
+name: Careers maintenance-only evidence
+on:
+  push:
+    branches: [careers-publication-rebuild]
+    paths: ['.github/workflows/careers-maintenance-evidence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: careers-maintenance-evidence
+  cancel-in-progress: false
+jobs:
+  maintenance:
+    if: github.ref == 'refs/heads/careers-publication-rebuild'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: live-snapshot
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare isolated current board
+        run: |
+          mkdir -p /tmp/careers-maintenance/out
+          cp careers/{maintenance-planner,browser-evidence-adapters,route-diagnostics,maintenance-evidence-pass}.cjs /tmp/careers-maintenance/
+          cp live-snapshot/careers/{jobs.json,maintenance-checkpoint.json,validation.js,OPERATING-POLICY.md} /tmp/careers-maintenance/
+          git -C live-snapshot rev-parse HEAD > /tmp/careers-maintenance/out/main-commit.txt
+          cd /tmp/careers-maintenance
+          npm init -y
+          npm install --save-exact playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Check existing vacancies in cutoff order, no discovery
+        run: node /tmp/careers-maintenance/maintenance-evidence-pass.cjs /tmp/careers-maintenance/out
+      - name: Print exact maintenance outcomes for research handoff
+        if: always()
+        run: |
+          if test -f /tmp/careers-maintenance/out/maintenance-evidence.json; then
+            cat /tmp/careers-maintenance/out/maintenance-evidence.json
+          else
+            for f in /tmp/careers-maintenance/out/batch-*.json; do test ! -f "$f" || cat "$f"; done
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: careers-maintenance-evidence
+          path: /tmp/careers-maintenance/out/
+          retention-days: 14
