@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-11",
+  "stage": "evidence only",
+  "productionWrites": 0,
+  "sourceRun": "https://github.com/aspiece/GCI/actions/runs/48893624736",
+  "boardBlob": "eb4304b95f7080fe5d53b78a5d53a8bf2fb8a881",
+  "next": "Existing authorized maintenance writer: recheck RR-210917 for current Apply, policy fit and publish controls; route other records according to evidence. No date changes or publication authorized by this staging note.",
+  "rows": [
+    {
+      "source": "GECS Red Rover",
+      "id": "164619",
+      "title": "General Maintenance Technician",
+      "url": "https://jobs.redroverk12.com/org/GECS/opening/164619",
+      "status": "hold_evidence",
+      "notes": "No visible Apply or worksite in the staging detail check; confirm the technical duties and official application before considering."
+    },
+    {
+      "source": "GECS Red Rover",
+      "id": "164283",
+      "title": "Health Technician – Head Start",
+      "url": "https://jobs.redroverk12.com/org/GECS/opening/164283",
+      "status": "exclude_scope",
+      "notes": "Healthcare and vision/hearing screening duties; technology use does not make it an IT role."
+    },
+    {
+      "source": "GECS Red Rover",
+      "id": "205409",
+      "title": "Media Technician- Tomek-Eastern Elementary",
+      "url": "https://jobs.redroverk12.com/org/GECS/opening/205409",
+      "status": "exclude_scope",
+      "notes": "Official detail describes operation of the school library as the primary role. Do not count the title alone as technical IT."
+    },
+    {
+      "source": "GECS Red Rover",
+      "id": "216073",
+      "title": "PC/Equipment Support Technician",
+      "url": "https://jobs.redroverk12.com/org/GECS/opening/216073",
+      "status": "hold_possible_duplicate",
+      "notes": "Three years of hands-on support required; same employer, location, and substantially overlapping job as 215622 and the current Indeed listing. Confirm individual vacancies before adding, and do not label as first job."
+    },
+    {
+      "source": "GECS Red Rover",
+      "id": "215622",
+      "title": "PC/Equipment Support Technician",
+      "url": "https://jobs.redroverk12.com/org/GECS/opening/215622",
+      "status": "hold_possible_duplicate",
+      "notes": "Three years of hands-on support required; same employer, location, and substantially overlapping job as 216073 and the current Indeed listing. Confirm individual vacancies before adding, and do not label as first job."
+    },
+    {
+      "source": "Oakland Schools ISD",
+      "id": "19038",
+      "title": "Building Computer Technician",
+      "url": "https://www.applitrack.com/oaklandschools/OnlineApp/JobPostings/view.asp?category=Technology&AppliTrackJobId=19038_46173&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1",
+      "status": "hold_region_and_qualifications",
+      "notes": "Waterford School District, Covert Center. Check exact site, scope under extended beginner pathway, qualifications and current Apply before adding."
+    },
+    {
+      "source": "Oakland Schools ISD",
+      "id": "18428",
+      "title": "Media Technician 2",
+      "url": "https://www.applitrack.com/oaklandschools/OnlineApp/JobPostings/view.asp?category=Technology&AppliTrackJobId=18428_46154&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1",
+      "status": "hold_region_and_qualifications",
+      "notes": "Bloomfield Hills High School, outside ordinary northern Oakland scope; do not add without documented qualifying exception and current evidence."
+    },
+    {
+      "source": "Oakland Schools ISD",
+      "id": "19113",
+      "title": "Senior Technical Support Specialist (Multiple Positions)",
+      "url": "https://www.applitrack.com/oaklandschools/OnlineApp/JobPostings/view.asp?category=Technology&AppliTrackJobId=19113_46166&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1",
+      "status": "hold_worksite_and_qualifications",
+      "notes": "Oakland Schools Field Services; technical duties, exact worksite, and minimum experience need review. Senior title alone is not grounds to exclude."
+    },
+    {
+      "source": "Mid-Michigan Area Public Schools Consortium",
+      "id": "34653",
+      "title": "Computer Lab Manager",
+      "url": "https://www.applitrack.com/gcaps/OnlineApp/JobPostings/view.asp?category=Technology&AppliTrackJobId=34653_725&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1",
+      "status": "duplicate",
+      "notes": "Matches existing job-17t4xe9, including exact PDF attachment 570264; no new posting."
+    },
+    {
+      "source": "GECS Red Rover",
+      "id": "219133",
+      "title": "Applications Analyst I",
+      "url": "https://jobs.redroverk12.com/org/GECS/opening/219133",
+      "status": "hold_region",
+      "notes": "Official detail lists a Flint organization address, but explicitly says remote work serves Tennessee and prefers candidates with Tennessee ties. Do not tag as a Flint worksite or local graduate role."
+    },
+    {
+      "source": "GECS Red Rover",
+      "id": "208201",
+      "title": "Director of Technology",
+      "url": "https://jobs.redroverk12.com/org/GECS/opening/208201",
+      "status": "exclude_scope",
+      "notes": "Department leadership and professional experience; not an individual-contributor graduate role."
+    },
+    {
+      "source": "GECS Red Rover",
+      "id": "138746",
+      "title": "Intern",
+      "url": "https://jobs.redroverk12.com/org/GECS/opening/138746",
+      "status": "exclude_scope",
+      "notes": "Accounting/business services; posting also asks for documented college credit and accounting/business experience."
+    },
+    {
+      "source": "GECS Red Rover",
+      "id": "148993",
+      "title": "Intern - Business Services",
+      "url": "https://jobs.redroverk12.com/org/GECS/opening/148993",
+      "status": "exclude_scope",
+      "notes": "Accounting/business services responsibilities. Not a technical placement on present evidence."
+    },
+    {
+      "source": "GECS Red Rover",
+      "id": "210917",
+      "title": "Intern - Superintendent's Office",
+      "url": "https://jobs.redroverk12.com/org/GECS/opening/210917",
+      "status": "candidate",
+      "notes": "Flint, MI. The exact employer page showed Apply Now on Dec. 11. Diploma or equivalent required; the employer says applicants should be in college or have a post-secondary acceptance letter. No prior professional experience required. The internship spans departments; Technology Services work is possible, not guaranteed."
+    },
+    {
+      "source": "Oakland Schools ISD",
+      "id": "1281",
+      "title": "Auditorium Student Technical Crew",
+      "url": "https://www.applitrack.com/oaklandschools/OnlineApp/JobPostings/view.asp?category=Technology&AppliTrackJobId=1281_46172&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1",
+      "status": "hold_region_and_currentness",
+      "notes": "Walled Lake; old posting remains indexed, but date alone is not closure. Verify current vacancy, site and possible student eligibility."
+    },
+    {
+      "source": "Oakland Schools ISD",
+      "id": "1282",
+      "title": "Auditorium Technical Crew Supervisor",
+      "url": "https://www.applitrack.com/oaklandschools/OnlineApp/JobPostings/view.asp?category=Technology&AppliTrackJobId=1282_46172&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1",
+      "status": "hold_region_and_currentness",
+      "notes": "Walled Lake; old posting remains indexed, but date alone is not closure. Verify current vacancy and technical duties before inclusion."
+    },
+    {
+      "source": "Oakland Schools ISD",
+      "id": "19114",
+      "title": "Senior Technology Coordinator",
+      "url": "https://www.applitrack.com/oaklandschools/OnlineApp/JobPostings/view.asp?category=Technology&AppliTrackJobId=19114_46166&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1",
+      "status": "hold_worksite_and_qualifications",
+      "notes": "Oakland Schools Field Services; technical duties, exact worksite, and minimum experience need review. Senior title alone is not grounds to exclude."
+    },
+    {
+      "source": "Oakland Schools ISD",
+      "id": "18887",
+      "title": "Technical Assistant (Multiple Positions)",
+      "url": "https://www.applitrack.com/oaklandschools/OnlineApp/JobPostings/view.asp?category=Technology&AppliTrackJobId=18887_46166&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1",
+      "status": "hold_worksite",
+      "notes": "Official PDF (attachment 209644) shows diploma/GED minimum, six months and A+ preferred, Michigan driver's license and reliable transportation required, $19–$22.03/hr. Field Services assignment site is not specified; Waterford footer is headquarters, not confirmed worksite."
+    },
+    {
+      "source": "Oakland Schools ISD",
+      "id": "19116",
+      "title": "Technology Specialist",
+      "url": "https://www.applitrack.com/oaklandschools/OnlineApp/JobPostings/view.asp?category=Technology&AppliTrackJobId=19116_46167&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1",
+      "status": "duplicate",
+      "notes": "Matches existing job-oxford-19116, including exact PDF attachment 209651; no new posting."
+    },
+    {
+      "source": "Oakland Schools ISD",
+      "id": "18985",
+      "title": "Technology Support Specialist (Multiple Positions)",
+      "url": "https://www.applitrack.com/oaklandschools/OnlineApp/JobPostings/view.asp?category=Technology&AppliTrackJobId=18985_46166&AppliTrackLayoutMode=detail&AppliTrackViewPosting=1",
+      "status": "hold_worksite_and_qualifications",
+      "notes": "Oakland Schools Field Services; worksite and requirements need confirmation before publishing."
+    }
+  ]
+}
