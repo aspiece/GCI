@@ -1,0 +1,50 @@
+name: Careers reviewed evidence candidate
+on:
+  push:
+    branches: [careers-publication-rebuild]
+    paths: ['.github/workflows/careers-reviewed-candidate.yml','careers/pilot-reviewed-evidence.json']
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/careers-publication-rebuild'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: live-snapshot
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate reviewed candidate against exact live snapshot
+        run: |
+          mkdir -p /tmp/careers-reviewed/out
+          cp careers/{publication-engine,research-handoff,browser-review-handoff}.cjs /tmp/careers-reviewed/
+          cp careers/pilot-reviewed-evidence.json /tmp/careers-reviewed/
+          cp live-snapshot/careers/{jobs.json,source-review.json,validation.js} /tmp/careers-reviewed/
+          cd /tmp/careers-reviewed
+          node - <<'NODE'
+          const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+          const {fingerprint}=require('./publication-engine.cjs'),{fromBrowser}=require('./browser-review-handoff.cjs');
+          const raw=fs.readFileSync('jobs.json'),b=JSON.parse(raw),s=JSON.parse(fs.readFileSync('source-review.json')),p=JSON.parse(fs.readFileSync('pilot-reviewed-evidence.json'));
+          const sha=crypto.createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex');
+          assert.equal(sha,p.expectedJobsBlob,'Live board changed: review must be rebased');
+          const reviews=p.reviews.map(({expectedRecord,...r})=>({...r,expectedRecordFingerprint:fingerprint(expectedRecord)}));
+          const candidate=fromBrowser(b,s,p.pilot,reviews,new Date());
+          assert.equal(candidate.board.jobs.length,b.jobs.length);
+          const changed=candidate.board.jobs.filter(j=>fingerprint(j)!==fingerprint(b.jobs.find(x=>x.id===j.id)));
+          assert.deepEqual(changed.map(j=>j.id).sort(),reviews.map(x=>x.id).sort());
+          fs.writeFileSync('out/candidate.json',JSON.stringify(candidate,null,2)+'\n');
+          console.log(JSON.stringify({scope:'validated candidate only, no production write',summary:candidate.summary,changed:changed.map(j=>({id:j.id,checked:j.checked,applicationEvidence:j.applicationEvidence}))},null,2));
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: careers-reviewed-candidate
+          path: /tmp/careers-reviewed/out/
+          retention-days: 7
