@@ -2327,11 +2327,14 @@
   },
   "execution": {
     "date": "2026-12-11",
-    "status": "incomplete",
+    "status": "in_progress",
     "primaryStarted": false,
     "retryUsed": false,
-    "lease": null,
-    "lastProgressAt": "2026-12-11T15:26:50.520Z",
+    "lease": {
+      "owner": "owner-maintenance-evidence-2026-12-11T15:29:08.993Z",
+      "expiresAt": "2026-12-11T15:41:10.103Z"
+    },
+    "lastProgressAt": "2026-12-11T15:29:08.993Z",
     "vacanciesComplete": false,
     "coreSourcesComplete": false,
     "validationPassed": false,
@@ -2357,6 +2360,11 @@
       "jobsCommit": "550cef1c4e42219e0fa634ae5830c6611405249e",
       "sourceReviewCommit": "58064696a2588efe2827cbb1acca73254062c502",
       "error": null
+    },
+    "evidenceMigration": {
+      "startedAt": "2026-12-11T15:29:08.993Z",
+      "runId": 48812983158,
+      "scope": "Existing vacancy maintenance only"
     }
   }
 }
