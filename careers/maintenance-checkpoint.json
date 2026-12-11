@@ -2417,14 +2417,24 @@
       "job-bw-r2026-3583": {
         "id": "job-bw-r2026-3583",
         "url": "https://www.borgwarner.com/careers/job-search?id=R2026-3583",
-        "observedAt": "2026-12-11T15:24:27.564Z",
-        "outcome": "apply_visible_review_pending",
-        "note": "Exact posting and visible Apply captured; full qualification comparison outstanding. Successful dates retained.",
-        "runId": 48812983158,
-        "status": 200,
-        "diagnosticOutcome": "posting_and_apply_evidence_ready_for_review",
+        "outcome": "reverified",
+        "observedAt": "2026-12-11T15:33:54.621Z",
+        "note": "Exact official vacancy and visible requisition-specific Apply confirmed in collector run 48814747863; full official detail independently reviewed December 11. Full-time engineering college/university enrollment, minimum 3.0 GPA, Office and communication skills, preferred CAD/CAE, January–August 2027, and 40-hour onsite expectation (part-time header conflict retained) match record. No explicit closing deadline identified; final application form not tested.",
+        "runId": 48814747863,
         "previousChecked": "2026-12-08",
-        "previousApplicationVerified": "2026-12-08"
+        "previousApplicationVerified": "2026-12-08",
+        "priorObservation": {
+          "id": "job-bw-r2026-3583",
+          "url": "https://www.borgwarner.com/careers/job-search?id=R2026-3583",
+          "observedAt": "2026-12-11T15:24:27.564Z",
+          "outcome": "apply_visible_review_pending",
+          "note": "Exact posting and visible Apply captured; full qualification comparison outstanding. Successful dates retained.",
+          "runId": 48812983158,
+          "status": 200,
+          "diagnosticOutcome": "posting_and_apply_evidence_ready_for_review",
+          "previousChecked": "2026-12-08",
+          "previousApplicationVerified": "2026-12-08"
+        }
       },
       "job-bw-r2026-3599": {
         "id": "job-bw-r2026-3599",
@@ -2477,14 +2487,24 @@
       "job-bw-r2026-4129": {
         "id": "job-bw-r2026-4129",
         "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4129",
-        "observedAt": "2026-12-11T15:24:36.736Z",
-        "outcome": "apply_visible_review_pending",
-        "note": "Exact posting and visible Apply captured; full qualification comparison outstanding. Successful dates retained.",
-        "runId": 48812983158,
-        "status": 200,
-        "diagnosticOutcome": "posting_and_apply_evidence_ready_for_review",
+        "outcome": "reverified",
+        "observedAt": "2026-12-11T15:34:00.046Z",
+        "note": "Exact official vacancy and visible requisition-specific Apply confirmed in collector run 48814747863; full official detail independently reviewed December 11. Full-time college/university/vocational enrollment, CS/CE/EE, minimum 3.0 GPA, Office, Azure, Python and Power BI skills, three onsite days and work authorization match record. No explicit closing deadline identified; final application form not tested.",
+        "runId": 48814747863,
         "previousChecked": "2026-12-08",
-        "previousApplicationVerified": "2026-12-08"
+        "previousApplicationVerified": "2026-12-08",
+        "priorObservation": {
+          "id": "job-bw-r2026-4129",
+          "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4129",
+          "observedAt": "2026-12-11T15:24:36.736Z",
+          "outcome": "apply_visible_review_pending",
+          "note": "Exact posting and visible Apply captured; full qualification comparison outstanding. Successful dates retained.",
+          "runId": 48812983158,
+          "status": 200,
+          "diagnosticOutcome": "posting_and_apply_evidence_ready_for_review",
+          "previousChecked": "2026-12-08",
+          "previousApplicationVerified": "2026-12-08"
+        }
       },
       "job-bw-r2026-4211": {
         "id": "job-bw-r2026-4211",
@@ -2513,14 +2533,24 @@
       "job-bw-r2026-4385": {
         "id": "job-bw-r2026-4385",
         "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4385",
-        "observedAt": "2026-12-11T15:24:42.304Z",
-        "outcome": "apply_visible_review_pending",
-        "note": "Exact posting and visible Apply captured; full qualification comparison outstanding. Successful dates retained.",
-        "runId": 48812983158,
-        "status": 200,
-        "diagnosticOutcome": "posting_and_apply_evidence_ready_for_review",
+        "outcome": "reverified",
+        "observedAt": "2026-12-11T15:34:05.321Z",
+        "note": "Exact official vacancy and visible requisition-specific Apply confirmed in collector run 48814747863; full official detail independently reviewed December 11. Student status, coding or scripting and basic circuit knowledge, communication and current US work authorization match stored requirements; no mandatory professional years stated. No explicit closing deadline identified; final application form not tested.",
+        "runId": 48814747863,
         "previousChecked": "2026-12-08",
-        "previousApplicationVerified": "2026-12-08"
+        "previousApplicationVerified": "2026-12-08",
+        "priorObservation": {
+          "id": "job-bw-r2026-4385",
+          "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4385",
+          "observedAt": "2026-12-11T15:24:42.304Z",
+          "outcome": "apply_visible_review_pending",
+          "note": "Exact posting and visible Apply captured; full qualification comparison outstanding. Successful dates retained.",
+          "runId": 48812983158,
+          "status": 200,
+          "diagnosticOutcome": "posting_and_apply_evidence_ready_for_review",
+          "previousChecked": "2026-12-08",
+          "previousApplicationVerified": "2026-12-08"
+        }
       },
       "job-fasttek-1068731": {
         "id": "job-fasttek-1068731",
@@ -2806,14 +2836,11 @@
   },
   "execution": {
     "date": "2026-12-11",
-    "status": "in_progress",
+    "status": "incomplete",
     "primaryStarted": false,
     "retryUsed": false,
-    "lease": {
-      "owner": "owner-guarded-publisher-2026-12-11T15:38:14.184Z",
-      "expiresAt": "2026-12-11T15:50:14.184Z"
-    },
-    "lastProgressAt": "2026-12-11T15:38:14.184Z",
+    "lease": null,
+    "lastProgressAt": "2026-12-11T15:38:39.166Z",
     "vacanciesComplete": false,
     "coreSourcesComplete": false,
     "validationPassed": false,
@@ -2851,6 +2878,17 @@
       "error": null
     },
     "publisherMode": "owner_authorized_migration",
-    "publisherHandoff": "reviewed-maintenance-2026-12-11-borgwarner-3"
+    "publisherHandoff": null,
+    "deterministicPublication": {
+      "id": "reviewed-maintenance-2026-12-11-borgwarner-3",
+      "date": "2026-12-11",
+      "finishedAt": "2026-12-11T15:38:39.166Z",
+      "ids": [
+        "job-bw-r2026-4385",
+        "job-bw-r2026-3583",
+        "job-bw-r2026-4129"
+      ],
+      "publicReadback": "pending"
+    }
   }
 }
