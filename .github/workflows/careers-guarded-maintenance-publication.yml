@@ -29,11 +29,9 @@ jobs:
           node - <<'NODE'
           const fs=require('node:fs'),assert=require('node:assert/strict');
           const {hash}=require('./careers/guarded-maintenance-publisher.cjs');
-          const {mayWrite}=require('./careers/maintenance-run-guard.cjs');
+          const {authorize}=require('./careers/maintenance-publisher-handoff.cjs');
           const packet=JSON.parse(fs.readFileSync('careers/maintenance-publication-handoff.json')),cp=JSON.parse(fs.readFileSync('careers/maintenance-checkpoint.json'));
-          assert(mayWrite(cp.execution,packet.leaseOwner,new Date()));
-          assert.equal(cp.execution.publisherHandoff,packet.id);
-          assert.equal(cp.execution.publisherMode,'owner_authorized_migration');
+          authorize(cp.execution,packet,new Date());
           packet.reviews=packet.reviews.map(({expectedRecord,...r})=>({...r,expectedRecordFingerprint:hash(expectedRecord)}));
           fs.writeFileSync('/tmp/careers-publication-packet.json',JSON.stringify(packet));
           NODE
@@ -50,10 +48,9 @@ jobs:
           test "$(git rev-parse origin/main)" = "$BASE"
           git show "$BASE:careers/maintenance-checkpoint.json" > /tmp/careers-active-lease.json
           node - <<'NODE'
-          const assert=require('node:assert/strict'),fs=require('node:fs'),{mayWrite}=require('./careers/maintenance-run-guard.cjs');
+          const fs=require('node:fs'),{authorize}=require('./careers/maintenance-publisher-handoff.cjs');
           const cp=JSON.parse(fs.readFileSync('/tmp/careers-active-lease.json')),p=JSON.parse(fs.readFileSync('/tmp/careers-publication-packet.json'));
-          assert(mayWrite(cp.execution,p.leaseOwner,new Date()));
-          assert.equal(cp.execution.publisherHandoff,p.id);
+          authorize(cp.execution,p,new Date());
           NODE
           git push origin HEAD:refs/heads/main
           git fetch origin main
