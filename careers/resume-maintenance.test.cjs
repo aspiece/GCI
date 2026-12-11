@@ -1,7 +1,195 @@
 'use strict';
-const fs=require('node:fs'),path=require('node:path'),test=require('node:test'),assert=require('node:assert/strict');
+const test=require('node:test'),assert=require('node:assert/strict');
 const {plan}=require('./resume-maintenance.cjs');
-const board=JSON.parse(fs.readFileSync(path.join(__dirname,'jobs.json'),'utf8'));
+// Fixed synthetic fixture; independent of future live board changes.
+const board={
+  "schemaVersion": 2,
+  "updated": "2026-12-08",
+  "updatedAt": "2026-12-08T15:00:00Z",
+  "approvedHosts": {
+    "Fixture Employer": [
+      "careers.example.com"
+    ]
+  },
+  "jobs": [
+    {
+      "id": "job-test-resume-1",
+      "title": "Fixture Technician 1",
+      "employer": "Fixture Employer",
+      "location": "Burton, MI",
+      "area": "Genesee County",
+      "category": "IT support",
+      "type": "Full-time",
+      "level": "Entry level – Skills required",
+      "pay": "$10/hour base plus commissions (performance dependent)",
+      "description": "Synthetic fixture",
+      "url": "https://careers.example.com/job/1",
+      "source": "Employer posting",
+      "checked": "2026-12-08",
+      "added": "2026-12-08",
+      "experience": "Working knowledge of mobile devices, hardware and operating systems required. Electronics repair, troubleshooting, customer service or retail experience preferred; no minimum years stated.",
+      "education": "Not specified in posting.",
+      "certifications": [],
+      "status": "active",
+      "verificationStatus": "verified",
+      "applicationMethod": "Employer application portal",
+      "applicationVerified": "2026-12-08",
+      "applicationEvidence": "official_apply_visible",
+      "lastAttemptedDate": "2026-12-08",
+      "verificationNote": "Synthetic regression fixture",
+      "eligibility": [],
+      "features": [
+        "Paid training",
+        "Training provided",
+        "Travel required",
+        "Minimum age specified",
+        "Driver's license required"
+      ],
+      "details": "Test data only",
+      "qualifications": {
+        "requiredYears": null,
+        "preferredYears": null,
+        "experienceText": "Working knowledge of mobile devices, hardware and operating systems required. Electronics repair, troubleshooting, customer service or retail experience preferred; no minimum years stated.",
+        "educationText": "Not specified in posting.",
+        "needsReview": false,
+        "reviewBasis": "Synthetic regression fixture",
+        "equivalentAccepted": null
+      }
+    },
+    {
+      "id": "job-test-resume-2",
+      "title": "Fixture Technician 2",
+      "employer": "Fixture Employer",
+      "location": "Burton, MI",
+      "area": "Genesee County",
+      "category": "IT support",
+      "type": "Full-time",
+      "level": "Entry level – Skills required",
+      "pay": "$10/hour base plus commissions (performance dependent)",
+      "description": "Synthetic fixture",
+      "url": "https://careers.example.com/job/2",
+      "source": "Employer posting",
+      "checked": "2026-12-08",
+      "added": "2026-12-08",
+      "experience": "Working knowledge of mobile devices, hardware and operating systems required. Electronics repair, troubleshooting, customer service or retail experience preferred; no minimum years stated.",
+      "education": "Not specified in posting.",
+      "certifications": [],
+      "status": "active",
+      "verificationStatus": "verified",
+      "applicationMethod": "Employer application portal",
+      "applicationVerified": "2026-12-08",
+      "applicationEvidence": "official_apply_visible",
+      "lastAttemptedDate": "2026-12-08",
+      "verificationNote": "Synthetic regression fixture",
+      "eligibility": [],
+      "features": [
+        "Paid training",
+        "Training provided",
+        "Travel required",
+        "Minimum age specified",
+        "Driver's license required"
+      ],
+      "details": "Test data only",
+      "qualifications": {
+        "requiredYears": null,
+        "preferredYears": null,
+        "experienceText": "Working knowledge of mobile devices, hardware and operating systems required. Electronics repair, troubleshooting, customer service or retail experience preferred; no minimum years stated.",
+        "educationText": "Not specified in posting.",
+        "needsReview": false,
+        "reviewBasis": "Synthetic regression fixture",
+        "equivalentAccepted": null
+      }
+    },
+    {
+      "id": "job-test-resume-3",
+      "title": "Fixture Technician 3",
+      "employer": "Fixture Employer",
+      "location": "Burton, MI",
+      "area": "Genesee County",
+      "category": "IT support",
+      "type": "Full-time",
+      "level": "Entry level – Skills required",
+      "pay": "$10/hour base plus commissions (performance dependent)",
+      "description": "Synthetic fixture",
+      "url": "https://careers.example.com/job/3",
+      "source": "Employer posting",
+      "checked": "2026-12-08",
+      "added": "2026-12-08",
+      "experience": "Working knowledge of mobile devices, hardware and operating systems required. Electronics repair, troubleshooting, customer service or retail experience preferred; no minimum years stated.",
+      "education": "Not specified in posting.",
+      "certifications": [],
+      "status": "active",
+      "verificationStatus": "verified",
+      "applicationMethod": "Employer application portal",
+      "applicationVerified": "2026-12-08",
+      "applicationEvidence": "official_apply_visible",
+      "lastAttemptedDate": "2026-12-08",
+      "verificationNote": "Synthetic regression fixture",
+      "eligibility": [],
+      "features": [
+        "Paid training",
+        "Training provided",
+        "Travel required",
+        "Minimum age specified",
+        "Driver's license required"
+      ],
+      "details": "Test data only",
+      "qualifications": {
+        "requiredYears": null,
+        "preferredYears": null,
+        "experienceText": "Working knowledge of mobile devices, hardware and operating systems required. Electronics repair, troubleshooting, customer service or retail experience preferred; no minimum years stated.",
+        "educationText": "Not specified in posting.",
+        "needsReview": false,
+        "reviewBasis": "Synthetic regression fixture",
+        "equivalentAccepted": null
+      }
+    },
+    {
+      "id": "job-test-resume-4",
+      "title": "Fixture Technician 4",
+      "employer": "Fixture Employer",
+      "location": "Burton, MI",
+      "area": "Genesee County",
+      "category": "IT support",
+      "type": "Full-time",
+      "level": "Entry level – Skills required",
+      "pay": "$10/hour base plus commissions (performance dependent)",
+      "description": "Synthetic fixture",
+      "url": "https://careers.example.com/job/4",
+      "source": "Employer posting",
+      "checked": "2026-12-08",
+      "added": "2026-12-08",
+      "experience": "Working knowledge of mobile devices, hardware and operating systems required. Electronics repair, troubleshooting, customer service or retail experience preferred; no minimum years stated.",
+      "education": "Not specified in posting.",
+      "certifications": [],
+      "status": "active",
+      "verificationStatus": "verified",
+      "applicationMethod": "Employer application portal",
+      "applicationVerified": "2026-12-08",
+      "applicationEvidence": "official_apply_visible",
+      "lastAttemptedDate": "2026-12-08",
+      "verificationNote": "Synthetic regression fixture",
+      "eligibility": [],
+      "features": [
+        "Paid training",
+        "Training provided",
+        "Travel required",
+        "Minimum age specified",
+        "Driver's license required"
+      ],
+      "details": "Test data only",
+      "qualifications": {
+        "requiredYears": null,
+        "preferredYears": null,
+        "experienceText": "Working knowledge of mobile devices, hardware and operating systems required. Electronics repair, troubleshooting, customer service or retail experience preferred; no minimum years stated.",
+        "educationText": "Not specified in posting.",
+        "needsReview": false,
+        "reviewBasis": "Synthetic regression fixture",
+        "equivalentAccepted": null
+      }
+    }
+  ]
+};
 const now=new Date('2026-12-11T16:20:00Z'),date='2026-12-11';
 const sample=structuredClone(board);
 const [verified,pending,conflicting,diagnostic]=sample.jobs;
