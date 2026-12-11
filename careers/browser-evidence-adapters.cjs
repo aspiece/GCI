@@ -13,7 +13,7 @@ function recipe(j){
  if(u.hostname==='jobs.redroverk12.com'&&/^\/org\/[^/]+\/opening\/\d+\/?$/.test(u.pathname))return {name:'redrover',req:u.pathname.split('/').filter(Boolean).at(-1),host:u.hostname,path:u.pathname.replace(/\/$/,'')};
  if(u.hostname==='unitedsmarttech-1.betterteam.com'&&/^\/[a-z0-9-]+\/?$/.test(u.pathname))return {name:'betterteam',host:u.hostname,path:u.pathname};
  if(u.hostname==='gabletek.applytojob.com'&&/^\/apply\/[A-Za-z0-9]+\/[^/]+\/?$/.test(u.pathname))return {name:'jazzhr',host:u.hostname,path:u.pathname};
- if(u.hostname==='search-careers.gm.com'&&/^\/en\/jobs\/jr-\d+\/[^/]+\/?$/i.test(u.pathname))return {name:'gm',host:u.hostname,path:u.pathname};
+ if(u.hostname==='search-careers.gm.com'&&/^\/en\/jobs\/jr-\d+\/[^/]+\/?$/i.test(u.pathname))return {name:'gm',req:u.pathname.split('/')[3].toUpperCase(),host:u.hostname,path:u.pathname};
  if(u.hostname==='careers.hitachi.com'&&/\/job\/R\d+\/?$/.test(u.pathname))return {name:'hitachi',host:u.hostname,path:u.pathname};
  if(u.hostname==='jobs.lear.com'&&/^\/job\/.+\/\d+\/$/.test(u.pathname))return {name:'lear',host:u.hostname,path:u.pathname};
  if(/(?:^|\.)applitrack\.com$/.test(u.hostname))return {name:'frontline_notice',host:u.hostname,path:u.pathname};
@@ -32,16 +32,36 @@ function evaluate(j,r,snapshot){
  const body=snapshot.body||'',headings=snapshot.headings||[],titleMatch=headings.some(x=>norm(x)===norm(j.title))||body.split('\n').some(x=>norm(x)===norm(j.title));
  const city=j.location.split(',')[0].replace(/\s*\(.*$/,'').trim();
  const locationMatch=has(body,city);
- const employerMatch=has(body,j.employer);
+ // Partner listings may separate the hiring company's name and its brand.
+ const employerMatch=has(body,j.employer)
+   ||(r.name==='betterteam'&&norm(j.employer)==='united smart tech ubreakifix by asurion'
+       &&has(body,'United Smart Tech')&&has(body,'uBreakiFix by Asurion'))
+   ||(r.name==='lear'&&norm(j.employer)==='lear corporation'
+       &&norm(snapshot.pageTitle).endsWith(' job details lear corporation'));
  const closedSignal=/\b(?:position (?:is|has been) closed|job (?:is )?no longer posted|no longer accepting applications|job has expired|posting (?:is|has been) closed)\b/i.test(body);
  const routeMatch=sameRoute(r,snapshot.finalUrl);
- const controls=(snapshot.controls||[]).filter(x=>x.visible===true&&x.enabled===true&&APPLY.test(String(x.label||'').trim()));
+ const controls=(snapshot.controls||[]).filter(x=>{
+  const label=String(x.label||'').trim();
+  return x.visible===true&&x.enabled===true&&APPLY.test(r.name==='lear'?label.replace(/\s*»$/,'').trim():label);
+ });
  let apply=controls[0]||null;
+ if(r.name==='jazzhr'){
+  apply=(snapshot.controls||[]).find(x=>x.visible===true&&x.enabled===true
+   &&/^submit application$/i.test(String(x.label||'').trim())
+   &&x.embeddedApplicationForm===true&&sameRoute(r,x.formTarget))||null;
+ }
+ if(r.name==='gm')apply=controls.find(x=>{
+  try{
+   const u=new URL(x.href,snapshot.finalUrl);
+   return u.protocol==='https:'&&u.hostname==='generalmotors.wd5.myworkdayjobs.com'
+    &&u.pathname.split('/').filter(Boolean).some(part=>part.toUpperCase().endsWith('_'+r.req));
+  }catch{return false}
+ })||null;
  if(r.name==='borgwarner')apply=controls.find(x=>{try{const u=new URL(x.href,snapshot.finalUrl);return u.protocol==='https:'&&u.hostname==='borgwarner.wd5.myworkdayjobs.com'&&u.pathname.includes(r.req);}catch{return false}})||null;
  // Shared confirmation: exact title line and locality, employer identity, exact
  // requisition route, enabled visible job-specific Apply control, no closure signal.
  // For BorgWarner the requisition must also occur in visible detail text.
- const requisitionMatch=r.name==='borgwarner'?has(body,r.req):routeMatch;
+ const requisitionMatch=['borgwarner','gm'].includes(r.name)?has(body,r.req):routeMatch;
  const identity=routeMatch&&titleMatch&&locationMatch&&employerMatch&&requisitionMatch;
  const supported=['paycor','borgwarner','redrover','betterteam','jazzhr','gm','hitachi','lear'].includes(r.name);
  const positive=snapshot.status===200&&supported&&identity&&!!apply&&!closedSignal;
@@ -58,10 +78,20 @@ async function inspect(page,j,r){
   // Wait briefly for ordinary rendering, not for challenges or hidden endpoints.
   if(status===200)await page.waitForTimeout(1200);
   const finalUrl=page.url();
-  if(status!==200||!sameRoute(r,finalUrl))return {id:j.id,url:j.url,adapter:r.name,observedAt,attempted:true,status,finalUrl,outcome:'requires_research',applicationVerified:false};
+  if(status!==200||!sameRoute(r,finalUrl))return {id:j.id,url:j.url,adapter:r.name,observedAt,attempted:true,status,finalUrl:finalUrl.split(/[?#]/,1)[0],outcome:'requires_research',applicationVerified:false};
   const snapshot=await page.evaluate(()=>{
    const visible=e=>!!(e.getClientRects().length)&&getComputedStyle(e).visibility==='visible'&&getComputedStyle(e).display!=='none';
-   return {body:(document.body?.innerText||'').slice(0,100000),headings:[...document.querySelectorAll('h1,h2,h3,[role=heading]')].filter(visible).map(e=>e.innerText.trim()),controls:[...document.querySelectorAll('a[href],button,input[type=submit],input[type=button],[role=button]')].filter(visible).map(e=>({label:(e.innerText||e.value||e.getAttribute('aria-label')||'').trim(),href:e.getAttribute('href'),visible:true,enabled:!e.disabled&&e.getAttribute('aria-disabled')!=='true'})).filter(x=>/^apply\b/i.test(x.label))};
+   return {pageTitle:document.title,body:(document.body?.innerText||'').slice(0,100000),headings:[...document.querySelectorAll('h1,h2,h3,[role=heading]')].filter(visible).map(e=>e.innerText.trim()),controls:[...document.querySelectorAll('a[href],button,input[type=submit],input[type=button],[role=button]')].filter(visible).map(e=>{
+    const jazzSubmitLink=e.tagName==='A'&&e.id==='resumator-submit-resume'&&e.getAttribute('href')==='#';
+    const form=e.form||(jazzSubmitLink?e.closest('form'):null);
+    const isSubmit=jazzSubmitLink||((e.tagName==='BUTTON'||e.tagName==='INPUT')&&e.type==='submit');
+    const fields=['resumator-firstname-value','resumator-lastname-value','resumator-email-value'];
+    const embeddedApplicationForm=!!(isSubmit&&form?.id==='form_submit_new_resume'
+      &&form.method.toLowerCase()==='post'
+      &&fields.every(id=>{const input=form.querySelector('#'+id);return input&&!input.disabled&&visible(input);})
+      &&form.querySelector('input[type=file][name=resumator-resume-value]'));
+    return {label:(e.innerText||e.value||e.getAttribute('aria-label')||'').trim(),href:e.getAttribute('href'),visible:true,enabled:!e.disabled&&e.getAttribute('aria-disabled')!=='true',embeddedApplicationForm,formTarget:embeddedApplicationForm?(e.hasAttribute('formaction')?e.formAction:form.action):null};
+   }).filter(x=>/^(?:apply\b|submit application$)/i.test(x.label))};
   });
   observedAt=new Date().toISOString();
   const evidence=evaluate(j,r,{...snapshot,status,finalUrl});
