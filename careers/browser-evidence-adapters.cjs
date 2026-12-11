@@ -32,10 +32,18 @@ function evaluate(j,r,snapshot){
  const body=snapshot.body||'',headings=snapshot.headings||[],titleMatch=headings.some(x=>norm(x)===norm(j.title))||body.split('\n').some(x=>norm(x)===norm(j.title));
  const city=j.location.split(',')[0].replace(/\s*\(.*$/,'').trim();
  const locationMatch=has(body,city);
- const employerMatch=has(body,j.employer);
+ // Partner listings may separate the hiring company's name and its brand.
+ const employerMatch=has(body,j.employer)
+   ||(r.name==='betterteam'&&norm(j.employer)==='united smart tech ubreakifix by asurion'
+       &&has(body,'United Smart Tech')&&has(body,'uBreakiFix by Asurion'))
+   ||(r.name==='lear'&&norm(j.employer)==='lear corporation'
+       &&norm(snapshot.pageTitle).endsWith(' job details lear corporation'));
  const closedSignal=/\b(?:position (?:is|has been) closed|job (?:is )?no longer posted|no longer accepting applications|job has expired|posting (?:is|has been) closed)\b/i.test(body);
  const routeMatch=sameRoute(r,snapshot.finalUrl);
- const controls=(snapshot.controls||[]).filter(x=>x.visible===true&&x.enabled===true&&APPLY.test(String(x.label||'').trim()));
+ const controls=(snapshot.controls||[]).filter(x=>{
+  const label=String(x.label||'').trim();
+  return x.visible===true&&x.enabled===true&&APPLY.test(r.name==='lear'?label.replace(/\s*»$/,'').trim():label);
+ });
  let apply=controls[0]||null;
  if(r.name==='borgwarner')apply=controls.find(x=>{try{const u=new URL(x.href,snapshot.finalUrl);return u.protocol==='https:'&&u.hostname==='borgwarner.wd5.myworkdayjobs.com'&&u.pathname.includes(r.req);}catch{return false}})||null;
  // Shared confirmation: exact title line and locality, employer identity, exact
@@ -61,7 +69,7 @@ async function inspect(page,j,r){
   if(status!==200||!sameRoute(r,finalUrl))return {id:j.id,url:j.url,adapter:r.name,observedAt,attempted:true,status,finalUrl,outcome:'requires_research',applicationVerified:false};
   const snapshot=await page.evaluate(()=>{
    const visible=e=>!!(e.getClientRects().length)&&getComputedStyle(e).visibility==='visible'&&getComputedStyle(e).display!=='none';
-   return {body:(document.body?.innerText||'').slice(0,100000),headings:[...document.querySelectorAll('h1,h2,h3,[role=heading]')].filter(visible).map(e=>e.innerText.trim()),controls:[...document.querySelectorAll('a[href],button,input[type=submit],input[type=button],[role=button]')].filter(visible).map(e=>({label:(e.innerText||e.value||e.getAttribute('aria-label')||'').trim(),href:e.getAttribute('href'),visible:true,enabled:!e.disabled&&e.getAttribute('aria-disabled')!=='true'})).filter(x=>/^apply\b/i.test(x.label))};
+   return {pageTitle:document.title,body:(document.body?.innerText||'').slice(0,100000),headings:[...document.querySelectorAll('h1,h2,h3,[role=heading]')].filter(visible).map(e=>e.innerText.trim()),controls:[...document.querySelectorAll('a[href],button,input[type=submit],input[type=button],[role=button]')].filter(visible).map(e=>({label:(e.innerText||e.value||e.getAttribute('aria-label')||'').trim(),href:e.getAttribute('href'),visible:true,enabled:!e.disabled&&e.getAttribute('aria-disabled')!=='true'})).filter(x=>/^apply\b/i.test(x.label))};
   });
   observedAt=new Date().toISOString();
   const evidence=evaluate(j,r,{...snapshot,status,finalUrl});
