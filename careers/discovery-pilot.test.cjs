@@ -35,5 +35,5 @@ test('Red Rover full inventory requires exact distinct tenant links for every ad
  for(const bad of [{advertised:null},{cards:[]},{cards:[good,good]},{hasMore:true},{loading:true},{cards:[good,{...good2,href:'/org/GECS/opening/221001'}]},{cards:[good,{...good2,postingId:'221002'}]},{cards:[good,{...good2,label:'Apply Now'}]}]){
   assert.equal(inspectRedRoverInventory({...s,...bad},rr,base).completeInventory,false);
  }
- assert.equal(inspectRedRoverInventory({advertised:0,cards:[],hasMore:false,loading:false},rr,base).completeInventory,true);
+ assert.equal(inspectRedRoverInventory({advertised:0,cards:[],hasMore:false,loading:false},rr,base).completeInventory,false);
 });

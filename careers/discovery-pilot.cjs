@@ -111,7 +111,7 @@ function inspectRedRoverInventory(snapshot,c,base){
   if(!url||!id||url.split('/').at(-1)!==id||ids.has(id)||!card.label||/^apply(?: now)?$/i.test(card.label))continue;
   ids.add(id);links.push({...card,href:url});
  }
- return {links,advertised:advertised??null,completeInventory:Number.isSafeInteger(advertised)&&advertised>=0&&!snapshot.loading&&!snapshot.hasMore&&(snapshot.cards||[]).length===advertised&&ids.size===advertised};
+ return {links,advertised:advertised??null,completeInventory:Number.isSafeInteger(advertised)&&advertised>0&&!snapshot.loading&&!snapshot.hasMore&&(snapshot.cards||[]).length===advertised&&ids.size===advertised};
 }
 async function readRedRoverInventory(page){
  // Wait for the public vacancy cards, not an HTTP 200 or a fixed sleep.
@@ -119,7 +119,7 @@ async function readRedRoverInventory(page){
   const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility==='visible';
   const match=(document.body?.innerText||'').match(/Found\s+([\d,]+)\s+job openings?\b/i);
   const loading=[...document.querySelectorAll('[role=progressbar]')].some(visible);
-  return !!match&&!loading&&[...document.querySelectorAll('[aria-label="job opening"]')].filter(visible).length===Number(match[1].replaceAll(',',''));
+  return !!match&&Number(match[1].replaceAll(',',''))>0&&!loading&&[...document.querySelectorAll('[aria-label="job opening"]')].filter(visible).length===Number(match[1].replaceAll(',',''));
  },{},{timeout:12000}).catch(()=>{});
  return page.evaluate(()=>{
   const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility==='visible';
@@ -156,7 +156,7 @@ async function run(board,sourcePlan){
    if(c.kind==='redrover'){
     const inv=inspectRedRoverInventory(await readRedRoverInventory(page),c,finalUrl);
     const leads=classifyLinks(inv.links,c,board,finalUrl);
-    save({status,outcome:inv.completeInventory?'complete_inventory':inv.links.length?'partial_inventory':'inventory_not_observed',completeInventory:inv.completeInventory,advertisedOpenings:inv.advertised,visibleJobCards:inv.links.length,leads});
+    save({status,outcome:inv.completeInventory?'complete_inventory':inv.links.length?'partial_inventory':inv.advertised===0?'unconfirmed_empty_inventory':'inventory_not_observed',completeInventory:inv.completeInventory,advertisedOpenings:inv.advertised,visibleJobCards:inv.links.length,leads});
     continue;
    }
    const links=await page.evaluate(()=>[...document.querySelectorAll('a[href]')].filter(a=>a.getClientRects().length&&getComputedStyle(a).visibility==='visible').slice(0,700).map(a=>({href:a.href,label:(a.innerText||a.getAttribute('aria-label')||'').trim(),context:(()=>{let best=a.innerText||'';for(let el=a.parentElement,depth=0;el&&depth<5;el=el.parentElement,depth++){const t=(el.innerText||'').trim();if(t.length>500)break;const destinations=new Set([...el.querySelectorAll('a[href]')].map(x=>x.href));if(destinations.size>1)break;if(t.length>best.length)best=t;}return best.slice(0,350)})()})));
