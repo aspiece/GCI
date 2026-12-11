@@ -50,6 +50,14 @@ jobs:
             mv "$batch.evidence.tmp" "$batch.evidence.json"
           done
           node -e 'const fs=require("fs"); const results=fs.readdirSync("out").filter(f=>f.endsWith(".evidence.json")).flatMap(f=>JSON.parse(fs.readFileSync("out/"+f)).results); fs.writeFileSync("out/browser-evidence.json",JSON.stringify({results},null,2))'
+      - name: Test patched portals omitted by same-day reconciliation
+        run: |
+          cd /tmp/careers-shadow
+          node -e 'const a=require("./browser-evidence-adapters.cjs"), chosen=new Set(require("./out/browser-evidence.json").results.map(x=>x.id)), data=require("./jobs.json").jobs;process.stdout.write(JSON.stringify(data.filter(j=>!chosen.has(j.id)&&["jazzhr","gm","lear","betterteam"].includes(a.recipe(j)?.name)).map(j=>j.id)))' > out/adapter-probe-ids.json
+          if [ "$(cat out/adapter-probe-ids.json)" != "[]" ]; then
+            node browser-evidence-adapters.cjs --batch out/adapter-probe-ids.json > out/adapter-probes.json
+            node -e 'const p=require("./out/adapter-probes.json");console.log(JSON.stringify(p.results.map(({id,adapter,attempted,outcome})=>({id,adapter,attempted,outcome})),null,2));'
+          fi
       - name: Summarize portal coverage without sensitive text
         if: always()
         run: |
