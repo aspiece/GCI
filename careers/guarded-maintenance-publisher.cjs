@@ -3,13 +3,15 @@
 // Atomic existing-vacancy publisher. Explicit reviewed packet + preclaimed exclusive lease.
 // No scheduling or lease acquisition; the calling owner must transfer authority first.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const {mayWrite,localDate}=require('./maintenance-run-guard.cjs');
+const {localDate}=require('./maintenance-run-guard.cjs');
+const {authorize}=require('./maintenance-publisher-handoff.cjs');
 require('./validation.js');const V=globalThis.CareerValidation;
 const hash=b=>crypto.createHash('sha256').update(JSON.stringify(b)).digest('hex');
 const blob=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 function prepare(raw,checkpoint,source,packet,now=new Date()){
  const board=JSON.parse(raw),date=localDate(now);
- if(packet.schemaVersion!==1||packet.date!==date||checkpoint.date!==date||!mayWrite(checkpoint.execution,packet.leaseOwner,now)||checkpoint.execution?.publisherHandoff!==packet.id)throw Error('Missing matching active publication lease');
+ if(packet.schemaVersion!==1||packet.date!==date||checkpoint.date!==date)throw Error('Invalid publication packet date or schema');
+ authorize(checkpoint.execution,packet,now);
  if(packet.expectedJobsBlob!==blob(raw)||!Array.isArray(packet.reviews)||!packet.reviews.length||packet.reviews.length>20)throw Error('Exact board snapshot and bounded review batch required');
  const out=structuredClone(board),cp=structuredClone(checkpoint),sr=structuredClone(source),seen=new Set(),audit=[];
  for(const r of packet.reviews){
@@ -31,7 +33,7 @@ function prepare(raw,checkpoint,source,packet,now=new Date()){
  cp.maintenance.attemptedIds=[...new Set([...cp.maintenance.attemptedIds,...audit.map(a=>a.id)])];
  cp.maintenance.unattemptedIds=out.jobs.map(j=>j.id).filter(id=>!cp.maintenance.attemptedIds.includes(id));
  // Release in the same atomic commit, preserving the standing scheduler state.
- cp.execution={...cp.execution,status:'incomplete',lease:null,lastProgressAt:now.toISOString(),publicationVerified:false,publisherHandoff:null,deterministicPublication:{id:packet.id,date,finishedAt:now.toISOString(),ids:[...seen],publicReadback:'pending'}};
+ cp.execution={...cp.execution,status:'incomplete',lease:null,lastProgressAt:now.toISOString(),publicationVerified:false,publisherHandoff:null,publisherMode:null,publisherTransfer:null,deterministicPublication:{id:packet.id,date,finishedAt:now.toISOString(),ids:[...seen],publicReadback:'pending'}};
  sr.maintenanceMigrationBatches=[...(sr.maintenanceMigrationBatches||[]),{date,handoffId:packet.id,scope:'deterministic existing-vacancy renewal only',outcomes:audit}];
  return {board:out,checkpoint:cp,source:sr,summary:{stored:out.jobs.length,current:v.jobs.filter(j=>V.isCurrent(j,now)).length,changed:[...seen],dailyMaintenanceComplete:false}};
 }
