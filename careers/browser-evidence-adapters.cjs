@@ -78,12 +78,13 @@ async function inspect(page,j,r){
   // Wait briefly for ordinary rendering, not for challenges or hidden endpoints.
   if(status===200)await page.waitForTimeout(1200);
   const finalUrl=page.url();
-  if(status!==200||!sameRoute(r,finalUrl))return {id:j.id,url:j.url,adapter:r.name,observedAt,attempted:true,status,finalUrl,outcome:'requires_research',applicationVerified:false};
+  if(status!==200||!sameRoute(r,finalUrl))return {id:j.id,url:j.url,adapter:r.name,observedAt,attempted:true,status,finalUrl:finalUrl.split(/[?#]/,1)[0],outcome:'requires_research',applicationVerified:false};
   const snapshot=await page.evaluate(()=>{
    const visible=e=>!!(e.getClientRects().length)&&getComputedStyle(e).visibility==='visible'&&getComputedStyle(e).display!=='none';
    return {pageTitle:document.title,body:(document.body?.innerText||'').slice(0,100000),headings:[...document.querySelectorAll('h1,h2,h3,[role=heading]')].filter(visible).map(e=>e.innerText.trim()),controls:[...document.querySelectorAll('a[href],button,input[type=submit],input[type=button],[role=button]')].filter(visible).map(e=>{
-    const form=e.form;
-    const isSubmit=(e.tagName==='BUTTON'||e.tagName==='INPUT')&&e.type==='submit';
+    const jazzSubmitLink=e.tagName==='A'&&e.id==='resumator-submit-resume'&&e.getAttribute('href')==='#';
+    const form=e.form||(jazzSubmitLink?e.closest('form'):null);
+    const isSubmit=jazzSubmitLink||((e.tagName==='BUTTON'||e.tagName==='INPUT')&&e.type==='submit');
     const fields=['resumator-firstname-value','resumator-lastname-value','resumator-email-value'];
     const embeddedApplicationForm=!!(isSubmit&&form?.id==='form_submit_new_resume'
       &&form.method.toLowerCase()==='post'
