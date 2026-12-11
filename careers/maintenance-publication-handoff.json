@@ -1,30 +1,31 @@
 {
   "schemaVersion": 1,
-  "id": "reviewed-maintenance-2026-12-11-borgwarner-3",
+  "id": "reviewed-maintenance-2026-12-11-borgwarner-final-3",
   "date": "2026-12-11",
-  "expectedJobsBlob": "de77f71fb8d3ffe6ba948c4f062d68193694eaed",
+  "expectedJobsBlob": "0ad0ea280c3b0b1bfe02a59303cb4c38f722eb6e",
   "reviews": [
     {
-      "id": "job-bw-r2026-4385",
+      "id": "job-bw-r2026-4024",
       "expectedRecord": {
-        "id": "job-bw-r2026-4385",
-        "title": "Software Test Intern",
-        "employer": "BorgWarner",
-        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4385",
-        "category": "Programming",
-        "type": "Internship",
-        "level": "Student",
-        "experience": "Coding or scripting experience and basic electrical circuit knowledge required; no minimum professional years stated.",
-        "education": "Student status required; school type unspecified.",
-        "description": "Embedded software testing, scripting, test automation and data analysis.",
-        "details": "Part-time; current US full-time work authorization required.",
-        "eligibility": [],
+        "title": "HRIS Intern (May 2027 start)",
+        "category": "IT support",
+        "experience": "Microsoft Office and strong Excel skills, analytical and problem-solving abilities; no minimum professional years stated.",
+        "education": "Posting lists full-time accredited college, university or vocational/trade enrollment and specifically requests an undergraduate university student in computer information systems or related field.",
+        "description": "Support Workday help desk, configuration, data quality audits, security assignments and data uploads.",
         "features": [
-          "Part-time schedule"
+          "Part-time schedule",
+          "Flexible schedule",
+          "Remote or hybrid"
         ],
+        "details": "Full-year internship starting May 2027; at least three days onsite per week; current full-time US work authorization required.",
+        "id": "job-bw-r2026-4024",
+        "employer": "BorgWarner",
         "location": "Auburn Hills, MI",
         "area": "Nearby",
+        "type": "Internship",
+        "level": "Student",
         "pay": "Pay not disclosed",
+        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4024",
         "source": "Employer posting",
         "checked": "2026-12-08",
         "added": "2026-12-02",
@@ -32,23 +33,26 @@
         "status": "active",
         "applicationMethod": "Employer application portal",
         "applicationVerified": "2026-12-08",
+        "eligibility": [
+          "College students"
+        ],
         "verificationStatus": "verified",
         "applicationEvidence": "official_apply_visible",
-        "verificationNote": "Official individual vacancy and employer-linked requisition-specific Apply option reviewed; final form not tested.\n2026-12-08: Individual posting showed job-specific employer application option. Final form not tested.",
+        "verificationNote": "Official employer requisition R2026-4024 reviewed; individual Apply link visible to employer Workday portal. Final form not tested; HRIS page indexed last week.\n2026-12-08: Individual posting showed job-specific employer application option. Final form not tested.",
         "lastAttemptedDate": "2026-12-08",
         "qualifications": {
           "requiredYears": null,
           "preferredYears": null,
-          "experienceText": "Coding or scripting experience and basic electrical circuit knowledge required; no minimum professional years stated.",
-          "educationText": "Student status required; school type unspecified.",
+          "experienceText": "Microsoft Office and strong Excel skills, analytical and problem-solving abilities; no minimum professional years stated.",
+          "educationText": "Posting lists full-time accredited college, university or vocational/trade enrollment and specifically requests an undergraduate university student in computer information systems or related field.",
           "needsReview": false,
-          "reviewBasis": "Official posting reviewed 2026-12-02",
+          "reviewBasis": "Official employer posting reviewed 2026-12-02",
           "equivalentAccepted": null
         }
       },
       "evidence": {
-        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4385",
-        "observedAt": "2026-12-11T15:34:05.321Z",
+        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4024",
+        "observedAt": "2026-12-11T15:33:56.414Z",
         "runId": 48814747863,
         "method": "official_public_page",
         "kind": "official_apply_visible",
@@ -56,26 +60,26 @@
         "applicationOptionConfirmed": true,
         "qualificationsReviewed": true,
         "deadlineReviewed": true,
-        "note": "Exact official vacancy and visible requisition-specific Apply confirmed in collector run 48814747863; full official detail independently reviewed December 11. Student status, coding or scripting and basic circuit knowledge, communication and current US work authorization match stored requirements; no mandatory professional years stated. No explicit closing deadline identified; final application form not tested."
+        "note": "Exact official vacancy and visible requisition-specific Apply confirmed in collector run 48814747863; full official detail independently reviewed December 11. Current full-time accredited enrollment with specific undergraduate computer information systems or related field emphasis, strong Excel/Office, analytical skills, full-year May 2027 internship and three onsite days, US work authorization match stored record. No explicit closing deadline identified; final application form not tested."
       }
     },
     {
-      "id": "job-bw-r2026-3583",
+      "id": "job-bw-r2026-4211",
       "expectedRecord": {
-        "id": "job-bw-r2026-3583",
+        "id": "job-bw-r2026-4211",
         "employer": "BorgWarner",
-        "title": "Mechanical Engineering Co-op – Engine Solenoids",
+        "title": "Power Systems Control Engineer, Corporate Advanced Engineering",
         "location": "Auburn Hills, MI",
         "area": "Nearby",
-        "category": "Emerging technology",
-        "type": "Internship",
-        "level": "Student",
-        "pay": "Pay not disclosed",
-        "description": "Develop test tooling with CAD designers and support engine solenoid assembly, performance testing and validation.",
-        "experience": "Microsoft Office and communication skills required. CAD/CAE familiarity preferred. No minimum professional years specified.",
-        "education": "Full-time engineering student at an accredited college or university, minimum 3.0 GPA. Mechanical engineering preferred.",
-        "details": "January–August 2027. Description expects 40 hours per week onsite and at least three campus days. Portal header says part time; confirm schedule with employer. Must already be authorized to work full time in the United States.",
-        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-3583",
+        "category": "AI & automation",
+        "type": "Full-time",
+        "level": "Experienced",
+        "pay": "$115,200–$162,000",
+        "description": "Integrate advanced industrial power systems, microgrid controllers, energy storage and SCADA.",
+        "experience": "5+ years in industrial power systems. Requires hands-on control-system integration, power-system tools and industrial or R&D engineering experience.",
+        "education": "Employer lists a master’s or PhD in engineering or science and names electrical, mechanical or computer engineering as preferred.",
+        "details": "Individual contributor. Occasional overnight domestic and international travel required.",
+        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4211",
         "source": "Employer posting",
         "applicationMethod": "Employer application portal",
         "certifications": [],
@@ -88,23 +92,25 @@
         "added": "2026-12-08",
         "lastAttemptedDate": "2026-12-08",
         "eligibility": [
-          "College students"
+          "Experienced professionals"
         ],
-        "features": [],
+        "features": [
+          "Travel required"
+        ],
         "qualifications": {
-          "requiredYears": null,
+          "requiredYears": 5,
           "requiredGeneralYears": null,
           "preferredYears": null,
-          "educationText": "Full-time engineering student at an accredited college or university, minimum 3.0 GPA. Mechanical engineering preferred.",
-          "experienceText": "Microsoft Office and communication skills required. CAD/CAE familiarity preferred. No minimum professional years specified.",
+          "educationText": "Employer lists a master’s or PhD in engineering or science and names electrical, mechanical or computer engineering as preferred.",
+          "experienceText": "5+ years in industrial power systems. Requires hands-on control-system integration, power-system tools and industrial or R&D engineering experience.",
           "needsReview": false,
           "equivalentAccepted": null,
           "reviewBasis": "Official Auburn Hills employer inventory and individual requisition reviewed December 8. Apply leads to employer Workday."
         }
       },
       "evidence": {
-        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-3583",
-        "observedAt": "2026-12-11T15:33:54.621Z",
+        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4211",
+        "observedAt": "2026-12-11T15:34:01.864Z",
         "runId": 48814747863,
         "method": "official_public_page",
         "kind": "official_apply_visible",
@@ -112,56 +118,57 @@
         "applicationOptionConfirmed": true,
         "qualificationsReviewed": true,
         "deadlineReviewed": true,
-        "note": "Exact official vacancy and visible requisition-specific Apply confirmed in collector run 48814747863; full official detail independently reviewed December 11. Full-time engineering college/university enrollment, minimum 3.0 GPA, Office and communication skills, preferred CAD/CAE, January–August 2027, and 40-hour onsite expectation (part-time header conflict retained) match record. No explicit closing deadline identified; final application form not tested."
+        "note": "Exact official vacancy and visible requisition-specific Apply confirmed in collector run 48814747863; full official detail independently reviewed December 11. Graduate engineering/science education, at least five years industrial power systems, hands-on controls and integration, simulation tools and R&D experience, occasional travel, posted salary range match stored record. No explicit closing deadline identified; final application form not tested."
       }
     },
     {
-      "id": "job-bw-r2026-4129",
+      "id": "job-bw-r2026-4316",
       "expectedRecord": {
-        "title": "EPM Support Intern (Year-Round)",
-        "category": "AI & automation",
-        "experience": "Python scripting, Azure modeling, Microsoft Office and Power BI knowledge; no minimum professional years stated.",
-        "education": "Full-time accredited college, university or vocational/trade school enrollment; CS, CE or EE major or degree; minimum 3.0 GPA.",
-        "description": "Support engineering requirements analysis, internal software development and AI integration.",
-        "features": [
-          "Part-time schedule"
-        ],
-        "details": "At least three days onsite per week. Current full-time US work authorization required.",
-        "id": "job-bw-r2026-4129",
+        "id": "job-bw-r2026-4316",
         "employer": "BorgWarner",
+        "title": "Advanced Inverter Electrical Engineer",
         "location": "Auburn Hills, MI",
         "area": "Nearby",
-        "type": "Internship",
-        "level": "Student",
-        "pay": "Pay not disclosed",
-        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4129",
+        "category": "Emerging technology",
+        "type": "Full-time",
+        "level": "Experienced",
+        "pay": "$77,600–$133,200",
+        "description": "Design and simulate inverter electronics, troubleshoot hardware and validate circuit performance.",
+        "experience": "3+ years of electronic design required, 5+ preferred. Power electronics, analog circuit design, testing and simulation skills required.",
+        "education": "Bachelor’s degree in electrical engineering required. Master’s preferred.",
+        "details": "Auburn Hills, MI or Kokomo, IN. Up to 10% domestic and international travel. Must be currently authorized to work full time in the United States.",
+        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4316",
         "source": "Employer posting",
-        "checked": "2026-12-08",
-        "added": "2026-12-02",
+        "applicationMethod": "Employer application portal",
         "certifications": [],
         "status": "active",
-        "applicationMethod": "Employer application portal",
-        "applicationVerified": "2026-12-08",
-        "eligibility": [
-          "College students"
-        ],
         "verificationStatus": "verified",
         "applicationEvidence": "official_apply_visible",
-        "verificationNote": "Official employer requisition R2026-4129 reviewed; individual Apply link visible to employer Workday portal. Final form not tested; HRIS page indexed last week.\n2026-12-08: Individual posting showed job-specific employer application option. Final form not tested.",
+        "verificationNote": "Individual employer requisition and job-specific Apply link reviewed. Final form not tested.",
+        "checked": "2026-12-08",
+        "applicationVerified": "2026-12-08",
+        "added": "2026-12-08",
         "lastAttemptedDate": "2026-12-08",
+        "eligibility": [
+          "Experienced professionals"
+        ],
+        "features": [
+          "Travel required"
+        ],
         "qualifications": {
-          "requiredYears": null,
-          "preferredYears": null,
-          "experienceText": "Python scripting, Azure modeling, Microsoft Office and Power BI knowledge; no minimum professional years stated.",
-          "educationText": "Full-time accredited college, university or vocational/trade school enrollment; CS, CE or EE major or degree; minimum 3.0 GPA.",
+          "requiredYears": 3,
+          "requiredGeneralYears": null,
+          "preferredYears": 5,
+          "educationText": "Bachelor’s degree in electrical engineering required. Master’s preferred.",
+          "experienceText": "3+ years of electronic design required, 5+ preferred. Power electronics, analog circuit design, testing and simulation skills required.",
           "needsReview": false,
-          "reviewBasis": "Official employer posting reviewed 2026-12-02",
-          "equivalentAccepted": null
+          "equivalentAccepted": null,
+          "reviewBasis": "Official Auburn Hills employer inventory and individual requisition reviewed December 8. Apply leads to employer Workday."
         }
       },
       "evidence": {
-        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4129",
-        "observedAt": "2026-12-11T15:34:00.046Z",
+        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4316",
+        "observedAt": "2026-12-11T15:34:03.582Z",
         "runId": 48814747863,
         "method": "official_public_page",
         "kind": "official_apply_visible",
@@ -169,9 +176,9 @@
         "applicationOptionConfirmed": true,
         "qualificationsReviewed": true,
         "deadlineReviewed": true,
-        "note": "Exact official vacancy and visible requisition-specific Apply confirmed in collector run 48814747863; full official detail independently reviewed December 11. Full-time college/university/vocational enrollment, CS/CE/EE, minimum 3.0 GPA, Office, Azure, Python and Power BI skills, three onsite days and work authorization match record. No explicit closing deadline identified; final application form not tested."
+        "note": "Exact official vacancy and visible requisition-specific Apply confirmed in collector run 48814747863; full official detail independently reviewed December 11. Electrical engineering bachelor's required, master's preferred; three years electronic design required and five preferred, circuit analysis, hardware testing, Michigan or Indiana location, travel and work authorization, advertised salary match stored record. No explicit closing deadline identified; final application form not tested."
       }
     }
   ],
-  "leaseOwner": "owner-guarded-publisher-2026-12-11T15:38:14.184Z"
+  "leaseOwner": "owner-guarded-publisher-2026-12-11T15:55:34.890Z"
 }
