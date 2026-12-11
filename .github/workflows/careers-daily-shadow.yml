@@ -1,0 +1,54 @@
+name: Careers integrated daily shadow
+on:
+  push:
+    branches: [careers-publication-rebuild]
+    paths: ['.github/workflows/careers-daily-shadow.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: careers-daily-shadow
+  cancel-in-progress: false
+jobs:
+  shadow:
+    if: github.ref == 'refs/heads/careers-publication-rebuild'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: live-snapshot
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare one isolated production snapshot
+        run: |
+          mkdir -p /tmp/careers-shadow/out
+          cp careers/{maintenance-planner,source-planner,browser-evidence-adapters,discovery-pilot,publication-engine,daily-shadow-summary}.cjs /tmp/careers-shadow/
+          cp live-snapshot/careers/{jobs.json,source-review.json,maintenance-checkpoint.json,validation.js} /tmp/careers-shadow/
+          git -C live-snapshot rev-parse HEAD > /tmp/careers-shadow/out/main-commit.txt
+          cd /tmp/careers-shadow
+          npm init -y
+          npm install --save-exact playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Plan required vacancies and sources
+        run: |
+          node /tmp/careers-shadow/maintenance-planner.cjs > /tmp/careers-shadow/out/vacancy-queue.json
+          node /tmp/careers-shadow/source-planner.cjs > /tmp/careers-shadow/out/source-queue.json
+      - name: Bounded employer verification trial
+        run: node /tmp/careers-shadow/browser-evidence-adapters.cjs 12 > /tmp/careers-shadow/out/browser-evidence.json
+      - name: Bounded official discovery trial
+        run: node /tmp/careers-shadow/discovery-pilot.cjs > /tmp/careers-shadow/out/discovery.json
+      - name: Report reviewed versus unresolved work
+        run: node /tmp/careers-shadow/daily-shadow-summary.cjs /tmp/careers-shadow/out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: careers-daily-shadow
+          path: /tmp/careers-shadow/out/
+          retention-days: 14
