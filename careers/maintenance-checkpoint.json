@@ -2862,26 +2862,29 @@
     }
   },
   "publication": {
-    "state": "pending"
+    "state": "public_matches_commit",
+    "commit": "4f51792fa7f616288e9fe22dbb53396f8bbaaa76",
+    "jobsBlob": "eb4304b95f7080fe5d53b78a5d53a8bf2fb8a881",
+    "runId": 48819116272,
+    "jobId": 150102803645,
+    "publicDigest": "2d8fbc926b4b2cb5bcd3b605c0353959e667d16cf8ca44982d46612d7ea1f682",
+    "checkedAt": "2026-12-11T15:56:29.919Z"
   },
   "execution": {
     "date": "2026-12-11",
-    "status": "in_progress",
+    "status": "incomplete",
     "primaryStarted": false,
     "retryUsed": false,
-    "lease": {
-      "owner": "owner-public-proof-2026-12-11T16:03:58.037Z",
-      "expiresAt": "2026-12-11T16:15:58.037Z"
-    },
-    "lastProgressAt": "2026-12-11T16:03:58.037Z",
+    "lease": null,
+    "lastProgressAt": "2026-12-11T16:04:05.111Z",
     "vacanciesComplete": false,
     "coreSourcesComplete": false,
-    "validationPassed": false,
-    "publicationVerified": false,
+    "validationPassed": true,
+    "publicationVerified": true,
     "discoveryCheckpointed": false,
     "blockers": [
-      "All stored IDs have a recorded attempt across maintenance batches; many are diagnostics or inconclusive, not verification.",
-      "Platform-specific evidence and remaining qualification reviews, required core sources and public deployment confirmation outstanding."
+      "Existing vacancy evidence still requires qualification and platform review; recorded attempts are not all successful verification.",
+      "Required core-source coverage and discovery checkpoint outstanding."
     ],
     "ownerTransition": {
       "startedAt": "2026-12-11T15:20:50.658Z",
@@ -2910,7 +2913,7 @@
       "sourceReviewCommit": "ef4846a9d9ee1f6666b5fff2482847506afb4ebe",
       "error": null
     },
-    "publisherMode": "owner_authorized_migration",
+    "publisherMode": null,
     "publisherHandoff": null,
     "deterministicPublication": {
       "id": "reviewed-maintenance-2026-12-11-borgwarner-final-3",
@@ -2921,7 +2924,18 @@
         "job-bw-r2026-4211",
         "job-bw-r2026-4316"
       ],
-      "publicReadback": "pending"
-    }
+      "publicReadback": "public_matches_commit",
+      "publicProof": {
+        "state": "public_matches_commit",
+        "commit": "4f51792fa7f616288e9fe22dbb53396f8bbaaa76",
+        "jobsBlob": "eb4304b95f7080fe5d53b78a5d53a8bf2fb8a881",
+        "runId": 48819116272,
+        "jobId": 150102803645,
+        "publicDigest": "2d8fbc926b4b2cb5bcd3b605c0353959e667d16cf8ca44982d46612d7ea1f682",
+        "checkedAt": "2026-12-11T15:56:29.919Z"
+      }
+    },
+    "publisherTransfer": null,
+    "publication": "public_matches_commit"
   }
 }
