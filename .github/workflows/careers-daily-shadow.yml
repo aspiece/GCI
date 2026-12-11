@@ -2,7 +2,7 @@ name: Careers integrated daily shadow
 on:
   push:
     branches: [careers-publication-rebuild]
-    paths: ['.github/workflows/careers-daily-shadow.yml', 'careers/browser-evidence-adapters.cjs', 'careers/daily-shadow-summary.cjs']
+    paths: ['.github/workflows/careers-daily-shadow.yml', 'careers/browser-evidence-adapters.cjs', 'careers/daily-shadow-summary.cjs', 'careers/discovery-pilot.cjs', 'careers/source-planner.cjs']
   workflow_dispatch:
 permissions:
   contents: read
@@ -57,8 +57,8 @@ jobs:
           name: careers-shadow-vacancy-batches
           path: /tmp/careers-shadow/out/
           retention-days: 14
-      - name: Bounded official discovery trial
-        run: node /tmp/careers-shadow/discovery-pilot.cjs > /tmp/careers-shadow/out/discovery.json
+      - name: Review planned core sources and supported rotation
+        run: node /tmp/careers-shadow/discovery-pilot.cjs /tmp/careers-shadow/out/source-queue.json > /tmp/careers-shadow/out/discovery.json
       - name: Review individual discovery leads
         run: node /tmp/careers-shadow/discovery-detail-review.cjs /tmp/careers-shadow/out/discovery.json /tmp/careers-shadow/jobs.json | tee /tmp/careers-shadow/out/discovery-detail.json
       - name: Report reviewed versus unresolved work

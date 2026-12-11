@@ -32,6 +32,51 @@ const CONFIG=[
  {name:'Miller Industries',employer:'Miller Industries',host:'www.millc.com',inventory:'/careers/',kind:'paycor',local:false},
  {name:'GableTek',employer:'GableTek',host:'gabletek.com',inventory:'/services/careers.html',kind:'jazzhr',local:false}
 ];
+
+const PLATFORM_NAMES=new Set(['Indeed','LinkedIn']);
+// Exact public school routes from the approved source roster; a changed URL is
+// reported for review rather than fetched automatically.
+const SCHOOL_ROUTES=new Map([
+ ['GISD/GECS','https://www.geneseeisd.org/inside-gisd/gisd-jobs'],
+ ['GISD official hiring hub','https://www.geneseeisd.org/inside-gisd/gisd-jobs'],
+ ['Mid-Michigan Area Public Schools Consortium','https://www.applitrack.com/gcaps/onlineapp/default.aspx'],
+ ['Shiawassee RESD','https://www.sresd.org/about-us/departments/business-office/job-opportunities/'],
+ ['Shiawassee County Employment Consortium','https://jobs.redroverk12.com/org/1374'],
+ ['Lapeer County ISD','https://www.lapeerisd.org/page/employment-opportunities/'],
+ ['Oakland Human Resources Consortium','https://www.oakland.k12.mi.us/careers/ohrc'],
+ ['Livingston ESA','https://www.livingstonesa.org/o/lesa/page/join-our-team'],
+ ['Livingston ESA Application Consortium','https://www.applitrack.com/lesa/onlineapp/default.aspx'],
+ ['Oakland Schools ISD','https://www.applitrack.com/oaklandschools/onlineapp/default.aspx?Category=Technology']
+]);
+function routeKey(value){
+ try{const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||u.port)return null;
+ u.hash='';u.searchParams.sort();u.pathname=u.pathname.replace(/\/$/,'')||'/';return u.href;
+ }catch{return null}
+}
+function sourceTasks(sourcePlan){
+ const core=Array.isArray(sourcePlan?.core)?sourcePlan.core:[];
+ const rotation=Array.isArray(sourcePlan?.rotation)?sourcePlan.rotation:[];
+ const known=new Map(CONFIG.map(x=>[x.name,x]));
+ const toTask=(x,scope)=>{
+  const planned=routeKey(x.url), c=known.get(x.name);
+  if(PLATFORM_NAMES.has(x.name))return {name:x.name,scope,skip:'requires_platform_search'};
+  const expected=c?routeKey('https://'+c.host+c.inventory):routeKey(SCHOOL_ROUTES.get(x.name));
+  if(!expected||!planned||expected!==planned)return {name:x.name,scope,skip:!planned?'missing_roster_route':'route_not_supported'};
+  const u=new URL(planned);
+  const config=c||(x.name==='Shiawassee County Employment Consortium'
+    ?{name:x.name,employer:x.name,host:u.hostname,inventory:u.pathname,kind:'redrover',local:false}
+    :{name:x.name,employer:x.name,host:u.hostname,inventory:u.pathname,kind:'school_route_audit',local:false});
+  return {name:x.name,scope,url:planned,config};
+ };
+ const mandatory=core.map(x=>toTask(x,'core'));
+ const included=new Set(mandatory.map(x=>x.name));
+ let rotationProbes=0;
+ const eligible=rotation.filter(x=>!included.has(x.name)).map(x=>toTask(x,'rotation'));
+ // Keep this first rollout bounded. Unsupported rotation routes remain outstanding.
+ const rotating=eligible.map(t=>t.skip?t:(rotationProbes++<3?t:{name:t.name,scope:'rotation',skip:'rotation_probe_budget'}));
+ return [...mandatory,...rotating];
+}
+
 function canonical(href,base,config){
  try{const u=new URL(href,base);if(u.protocol!=='https:'||u.username||u.password||u.port)return null;u.hash='';
  if(config.kind==='redrover'){if(u.hostname!==config.host||!new RegExp('^'+config.inventory+'/opening/\\d+/?$','i').test(u.pathname))return null;u.search='';u.pathname=u.pathname.replace(/\/$/,'');}
@@ -58,26 +103,33 @@ function classifyLinks(links,config,board,base){
  }
  return leads.sort((a,b)=>Number(b.localSignal)-Number(a.localSignal)||Number(b.geographySignal==='Nearby')-Number(a.geographySignal==='Nearby')||Number(a.geographySignal==='outside Michigan')-Number(b.geographySignal==='outside Michigan')||Number(b.possibleGraduatePath)-Number(a.possibleGraduatePath)||a.titleSignal.localeCompare(b.titleSignal));
 }
-async function run(board,roster){
+async function run(board,sourcePlan){
  const {chromium}=require('playwright'),browser=await chromium.launch({headless:true});
- const results=[];
- try{for(const c of CONFIG){
-  const source=roster.sources.find(s=>s.name===c.name);
-  if(!source?.officialUrl){results.push({name:c.name,attempted:false,outcome:'missing_roster_route',leads:[]});continue}
-  let base;try{base=new URL(source.officialUrl);if(base.protocol!=='https:'||base.hostname!==c.host||base.pathname.replace(/\/$/,'')!==c.inventory.replace(/\/$/,''))throw Error('route mismatch')}catch(e){results.push({name:c.name,attempted:false,outcome:'roster_route_mismatch',leads:[]});continue}
+ const results=[],observed=new Map();
+ try{for(const task of sourceTasks(sourcePlan)){
+  const {config:c,name,scope,url}=task;
+  if(task.skip){results.push({name,scope,attempted:false,outcome:task.skip,leads:[]});continue}
+  const prior=observed.get(url);
+  if(prior){results.push({...prior,name,scope,sharedRouteOf:prior.name,leads:[]});continue}
+  const save=(row)=>{const v={name,scope,route:url,attempted:true,observedAt:new Date().toISOString(),...row};observed.set(url,v);results.push(v)};
   const context=await browser.newContext({acceptDownloads:false});
   try{
-   const page=await context.newPage(),response=await page.goto(base.href,{waitUntil:'domcontentloaded',timeout:18000});
-   if(response?.status()===200)await page.waitForTimeout(1600);
-   const finalUrl=page.url(),u=new URL(finalUrl),status=response?.status()??null;
-   if(status!==200||u.hostname!==c.host){results.push({name:c.name,attempted:true,status,finalUrl,observedAt:new Date().toISOString(),outcome:'requires_research',leads:[]});continue}
+   const page=await context.newPage(),response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:15000});
+   const status=response?.status()??null;
+   if(status===200)await page.waitForTimeout(1000);
+   const finalUrl=page.url();
+   if(status!==200||routeKey(finalUrl)!==url){
+    save({status,outcome:status===403||status===429?'blocked_or_rate_limited':status===200?'unexpected_redirect':'requires_research',leads:[]});
+    continue;
+   }
    const links=await page.evaluate(()=>[...document.querySelectorAll('a[href]')].filter(a=>a.getClientRects().length&&getComputedStyle(a).visibility==='visible').slice(0,700).map(a=>({href:a.href,label:(a.innerText||a.getAttribute('aria-label')||'').trim(),context:(()=>{let best=a.innerText||'';for(let el=a.parentElement,depth=0;el&&depth<5;el=el.parentElement,depth++){const t=(el.innerText||'').trim();if(t.length>500)break;const destinations=new Set([...el.querySelectorAll('a[href]')].map(x=>x.href));if(destinations.size>1)break;if(t.length>best.length)best=t;}return best.slice(0,350)})()})));
    const leads=classifyLinks(links,c,board,finalUrl);
-   results.push({name:c.name,attempted:true,status,finalUrl,observedAt:new Date().toISOString(),outcome:'partial_inventory',visibleLinksInspected:links.length,leads});
-  }catch(e){results.push({name:c.name,attempted:true,observedAt:new Date().toISOString(),outcome:'blocked_or_failed',error:String(e).slice(0,300),leads:[]})}finally{await context.close()}
+   const relevantLinks=c.kind==='school_route_audit'?links.filter(a=>/employment|vacanc|current openings|job (?:opportunities|postings|openings)|apply|position/i.test(a.label)).length:links.filter(a=>canonical(a.href,finalUrl,c)).length;
+   save({status,outcome:relevantLinks?(c.kind==='school_route_audit'?'official_route_reviewed_inventory_pending':'partial_inventory'):'inventory_not_observed',visibleLinksInspected:links.length,relevantLinks,completeInventory:false,leads});
+  }catch(e){save({outcome:'blocked_or_failed',errorType:e.name,leads:[]});}finally{await context.close()}
  }}finally{await browser.close()}
  const all=results.flatMap(x=>x.leads),unique=[...new Map(all.map(x=>[identity(x.url),x])).values()];
- return {date:V.localDate(),scope:'read-only official source discovery pilot; no verified vacancies or complete inventories claimed',sourceAttempts:results.filter(x=>x.attempted).length,completeInventories:0,distinctLeads:unique.length,unmatchedLeads:unique.filter(x=>!x.existingUrlMatch).length,graduateSignals:unique.filter(x=>x.possibleGraduatePath).length,localOrNearbySignals:unique.filter(x=>['Genesee County','Nearby'].includes(x.geographySignal)).length,outsideMichiganSignals:unique.filter(x=>x.geographySignal==='outside Michigan').length,qualifyingNewVacancies:0,results};
+ return {date:sourcePlan.date,scope:'read-only planned public source checks; route reviews and leads are not complete inventories',sourceAttempts:results.filter(x=>x.attempted).length,networkAttempts:observed.size,completeInventories:0,distinctLeads:unique.length,unmatchedLeads:unique.filter(x=>!x.existingUrlMatch).length,graduateSignals:unique.filter(x=>x.possibleGraduatePath).length,localOrNearbySignals:unique.filter(x=>['Genesee County','Nearby'].includes(x.geographySignal)).length,outsideMichiganSignals:unique.filter(x=>x.geographySignal==='outside Michigan').length,qualifyingNewVacancies:0,results};
 }
-if(require.main===module){const b=JSON.parse(fs.readFileSync(path.join(__dirname,'jobs.json'),'utf8')),s=JSON.parse(fs.readFileSync(path.join(__dirname,'source-review.json'),'utf8'));run(b,s).then(x=>console.log(JSON.stringify(x,null,2))).catch(e=>{console.error(e);process.exitCode=1});}
-module.exports={canonical,identity,classifyLinks,geography,CONFIG};
+if(require.main===module){const file=process.argv[2],read=p=>JSON.parse(fs.readFileSync(p,'utf8')),b=read(path.join(__dirname,'jobs.json'));const fallback=file?null:read(path.join(__dirname,'source-review.json'));const s=file?read(file):{date:V.localDate(),core:CONFIG.map(x=>({name:x.name,url:fallback.sources.find(a=>a.name===x.name)?.officialUrl})),rotation:[]};run(b,s).then(x=>console.log(JSON.stringify(x,null,2))).catch(e=>{console.error(e);process.exitCode=1});}
+module.exports={canonical,identity,classifyLinks,geography,CONFIG,sourceTasks,routeKey};

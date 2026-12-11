@@ -9,3 +9,19 @@ test('betterteam and JazzHR generic routes excluded',()=>{assert.equal(canonical
 
 test('distinguish local, nearby, out of state and unknown work locations',()=>{assert.equal(geography('Flint, MI').area,'Genesee County');assert.equal(geography('Auburn Hills, MI').area,'Nearby');assert.equal(geography('Dallas, TX').area,'outside Michigan');assert.equal(geography('Flint').area,'unknown');});
 test('instructional titles are not first-job technical leads',()=>{const links=[{href:'/org/GISD/opening/123',label:'Instructor for Equipment Technician',context:'Flint, MI'},{href:'/org/GISD/opening/124',label:'IT Technician',context:'Flint, MI'}];const r=classifyLinks(links,rr,{jobs:[]},base);assert.equal(r.length,1);assert.equal(r[0].geographySignal,'Genesee County');});
+
+const {sourceTasks,routeKey}=require('./discovery-pilot.cjs');
+test('mandatory routes run before rotation, with blocked platforms marked for separate review',()=>{
+ const core=[{name:'GISD/GECS',url:'https://www.geneseeisd.org/inside-gisd/gisd-jobs'},{name:'GISD official hiring hub',url:'https://www.geneseeisd.org/inside-gisd/gisd-jobs'},{name:'Indeed',url:'https://www.indeed.com/'},{name:'LinkedIn',url:'https://www.linkedin.com/jobs/'},{name:'Shiawassee County Employment Consortium',url:'https://jobs.redroverk12.com/org/1374'}];
+ const rows=sourceTasks({core,rotation:[{name:'Miller Industries',url:'https://www.millc.com/careers/'}]});
+ assert.deepEqual(rows.map(x=>x.scope),['core','core','core','core','core','rotation']);
+ assert.equal(rows[0].url,rows[1].url);
+ assert.equal(rows[2].skip,'requires_platform_search');assert.equal(rows[3].skip,'requires_platform_search');
+ assert.equal(canonical('/org/1374/opening/55',rows[4].url,rows[4].config),'https://jobs.redroverk12.com/org/1374/opening/55');
+ assert.equal(canonical('/org/GECS/opening/55',rows[4].url,rows[4].config),null);
+});
+test('unknown or modified roster routes are not automatically fetched',()=>{
+ const rows=sourceTasks({core:[{name:'Oakland Schools ISD',url:'https://www.applitrack.com/oaklandschools/onlineapp/default.aspx?Category=Technology'},{name:'Livingston ESA',url:'https://example.com/'},{name:'Lapeer County ISD',url:null}],rotation:[{name:'Unrecognized',url:'https://example.org/'}]});
+ assert.equal(rows[0].config.kind,'school_route_audit');assert.equal(rows[1].skip,'route_not_supported');assert.equal(rows[2].skip,'missing_roster_route');assert.equal(rows[3].skip,'route_not_supported');
+ assert.equal(routeKey('https://example.org:8888/'),null);
+});
