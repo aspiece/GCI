@@ -13,7 +13,7 @@ jobs:
   shadow:
     if: github.ref == 'refs/heads/careers-publication-rebuild'
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,7 +29,7 @@ jobs:
       - name: Prepare one isolated production snapshot
         run: |
           mkdir -p /tmp/careers-shadow/out
-          cp careers/{maintenance-planner,source-planner,browser-evidence-adapters,discovery-pilot,publication-engine,daily-shadow-summary}.cjs /tmp/careers-shadow/
+          cp careers/{maintenance-planner,source-planner,browser-evidence-adapters,discovery-pilot,discovery-detail-review,publication-engine,daily-shadow-summary}.cjs /tmp/careers-shadow/
           cp live-snapshot/careers/{jobs.json,source-review.json,maintenance-checkpoint.json,validation.js} /tmp/careers-shadow/
           git -C live-snapshot rev-parse HEAD > /tmp/careers-shadow/out/main-commit.txt
           cd /tmp/careers-shadow
@@ -44,6 +44,8 @@ jobs:
         run: node /tmp/careers-shadow/browser-evidence-adapters.cjs 12 > /tmp/careers-shadow/out/browser-evidence.json
       - name: Bounded official discovery trial
         run: node /tmp/careers-shadow/discovery-pilot.cjs > /tmp/careers-shadow/out/discovery.json
+      - name: Review individual discovery leads
+        run: node /tmp/careers-shadow/discovery-detail-review.cjs /tmp/careers-shadow/out/discovery.json /tmp/careers-shadow/jobs.json | tee /tmp/careers-shadow/out/discovery-detail.json
       - name: Report reviewed versus unresolved work
         run: node /tmp/careers-shadow/daily-shadow-summary.cjs /tmp/careers-shadow/out
       - uses: actions/upload-artifact@v4
