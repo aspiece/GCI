@@ -1,17 +1,17 @@
-name: Careers integrated daily shadow
+name: Careers evidence review shadow
 on:
   push:
-    branches: [careers-publication-rebuild]
+    branches: [careers-evidence-apply-review]
     paths: ['.github/workflows/careers-daily-shadow.yml']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: careers-daily-shadow
+  group: careers-evidence-apply-review
   cancel-in-progress: false
 jobs:
   shadow:
-    if: github.ref == 'refs/heads/careers-publication-rebuild'
+    if: github.ref == 'refs/heads/careers-evidence-apply-review'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -50,6 +50,13 @@ jobs:
             mv "$batch.evidence.tmp" "$batch.evidence.json"
           done
           node -e 'const fs=require("fs"); const results=fs.readdirSync("out").filter(f=>f.endsWith(".evidence.json")).flatMap(f=>JSON.parse(fs.readFileSync("out/"+f)).results); fs.writeFileSync("out/browser-evidence.json",JSON.stringify({results},null,2))'
+      - name: Summarize portal coverage without sensitive text
+        if: always()
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/browser-evidence.json ]; then
+            node -e 'const records=require("./out/browser-evidence.json").results, summary={};for (const r of records){const k=r.adapter||"unsupported",s=summary[k]||={planned:0,attempted:0,ready:0};s.planned++;s.attempted+=Number(r.attempted===true);s.ready+=Number(r.outcome==="posting_and_apply_evidence_ready_for_review");}console.log(JSON.stringify(summary,null,2));'
+          fi
       - name: Preserve vacancy batch evidence
         if: always()
         uses: actions/upload-artifact@v4
