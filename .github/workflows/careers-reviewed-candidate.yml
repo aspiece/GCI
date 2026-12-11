@@ -43,6 +43,45 @@ jobs:
           fs.writeFileSync('out/candidate.json',JSON.stringify(candidate,null,2)+'\n');
           console.log(JSON.stringify({scope:'validated candidate only, no production write',summary:candidate.summary,changed:changed.map(j=>({id:j.id,checked:j.checked,applicationEvidence:j.applicationEvidence}))},null,2));
           NODE
+      - name: Rehearse atomic publication and independent Git readback
+        run: |
+          mkdir -p /tmp/careers-publication-rehearsal
+          git -C /tmp/careers-publication-rehearsal init -q
+          cd /tmp/careers-publication-rehearsal
+          git config user.name "Careers rehearsal"
+          git config user.email "careers-rehearsal@example.invalid"
+          mkdir careers
+          cp /tmp/careers-reviewed/jobs.json careers/jobs.json
+          cp /tmp/careers-reviewed/validation.js careers/validation.js
+          git add careers
+          git commit -qm "Baseline production snapshot"
+          # This local repository has no remote or credentials.
+          test -z "$(git remote)"
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+          const base=fs.readFileSync('careers/jobs.json');
+          const p=JSON.parse(fs.readFileSync('/tmp/careers-reviewed/pilot-reviewed-evidence.json'));
+          assert.equal(crypto.createHash('sha1').update('blob '+base.length+'\0').update(base).digest('hex'),p.expectedJobsBlob);
+          const candidate=JSON.parse(fs.readFileSync('/tmp/careers-reviewed/out/candidate.json'));
+          assert.equal(candidate.archive.length,0,'This rehearsal supports upserts only');
+          require('./careers/validation.js');
+          const v=globalThis.CareerValidation.validateBoard(candidate.board);
+          assert.equal(v.fatal,null);assert.equal(v.errors.length,0);
+          fs.writeFileSync('careers/jobs.json',JSON.stringify(candidate.board,null,2)+'\n');
+          fs.writeFileSync('careers/rehearsal-audit.json',JSON.stringify({mode:'local rehearsal only',evidenceRun:p.runId,expectedJobsBlob:p.expectedJobsBlob,updatedIds:p.reviews.map(x=>x.id),publicReadback:false},null,2)+'\n');
+          NODE
+          git add careers/jobs.json careers/rehearsal-audit.json
+          git commit -qm "Apply validated evidence and audit atomically"
+          git show HEAD:careers/jobs.json > /tmp/careers-reviewed/out/commit-readback.json
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const read=JSON.parse(fs.readFileSync('/tmp/careers-reviewed/out/commit-readback.json'));
+          const expected=JSON.parse(fs.readFileSync('/tmp/careers-reviewed/out/candidate.json')).board;
+          assert.deepEqual(read,expected);
+          require('./careers/validation.js');
+          const r=globalThis.CareerValidation.validateBoard(read);assert.equal(r.fatal,null);assert.equal(r.errors.length,0);
+          console.log(JSON.stringify({mode:'local publication rehearsal',records:r.jobs.length,committedReadbackMatches:true,remotePush:false,publicDeployment:false}));
+          NODE
       - uses: actions/upload-artifact@v4
         with:
           name: careers-reviewed-candidate
