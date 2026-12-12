@@ -2084,10 +2084,13 @@
   },
   "execution": {
     "date": "2026-12-12",
-    "status": "incomplete",
+    "status": "in_progress",
     "primaryStarted": true,
-    "retryUsed": false,
-    "lease": null,
+    "retryUsed": true,
+    "lease": {
+      "owner": "retry-6d2b909e-4810-8322-bdd5-51a95251cb16",
+      "expiresAt": "2026-12-12T17:15:42.431Z"
+    },
     "lastProgressAt": "2026-12-12T14:57:37.837Z",
     "vacanciesComplete": false,
     "coreSourcesComplete": false,
