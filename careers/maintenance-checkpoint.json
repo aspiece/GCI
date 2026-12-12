@@ -1155,6 +1155,295 @@
         "status": 200,
         "outcome": "nontext_requires_review",
         "collectorRun": 48984828225
+      },
+      "job-gm-jr-202624899": {
+        "id": "job-gm-jr-202624899",
+        "url": "https://search-careers.gm.com/en/jobs/jr-202624899/it-site-support-engineer/",
+        "observedAt": "2026-12-12T14:21:25.810Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 403,
+        "outcome": "access_limited",
+        "collectorRun": 48984828225
+      },
+      "job-inteva-inf-26-00006": {
+        "id": "job-inteva-inf-26-00006",
+        "url": "https://www.appone.com/MainInfoReq.asp?Adid=&B_ID=5&CountryID=3&LanguageID=2&R_ID=7214197&SearchScreenID=311&fid=1",
+        "observedAt": "2026-12-12T14:21:25.831Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "response_requires_evidence_review",
+        "signals": {
+          "titleTextPresent": true,
+          "applyTextPresent": true,
+          "closureTextPresent": false
+        },
+        "bodyBytesRead": 28157,
+        "collectorRun": 48984828225
+      },
+      "job-jabil-j2472016": {
+        "id": "job-jabil-j2472016",
+        "url": "https://jobs.jabil.com/en/job/auburn-hills/pcb-electronics-test-technician-2nd-shift/626/103264940368",
+        "observedAt": "2026-12-12T14:21:26.896Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "response_requires_evidence_review",
+        "signals": {
+          "titleTextPresent": true,
+          "applyTextPresent": true,
+          "closureTextPresent": false
+        },
+        "bodyBytesRead": 51940,
+        "collectorRun": 48984828225
+      },
+      "job-jdyfrf": {
+        "id": "job-jdyfrf",
+        "url": "https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d062b78ed40162c115c41f3266&id=8a7887a1a150293901a17e459a0a1d61&lang=en&source=",
+        "adapter": "paycor",
+        "observedAt": "2026-12-12T14:21:27.547Z",
+        "attempted": true,
+        "status": 200,
+        "finalUrl": "https://www.amigomobility.com/careers/?gnk=job&gni=8a7887a1a150293901a17e459a0a1d61&lang=en",
+        "outcome": "requires_research",
+        "applicationVerified": false,
+        "collectorRun": 48984828225
+      },
+      "job-jra-r0143857": {
+        "id": "job-jra-r0143857",
+        "url": "https://careers.hitachi.com/mechanical-engineering-internship-co-op/job/R0143857",
+        "observedAt": "2026-12-12T14:21:31.700Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "response_requires_evidence_review",
+        "signals": {
+          "titleTextPresent": true,
+          "applyTextPresent": true,
+          "closureTextPresent": false
+        },
+        "bodyBytesRead": 54706,
+        "collectorRun": 48984828225
+      },
+      "job-jra-r0143858": {
+        "id": "job-jra-r0143858",
+        "url": "https://careers.hitachi.com/controls-engineering-internship-co-op/job/R0143858",
+        "observedAt": "2026-12-12T14:21:32.370Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "response_requires_evidence_review",
+        "signals": {
+          "titleTextPresent": true,
+          "applyTextPresent": true,
+          "closureTextPresent": false
+        },
+        "bodyBytesRead": 57582,
+        "collectorRun": 48984828225
+      },
+      "job-lear-49908": {
+        "id": "job-lear-49908",
+        "url": "https://jobs.lear.com/job/Auburn-Hills-Maintenance-Technician-(Automation-Repair-Tech)-MI-48326/1450477333/",
+        "observedAt": "2026-12-12T14:21:32.919Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "response_requires_evidence_review",
+        "signals": {
+          "titleTextPresent": true,
+          "applyTextPresent": true,
+          "closureTextPresent": false
+        },
+        "bodyBytesRead": 132856,
+        "collectorRun": 48984828225
+      },
+      "job-lear-50258": {
+        "id": "job-lear-50258",
+        "url": "https://jobs.lear.com/job/Auburn-Hills-Site-IT-Support-Analyst-I-MI-48326/1455696733/",
+        "observedAt": "2026-12-12T14:21:34.449Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "response_requires_evidence_review",
+        "signals": {
+          "titleTextPresent": true,
+          "applyTextPresent": true,
+          "closureTextPresent": false
+        },
+        "bodyBytesRead": 131369,
+        "collectorRun": 48984828225
+      },
+      "job-mott-ai-fellow": {
+        "id": "job-mott-ai-fellow",
+        "url": "https://www.mott.org/about/careers/ai-fellow/",
+        "observedAt": "2026-12-12T14:21:35.904Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "response_requires_evidence_review",
+        "signals": {
+          "titleTextPresent": true,
+          "applyTextPresent": true,
+          "closureTextPresent": false
+        },
+        "bodyBytesRead": 62518,
+        "collectorRun": 48984828225
+      },
+      "job-o3nqot": {
+        "id": "job-o3nqot",
+        "url": "https://careers.mclaren.org/jobs/business-intelligence-developer-39088",
+        "observedAt": "2026-12-12T14:21:36.195Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "response_requires_evidence_review",
+        "signals": {
+          "titleTextPresent": true,
+          "applyTextPresent": true,
+          "closureTextPresent": false
+        },
+        "bodyBytesRead": 76494,
+        "collectorRun": 48984828225
+      },
+      "job-oxford-19116": {
+        "id": "job-oxford-19116",
+        "url": "https://www.applitrack.com/oaklandschools/onlineapp/1BrowseFile.aspx?id=209651",
+        "observedAt": "2026-12-12T14:21:36.528Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "nontext_requires_review",
+        "collectorRun": 48984828225
+      },
+      "job-wadetrim-3027": {
+        "id": "job-wadetrim-3027",
+        "url": "https://jobs.lever.co/wadetrim/17a7ff4f-46fd-4ab2-b988-9700648d2d7f",
+        "observedAt": "2026-12-12T14:21:37.035Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "response_requires_evidence_review",
+        "signals": {
+          "titleTextPresent": true,
+          "applyTextPresent": false,
+          "closureTextPresent": false
+        },
+        "bodyBytesRead": 262144,
+        "collectorRun": 48984828225
+      },
+      "job-zf-86767": {
+        "id": "job-zf-86767",
+        "url": "https://jobs.zf.com/job/Fenton-Automation-Maintenance-Technician-MI-48430/1385140433/",
+        "observedAt": "2026-12-12T14:21:37.180Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "response_requires_evidence_review",
+        "signals": {
+          "titleTextPresent": true,
+          "applyTextPresent": true,
+          "closureTextPresent": false
+        },
+        "bodyBytesRead": 262144,
+        "collectorRun": 48984828225
+      },
+      "job-bw-r2025-3905": {
+        "id": "job-bw-r2025-3905",
+        "url": "https://www.borgwarner.com/careers/job-search?id=R2025-3905",
+        "observedAt": "2026-12-12T14:21:40.903Z",
+        "attempted": true,
+        "status": 200,
+        "finalUrl": "https://www.borgwarner.com/careers/job-search?id=R2025-3905",
+        "adapter": "borgwarner",
+        "routeMatch": true,
+        "titleMatch": true,
+        "locationMatch": true,
+        "employerMatch": true,
+        "requisitionMatch": true,
+        "visibleApply": true,
+        "applyLabel": "APPLY",
+        "applyHref": "https://borgwarner.wd5.myworkdayjobs.com/BorgWarner_Careers/job/Auburn-Hills---Michigan---USA/PMT-Engineer---Analytics-and-Automation_R2025-3905/apply",
+        "closureSignal": false,
+        "qualificationCueCount": 7,
+        "qualificationEvidence": [
+          "Support user adoption and change management through demos, trainings, and guidance, ensuring all solutions meet governance, security, and compliance requirements",
+          "Key Requirements",
+          "Automation & Scripting Skills: Strong Python, REST API, SQL, Power Query, and JQL capabilities to automate data collection and transformation.",
+          "Bachelor's Degree in Computer Science (or equivalent) required. Master's Degree preferred",
+          "4-6 years of development experience",
+          "Strong enthusiasm for AI, AI Agents, Automation, and Digital Transformation, supported by initial academic or hands-on experience",
+          "Experience with Microsoft Copilot, Power Platform (Power Automate, Power Apps), cloud-based AI services, or RPA/automation tools"
+        ],
+        "deadlineEvidence": [],
+        "qualificationReviewRequired": true,
+        "outcome": "posting_and_apply_evidence_ready_for_review",
+        "applicationVerified": false,
+        "collectorRun": 48984828225
+      },
+      "job-bw-r2026-3583": {
+        "id": "job-bw-r2026-3583",
+        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-3583",
+        "observedAt": "2026-12-12T14:21:42.862Z",
+        "attempted": true,
+        "status": 200,
+        "finalUrl": "https://www.borgwarner.com/careers/job-search?id=R2026-3583",
+        "adapter": "borgwarner",
+        "routeMatch": true,
+        "titleMatch": false,
+        "locationMatch": false,
+        "employerMatch": true,
+        "requisitionMatch": false,
+        "visibleApply": false,
+        "applyLabel": null,
+        "applyHref": null,
+        "closureSignal": false,
+        "qualificationCueCount": 0,
+        "qualificationEvidence": [],
+        "deadlineEvidence": [],
+        "qualificationReviewRequired": true,
+        "outcome": "requires_research",
+        "applicationVerified": false,
+        "collectorRun": 48984828225
+      },
+      "job-bw-r2026-3599": {
+        "id": "job-bw-r2026-3599",
+        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-3599",
+        "observedAt": "2026-12-12T14:21:44.605Z",
+        "attempted": true,
+        "status": 200,
+        "finalUrl": "https://www.borgwarner.com/careers/job-search?id=R2026-3599",
+        "adapter": "borgwarner",
+        "routeMatch": true,
+        "titleMatch": true,
+        "locationMatch": true,
+        "employerMatch": true,
+        "requisitionMatch": true,
+        "visibleApply": true,
+        "applyLabel": "APPLY",
+        "applyHref": "https://borgwarner.wd5.myworkdayjobs.com/BorgWarner_Careers/job/Auburn-Hills---Michigan---USA/IAM-Security-Engineer_R2026-3599/apply",
+        "closureSignal": false,
+        "qualificationCueCount": 13,
+        "qualificationEvidence": [
+          "Lead MFA/Passkey implementation and support SSO integrations and ensure alignment with security requirements.",
+          "Lead Automation of the digital certification process",
+          "EDUCATION AND EXPERIENCE (Minimum Qualifications)",
+          "Required: A bachelor’s degree in cybersecurity, computer science, computer engineering, or related field. Equivalent professional experience may be considered in lieu of formal degree",
+          "3-5 years experience in cybersecurity, IT, or similar discipline, with at least 2 years of hands-on identity security experience.",
+          "3+ years of hands-on experience administering Active Directory, including a strong understanding of its core components and services.",
+          "Hands-on experience with one or more IAM/IAG platforms.",
+          "Experience onboarding applications into IAM platforms.",
+          "Experience setting up a new domain from start to finish.",
+          "Experience working with DNS and common DNS record types.",
+          "Certifications such as: CISSP, SC-300, CCSP, Security+, etc., highly preferred. – Microsoft certifications",
+          "Familiarity with PowerShell scripting.",
+          "Experience working in a ticket tracking system."
+        ],
+        "deadlineEvidence": [],
+        "qualificationReviewRequired": true,
+        "outcome": "posting_and_apply_evidence_ready_for_review",
+        "applicationVerified": false,
+        "collectorRun": 48984828225
       }
     }
   },
@@ -1167,8 +1456,8 @@
     "retryUsed": false,
     "lease": {
       "owner": "primary-ccb992c0-1ec8-8320-84be-3bd3f969d1b7",
-      "expiresAt": "2026-12-12T15:08:18.778Z"
+      "expiresAt": "2026-12-12T15:08:20.839Z"
     },
-    "lastProgressAt": "2026-12-12T14:56:18.778Z"
+    "lastProgressAt": "2026-12-12T14:56:20.839Z"
   }
 }
