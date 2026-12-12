@@ -40,23 +40,335 @@ jobs:
         run: |
           node /tmp/careers-shadow/maintenance-planner.cjs > /tmp/careers-shadow/out/vacancy-queue.json
           node /tmp/careers-shadow/source-planner.cjs > /tmp/careers-shadow/out/source-queue.json
-      - name: Collect unresolved vacancy batches
+      - name: Prepare batch inputs
         run: |
           cd /tmp/careers-shadow
           node -e 'const p=require("./out/vacancy-queue.json"); p.batches.forEach((b,i)=>require("fs").writeFileSync("out/batch-"+i+".json",JSON.stringify(b)))'
-          for batch in out/batch-*.json; do
-            [ -f "$batch" ] || continue
+          node -e 'const p=require("./out/vacancy-queue.json"); if(p.batches.length>20)throw Error("Batch capacity exceeded; extend workflow before continuing")'
+      - name: Collect vacancy batch 0
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-0.json
+          if [ -f "$batch" ]; then
             node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
             mv "$batch.evidence.tmp" "$batch.evidence.json"
-          done
-          node -e 'const fs=require("fs"); const results=fs.readdirSync("out").filter(f=>f.endsWith(".evidence.json")).flatMap(f=>JSON.parse(fs.readFileSync("out/"+f)).results); fs.writeFileSync("out/browser-evidence.json",JSON.stringify({results},null,2))'
-      - name: Preserve vacancy batch evidence
+          fi
+      - name: Persist vacancy batch 0
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-vacancy-batches
-          path: /tmp/careers-shadow/out/
+          name: careers-shadow-batch-0
+          path: /tmp/careers-shadow/out/batch-0.json.evidence.json
+          if-no-files-found: ignore
           retention-days: 14
+      - name: Collect vacancy batch 1
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-1.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 1
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-1
+          path: /tmp/careers-shadow/out/batch-1.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 2
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-2.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 2
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-2
+          path: /tmp/careers-shadow/out/batch-2.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 3
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-3.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 3
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-3
+          path: /tmp/careers-shadow/out/batch-3.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 4
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-4.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 4
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-4
+          path: /tmp/careers-shadow/out/batch-4.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 5
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-5.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 5
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-5
+          path: /tmp/careers-shadow/out/batch-5.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 6
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-6.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 6
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-6
+          path: /tmp/careers-shadow/out/batch-6.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 7
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-7.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 7
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-7
+          path: /tmp/careers-shadow/out/batch-7.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 8
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-8.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 8
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-8
+          path: /tmp/careers-shadow/out/batch-8.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 9
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-9.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 9
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-9
+          path: /tmp/careers-shadow/out/batch-9.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 10
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-10.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 10
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-10
+          path: /tmp/careers-shadow/out/batch-10.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 11
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-11.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 11
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-11
+          path: /tmp/careers-shadow/out/batch-11.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 12
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-12.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 12
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-12
+          path: /tmp/careers-shadow/out/batch-12.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 13
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-13.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 13
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-13
+          path: /tmp/careers-shadow/out/batch-13.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 14
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-14.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 14
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-14
+          path: /tmp/careers-shadow/out/batch-14.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 15
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-15.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 15
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-15
+          path: /tmp/careers-shadow/out/batch-15.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 16
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-16.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 16
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-16
+          path: /tmp/careers-shadow/out/batch-16.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 17
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-17.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 17
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-17
+          path: /tmp/careers-shadow/out/batch-17.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 18
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-18.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 18
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-18
+          path: /tmp/careers-shadow/out/batch-18.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Collect vacancy batch 19
+        run: |
+          cd /tmp/careers-shadow
+          batch=out/batch-19.json
+          if [ -f "$batch" ]; then
+            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
+            mv "$batch.evidence.tmp" "$batch.evidence.json"
+          fi
+      - name: Persist vacancy batch 19
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-shadow-batch-19
+          path: /tmp/careers-shadow/out/batch-19.json.evidence.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Aggregate vacancy evidence
+        run: |
+          cd /tmp/careers-shadow
+          node -e 'const fs=require("fs"); const results=fs.readdirSync("out").filter(f=>f.endsWith(".evidence.json")).flatMap(f=>JSON.parse(fs.readFileSync("out/"+f)).results); fs.writeFileSync("out/browser-evidence.json",JSON.stringify({results},null,2))'
       - name: Review planned core sources and supported rotation
         run: node /tmp/careers-shadow/discovery-pilot.cjs /tmp/careers-shadow/out/source-queue.json > /tmp/careers-shadow/out/discovery.json
       - name: Review individual discovery leads
