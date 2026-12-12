@@ -274,11 +274,24 @@ test('Apprenticeship resources are separate from live vacancies',{timeout:30000}
   assert.match(await resources.textContent(),/first work for a participating employer/);
   assert.equal(await resources.locator('.career-card').count(),0);
   assert.equal(await count(page),3);
-  await page.getByRole('link',{name:'Apprenticeships & training',exact:true}).click();
+  await page.getByRole('link',{name:'Apprenticeships',exact:true}).click();
   assert.match(page.url(),/#apprenticeship-pathways$/);
   for(const link of await resources.getByRole('link').all())assert.match(await link.getAttribute('href'),/^https:\/\//);
 }));
 
+
+test('Mobile Careers navigation separates section links from actions',{timeout:30000},()=>withPage(async page=>{
+  const nav=page.getByRole('navigation',{name:'On this page'});
+  assert.deepEqual(await nav.getByRole('link').allTextContents(),['Explore jobs','Apprenticeships','Career prep']);
+  assert.equal(await nav.getByRole('button').count(),0);
+  assert.ok(await page.locator('.careers-install-actions').getByRole('button',{name:'How to install'}).isVisible());
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
+  await nav.getByRole('link',{name:'Explore jobs'}).click();
+  assert.match(page.url(),/#browse-heading$/);
+  await page.getByRole('link',{name:'Weekly digest',exact:true}).click();
+  assert.match(page.url(),/#weekly-digest$/);
+  assert.equal(await count(page),3);
+},{viewport:{width:375,height:812}}));
 
 test('Careers install controls are discoverable and optional',{timeout:30000},()=>withPage(async page=>{
   const help=page.getByRole('button',{name:'How to install'});

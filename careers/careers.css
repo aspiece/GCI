@@ -191,3 +191,15 @@ html{scroll-padding-top:1rem}}
 .pathway-topics dd,.career-glossary dd{margin:.15rem 0 .6rem}
 .pathway-topics .resource-body a{font-weight:600}
 @media(forced-colors:active){.career-card .job-qualifications{border:1px solid CanvasText}}
+
+/* In-page navigation and optional install action */
+.intro-links{align-items:center;justify-content:space-between;gap:.75rem 1.5rem;padding:.65rem 0;border-block:1px solid var(--color-border)}
+.careers-jump-nav{min-width:0}
+.careers-jump-nav p{margin:0;font-size:.85rem;font-weight:700}
+.careers-jump-nav ul{display:flex;flex-wrap:wrap;gap:0 1.25rem;list-style:none;padding:0;margin:0}
+.careers-jump-nav a,.careers-digest-link,.careers-community-link a{text-decoration:underline;text-underline-offset:.2em}
+.careers-install-actions{max-width:100%}
+.careers-install-actions button{min-height:44px}
+.careers-install-actions:not(:has(button:not([hidden]))){display:none}
+.careers-digest-link,.careers-community-link a{display:inline-flex;align-items:center;min-height:44px}
+.careers-community-link{margin:.8rem 0 0}
