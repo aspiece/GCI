@@ -1909,7 +1909,7 @@
         "url": "https://www.indeed.com/viewjob?jk=83a9b08fe8175288",
         "observedAt": "2026-12-12T14:57:00.376Z",
         "attempted": true,
-        "outcome": "platform_expired_requires_removal",
+        "outcome": "removed_expired_platform",
         "applicationVerified": false,
         "visibleApply": false,
         "note": "Exact Indeed posting explicitly states This job has expired on Indeed; no Apply option."
@@ -1946,7 +1946,89 @@
       }
     }
   },
-  "discovery": {},
+  "discovery": {
+    "attemptedSources": [
+      "Indeed",
+      "LinkedIn",
+      "GISD/GECS",
+      "GISD Red Rover",
+      "GECS Red Rover",
+      "Mid-Michigan Area Public Schools Consortium",
+      "Shiawassee County Employment Consortium",
+      "Oakland Human Resources Consortium",
+      "Livingston ESA Application Consortium",
+      "Oakland Schools ISD",
+      "Lapeer ISD",
+      "Shiawassee RESD"
+    ],
+    "sourceOutcomes": {
+      "Indeed": {
+        "outcome": "partial",
+        "observedAt": "2026-12-12T14:57:37.837Z",
+        "note": "Flint technical search results; individual new leads not verified"
+      },
+      "LinkedIn": {
+        "outcome": "partial",
+        "observedAt": "2026-12-12T14:57:37.837Z",
+        "note": "Flint technical search results; individual new leads not verified"
+      },
+      "GISD/GECS": {
+        "outcome": "partial",
+        "observedAt": "2026-12-12T14:57:37.837Z",
+        "note": "Official hiring hub retrieved"
+      },
+      "GISD Red Rover": {
+        "outcome": "partial",
+        "observedAt": "2026-12-12T14:57:37.837Z",
+        "note": "Shell only"
+      },
+      "GECS Red Rover": {
+        "outcome": "partial",
+        "observedAt": "2026-12-12T14:57:37.837Z",
+        "note": "Shell only"
+      },
+      "Mid-Michigan Area Public Schools Consortium": {
+        "outcome": "partial",
+        "observedAt": "2026-12-12T14:57:37.837Z",
+        "note": "Consortium landing page only"
+      },
+      "Shiawassee County Employment Consortium": {
+        "outcome": "partial",
+        "observedAt": "2026-12-12T14:57:37.837Z",
+        "note": "Shell only"
+      },
+      "Oakland Human Resources Consortium": {
+        "outcome": "partial",
+        "observedAt": "2026-12-12T14:57:37.837Z",
+        "note": "Official consortium hub only"
+      },
+      "Livingston ESA Application Consortium": {
+        "outcome": "partial",
+        "observedAt": "2026-12-12T14:57:37.837Z",
+        "note": "Consortium landing page only"
+      },
+      "Oakland Schools ISD": {
+        "outcome": "partial",
+        "observedAt": "2026-12-12T14:57:37.837Z",
+        "note": "Technology landing page only"
+      },
+      "Lapeer ISD": {
+        "outcome": "partial",
+        "observedAt": "2026-12-12T14:57:37.837Z",
+        "note": "Official employment page indexed; consortium route corroborated"
+      },
+      "Shiawassee RESD": {
+        "outcome": "partial",
+        "observedAt": "2026-12-12T14:57:37.837Z",
+        "note": "Official employment page indexed; consortium route corroborated"
+      }
+    },
+    "backlog": [
+      "Full core inventory and alternate routes",
+      "Graduate-first employer inventories",
+      "Individual lead review"
+    ]
+  },
   "publication": {
     "intendedChanges": [
       {
@@ -1996,7 +2078,9 @@
           }
         }
       }
-    ]
+    ],
+    "jobsBlob": "8b8ea8bf0f0eb6897ad748c4666f3e7829beece9",
+    "jobsCommit": "98f29d9800d16f5e26bb76fe354f9b53619408b6"
   },
   "execution": {
     "date": "2026-12-12",
@@ -2005,8 +2089,13 @@
     "retryUsed": false,
     "lease": {
       "owner": "primary-ccb992c0-1ec8-8320-84be-3bd3f969d1b7",
-      "expiresAt": "2026-12-12T15:09:13.137Z"
+      "expiresAt": "2026-12-12T15:09:37.837Z"
     },
-    "lastProgressAt": "2026-12-12T14:57:13.137Z"
+    "lastProgressAt": "2026-12-12T14:57:37.837Z",
+    "vacanciesComplete": false,
+    "coreSourcesComplete": false,
+    "discoveryCheckpointed": true,
+    "validationPassed": true,
+    "publicationVerified": false
   }
 }
