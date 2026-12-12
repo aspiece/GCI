@@ -930,7 +930,233 @@
     }
   },
   "maintenance": {
-    "outcomes": {}
+    "outcomes": {
+      "job-bestbuy-1056765br": {
+        "id": "job-bestbuy-1056765br",
+        "url": "https://sjobs.brassring.com/TGnewUI/Search/home/HomeWithPreLoad?PageType=JobDetails&jobid=3775488&partnerid=25632&siteid=5649",
+        "observedAt": "2026-12-12T14:21:05.808Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "response_requires_evidence_review",
+        "signals": {
+          "titleTextPresent": false,
+          "applyTextPresent": true,
+          "closureTextPresent": false
+        },
+        "bodyBytesRead": 262144,
+        "collectorRun": 48984828225
+      },
+      "job-17t4xe9": {
+        "id": "job-17t4xe9",
+        "url": "https://www.applitrack.com/gcaps/onlineapp/1BrowseFile.aspx?id=570264",
+        "observedAt": "2026-12-12T14:21:06.347Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "nontext_requires_review",
+        "collectorRun": 48984828225
+      },
+      "job-1empwh8": {
+        "id": "job-1empwh8",
+        "url": "https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883c685eb8d25018602f8fc6b03fc&id=8a7883aca184742f01a19d07c6c950ea&lang=en&source=",
+        "adapter": "paycor",
+        "observedAt": "2026-12-12T14:21:07.056Z",
+        "attempted": true,
+        "status": 200,
+        "finalUrl": "https://www.millc.com/careers/",
+        "outcome": "requires_research",
+        "applicationVerified": false,
+        "collectorRun": 48984828225
+      },
+      "job-1vg1kro": {
+        "id": "job-1vg1kro",
+        "url": "https://search-careers.gm.com/en/jobs/jr-202620600/software-engineer/",
+        "observedAt": "2026-12-12T14:21:10.790Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 403,
+        "outcome": "access_limited",
+        "collectorRun": 48984828225
+      },
+      "job-1ygmr8v": {
+        "id": "job-1ygmr8v",
+        "url": "https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883c685eb8d25018602f8fc6b03fc&id=8a7885aca18473fa01a1a37fca985575&lang=en&source=",
+        "adapter": "paycor",
+        "observedAt": "2026-12-12T14:21:10.922Z",
+        "attempted": true,
+        "status": 200,
+        "finalUrl": "https://www.millc.com/careers/",
+        "outcome": "requires_research",
+        "applicationVerified": false,
+        "collectorRun": 48984828225
+      },
+      "job-39uxlq": {
+        "id": "job-39uxlq",
+        "url": "https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883c685eb8d25018602f8fc6b03fc&id=8a7883a8a1f5f44e01a1f9836185322e&lang=en&source=",
+        "adapter": "paycor",
+        "observedAt": "2026-12-12T14:21:14.616Z",
+        "attempted": true,
+        "status": 200,
+        "finalUrl": "https://www.millc.com/careers/",
+        "outcome": "requires_research",
+        "applicationVerified": false,
+        "collectorRun": 48984828225
+      },
+      "job-8byo80": {
+        "id": "job-8byo80",
+        "url": "https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883c685eb8d25018602f8fc6b03fc&id=8a7887a1a150293901a154cf5e716063&lang=en&source=",
+        "adapter": "paycor",
+        "observedAt": "2026-12-12T14:21:18.280Z",
+        "attempted": true,
+        "status": 200,
+        "finalUrl": "https://www.millc.com/careers/",
+        "outcome": "requires_research",
+        "applicationVerified": false,
+        "collectorRun": 48984828225
+      },
+      "job-8jlboo": {
+        "id": "job-8jlboo",
+        "url": "https://unitedsmarttech-1.betterteam.com/retail-technician-tech-repair-sales-21",
+        "observedAt": "2026-12-12T14:21:21.954Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "response_requires_evidence_review",
+        "signals": {
+          "titleTextPresent": true,
+          "applyTextPresent": true,
+          "closureTextPresent": false
+        },
+        "bodyBytesRead": 20865,
+        "collectorRun": 48984828225
+      },
+      "job-bw-r2026-4037": {
+        "id": "job-bw-r2026-4037",
+        "url": "https://www.borgwarner.com/careers/job-search?id=R2026-4037",
+        "observedAt": "2026-12-12T14:21:24.079Z",
+        "attempted": true,
+        "status": 200,
+        "finalUrl": "https://www.borgwarner.com/careers/job-search?id=R2026-4037",
+        "adapter": "borgwarner",
+        "routeMatch": true,
+        "titleMatch": false,
+        "locationMatch": false,
+        "employerMatch": true,
+        "requisitionMatch": false,
+        "visibleApply": false,
+        "applyLabel": null,
+        "applyHref": null,
+        "closureSignal": false,
+        "qualificationCueCount": 0,
+        "qualificationEvidence": [],
+        "deadlineEvidence": [],
+        "qualificationReviewRequired": true,
+        "outcome": "requires_research",
+        "applicationVerified": false,
+        "collectorRun": 48984828225
+      },
+      "job-fasttek-1068731": {
+        "id": "job-fasttek-1068731",
+        "url": "https://www.fasttek.com/hr_job?adId=448113",
+        "observedAt": "2026-12-12T14:21:24.083Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "response_requires_evidence_review",
+        "signals": {
+          "titleTextPresent": true,
+          "applyTextPresent": true,
+          "closureTextPresent": false
+        },
+        "bodyBytesRead": 30302,
+        "collectorRun": 48984828225
+      },
+      "job-fev-4600884": {
+        "id": "job-fev-4600884",
+        "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4600884",
+        "observedAt": "2026-12-12T14:21:24.419Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "response_requires_evidence_review",
+        "signals": {
+          "titleTextPresent": true,
+          "applyTextPresent": true,
+          "closureTextPresent": false
+        },
+        "bodyBytesRead": 27727,
+        "collectorRun": 48984828225
+      },
+      "job-fpcu-4545775": {
+        "id": "job-fpcu-4545775",
+        "url": "https://recruiting.paylocity.com/recruiting/jobs/Details/4545775/Financial-Plus-Credit-Union/Business-Solutions-Engineer",
+        "observedAt": "2026-12-12T14:21:24.878Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "response_requires_evidence_review",
+        "signals": {
+          "titleTextPresent": true,
+          "applyTextPresent": true,
+          "closureTextPresent": false
+        },
+        "bodyBytesRead": 51393,
+        "collectorRun": 48984828225
+      },
+      "job-gabletek-bdihyxehwy": {
+        "id": "job-gabletek-bdihyxehwy",
+        "url": "https://gabletek.applytojob.com/apply/BdIhyxeHwy/Robot-Programmer-Trainee-No-Experience-Needed",
+        "observedAt": "2026-12-12T14:21:25.149Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "response_requires_evidence_review",
+        "signals": {
+          "titleTextPresent": true,
+          "applyTextPresent": true,
+          "closureTextPresent": false
+        },
+        "bodyBytesRead": 114388,
+        "collectorRun": 48984828225
+      },
+      "job-gabletek-yoovc3ymfe": {
+        "id": "job-gabletek-yoovc3ymfe",
+        "url": "https://gabletek.applytojob.com/apply/YoOvc3YMfe/AMR-Technician-Trainee",
+        "observedAt": "2026-12-12T14:21:25.367Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "response_requires_evidence_review",
+        "signals": {
+          "titleTextPresent": true,
+          "applyTextPresent": true,
+          "closureTextPresent": false
+        },
+        "bodyBytesRead": 110751,
+        "collectorRun": 48984828225
+      },
+      "job-gcdcwws-flint-om-staker": {
+        "id": "job-gcdcwws-flint-om-staker",
+        "url": "https://www.gcdcwws.com/_files/ugd/aeedb5_6b69b833971544eb814d72c6cf418f10.pdf",
+        "observedAt": "2026-12-12T14:21:25.534Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "nontext_requires_review",
+        "collectorRun": 48984828225
+      },
+      "job-gcdcwws-montrose-instrument-tech": {
+        "id": "job-gcdcwws-montrose-instrument-tech",
+        "url": "https://www.gcdcwws.com/_files/ugd/aeedb5_d6c68c23013343b5a68a66c4f677d427.pdf",
+        "observedAt": "2026-12-12T14:21:25.704Z",
+        "applicationVerified": false,
+        "attempted": true,
+        "status": 200,
+        "outcome": "nontext_requires_review",
+        "collectorRun": 48984828225
+      }
+    }
   },
   "discovery": {},
   "publication": {},
@@ -941,8 +1167,8 @@
     "retryUsed": false,
     "lease": {
       "owner": "primary-ccb992c0-1ec8-8320-84be-3bd3f969d1b7",
-      "expiresAt": "2026-12-12T15:07:57.946Z"
+      "expiresAt": "2026-12-12T15:08:18.778Z"
     },
-    "lastProgressAt": "2026-12-12T14:55:57.946Z"
+    "lastProgressAt": "2026-12-12T14:56:18.778Z"
   }
 }
