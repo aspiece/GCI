@@ -2084,18 +2084,20 @@
   },
   "execution": {
     "date": "2026-12-12",
-    "status": "in_progress",
+    "status": "incomplete",
     "primaryStarted": true,
     "retryUsed": false,
-    "lease": {
-      "owner": "primary-ccb992c0-1ec8-8320-84be-3bd3f969d1b7",
-      "expiresAt": "2026-12-12T15:09:37.837Z"
-    },
+    "lease": null,
     "lastProgressAt": "2026-12-12T14:57:37.837Z",
     "vacanciesComplete": false,
     "coreSourcesComplete": false,
     "discoveryCheckpointed": true,
     "validationPassed": true,
-    "publicationVerified": false
+    "publicationVerified": false,
+    "blockers": [
+      "Qualification and application reviews unresolved",
+      "Core inventories incomplete",
+      "Public readback outstanding"
+    ]
   }
 }
