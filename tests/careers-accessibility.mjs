@@ -280,6 +280,35 @@ test('Apprenticeship resources are separate from live vacancies',{timeout:30000}
 }));
 
 
+test('Careers install controls are discoverable and optional',{timeout:30000},()=>withPage(async page=>{
+  const help=page.getByRole('button',{name:'How to install'});
+  const install=page.getByRole('button',{name:'Install app'});
+  assert.ok(await page.locator('.intro-links').getByRole('button',{name:'How to install'}).isVisible());
+  assert.equal(await install.count(),0);
+  assert.ok(await page.locator('#install-note').isHidden());
+  await help.focus();
+  await page.keyboard.press('Enter');
+  assert.match(await page.locator('#install-note').innerText(),/Share → Add to Home Screen/);
+  assert.equal(await help.getAttribute('aria-expanded'),'true');
+  await page.keyboard.press('Enter');
+  assert.ok(await page.locator('#install-note').isHidden());
+  await page.evaluate(()=>{
+    window.installPromptCount=0;
+    const event=new Event('beforeinstallprompt',{cancelable:true});
+    event.prompt=async()=>{window.installPromptCount++};
+    window.dispatchEvent(event);
+  });
+  assert.ok(await install.isVisible());
+  assert.equal(await help.count(),0);
+  await install.click();
+  assert.equal(await page.evaluate(()=>window.installPromptCount),1);
+  assert.ok(await help.isVisible());
+  await page.evaluate(()=>window.dispatchEvent(new Event('appinstalled')));
+  assert.equal(await help.count(),0);
+  assert.equal(await install.count(),0);
+  assert.equal(await count(page),3);
+},{viewport:{width:375,height:812}}));
+
 test('Community job lead guidance does not collect or publish submissions',{timeout:30000},()=>withPage(async page=>{
   const region=page.getByRole('region',{name:'Help us find local technology jobs'});
   assert.ok(await region.isVisible());
