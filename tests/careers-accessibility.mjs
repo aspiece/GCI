@@ -262,7 +262,15 @@ test('Apprenticeship resources are separate from live vacancies',{timeout:30000}
   const resources=page.getByRole('region',{name:'Apprenticeships & Training Pathways'});
   assert.ok(await resources.isVisible());
   assert.match(await resources.textContent(),/Training resources, not verified job openings/);
-  assert.equal(await resources.getByRole('link').count(),4);
+  for(const name of ['Explore GST Michigan Works! apprenticeship services','Explore MCC employer-driven apprenticeships','Explore Michigan apprenticeship resources','Search the official apprenticeship job finder']){
+    assert.ok(await resources.getByRole('link',{name,exact:true}).isVisible());
+  }
+  const telecom=resources.locator('#flint-telecommunications-apprenticeship');
+  assert.ok(await telecom.getByRole('heading',{name:'Flint/Saginaw Telecommunications Apprenticeship'}).isVisible());
+  assert.equal(await telecom.locator('time').getAttribute('datetime'),'2027-01-31');
+  assert.match(await telecom.textContent(),/\$25, nonrefundable/);
+  assert.ok(await telecom.getByRole('link',{name:'Check eligibility and application requirements'}).isVisible());
+  assert.ok(await telecom.getByRole('link',{name:'View the 2027 application window'}).isVisible());
   assert.match(await resources.textContent(),/first work for a participating employer/);
   assert.equal(await resources.locator('.career-card').count(),0);
   assert.equal(await count(page),3);
