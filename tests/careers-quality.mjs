@@ -13,7 +13,7 @@ const board=JSON.parse(await read('careers/jobs.json'));
 const now=new Date(board.updatedAt);
 const baseline=board.jobs[0];
 
-test('Stored data has valid schema, IDs and destinations; stale records are not publicly visible',()=>{
+test('Stored data has valid schema, IDs and destinations; previously verified stale records stay visible for recheck',()=>{
   const result=V.validateBoard(board,now);
   assert.equal(result.fatal,null);
   assert.equal(result.errors.length,0,JSON.stringify(result.errors));
@@ -22,7 +22,8 @@ test('Stored data has valid schema, IDs and destinations; stale records are not 
   const visible=S.activeJobs(result.jobs,now);
   const expected=result.jobs.filter(j=>{
     const age=d=>(Date.parse(V.localDate(now))-Date.parse(d))/86400000;
-    return age(j.checked)>=0&&age(j.checked)<7&&age(j.applicationVerified)>=0&&age(j.applicationVerified)<7&&(!j.deadline||j.deadline>=V.localDate(now))&&(!j.deadlineAt||Date.parse(j.deadlineAt)>now.getTime());
+    const a=age(j.checked),b=age(j.applicationVerified);
+    return j.status==='active'&&Number.isFinite(a)&&a>=0&&Number.isFinite(b)&&b>=0&&(j.applicationEvidence!=='legacy_review_recorded'||(a<7&&b<7))&&(!j.deadline||j.deadline>=V.localDate(now))&&(!j.deadlineAt||Date.parse(j.deadlineAt)>now.getTime());
   });
   assert.deepEqual(visible.map(j=>j.id),expected.map(j=>j.id));
   const staleDate=new Date(Date.parse(V.localDate(now))-7*86400000).toISOString().slice(0,10);
@@ -30,7 +31,12 @@ test('Stored data has valid schema, IDs and destinations; stale records are not 
   const retained=V.validateBoard({...board,jobs:[stale]},now);
   assert.equal(retained.errors.length,0);
   assert.equal(retained.jobs.length,1);
-  assert.equal(S.activeJobs(retained.jobs,now).length,0);
+  assert.equal(S.activeJobs(retained.jobs,now).length,1);
+  assert.equal(V.isCurrent(stale,now),false);
+  assert.equal(V.needsAvailabilityCheck(stale,now),true);
+  assert.equal(S.activeJobs([{...stale,status:'closed'}],now).length,0);
+  assert.equal(S.activeJobs([{...stale,deadlineAt:new Date(now.getTime()-1).toISOString()}],now).length,0);
+  assert.equal(S.activeJobs([{...stale,applicationEvidence:'legacy_review_recorded'}],now).length,0);
 });
 
 test('Permanent IDs survive title and location changes',()=>{
