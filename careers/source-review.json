@@ -2681,6 +2681,83 @@
       "inventoryScope": "partial",
       "outcome": "partial",
       "notes": "Civil construction and engineering. 9335 Enterprise Way, Holly, MI. Employer office in Grand Blanc/Holly corridor south of downtown Flint, well within 30 miles straight-line based on office locality. https://fesslerbowman.com/contact-us/ Hiring page checked. Review inventory next week."
+    },
+    {
+      "name": "Worldwide TechServices",
+      "officialUrl": "https://www.wwts.com/careers",
+      "lastAttemptedDate": "2026-12-13",
+      "lastSuccessfulReviewDate": null,
+      "lastCompleteInventoryReviewDate": null,
+      "inventoryScope": "partial",
+      "outcome": "qualifying openings",
+      "notes": "Flint field service. Employer links to SmartRecruiters. Dynamic Server Support 744000161358390.",
+      "portalDiscoveryNeeded": false
+    },
+    {
+      "name": "Hema-Tec",
+      "officialUrl": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4722471/487f1784-d57f-436f-8498-6962194dd835",
+      "lastAttemptedDate": "2026-12-13",
+      "lastSuccessfulReviewDate": null,
+      "lastCompleteInventoryReviewDate": null,
+      "inventoryScope": "partial",
+      "outcome": "qualifying openings",
+      "notes": "Flint regional biomedical support. Search Hema-Tec Paylocity for current postings each cycle. 4722471 verified. This link is a job detail, not the full inventory.",
+      "portalDiscoveryNeeded": true
+    },
+    {
+      "name": "Trillium Staffing",
+      "officialUrl": "https://trilliumstaffing.com/jobs/search/?location=Lapeer%2C+Michigan",
+      "lastAttemptedDate": "2026-12-13",
+      "lastSuccessfulReviewDate": null,
+      "lastCompleteInventoryReviewDate": null,
+      "inventoryScope": "partial",
+      "outcome": "qualifying openings",
+      "notes": "Lapeer manufacturing placements 805168 and 804356. Also review Flint and other eligible nearby job filters.",
+      "portalDiscoveryNeeded": false
+    },
+    {
+      "name": "Wachter",
+      "officialUrl": "https://jobs.lever.co/wachter/?location=Flint%2C+MI",
+      "lastAttemptedDate": "2026-12-13",
+      "lastSuccessfulReviewDate": null,
+      "lastCompleteInventoryReviewDate": null,
+      "inventoryScope": "partial",
+      "outcome": "partial",
+      "notes": "Flint is listed for alarm installation. Could not confirm Flint on the individual application. Recheck.",
+      "portalDiscoveryNeeded": false
+    },
+    {
+      "name": "Paragon Manufacturing Corporation",
+      "officialUrl": "https://www.pmc-cnc.com/career.html",
+      "lastAttemptedDate": "2026-12-13",
+      "lastSuccessfulReviewDate": null,
+      "lastCompleteInventoryReviewDate": null,
+      "inventoryScope": "partial",
+      "outcome": "partial",
+      "notes": "2046 W Thompson Rd, Fenton. CNC and inspection career fields. General application only.",
+      "portalDiscoveryNeeded": false
+    },
+    {
+      "name": "Express Employment Professionals – Flint",
+      "officialUrl": "https://www.expresspros.com/us-michigan-flint/search-jobs",
+      "lastAttemptedDate": "2026-12-13",
+      "lastSuccessfulReviewDate": null,
+      "lastCompleteInventoryReviewDate": null,
+      "inventoryScope": "partial",
+      "outcome": "partial",
+      "notes": "910 S Center Rd, Flint. Check job-specific Apply pages for availability before listing.",
+      "portalDiscoveryNeeded": false
+    },
+    {
+      "name": "ELGA Credit Union",
+      "officialUrl": "https://www.elgacu.com/careers/",
+      "lastAttemptedDate": "2026-12-13",
+      "lastSuccessfulReviewDate": null,
+      "lastCompleteInventoryReviewDate": null,
+      "inventoryScope": "partial",
+      "outcome": "partial",
+      "notes": "Burton branch and Genesee County operations. Review current web, digital marketing and IT jobs.",
+      "portalDiscoveryNeeded": false
     }
   ],
   "baselineReview": {
@@ -3791,5 +3868,24 @@
       }
     ],
     "note": "Manual migration. Original source screening and follow-up search evidence retained on careers-skill-reset. No scheduled completion implied."
+  },
+  "independentReferralDec13": {
+    "date": "2026-12-13",
+    "addedSources": [
+      "Worldwide TechServices",
+      "Hema-Tec",
+      "Trillium Staffing",
+      "Wachter",
+      "Paragon Manufacturing Corporation",
+      "Express Employment Professionals – Flint",
+      "ELGA Credit Union"
+    ],
+    "addedJobs": [
+      "job-hema-tec-4722471",
+      "job-wwts-744000161358390",
+      "job-trillium-805168",
+      "job-trillium-804356"
+    ],
+    "scope": "Owner-approved independent search. No change to scheduled run status."
   }
 }

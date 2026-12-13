@@ -2499,13 +2499,10 @@
   },
   "execution": {
     "date": "2026-12-13",
-    "status": "in_progress",
+    "status": "incomplete",
     "primaryStarted": true,
     "retryUsed": true,
-    "lease": {
-      "owner": "referral-1797201607862-do2uvrltdk4",
-      "expiresAt": "2026-12-13T22:52:07.862Z"
-    },
+    "lease": null,
     "lastProgressAt": "2026-12-13T20:09:43.311Z",
     "vacanciesComplete": false,
     "coreSourcesComplete": false,
@@ -2534,6 +2531,27 @@
     },
     "blockers": [
       "Migration is not a scheduled completion. Production feed verification follows the final checkpoint commit because each main update supersedes the previous Pages deployment. See Careers daily health check run 49156816856 for readback."
-    ]
+    ],
+    "independentReferral": {
+      "date": "2026-12-13",
+      "addedSources": [
+        "Worldwide TechServices",
+        "Hema-Tec",
+        "Trillium Staffing",
+        "Wachter",
+        "Paragon Manufacturing Corporation",
+        "Express Employment Professionals – Flint",
+        "ELGA Credit Union"
+      ],
+      "addedJobs": [
+        "job-hema-tec-4722471",
+        "job-wwts-744000161358390",
+        "job-trillium-805168",
+        "job-trillium-804356"
+      ],
+      "scope": "Owner-approved independent search. No change to scheduled run status.",
+      "recordedAt": "2026-12-13T22:40:23.353Z",
+      "previousHead": "6431e757910902dfbc8a933a15d4bd35fd31c655"
+    }
   }
 }
