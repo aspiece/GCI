@@ -2499,10 +2499,13 @@
   },
   "execution": {
     "date": "2026-12-13",
-    "status": "incomplete",
+    "status": "in_progress",
     "primaryStarted": true,
     "retryUsed": true,
-    "lease": null,
+    "lease": {
+      "owner": "referral-1797202434976-nzcanfs2fcg",
+      "expiresAt": "2026-12-13T23:05:54.976Z"
+    },
     "lastProgressAt": "2026-12-13T20:09:43.311Z",
     "vacanciesComplete": false,
     "coreSourcesComplete": false,
