@@ -44,5 +44,10 @@ jobs:
           }
           main().catch(e=>{console.error(e.message);process.exitCode=1});
           NODE
-      - name: Check actual public payload
-        run: node careers/public-health.cjs
+      - name: Verify the public payload after Pages finishes rebuilding
+        run: |
+          for attempt in 1 2 3; do
+            if node careers/public-health.cjs; then exit 0; fi
+            if [ "$attempt" != 3 ]; then sleep 10; fi
+          done
+          exit 1
