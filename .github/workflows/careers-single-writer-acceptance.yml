@@ -1,0 +1,83 @@
+name: Careers single-writer acceptance rehearsal
+on:
+  push:
+    branches: [careers-single-writer-acceptance]
+    paths: [.github/workflows/careers-single-writer-acceptance.yml]
+permissions:
+  contents: read
+jobs:
+  review-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 0aed31146ce91f77ba3cf8a8b18bcdd40c0ab138
+          path: exact-baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay a reviewed vacancy against the exact baseline
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          mkdir -p out
+          out="$(realpath out)"
+          cp careers/guarded-maintenance-publisher.cjs "$work/"
+          cp exact-baseline/careers/{jobs.json,maintenance-checkpoint.json,source-review.json,maintenance-run-guard.cjs,validation.js} "$work/"
+          cd "$work"
+          test "$(git hash-object jobs.json)" = 8b8ea8bf0f0eb6897ad748c4666f3e7829beece9
+          git init -q
+          git config user.name Careers-acceptance
+          git config user.email careers-acceptance@example.invalid
+          test -z "$(git remote)"
+          git add jobs.json maintenance-checkpoint.json source-review.json
+          git commit -qm 'Exact read-only main baseline'
+          cat > rehearse.cjs <<'NODE'
+          const {prepare,hash,blob}=require('./guarded-maintenance-publisher.cjs');
+          const G=require('./maintenance-run-guard.cjs');
+          const A=require('node:assert/strict'), fs=require('node:fs');
+          const read=x=>fs.readFileSync(x), now=new Date('2026-12-13T18:12:50Z'),day=G.localDate(now);
+          const raw=read('jobs.json'),board=JSON.parse(raw),base=JSON.parse(read('maintenance-checkpoint.json')),roster=JSON.parse(read('source-review.json'));
+          const job=board.jobs.find(r=>r.id==='job-o3nqot');
+          A.equal(job.url,'https://careers.mclaren.org/jobs/business-intelligence-developer-39088');A.equal(job.qualifications.requiredYears,2);A.match(job.details,/26011377/);
+          const packet={schemaVersion:1,id:'rehearsal-2026-12-13-mclaren-26011377',date:day,leaseOwner:'stage-rehearsal-only',expectedJobsBlob:blob(raw),reviews:[{
+           id:job.id,expectedRecordFingerprint:hash(job),evidence:{url:job.url,observedAt:'2026-12-13T18:11:57Z',method:'official_public_page',kind:'official_apply_visible',individualPostingConfirmed:true,applicationOptionConfirmed:true,qualificationsReviewed:true,deadlineReviewed:true,runId:'manual-official-page-review-2026-12-13-26011377',note:'Official McLaren posting for Grand Blanc requisition 26011377 displayed Apply for Job. Required bachelor’s degree and two years each with BI technology and advanced SQL; no deadline displayed. Final form not tested.'}}]};
+          const claim=G.admit({execution:base.execution,now,slot:'primary',token:packet.leaseOwner});A.equal(claim.action,'claim');
+          A.equal(G.admit({execution:claim.execution,now,slot:'retry',token:'other-runner'}).action,'skip_running');
+          const cp={date:day,maintenance:{outcomes:{},attemptedIds:[],unattemptedIds:board.jobs.map(j=>j.id)},discovery:{attemptedSources:[],sourceOutcomes:{}},execution:{...claim.execution,publisherHandoff:packet.id}};
+          A.throws(()=>prepare(raw,base,roster,packet,now),/lease/);
+          A.throws(()=>prepare(raw,cp,roster,{...packet,expectedJobsBlob:'changed'},now),/snapshot/);
+          A.throws(()=>prepare(raw,cp,roster,{...packet,leaseOwner:'other-runner'},now),/lease/);
+          A.throws(()=>prepare(raw,cp,roster,packet,new Date(now.getTime()+G.LEASE_MS)),/lease/);
+          const wrong=structuredClone(packet);wrong.reviews[0].evidence.qualificationsReviewed=false;
+          A.throws(()=>prepare(raw,cp,roster,wrong,now),/Evidence/);
+          const r=prepare(raw,cp,roster,packet,now);
+          A.deepEqual(r.summary.changed,[job.id]);A.equal(r.checkpoint.maintenance.unattemptedIds.length,62);A.equal(r.checkpoint.execution.lease,null);
+          A.equal(r.summary.dailyMaintenanceComplete,false);A.equal(r.checkpoint.execution.publicationVerified,false);
+          A.equal(r.board.jobs.find(j=>j.id===job.id).added,job.added);
+          A.equal(r.board.jobs.find(j=>j.id===job.id).applicationVerified,day);
+          A.deepEqual(r.board.jobs.filter(j=>j.id!==job.id),board.jobs.filter(j=>j.id!==job.id));
+          A.throws(()=>prepare(Buffer.from(JSON.stringify(r.board)),r.checkpoint,r.source,packet,now),/lease/);
+          const files={'jobs.json':r.board,'maintenance-checkpoint.json':r.checkpoint,'source-review.json':r.source};
+          for(const [f,data] of Object.entries(files)) fs.writeFileSync(f,JSON.stringify(data,null,2)+'\n');
+          fs.writeFileSync('receipt.json',JSON.stringify({classification:'isolated-rehearsal-only',source:packet.reviews[0].evidence,baseJobsBlob:packet.expectedJobsBlob,baseRecordFingerprint:packet.reviews[0].expectedRecordFingerprint,summary:r.summary,unattempted:r.checkpoint.maintenance.unattemptedIds.length,publicationVerified:false},null,2)+'\n');
+          console.log(JSON.stringify({privateTest:true,boardBlob:blob(raw),...r.summary,unattempted:r.checkpoint.maintenance.unattemptedIds.length,leaseReleased:true}));
+          NODE
+          node rehearse.cjs
+          git add jobs.json maintenance-checkpoint.json source-review.json
+          git commit -qm 'Guarded isolated review transaction'
+          for f in jobs.json maintenance-checkpoint.json source-review.json; do
+            git show "HEAD:$f" | cmp - "$f"
+          done
+          cp receipt.json "$out/"
+          { echo "Rehearsal only; exact three-file local commit read back."; git rev-parse HEAD; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guarded-review-replay-receipt
+          path: out/receipt.json
+          if-no-files-found: error
