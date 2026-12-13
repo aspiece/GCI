@@ -15,6 +15,8 @@ jobs:
     if: github.ref == 'refs/heads/careers-publication-rebuild'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      CAREERS_SHADOW_INTERRUPT: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[careers-shadow-interrupt]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,6 +54,7 @@ jobs:
         run: |
           cd /tmp/careers-shadow
           mkdir -p prior
+          if [ "$CAREERS_SHADOW_INTERRUPT" = true ]; then exit 0; fi
           gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/careers-daily-shadow.yml/runs" \
             -f branch=careers-publication-rebuild -f status=completed -f per_page=12 -f "created=>=$(cat out/vacancy-queue.json | jq -r .date)" \
             --jq ".workflow_runs[] | select(.id < $GITHUB_RUN_ID and .head_repository.full_name == \"$GITHUB_REPOSITORY\" and (.event == \"push\" or .event == \"workflow_dispatch\")) | .id" > prior/runs.txt
@@ -84,6 +87,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-0.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 0
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-0.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-0.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 0 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 1
         run: |
           cd /tmp/careers-shadow
@@ -109,6 +120,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-1.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 1
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-1.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-1.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 1 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 2
         run: |
           cd /tmp/careers-shadow
@@ -134,6 +153,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-2.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 2
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-2.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-2.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 2 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 3
         run: |
           cd /tmp/careers-shadow
@@ -159,6 +186,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-3.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 3
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-3.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-3.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 3 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 4
         run: |
           cd /tmp/careers-shadow
@@ -184,6 +219,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-4.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 4
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-4.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-4.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 4 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 5
         run: |
           cd /tmp/careers-shadow
@@ -209,6 +252,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-5.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 5
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-5.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-5.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 5 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 6
         run: |
           cd /tmp/careers-shadow
@@ -234,6 +285,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-6.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 6
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-6.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-6.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 6 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 7
         run: |
           cd /tmp/careers-shadow
@@ -259,6 +318,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-7.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 7
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-7.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-7.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 7 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 8
         run: |
           cd /tmp/careers-shadow
@@ -284,6 +351,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-8.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 8
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-8.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-8.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 8 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 9
         run: |
           cd /tmp/careers-shadow
@@ -309,6 +384,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-9.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 9
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-9.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-9.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 9 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 10
         run: |
           cd /tmp/careers-shadow
@@ -334,6 +417,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-10.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 10
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-10.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-10.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 10 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 11
         run: |
           cd /tmp/careers-shadow
@@ -359,6 +450,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-11.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 11
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-11.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-11.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 11 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 12
         run: |
           cd /tmp/careers-shadow
@@ -384,6 +483,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-12.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 12
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-12.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-12.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 12 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 13
         run: |
           cd /tmp/careers-shadow
@@ -409,6 +516,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-13.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 13
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-13.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-13.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 13 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 14
         run: |
           cd /tmp/careers-shadow
@@ -434,6 +549,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-14.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 14
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-14.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-14.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 14 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 15
         run: |
           cd /tmp/careers-shadow
@@ -459,6 +582,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-15.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 15
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-15.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-15.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 15 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 16
         run: |
           cd /tmp/careers-shadow
@@ -484,6 +615,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-16.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 16
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-16.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-16.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 16 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 17
         run: |
           cd /tmp/careers-shadow
@@ -509,6 +648,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-17.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 17
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-17.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-17.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 17 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 18
         run: |
           cd /tmp/careers-shadow
@@ -534,6 +681,14 @@ jobs:
           path: /tmp/careers-shadow/out/packet-18.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 18
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-18.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-18.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 18 was uploaded"
+            exit 42
+          fi
       - name: Collect vacancy batch 19
         run: |
           cd /tmp/careers-shadow
@@ -559,8 +714,17 @@ jobs:
           path: /tmp/careers-shadow/out/packet-19.json
           if-no-files-found: ignore
           retention-days: 14
+      - name: Rehearsal stop after persisting batch 19
+        if: ${{ env.CAREERS_SHADOW_INTERRUPT == 'true' }}
+        run: |
+          cd /tmp/careers-shadow
+          if [ -f out/packet-19.json ] && jq -e '.results | any(.attempted and .outcome=="posting_and_apply_evidence_ready_for_review")' out/packet-19.json >/dev/null; then
+            echo "Intentional staging interruption after checkpoint 19 was uploaded"
+            exit 42
+          fi
       - name: Aggregate vacancy evidence
         run: |
+          if [ "$CAREERS_SHADOW_INTERRUPT" = true ]; then echo 'No usable batch found for the interruption rehearsal'; exit 43; fi
           cd /tmp/careers-shadow
           node -e 'const fs=require("fs"); const results=fs.readdirSync("out").filter(f=>f.endsWith(".evidence.json")).flatMap(f=>JSON.parse(fs.readFileSync("out/"+f)).results); fs.writeFileSync("out/browser-evidence.json",JSON.stringify({results},null,2))'
       - name: Review planned core sources and supported rotation

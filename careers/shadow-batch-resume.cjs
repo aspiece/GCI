@@ -10,12 +10,12 @@ function run(op, board, date, batch, paths, now=new Date()){
   return makeCheckpoint(board,plan,rows,now);
  }
  if(op==='restore'){
-  const reused=new Map();
-  for(const path of paths)try{
+  const reused=new Map(),origins={};
+  for(const path of [...paths].reverse())try{
    for(const row of resume(board,plan,read(path),now).results)
-    if(row.outcome==='posting_and_apply_evidence_ready_for_review'&&!reused.has(row.id))reused.set(row.id,row);
+    if(row.outcome==='posting_and_apply_evidence_ready_for_review'&&!reused.has(row.id)){reused.set(row.id,row);origins[row.id]=path;}
   }catch(e){console.error('Ignored incompatible prior batch: '+e.message);}
-  return {results:[...reused.values()],pending:batch.filter(x=>!reused.has(x.id))};
+  return {origins,results:[...reused.values()],pending:batch.filter(x=>!reused.has(x.id))};
  }
  if(op==='merge'){
   const rows=paths.flatMap(p=>read(p).results);
