@@ -2499,13 +2499,10 @@
   },
   "execution": {
     "date": "2026-12-13",
-    "status": "in_progress",
+    "status": "incomplete",
     "primaryStarted": true,
     "retryUsed": true,
-    "lease": {
-      "owner": "referral-1797202434976-nzcanfs2fcg",
-      "expiresAt": "2026-12-13T23:05:54.976Z"
-    },
+    "lease": null,
     "lastProgressAt": "2026-12-13T20:09:43.311Z",
     "vacanciesComplete": false,
     "coreSourcesComplete": false,
@@ -2555,6 +2552,25 @@
       "scope": "Owner-approved independent search. No change to scheduled run status.",
       "recordedAt": "2026-12-13T22:40:23.353Z",
       "previousHead": "6431e757910902dfbc8a933a15d4bd35fd31c655"
+    },
+    "independentReferralB": {
+      "date": "2026-12-13",
+      "addedSources": [
+        "Hart Medical Equipment",
+        "Mold Masters Company",
+        "Sinclair Broadcast Group",
+        "Flint Firebirds",
+        "Signs by Crannie"
+      ],
+      "addedJobs": [
+        "job-hart-4514955",
+        "job-mold-masters-process-technician",
+        "job-mold-masters-maintenance-technician",
+        "job-mold-masters-quality-inspector"
+      ],
+      "scope": "Independent owner-approved additions, no daily completion claim.",
+      "recordedAt": "2026-12-13T22:54:07.549Z",
+      "previousHead": "a10d74b9026598eb26d84f81ed2c82023c63115b"
     }
   }
 }

@@ -2758,6 +2758,61 @@
       "outcome": "partial",
       "notes": "Burton branch and Genesee County operations. Review current web, digital marketing and IT jobs.",
       "portalDiscoveryNeeded": false
+    },
+    {
+      "name": "Hart Medical Equipment",
+      "officialUrl": "https://recruiting.paylocity.com/recruiting/jobs/All/53cb981b-12c0-41d3-84a6-702b5892fb73/Hart-Medical-Equipment",
+      "lastAttemptedDate": "2026-12-13",
+      "lastSuccessfulReviewDate": null,
+      "lastCompleteInventoryReviewDate": null,
+      "inventoryScope": "partial",
+      "outcome": "qualifying openings",
+      "notes": "Quipt inventory links Hart Paylocity 4514955, Flint. Old JazzHR account inactive.",
+      "portalDiscoveryNeeded": false
+    },
+    {
+      "name": "Mold Masters Company",
+      "officialUrl": "https://mmasters.org/",
+      "lastAttemptedDate": "2026-12-13",
+      "lastSuccessfulReviewDate": null,
+      "lastCompleteInventoryReviewDate": null,
+      "inventoryScope": "partial",
+      "outcome": "qualifying openings",
+      "notes": "Employment Opportunities lists three Lapeer positions with résumé instructions.",
+      "portalDiscoveryNeeded": false
+    },
+    {
+      "name": "Sinclair Broadcast Group",
+      "officialUrl": "https://edyy.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2002/job/17752",
+      "lastAttemptedDate": "2026-12-13",
+      "lastSuccessfulReviewDate": null,
+      "lastCompleteInventoryReviewDate": null,
+      "inventoryScope": "partial",
+      "outcome": "partial",
+      "notes": "Flint 17752 application unverified. Portal rendered blank. Locate full inventory.",
+      "portalDiscoveryNeeded": true
+    },
+    {
+      "name": "Flint Firebirds",
+      "officialUrl": "https://chl.ca/ohl-firebirds/internships/",
+      "lastAttemptedDate": "2026-12-13",
+      "lastSuccessfulReviewDate": null,
+      "lastCompleteInventoryReviewDate": null,
+      "inventoryScope": "partial",
+      "outcome": "partial",
+      "notes": "Internship inquiries only. Confirm specific current term and criteria.",
+      "portalDiscoveryNeeded": false
+    },
+    {
+      "name": "Signs by Crannie",
+      "officialUrl": "https://signsbycrannie.com/careers/",
+      "lastAttemptedDate": "2026-12-13",
+      "lastSuccessfulReviewDate": null,
+      "lastCompleteInventoryReviewDate": null,
+      "inventoryScope": "partial",
+      "outcome": "partial",
+      "notes": "Confirm technical duties and qualifications for service technician and installer.",
+      "portalDiscoveryNeeded": false
     }
   ],
   "baselineReview": {
@@ -3887,5 +3942,22 @@
       "job-trillium-804356"
     ],
     "scope": "Owner-approved independent search. No change to scheduled run status."
+  },
+  "independentReferralDec13b": {
+    "date": "2026-12-13",
+    "addedSources": [
+      "Hart Medical Equipment",
+      "Mold Masters Company",
+      "Sinclair Broadcast Group",
+      "Flint Firebirds",
+      "Signs by Crannie"
+    ],
+    "addedJobs": [
+      "job-hart-4514955",
+      "job-mold-masters-process-technician",
+      "job-mold-masters-maintenance-technician",
+      "job-mold-masters-quality-inspector"
+    ],
+    "scope": "Independent owner-approved additions, no daily completion claim."
   }
 }
