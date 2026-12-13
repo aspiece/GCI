@@ -2499,14 +2499,11 @@
   },
   "execution": {
     "date": "2026-12-13",
-    "status": "in_progress",
+    "status": "incomplete",
     "primaryStarted": true,
     "retryUsed": true,
-    "lease": {
-      "owner": "migration-1797192003653-ao7czt9ura",
-      "expiresAt": "2026-12-13T20:21:11.070Z"
-    },
-    "lastProgressAt": "2026-12-13T20:09:11.070Z",
+    "lease": null,
+    "lastProgressAt": "2026-12-13T20:09:43.311Z",
     "vacanciesComplete": false,
     "coreSourcesComplete": false,
     "discoveryCheckpointed": true,
@@ -2522,10 +2519,18 @@
       ],
       "jobsCommit": "43502f9a24c2d04f62de54a2d7edae33f99b38e0",
       "workflowRun": 49157010112,
-      "qualityRun": 49156816923
+      "qualityRun": 49156816923,
+      "finishedAt": "2026-12-13T20:09:43.311Z",
+      "publicationReadback": false,
+      "verificationRun": 49156816856,
+      "reviewed": 63,
+      "confirmed": 44,
+      "pending": 17,
+      "removed": 2,
+      "added": 1
     },
     "blockers": [
-      "Pages deployment 49157010112 pending. Public digest still belongs to previous board."
+      "Migration is not a scheduled completion. Production feed verification follows the final checkpoint commit because each main update supersedes the previous Pages deployment. See Careers daily health check run 49156816856 for readback."
     ]
   }
 }
