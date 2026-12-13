@@ -348,7 +348,8 @@ test('Sunday staging feed, navigation, links and category filters',{timeout:6000
   const cards=page.locator('article.career-card');
   await cards.first().waitFor();
   const found=new Map();
-  for(const count of [40,21]){
+  assert.equal(board.jobs.length,62);
+  for(const count of [40,22]){
    assert.equal(await cards.count(),count);
    for(const [id,href,label] of await cards.evaluateAll(nodes=>nodes.map(n=>{
     const a=n.querySelector('a[data-focus=apply]');
@@ -361,7 +362,7 @@ test('Sunday staging feed, navigation, links and category filters',{timeout:6000
   }
   assert.equal(found.size,board.jobs.length);
   for(const j of board.jobs)assert.deepEqual(found.get(j.id),[j.url,j.verificationStatus==='recheck_pending'?'Check posting':'View & apply']);
-  for(const category of ['Web Development','Digital Marketing','IT support']){
+  for(const category of ['Web Development','Digital Marketing','IT support','AI & automation']){
    await page.selectOption('#category',{label:category});
    assert.equal(await cards.count(),board.jobs.filter(j=>j.category===category).length);
   }
