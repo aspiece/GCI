@@ -336,3 +336,36 @@ test('Community job lead guidance does not collect or publish submissions',{time
   await page.getByRole('link',{name:'Share a job lead',exact:true}).click();
   assert.match(page.url(),/#share-a-job-lead$/);
 }));
+
+test('Sunday staging feed, navigation, links and category filters',{timeout:60000},async()=>{
+ const board=JSON.parse(await readFile(new URL('../skills/genesee-careers-maintenance/test-20261213/jobs.json',import.meta.url),'utf8'));
+ const ctx=await browser.newContext({serviceWorkers:'block'});
+ try {
+  const page=await ctx.newPage();
+  await page.clock.setFixedTime(new Date(board.updatedAt));
+  await page.route('**/careers/jobs.json',route=>route.fulfill({json:board}));
+  await page.goto(origin+'/careers.html');
+  const cards=page.locator('article.career-card');
+  await cards.first().waitFor();
+  const found=new Map();
+  for(const count of [40,21]){
+   assert.equal(await cards.count(),count);
+   for(const [id,href,label] of await cards.evaluateAll(nodes=>nodes.map(n=>{
+    const a=n.querySelector('a[data-focus=apply]');
+    return [n.id,a.getAttribute('href'),a.textContent];
+   }))){
+    assert(!found.has(id));
+    found.set(id,[href,label]);
+   }
+   if(count===40)await page.locator('#next-page').click();
+  }
+  assert.equal(found.size,board.jobs.length);
+  for(const j of board.jobs)assert.deepEqual(found.get(j.id),[j.url,j.verificationStatus==='recheck_pending'?'Check posting':'View & apply']);
+  for(const category of ['Web Development','Digital Marketing','IT support']){
+   await page.selectOption('#category',{label:category});
+   assert.equal(await cards.count(),board.jobs.filter(j=>j.category===category).length);
+  }
+  await page.click('#clear');
+  assert.equal(await cards.count(),40);
+ } finally {await ctx.close()}
+});
