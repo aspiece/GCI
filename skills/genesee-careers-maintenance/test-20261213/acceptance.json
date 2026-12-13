@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-13",
+  "scope": "Staging replay of Sunday checkpoints with additional discovery. Supersedes initial summary. No live publication.",
+  "baseline": 63,
+  "reviewed": 63,
+  "open": 43,
+  "pending": 18,
+  "closed": 1,
+  "outOfRegion": 1,
+  "newPlatformListed": {
+    "id": "job-herco-linkedin-4466897790",
+    "employer": "HERCO LLC",
+    "title": "Industrial Controls & Automation Engineer (PLC Programming)",
+    "location": "Auburn Hills, MI",
+    "area": "Nearby",
+    "category": "AI & automation",
+    "type": "Full-time",
+    "level": "Early career",
+    "pay": "$70,000–$105,000 per year",
+    "description": "Write PLC programs, commission automated manufacturing equipment, and develop operator interfaces and control system documentation.",
+    "url": "https://www.linkedin.com/jobs/view/industrial-controls-automation-engineer-plc-programming-at-herco-llc-4466897790",
+    "source": "LinkedIn",
+    "checked": "2026-12-13",
+    "added": "2026-12-13",
+    "experience": "Minimum 2 years of industrial controls engineering or related experience. PLC programming and configuration, HMI or SCADA, electrical schematics, panel design and automation safety knowledge required. Robotics integration, hardware design and industrial networking preferred.",
+    "education": "Bachelor’s degree in electrical engineering, industrial engineering or a related field.",
+    "certifications": [],
+    "status": "active",
+    "verificationStatus": "platform_listed",
+    "applicationMethod": "LinkedIn application",
+    "applicationVerified": "2026-12-13",
+    "applicationEvidence": "platform_apply_visible",
+    "lastAttemptedDate": "2026-12-13",
+    "verificationNote": "2026-12-13: HERCO LLC LinkedIn 4466897790, individual Auburn Hills listing with visible Apply. Requirements, salary and worksite reviewed. No deadline stated. Final form not tested. Distinct from HERCO field service.",
+    "eligibility": [
+      "College graduates",
+      "Experienced professionals"
+    ],
+    "features": [
+      "Travel required"
+    ],
+    "details": "No sponsorship. Unrestricted US and Canada travel up to 25%. Current passport or completed passport application within 30 days of hire. Protective footwear at employee expense.",
+    "qualifications": {
+      "requiredYears": 2,
+      "preferredYears": null,
+      "experienceText": "Minimum 2 years of industrial controls engineering or related experience. PLC programming and configuration, HMI or SCADA, electrical schematics, panel design and automation safety knowledge required. Robotics integration, hardware design and industrial networking preferred.",
+      "educationText": "Bachelor’s degree in electrical engineering, industrial engineering or a related field.",
+      "needsReview": false,
+      "reviewBasis": "Employer minimum two years in controls or related discipline. Individual contributor programming and commissioning.",
+      "equivalentAccepted": null
+    }
+  },
+  "visible": 62,
+  "weekly": {
+    "established": 204,
+    "priorAttempted": 66,
+    "assigned": 138,
+    "discoveryBatches": 8,
+    "additionalQueries": 432,
+    "fullInventory": 4,
+    "partial": 186,
+    "blocked": 14,
+    "newSources": 2
+  },
+  "discovery": "See discovery-replay-*.json for named searches and sources-*.json for original official page attempts. Missing portal searches and aggregate groups are not named employer inventories. 77 detail screens in screen-*.json are preliminary keyword classifications, not verification. Some leads and unresolved groups remain. No complete inventory claim.",
+  "decisions": [
+    "Screen 65 HERCO LinkedIn 4466897790 checked on individual current page and staged.",
+    "52 Stellantis Indeed job expired on fresher read.",
+    "59 Linacast no Apply on fresh retrieval.",
+    "2, 7, 64, 76 and 77 possible duplicates of Financial Plus, Lear, HERCO field service and Inteva. No additions.",
+    "0 TEKsystems September close date passed. 1, 12, 61, 72 generic redirects. 9 Sterling Heights worksite. 80 Iowa.",
+    "62, 81, 82 and 83 cannot verify fresh detail. Retry before any addition."
+  ],
+  "tests": {
+    "recovery": "Forced exit 42 after 32. Resumed from persisted offset, 63 unique checks, 61 retained plus HERCO. Replay only.",
+    "CI": "https://github.com/aspiece/GCI/actions/runs/49156247482",
+    "PR": "https://github.com/aspiece/GCI/pull/71",
+    "dataPassed": 21,
+    "browserPassed": 20,
+    "fixture": "62 jobs across pages 40/22, exact labels and destinations, empty Web Development and Digital Marketing, populated IT support and AI & automation filters, clear. No external form submissions.",
+    "commit": "c9227fb23032d034a3c0653f727cc8417376bf25"
+  },
+  "publication": "Not performed. No production completion flags set."
+}
