@@ -5,9 +5,9 @@ The [operating policy](OPERATING-POLICY.md) is authoritative. There is only one 
 | Process | Detroit time | Role |
 |---|---|---|
 | Evidence collector | 9:15 a.m. | Read-only evidence for existing vacancies. A collected response is not a verified job. |
-| [Local Technology Job Board](https://chatgpt.com/scheduled/automation/6b0b1a0cb5bc8191a2b3ba2f91321de5) | 10 a.m.; guarded noon recovery if needed | Checks every listed vacancy, removes confirmed closures/expiry, finds and publishes verified openings. Known sources are searched once in a Monday–Sunday rotation; Sunday adds new-source discovery within 30 miles of Flint. |
-| [Careers supervision](https://chatgpt.com/scheduled/automation/6b187267a0e081918313f156ff5f8c35) | 1 p.m. | Read-only check of the actual checkpoint, commits and public feed; Monday summary. |
-| [Reliability engineering](https://chatgpt.com/scheduled/automation/Automation_bef5971a6c4c81919b57785453abd9ea) | Temporary hourly staging | Development only; no production publication or extra maintenance run. Keep until cutover and production verification are complete. |
+| Local Technology Job Board | 10 a.m.; guarded noon recovery if needed | Checks every listed vacancy, removes confirmed closures/expiry, finds and publishes verified openings. Known sources are searched once in a Monday–Sunday rotation; Sunday adds new-source discovery within 30 miles of Flint. |
+| Careers supervision | 1 p.m. | Read-only check of the actual checkpoint, commits and public feed; Monday summary. |
+| Reliability engineering | Temporary hourly staging | Development only; no production publication or extra maintenance run. Keep until cutover and production verification are complete. |
 
 ## Active work versus historical trials
 
