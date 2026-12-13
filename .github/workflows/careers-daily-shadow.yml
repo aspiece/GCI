@@ -2,10 +2,11 @@ name: Careers integrated daily shadow
 on:
   push:
     branches: [careers-publication-rebuild]
-    paths: ['.github/workflows/careers-daily-shadow.yml', 'careers/browser-evidence-adapters.cjs', 'careers/daily-shadow-summary.cjs', 'careers/discovery-pilot.cjs', 'careers/source-planner.cjs', 'careers/discovery-detail-review.cjs']
+    paths: ['.github/workflows/careers-daily-shadow.yml', 'careers/browser-evidence-adapters.cjs', 'careers/daily-shadow-summary.cjs', 'careers/discovery-pilot.cjs', 'careers/source-planner.cjs', 'careers/discovery-detail-review.cjs', 'careers/shadow-batch-resume.cjs', 'careers/shadow-evidence-checkpoint.cjs']
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: careers-daily-shadow
   cancel-in-progress: false
@@ -29,7 +30,7 @@ jobs:
       - name: Prepare one isolated production snapshot
         run: |
           mkdir -p /tmp/careers-shadow/out
-          cp careers/{maintenance-planner,source-planner,browser-evidence-adapters,discovery-pilot,discovery-detail-review,publication-engine,daily-shadow-summary}.cjs /tmp/careers-shadow/
+          cp careers/{maintenance-planner,source-planner,browser-evidence-adapters,discovery-pilot,discovery-detail-review,publication-engine,daily-shadow-summary,shadow-batch-resume,shadow-evidence-checkpoint}.cjs /tmp/careers-shadow/
           cp live-snapshot/careers/{jobs.json,source-review.json,maintenance-checkpoint.json,validation.js} /tmp/careers-shadow/
           git -C live-snapshot rev-parse HEAD > /tmp/careers-shadow/out/main-commit.txt
           cd /tmp/careers-shadow
@@ -45,20 +46,42 @@ jobs:
           cd /tmp/careers-shadow
           node -e 'const p=require("./out/vacancy-queue.json"); p.batches.forEach((b,i)=>require("fs").writeFileSync("out/batch-"+i+".json",JSON.stringify(b)))'
           node -e 'const p=require("./out/vacancy-queue.json"); if(p.batches.length>20)throw Error("Batch capacity exceeded; extend workflow before continuing")'
+      - name: Find prior same-branch shadow artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/careers-shadow
+          mkdir -p prior
+          gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/careers-daily-shadow.yml/runs" \
+            -f branch=careers-publication-rebuild -f status=completed -f per_page=12 -f "created=>=$(cat out/vacancy-queue.json | jq -r .date)" \
+            --jq ".workflow_runs[] | select(.id < $GITHUB_RUN_ID and .head_repository.full_name == \"$GITHUB_REPOSITORY\" and (.event == \"push\" or .event == \"workflow_dispatch\")) | .id" > prior/runs.txt
+          while read -r run; do
+            [[ "$run" =~ ^[0-9]+$ ]] || exit 1
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" -p 'careers-shadow-checkpoint-*' -D "prior/$run" || echo "No reusable artifacts downloaded from $run"
+          done < prior/runs.txt
       - name: Collect vacancy batch 0
         run: |
           cd /tmp/careers-shadow
           batch=out/batch-0.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-0/packet-0.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-0.tmp"
+            mv "out/packet-0.tmp" "out/packet-0.json"
           fi
       - name: Persist vacancy batch 0
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-0
-          path: /tmp/careers-shadow/out/batch-0.json.evidence.json
+          name: careers-shadow-checkpoint-0
+          path: /tmp/careers-shadow/out/packet-0.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 1
@@ -66,15 +89,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-1.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-1/packet-1.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-1.tmp"
+            mv "out/packet-1.tmp" "out/packet-1.json"
           fi
       - name: Persist vacancy batch 1
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-1
-          path: /tmp/careers-shadow/out/batch-1.json.evidence.json
+          name: careers-shadow-checkpoint-1
+          path: /tmp/careers-shadow/out/packet-1.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 2
@@ -82,15 +114,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-2.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-2/packet-2.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-2.tmp"
+            mv "out/packet-2.tmp" "out/packet-2.json"
           fi
       - name: Persist vacancy batch 2
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-2
-          path: /tmp/careers-shadow/out/batch-2.json.evidence.json
+          name: careers-shadow-checkpoint-2
+          path: /tmp/careers-shadow/out/packet-2.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 3
@@ -98,15 +139,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-3.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-3/packet-3.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-3.tmp"
+            mv "out/packet-3.tmp" "out/packet-3.json"
           fi
       - name: Persist vacancy batch 3
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-3
-          path: /tmp/careers-shadow/out/batch-3.json.evidence.json
+          name: careers-shadow-checkpoint-3
+          path: /tmp/careers-shadow/out/packet-3.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 4
@@ -114,15 +164,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-4.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-4/packet-4.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-4.tmp"
+            mv "out/packet-4.tmp" "out/packet-4.json"
           fi
       - name: Persist vacancy batch 4
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-4
-          path: /tmp/careers-shadow/out/batch-4.json.evidence.json
+          name: careers-shadow-checkpoint-4
+          path: /tmp/careers-shadow/out/packet-4.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 5
@@ -130,15 +189,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-5.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-5/packet-5.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-5.tmp"
+            mv "out/packet-5.tmp" "out/packet-5.json"
           fi
       - name: Persist vacancy batch 5
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-5
-          path: /tmp/careers-shadow/out/batch-5.json.evidence.json
+          name: careers-shadow-checkpoint-5
+          path: /tmp/careers-shadow/out/packet-5.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 6
@@ -146,15 +214,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-6.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-6/packet-6.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-6.tmp"
+            mv "out/packet-6.tmp" "out/packet-6.json"
           fi
       - name: Persist vacancy batch 6
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-6
-          path: /tmp/careers-shadow/out/batch-6.json.evidence.json
+          name: careers-shadow-checkpoint-6
+          path: /tmp/careers-shadow/out/packet-6.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 7
@@ -162,15 +239,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-7.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-7/packet-7.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-7.tmp"
+            mv "out/packet-7.tmp" "out/packet-7.json"
           fi
       - name: Persist vacancy batch 7
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-7
-          path: /tmp/careers-shadow/out/batch-7.json.evidence.json
+          name: careers-shadow-checkpoint-7
+          path: /tmp/careers-shadow/out/packet-7.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 8
@@ -178,15 +264,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-8.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-8/packet-8.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-8.tmp"
+            mv "out/packet-8.tmp" "out/packet-8.json"
           fi
       - name: Persist vacancy batch 8
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-8
-          path: /tmp/careers-shadow/out/batch-8.json.evidence.json
+          name: careers-shadow-checkpoint-8
+          path: /tmp/careers-shadow/out/packet-8.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 9
@@ -194,15 +289,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-9.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-9/packet-9.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-9.tmp"
+            mv "out/packet-9.tmp" "out/packet-9.json"
           fi
       - name: Persist vacancy batch 9
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-9
-          path: /tmp/careers-shadow/out/batch-9.json.evidence.json
+          name: careers-shadow-checkpoint-9
+          path: /tmp/careers-shadow/out/packet-9.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 10
@@ -210,15 +314,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-10.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-10/packet-10.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-10.tmp"
+            mv "out/packet-10.tmp" "out/packet-10.json"
           fi
       - name: Persist vacancy batch 10
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-10
-          path: /tmp/careers-shadow/out/batch-10.json.evidence.json
+          name: careers-shadow-checkpoint-10
+          path: /tmp/careers-shadow/out/packet-10.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 11
@@ -226,15 +339,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-11.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-11/packet-11.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-11.tmp"
+            mv "out/packet-11.tmp" "out/packet-11.json"
           fi
       - name: Persist vacancy batch 11
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-11
-          path: /tmp/careers-shadow/out/batch-11.json.evidence.json
+          name: careers-shadow-checkpoint-11
+          path: /tmp/careers-shadow/out/packet-11.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 12
@@ -242,15 +364,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-12.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-12/packet-12.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-12.tmp"
+            mv "out/packet-12.tmp" "out/packet-12.json"
           fi
       - name: Persist vacancy batch 12
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-12
-          path: /tmp/careers-shadow/out/batch-12.json.evidence.json
+          name: careers-shadow-checkpoint-12
+          path: /tmp/careers-shadow/out/packet-12.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 13
@@ -258,15 +389,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-13.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-13/packet-13.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-13.tmp"
+            mv "out/packet-13.tmp" "out/packet-13.json"
           fi
       - name: Persist vacancy batch 13
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-13
-          path: /tmp/careers-shadow/out/batch-13.json.evidence.json
+          name: careers-shadow-checkpoint-13
+          path: /tmp/careers-shadow/out/packet-13.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 14
@@ -274,15 +414,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-14.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-14/packet-14.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-14.tmp"
+            mv "out/packet-14.tmp" "out/packet-14.json"
           fi
       - name: Persist vacancy batch 14
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-14
-          path: /tmp/careers-shadow/out/batch-14.json.evidence.json
+          name: careers-shadow-checkpoint-14
+          path: /tmp/careers-shadow/out/packet-14.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 15
@@ -290,15 +439,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-15.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-15/packet-15.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-15.tmp"
+            mv "out/packet-15.tmp" "out/packet-15.json"
           fi
       - name: Persist vacancy batch 15
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-15
-          path: /tmp/careers-shadow/out/batch-15.json.evidence.json
+          name: careers-shadow-checkpoint-15
+          path: /tmp/careers-shadow/out/packet-15.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 16
@@ -306,15 +464,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-16.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-16/packet-16.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-16.tmp"
+            mv "out/packet-16.tmp" "out/packet-16.json"
           fi
       - name: Persist vacancy batch 16
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-16
-          path: /tmp/careers-shadow/out/batch-16.json.evidence.json
+          name: careers-shadow-checkpoint-16
+          path: /tmp/careers-shadow/out/packet-16.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 17
@@ -322,15 +489,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-17.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-17/packet-17.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-17.tmp"
+            mv "out/packet-17.tmp" "out/packet-17.json"
           fi
       - name: Persist vacancy batch 17
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-17
-          path: /tmp/careers-shadow/out/batch-17.json.evidence.json
+          name: careers-shadow-checkpoint-17
+          path: /tmp/careers-shadow/out/packet-17.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 18
@@ -338,15 +514,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-18.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-18/packet-18.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-18.tmp"
+            mv "out/packet-18.tmp" "out/packet-18.json"
           fi
       - name: Persist vacancy batch 18
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-18
-          path: /tmp/careers-shadow/out/batch-18.json.evidence.json
+          name: careers-shadow-checkpoint-18
+          path: /tmp/careers-shadow/out/packet-18.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Collect vacancy batch 19
@@ -354,15 +539,24 @@ jobs:
           cd /tmp/careers-shadow
           batch=out/batch-19.json
           if [ -f "$batch" ]; then
-            node browser-evidence-adapters.cjs --batch "$batch" > "$batch.evidence.tmp"
-            mv "$batch.evidence.tmp" "$batch.evidence.json"
+            shopt -s nullglob
+            node shadow-batch-resume.cjs restore "$batch" prior/*/careers-shadow-checkpoint-19/packet-19.json > "$batch.reuse.json"
+            node -e 'const p=require("./"+process.argv[1]); console.log("Retrieved "+p.results.length+" saved evidence rows; "+p.pending.length+" need collection"); require("node:fs").writeFileSync(process.argv[2],JSON.stringify(p.pending))' "$batch.reuse.json" "$batch.pending.json"
+            if [ "$(cat "$batch.pending.json")" = '[]' ]; then
+              printf '{"results":[]}\n' > "$batch.fresh.json"
+            else
+              node browser-evidence-adapters.cjs --batch "$batch.pending.json" > "$batch.fresh.json"
+            fi
+            node shadow-batch-resume.cjs merge "$batch" "$batch.reuse.json" "$batch.fresh.json" > "$batch.evidence.json"
+            node shadow-batch-resume.cjs pack "$batch" "$batch.evidence.json" > "out/packet-19.tmp"
+            mv "out/packet-19.tmp" "out/packet-19.json"
           fi
       - name: Persist vacancy batch 19
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: careers-shadow-batch-19
-          path: /tmp/careers-shadow/out/batch-19.json.evidence.json
+          name: careers-shadow-checkpoint-19
+          path: /tmp/careers-shadow/out/packet-19.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Aggregate vacancy evidence

@@ -1,0 +1,27 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {spawnSync}=require('node:child_process');
+const helper=path.join(__dirname,'shadow-batch-resume.cjs');
+test('a fresh process reuses the valid batch rows but retries blocked and unfinished rows',t=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'careers-resume-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+ const date=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const jobs=['ready','blocked','deferred'].map(id=>({id,url:'https://example.com/'+id}));
+ const write=(p,o)=>fs.writeFileSync(path.join(dir,p),JSON.stringify(o));
+ fs.mkdirSync(path.join(dir,'out'));write('jobs.json',{jobs});write('out/vacancy-queue.json',{date});write('batch.json',jobs);
+ const evidence=(j,outcome,attempted=true)=>({...j,outcome,attempted,observedAt:new Date().toISOString(),applicationVerified:false});
+ const ready='posting_and_apply_evidence_ready_for_review',blocked='requires_research';
+ const run=(...args)=>{const r=spawnSync(process.execPath,[helper,...args],{cwd:dir,encoding:'utf8'}); assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout);};
+ write('first.json',{results:[evidence(jobs[0],ready),evidence(jobs[1],blocked),evidence(jobs[2],blocked,false)]});
+ write('packet.json',run('pack','batch.json','first.json'));
+ const restored=run('restore','batch.json','packet.json');
+ assert.deepEqual(restored.results.map(x=>x.id),['ready']);
+ assert.deepEqual(restored.pending.map(x=>x.id),['blocked','deferred']);
+ write('restored.json',restored);write('fresh.json',{results:[evidence(jobs[2],ready),evidence(jobs[1],ready)]});
+ const merged=run('merge','batch.json','restored.json','fresh.json');
+ assert.deepEqual(merged.results.map(x=>x.id),['ready','blocked','deferred']);
+ assert(merged.results.every(x=>!x.applicationVerified));
+ const packet=run('pack','batch.json','first.json');write('wrong-day.json',{...packet,date:'2000-01-01'});
+ assert.equal(run('restore','batch.json','wrong-day.json').pending.length,3);
+ write('jobs.json',{jobs,updated:'changed'});
+ assert.equal(run('restore','batch.json','packet.json').pending.length,3);
+});
