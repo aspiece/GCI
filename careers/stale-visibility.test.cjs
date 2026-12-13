@@ -1,0 +1,32 @@
+const assert = require('node:assert/strict');
+const {readFileSync}=require('node:fs');
+require('./validation.js');
+require('./search.js');
+require('./sharing.js');
+const V=globalThis.CareerValidation,S=globalThis.CareerSearch,H=globalThis.CareerSharing;
+const main=JSON.parse(readFileSync(process.argv[2]||__dirname+'/jobs.json'));
+const base=main.jobs.find(j=>j.id==='job-o3nqot')||main.jobs[0];
+const near=new Date('2026-12-15T04:59:59Z'),cut=new Date('2026-12-15T05:00:00Z');
+const j={...base,status:'active',checked:'2026-12-09',applicationVerified:'2026-12-08',added:'2026-12-14',applicationEvidence:'official_apply_visible',verificationStatus:'verified',deadline:undefined,deadlineAt:undefined};
+assert.equal(V.isCurrent(j,near),true);
+assert.equal(V.isCurrent(j,cut),false);
+assert.equal(V.isVisible(j,cut),true);
+assert.equal(V.needsAvailabilityCheck(j,cut),true);
+assert.equal(V.needsAvailabilityCheck({...j,verificationStatus:'recheck_pending'},near),true);
+assert.equal(V.isVisible({...j,status:'closed'},cut),false);
+assert.equal(V.isVisible({...j,deadline:'2026-12-14'},cut),false);
+assert.equal(V.isVisible({...j,deadline:'2026-12-15'},cut),true);
+assert.equal(V.isVisible({...j,deadlineAt:'2026-12-15T05:00:00Z'},cut),false);
+assert.equal(V.isVisible({...j,deadlineAt:'2026-12-15T05:01:00Z'},cut),true);
+assert.equal(V.isVisible({...j,checked:'2026-12-16'},cut),false);
+assert.equal(V.isVisible({...j,applicationVerified:undefined},cut),false);
+assert.equal(V.isVisible({...j,applicationEvidence:'legacy_review_recorded'},cut),false);
+assert.equal(S.activeJobs([j],cut).length,1);
+assert.ok(!H.makeDigest([j],cut,{origin:'https://geneseelearninglab.com',pathname:'/careers.html'}).includes(j.title));
+const historical=new Date('2026-12-15T18:13:00Z'),review=V.validateBoard(main,historical);
+assert.equal(review.errors.length,0);
+if(main.updatedAt==='2026-12-12T14:57:13.133Z'){
+ assert.equal(review.jobs.filter(j=>V.isCurrent(j,historical)).length,15);
+ assert.equal(S.activeJobs(review.jobs,historical).length,63);
+}
+console.log('Passed: Detroit thresholds, closed and expired excluded, missing/legacy evidence fail closed, stale listings stay out of digest.');
