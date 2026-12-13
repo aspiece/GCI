@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-13",
+  "scope": "Follow-up on careers-skill-reset only",
+  "categoryTests": "Both staging HTML options already present. Both passed isolated zero-result and one-match tests with staging validator and search. Production unchanged.",
+  "recovery": "Offline batch replay exited with status 42 after 32. Fresh process read offset 32, skipped first two batches, verified 63 distinct IDs and URLs and matched final adjudicated set of 61. No actual interrupted live run tested.",
+  "website": "36 filter tests and 61 simulated cards passed. Chrome could not reach local server. No deployment.",
+  "weekly": {
+    "attempted": 204,
+    "complete": 4,
+    "sundayComplete": 3,
+    "sundayPartial": 122,
+    "sundayBlocked": 13
+  },
+  "followUp": [
+    "Atlas states no hiring on employer page",
+    "Spectrum Davison results stale and individual link inaccessible",
+    "Wade Trim links to Lever, inventory unavailable",
+    "Financial Plus links to Paylocity, incompatible browser message",
+    "Genesee District Library employment page inaccessible",
+    "INC Systems contact page insufficient"
+  ]
+}
