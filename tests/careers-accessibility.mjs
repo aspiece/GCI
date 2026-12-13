@@ -40,7 +40,7 @@ async function withPage(fn,options={}){
     const page=await context.newPage();
     await page.clock.setFixedTime(new Date(date+'T17:00:00Z'));
     await page.goto(origin+'/careers.html');
-    await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===3);
+    await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===4);
     await fn(page);
   }finally{await context.close()}
 }
@@ -77,18 +77,21 @@ test('Keyboard skip links and accessible job controls',{timeout:30000},()=>withP
 }));
 
 test('Pathways, keyboard filters, removable chips and freshness rules',{timeout:30000},()=>withPage(async page=>{
-  assert.equal(await count(page),3);
-  assert.equal(await page.getByRole('heading',{name:/Expired test role|Stale test role|Closed test role/}).count(),0);
+  assert.equal(await count(page),4);
+  assert.equal(await page.getByRole('heading',{name:/Expired test role|Closed test role/}).count(),0);
+  const stale=page.locator('#job-test-stale');
+  assert.equal(await stale.getByRole('link',{name:/^Check posting for Stale test role/}).count(),1);
+  assert.equal(await stale.getByText('Availability needs rechecking',{exact:true}).count(),0);
   await page.locator('[data-path="college"]').focus();await page.keyboard.press('Enter');
   assert.equal(await count(page),1);
   await page.waitForFunction(()=>document.getElementById('result-announcer').textContent.includes('College opportunities'));
   await page.locator('#active-filters [data-chip="path"]').focus();await page.keyboard.press('Enter');
-  assert.equal(await count(page),3);
+  assert.equal(await count(page),4);
   await page.locator('#query').fill('no matching role');
   await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===0);
   assert.equal(await count(page),0);
   await page.getByRole('button',{name:'Browse all jobs',exact:true}).last().click();
-  assert.equal(await count(page),3);
+  assert.equal(await count(page),4);
   assert.equal(await activeId(page),'job-results');
 }));
 
@@ -139,7 +142,7 @@ test('Individual shared link survives a corrected title and saved jobs persist l
   const save=page.getByRole('button',{name:/^Save job: Test support technician/});
   await save.click();
   await page.reload();
-  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===3);
+  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===4);
   assert.equal(await save.getAttribute('aria-pressed'),'true');
   const changed={...fixture,jobs:fixture.jobs.map(j=>j.id==='job-test-support'?{...j,title:'Corrected support technician'}:j)};
   await page.route('**/careers/jobs.json',route=>route.fulfill({json:changed}));
@@ -161,7 +164,7 @@ test('Bad data is isolated; valid cards remain and unsafe links do not render',{
   const changed={...fixture,jobs:[...fixture.jobs,{...base,id:'job-malformed',features:'Training provided',title:'Malformed role',url:'https://example.com/jobs/malformed'},{...base,id:'job-unsafe',title:'Unsafe role',url:'https://unapproved.invalid/job/123'},{...base,id:'job-duplicate',title:'Test support technician',url:'https://example.com/jobs/duplicate'}]};
   await page.route('**/careers/jobs.json',route=>route.fulfill({json:changed}));
   await page.reload();
-  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===3);
+  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===4);
   assert.equal(await page.locator('#data-warning').isVisible(),true);
   assert.equal(await page.getByRole('heading',{name:/Malformed role|Unsafe role/}).count(),0);
 }));
@@ -172,7 +175,7 @@ test('Initial network failure, retry and correct employer sorting',{timeout:3000
   await page.reload();
   await page.getByRole('button',{name:'Try again',exact:true}).waitFor();
   fail=false;await page.getByRole('button',{name:'Try again',exact:true}).click();
-  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===3);
+  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===4);
   await page.locator('#sort').selectOption('employer');
   assert.equal(await page.locator('.career-card').first().getAttribute('id'),'job-test-intern');
 }));
@@ -180,7 +183,7 @@ test('Initial network failure, retry and correct employer sorting',{timeout:3000
 test('Corrupted storage and focused digest survive normal refresh',{timeout:30000},()=>withPage(async page=>{
   await page.evaluate(()=>localStorage.setItem('gll-careers-saved-v1','not json'));
   await page.reload();
-  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===3);
+  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===4);
   assert.equal(await page.locator('#saved-count').textContent(),'0');
   await page.locator('#weekly-digest summary').click();
   await page.locator('#digest').focus();
@@ -202,7 +205,7 @@ test('Installed shell loads offline without presenting stale jobs and reconnects
     assert.equal(await count(page),0);
     assert.equal(await page.evaluate(async()=>{for(const key of await caches.keys()){const cache=await caches.open(key);if((await cache.keys()).some(r=>new URL(r.url).pathname.endsWith('/careers/jobs.json')))return true}return false}),false);
   }finally{await context.setOffline(false)}
-  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===3);
+  await page.waitForFunction(()=>document.querySelectorAll('.career-card').length===4);
 },{serviceWorkers:'allow'}));
 
 test('Large result set paginates, search resets page and cards are reused',{timeout:30000},()=>withPage(async page=>{
@@ -273,7 +276,7 @@ test('Apprenticeship resources are separate from live vacancies',{timeout:30000}
   assert.ok(await telecom.getByRole('link',{name:'View the 2027 application window'}).isVisible());
   assert.match(await resources.textContent(),/first work for a participating employer/);
   assert.equal(await resources.locator('.career-card').count(),0);
-  assert.equal(await count(page),3);
+  assert.equal(await count(page),4);
   await page.getByRole('link',{name:'Apprenticeships',exact:true}).click();
   assert.match(page.url(),/#apprenticeship-pathways$/);
   for(const link of await resources.getByRole('link').all())assert.match(await link.getAttribute('href'),/^https:\/\//);
@@ -290,13 +293,13 @@ test('Mobile Careers navigation separates section links from actions',{timeout:3
   assert.match(page.url(),/#browse-heading$/);
   await page.getByRole('link',{name:'Weekly digest',exact:true}).click();
   assert.match(page.url(),/#weekly-digest$/);
-  assert.equal(await count(page),3);
+  assert.equal(await count(page),4);
 },{viewport:{width:375,height:812}}));
 
 test('Careers install controls are discoverable and optional',{timeout:30000},()=>withPage(async page=>{
   const help=page.getByRole('button',{name:'How to install'});
   const install=page.getByRole('button',{name:'Install app'});
-  assert.ok(await page.locator('.intro-links').getByRole('button',{name:'How to install'}).isVisible());
+  assert.ok(await page.locator('.careers-install-actions').getByRole('button',{name:'How to install'}).isVisible());
   assert.equal(await install.count(),0);
   assert.ok(await page.locator('#install-note').isHidden());
   await help.focus();
@@ -319,7 +322,7 @@ test('Careers install controls are discoverable and optional',{timeout:30000},()
   await page.evaluate(()=>window.dispatchEvent(new Event('appinstalled')));
   assert.equal(await help.count(),0);
   assert.equal(await install.count(),0);
-  assert.equal(await count(page),3);
+  assert.equal(await count(page),4);
 },{viewport:{width:375,height:812}}));
 
 test('Community job lead guidance does not collect or publish submissions',{timeout:30000},()=>withPage(async page=>{
@@ -329,7 +332,7 @@ test('Community job lead guidance does not collect or publish submissions',{time
   assert.match(await region.textContent(),/independently check the vacancy/);
   assert.match(await region.textContent(),/does not send or store referrals/);
   assert.equal(await region.locator('form,input,textarea,button').count(),0);
-  assert.equal(await count(page),3);
+  assert.equal(await count(page),4);
   await page.getByRole('link',{name:'Share a job lead',exact:true}).click();
   assert.match(page.url(),/#share-a-job-lead$/);
 }));
