@@ -722,6 +722,26 @@ jobs:
             echo "Intentional staging interruption after checkpoint 19 was uploaded"
             exit 42
           fi
+      - name: Record exactly what resumed and what ran again
+        run: |
+          cd /tmp/careers-shadow
+          node - <<'NODE'
+          const fs=require('node:fs');
+          const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+          const plan=read('out/vacancy-queue.json');
+          const batches=plan.batches.map((_,i)=>{
+            const base='out/batch-'+i+'.json';
+            const reused=read(base+'.reuse.json');
+            const fresh=read(base+'.fresh.json').results;
+            const reusedIds=reused.results.map(x=>x.id);
+            const requestedIds=reused.pending.map(x=>x.id);
+            if(reusedIds.some(id=>requestedIds.includes(id))||JSON.stringify(requestedIds)!==JSON.stringify(fresh.map(x=>x.id)))
+              throw Error('Resume proof does not reconcile for batch '+i);
+            return {batch:i,reusedIds,origins:reused.origins,requestedIds,newAttemptIds:fresh.filter(x=>x.attempted).map(x=>x.id),publicationAuthorized:false};
+          });
+          fs.writeFileSync('out/resume-proof.json',JSON.stringify({date:plan.date,batches},null,2));
+          console.log(JSON.stringify({reused:batches.reduce((n,b)=>n+b.reusedIds.length,0),newAttempts:batches.reduce((n,b)=>n+b.newAttemptIds.length,0)}));
+          NODE
       - name: Aggregate vacancy evidence
         run: |
           if [ "$CAREERS_SHADOW_INTERRUPT" = true ]; then echo 'No usable batch found for the interruption rehearsal'; exit 43; fi
