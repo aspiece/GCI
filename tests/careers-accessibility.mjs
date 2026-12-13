@@ -287,7 +287,7 @@ test('Mobile Careers navigation separates section links from actions',{timeout:3
   const nav=page.getByRole('navigation',{name:'On this page'});
   assert.deepEqual(await nav.getByRole('link').allTextContents(),['Explore jobs','Apprenticeships','Career prep']);
   assert.equal(await nav.getByRole('button').count(),0);
-  assert.ok(await page.locator('.careers-install-actions').getByRole('button',{name:'How to install'}).isVisible());
+  assert.ok(await page.locator('.careers-install-actions').getByRole('button',{name:'Install app'}).isVisible());
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
   await nav.getByRole('link',{name:'Explore jobs'}).click();
   assert.match(page.url(),/#browse-heading$/);
@@ -297,10 +297,10 @@ test('Mobile Careers navigation separates section links from actions',{timeout:3
 },{viewport:{width:375,height:812}}));
 
 test('Careers install controls are discoverable and optional',{timeout:30000},()=>withPage(async page=>{
-  const help=page.getByRole('button',{name:'How to install'});
+  const help=page.locator('#install-help:visible');
   const install=page.getByRole('button',{name:'Install app'});
-  assert.ok(await page.locator('.careers-install-actions').getByRole('button',{name:'How to install'}).isVisible());
-  assert.equal(await install.count(),0);
+  assert.ok(await page.locator('.careers-install-actions').getByRole('button',{name:'Install app'}).isVisible());
+  assert.equal(await install.count(),1);
   assert.ok(await page.locator('#install-note').isHidden());
   await help.focus();
   await page.keyboard.press('Enter');
@@ -316,6 +316,7 @@ test('Careers install controls are discoverable and optional',{timeout:30000},()
   });
   assert.ok(await install.isVisible());
   assert.equal(await help.count(),0);
+  assert.equal(await install.count(),1);
   await install.click();
   assert.equal(await page.evaluate(()=>window.installPromptCount),1);
   assert.ok(await help.isVisible());
