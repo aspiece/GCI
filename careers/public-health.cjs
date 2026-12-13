@@ -10,9 +10,9 @@ const checkpoint=JSON.parse(fs.readFileSync(path.join(__dirname,'maintenance-che
 const now=new Date();
 const result=V.validateBoard(board,now);
 if(result.fatal||result.errors.length||result.jobs.length!==board.jobs.length)throw Error('Stored board invalid: '+JSON.stringify(result.errors));
-const visible=result.jobs.filter(j=>V.isCurrent(j,now));
-const hidden=result.jobs.filter(j=>!V.isCurrent(j,now));
-const report={checkedAt:now.toISOString(),date:V.localDate(now),stored:board.jobs.length,current:visible.length,hidden:hidden.length,hiddenIds:hidden.map(j=>j.id),checkpointDate:checkpoint.date,maintenanceStatus:checkpoint.execution?.status??'unknown',committedDigest:digest(JSON.stringify(board)),deployment:'unverified'};
+const visible=result.jobs.filter(j=>V.isVisible(j,now));
+const hidden=result.jobs.filter(j=>!V.isVisible(j,now));
+const report={checkedAt:now.toISOString(),date:V.localDate(now),stored:board.jobs.length,visible:visible.length,current:visible.filter(j=>V.isCurrent(j,now)).length,recheckNeeded:visible.filter(j=>V.needsAvailabilityCheck(j,now)).length,hidden:hidden.length,hiddenIds:hidden.map(j=>j.id),checkpointDate:checkpoint.date,maintenanceStatus:checkpoint.execution?.status??'unknown',committedDigest:digest(JSON.stringify(board)),deployment:'unverified'};
 async function main(){
   let lastError;
   for(let i=0;i<3;i++){
@@ -25,7 +25,7 @@ async function main(){
       report.publicDigest=digest(JSON.stringify(publicBoard));
       if(report.publicDigest!==report.committedDigest)throw Error('Public payload does not match checked-out board');
       report.deployment='matches_checked_out_board';
-      report.publicVisibleIds=validated.jobs.filter(j=>V.isCurrent(j)).map(j=>j.id);
+      report.publicVisibleIds=validated.jobs.filter(j=>V.isVisible(j)).map(j=>j.id);
       console.log(JSON.stringify(report,null,2));
       if(process.argv.includes('--require-maintenance-complete')&&(checkpoint.date!==V.localDate(now)||!isComplete(checkpoint.execution))){
         console.error('Daily vacancy/core-source maintenance is not verified complete; deployment matches but maintenance needs attention.');

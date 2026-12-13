@@ -49,7 +49,18 @@ function vacancyKey(j){return [j.employer,j.title,j.location].map(s=>String(s||'
 function validateBoard(data,now=new Date()){if(!data||data.schemaVersion!==2||!Array.isArray(data.jobs)||!validDate(data.updated)||data.updated>localDate(now)||!registryValid(data.approvedHosts)||!exactDate(data.updatedAt)||localDate(new Date(data.updatedAt))!==data.updated||Date.parse(data.updatedAt)>now.getTime())return{fatal:'Invalid job board metadata',jobs:[],errors:[]};const errors=[],jobs=[],seenIds=new Set(),seenUrls=new Set(),seenKeys=new Set(),context={today:localDate(now),registryOk:true};for(let i=0;i<data.jobs.length;i++){const j=data.jobs[i];const e=validateJob(j,data.approvedHosts,now,context);if(!e.length){const key=vacancyKey(j);if(seenIds.has(j.id))e.push('duplicate id');if(seenUrls.has(j.url))e.push('duplicate URL');if(seenKeys.has(key))e.push('duplicate vacancy');if(!e.length){seenIds.add(j.id);seenUrls.add(j.url);seenKeys.add(key);jobs.push(j)}}if(e.length)errors.push({index:i,id:typeof j?.id==='string'?j.id:null,errors:e})}return{fatal:null,jobs,errors}}
 function daysAgo(s,now=new Date(),today=localDate(now)){return validDate(s)?(Date.parse(today)-Date.parse(s))/86400000:Infinity}
 function isCurrent(j,now=new Date(),today=localDate(now)){const a=daysAgo(j.checked,now,today),b=daysAgo(j.applicationVerified,now,today);return j.status==='active'&&a>=0&&a<7&&b>=0&&b<7&&(!j.deadline||j.deadline>=today)&&(!j.deadlineAt||now.getTime()<Date.parse(j.deadlineAt))}
+// Day seven flags a recheck; it does not establish employer closure.
+function isVisible(j,now=new Date(),today=localDate(now)){
+ if(isCurrent(j,now,today))return true;
+ const a=daysAgo(j.checked,now,today),b=daysAgo(j.applicationVerified,now,today);
+ return j.status==='active'&&Number.isFinite(a)&&a>=0&&Number.isFinite(b)&&b>=0
+   &&enums.applicationEvidence.includes(j.applicationEvidence)&&j.applicationEvidence!=='legacy_review_recorded'
+   &&(!j.deadline||j.deadline>=today)&&(!j.deadlineAt||now.getTime()<Date.parse(j.deadlineAt));
+}
+function needsAvailabilityCheck(j,now=new Date(),today=localDate(now)){
+ return isVisible(j,now,today)&&(j.verificationStatus==='recheck_pending'||!isCurrent(j,now,today));
+}
 const deadlineCache=new Map();
 function deadlineOrder(j){if(j.deadlineAt)return Date.parse(j.deadlineAt);if(!validDate(j.deadline))return Infinity;if(deadlineCache.has(j.deadline))return deadlineCache.get(j.deadline);const target=Date.parse(j.deadline+'T00:00:00Z')+86400000;let ms=target;for(let i=0;i<3;i++){const p=Object.fromEntries(wallFormatter.formatToParts(new Date(ms)).map(x=>[x.type,x.value]));const wall=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second);ms+=target-wall}if(deadlineCache.size>=512)deadlineCache.clear();deadlineCache.set(j.deadline,ms);return ms}
-root.CareerValidation=Object.freeze({enums,validDate,exactDate,localDate,daysAgo,legacyId,jobId,idPattern,safeHost,safeUrl,validateJob,validateBoard,isCurrent,deadlineOrder});
+root.CareerValidation=Object.freeze({enums,validDate,exactDate,localDate,daysAgo,legacyId,jobId,idPattern,safeHost,safeUrl,validateJob,validateBoard,isCurrent,isVisible,needsAvailabilityCheck,deadlineOrder});
 })(globalThis);
