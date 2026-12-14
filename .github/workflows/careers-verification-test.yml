@@ -1,0 +1,38 @@
+name: Careers verification prototype
+on:
+  push:
+    branches: [careers-verification-engine]
+    paths:
+      - '.github/workflows/careers-verification-test.yml'
+      - 'careers/verification_engine.py'
+permissions:
+  contents: read
+concurrency:
+  group: careers-verification-prototype
+  cancel-in-progress: false
+jobs:
+  retrieve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run retrieval engine
+        run: python3 careers/verification_engine.py --journal verification-journal.json
+      - name: Check coverage
+        run: |
+          python3 - <<'PY'
+          import json
+          j=json.load(open('verification-journal.json'))
+          jobs=json.load(open('careers/jobs.json'))['jobs']
+          assert set(j['results']) == {x['id'] for x in jobs}
+          assert j['retrievalComplete']
+          from collections import Counter
+          print(Counter(x['outcome'] for x in j['results'].values()))
+          PY
+      - name: Preserve journal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-journal
+          path: verification-journal.json
+          if-no-files-found: error
