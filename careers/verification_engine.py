@@ -1,6 +1,39 @@
 """Read-only vacancy retrieval experiment. Never publishes or renews jobs."""
 import argparse, json, pathlib, hashlib, datetime, urllib.request, urllib.error, time, os
-from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
+import re
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts=[]
+        self.skip=0
+    def handle_starttag(self,tag,attrs):
+        if tag in ("script","style"): self.skip+=1
+    def handle_endtag(self,tag):
+        if tag in ("script","style"): self.skip=max(0,self.skip-1)
+    def handle_data(self,data):
+        if not self.skip: self.parts.append(data.strip())
+def inspect(body, content_type, job):
+    if "html" not in (content_type or "").lower():
+        return {"classification":"non_html_review"}
+    page=Page()
+    page.feed(body.decode("utf-8",errors="replace"))
+    text=" ".join(" ".join(page.parts).split())
+    lower=text.lower()
+    title=job["title"].lower()
+    tokens=re.findall(r"[a-z0-9]+",title)
+    matched=bool(tokens) and all(t in lower for t in tokens)
+    patterns={"closure_candidate":r"no longer accepting applications|position has been filled|job is no longer available|posting has expired","access_candidate":r"verify you are human|access denied|captcha|just a moment","apply_candidate":r"\bapply(?: now| for this job| for this position)?\b"}
+    evidence={}
+    for key,pattern in patterns.items():
+        m=re.search(pattern,lower)
+        if m: evidence[key]=text[max(0,m.start()-90):m.end()+90]
+    classification="manual_review"
+    if "access_candidate" in evidence: classification="access_candidate"
+    elif "closure_candidate" in evidence: classification="closure_candidate"
+    elif matched and "apply_candidate" in evidence: classification="open_candidate"
+    return {"classification":classification,"titleTokensPresent":matched,"evidence":evidence,"textExcerpt":text[:3500]}
+
 def save(path, data):
     tmp=path.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, indent=2))
@@ -12,6 +45,7 @@ def retrieve(job):
         with urllib.request.urlopen(req,timeout=20) as response:
             body=response.read(2_000_000)
             result.update(status=response.status,finalUrl=response.url,contentType=response.headers.get("Content-Type"),bytes=len(body),bodySha256=hashlib.sha256(body).hexdigest(),outcome="retrieved_needs_review")
+            result.update(inspect(body,result["contentType"],job))
     except urllib.error.HTTPError as e:
         result.update(status=e.code,outcome="pending_review",error=str(e))
     except Exception as e:
