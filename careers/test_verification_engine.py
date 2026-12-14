@@ -28,4 +28,10 @@ class EngineTests(unittest.TestCase):
             (b"<h1>Network Technician</h1><button disabled>Apply now</button>","manual_review"),
             (b"<h1>Network Technician</h1><a href=\"/apply\">Apply now</a>","open_candidate")]:
             self.assertEqual(engine.inspect(body,"text/html",job)["classification"],expected)
+    def test_structured_metadata(self):
+        body=b'<script type="application/ld+json">{"@graph":[{"@type":"JobPosting","title":"Network Technician","identifier":{"value":"123"},"validThrough":"2027-01-01"}]}</script>'
+        result=engine.inspect(body,"text/html",{"title":"Network Technician"})
+        self.assertEqual(result["structuredJobs"][0]["identifier"]["value"],"123")
+        self.assertEqual(result["classification"],"manual_review")
+        self.assertEqual(engine.structured_jobs('<script type="application/ld+json">invalid</script>'),[])
 if __name__=="__main__": unittest.main()
