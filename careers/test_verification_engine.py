@@ -23,6 +23,9 @@ class EngineTests(unittest.TestCase):
             (b"<h1>Network Technician</h1><button>Apply now</button>","open_candidate"),
             (b"<p>Job is no longer available</p>","closure_candidate"),
             (b"<p>Verify you are human</p>","access_candidate"),
-            (b"<p>Careers Apply now</p>","manual_review")]:
+            (b"<p>Careers Apply now</p>","manual_review"),
+            (b"<h1>Network Technician</h1><p>Apply now</p>","manual_review"),
+            (b"<h1>Network Technician</h1><button disabled>Apply now</button>","manual_review"),
+            (b"<h1>Network Technician</h1><a href=\"/apply\">Apply now</a>","open_candidate")]:
             self.assertEqual(engine.inspect(body,"text/html",job)["classification"],expected)
 if __name__=="__main__": unittest.main()
