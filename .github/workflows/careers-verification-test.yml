@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/careers-verification-test.yml'
       - 'careers/verification_engine.py'
+      - 'careers/test_verification_engine.py'
 permissions:
   contents: read
 concurrency:
@@ -16,6 +17,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Test resume and classification
+        run: python3 -m unittest discover -s careers -p test_verification_engine.py
       - name: Run retrieval engine
         run: python3 careers/verification_engine.py --journal verification-journal.json
       - name: Check coverage
