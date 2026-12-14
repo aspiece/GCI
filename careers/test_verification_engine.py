@@ -1,0 +1,28 @@
+import unittest, tempfile, pathlib, json, sys
+from unittest.mock import patch
+import verification_engine as engine
+
+class EngineTests(unittest.TestCase):
+    def test_resume(self):
+        with tempfile.TemporaryDirectory() as d:
+            jobs=pathlib.Path(d)/"jobs.json"
+            journal=pathlib.Path(d)/"journal.json"
+            jobs.write_text(json.dumps({"jobs":[{"id":str(i),"url":"https://example.com","title":"Technician"} for i in range(5)]}))
+            args=["engine","--jobs",str(jobs),"--journal",str(journal)]
+            with patch.object(engine,"retrieve",side_effect=lambda j: {"id":j["id"],"outcome":"pending_review"}) as fetch, patch.object(engine.time,"sleep"):
+                with patch.object(sys,"argv",args+["--limit","2"]):
+                    self.assertEqual(engine.main(),2)
+                self.assertEqual(fetch.call_count,2)
+                with patch.object(sys,"argv",args):
+                    self.assertEqual(engine.main(),0)
+                self.assertEqual(fetch.call_count,5)
+                self.assertTrue(json.loads(journal.read_text())["retrievalComplete"])
+    def test_classification(self):
+        job={"title":"Network Technician"}
+        for body,expected in [
+            (b"<h1>Network Technician</h1><button>Apply now</button>","open_candidate"),
+            (b"<p>Job is no longer available</p>","closure_candidate"),
+            (b"<p>Verify you are human</p>","access_candidate"),
+            (b"<p>Careers Apply now</p>","manual_review")]:
+            self.assertEqual(engine.inspect(body,"text/html",job)["classification"],expected)
+if __name__=="__main__": unittest.main()
