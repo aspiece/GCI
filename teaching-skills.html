@@ -13,8 +13,6 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .skills-top { padding: 1rem 0; background: var(--nav-bg); color: var(--color-text-inverse); }
-    .skills-top a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
     .skills-hero { background: var(--color-hero-start); color: var(--color-text-inverse); padding: clamp(2.5rem, 7vw, 5rem) 0; }
     .skills-hero p { color: #dbeafe; max-width: 58ch; font-size: var(--font-size-lg); margin: .75rem 0 0; }
     .skills-hero .label { color: #bfdbfe; font-size: var(--font-size-sm); font-weight: 700; }
@@ -33,15 +31,28 @@
     .skill-status { min-height: 1.55em; color: var(--color-text-muted); margin: 0; font-size: var(--font-size-sm); }
     .skills-footer { padding: 0 0 2.5rem; color: var(--color-text-muted); }
     .skills-page :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 4px; }
-    .skills-top :focus-visible { outline-color: #bfdbfe; }
     @media (max-width: 30rem) { .skills-panel textarea { min-height: 14rem; } }
   </style>
 </head>
 <body class="skills-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="skills-top">
-    <div class="container"><a href="index.html">Genesee Learning Lab home</a></div>
-  </header>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand" aria-label="Genesee Learning Lab — Home">
+        <span class="nav-brand-icon" aria-hidden="true">GL</span>
+        Genesee Learning Lab
+      </a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-list" aria-label="Open navigation menu">&#9776;</button>
+      <ul id="primary-nav-list" class="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li><a href="teaching-skills.html" aria-current="page">Teaching Skills</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
   <main id="main-content" tabindex="-1">
     <section class="skills-hero" aria-labelledby="skills-title">
       <div class="container">
@@ -105,6 +116,33 @@
         }
       });
     })();
+  </script>
+  <script>
+    (function () {
+      var toggle = document.querySelector('.nav-toggle');
+      var navList = document.getElementById('primary-nav-list');
+      if (!toggle || !navList) return;
+      toggle.addEventListener('click', function () {
+        var isOpen = navList.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      });
+      navList.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          navList.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Open navigation menu');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && navList.classList.contains('is-open')) {
+          navList.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Open navigation menu');
+          toggle.focus();
+        }
+      });
+    }());
   </script>
 </body>
 </html>

@@ -271,7 +271,7 @@ a:hover {
 }
 
 /* Mobile nav drawer */
-@media (max-width: 640px) {
+@media (max-width: 800px) {
   .nav-toggle {
     display: flex;
     align-items: center;
