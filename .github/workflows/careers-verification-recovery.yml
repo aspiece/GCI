@@ -1,0 +1,40 @@
+name: Careers cross-run recovery
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Run ID containing verification-checkpoint artifact
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: careers-verification-prototype
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verification-checkpoint
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+      - name: Validate restored checkpoint
+        run: python3 careers/validate_verification_checkpoint.py
+      - name: Resume retrieval
+        run: python3 careers/verification_engine.py
+      - name: Build research queue
+        run: python3 careers/build_verification_review_queue.py
+      - name: Preserve recovered journal
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-recovered
+          path: |
+            verification-journal.json
+            verification-review-queue.json
+          if-no-files-found: error
