@@ -19,6 +19,29 @@ jobs:
       - uses: actions/checkout@v4
       - name: Test resume and classification
         run: python3 -m unittest discover -s careers -p test_verification_engine.py
+      - name: Run first batch
+        run: |
+          set +e
+          python3 careers/verification_engine.py --journal verification-journal.json --limit 20
+          rc=$?
+          test "$rc" -eq 2
+      - name: Preserve first batch
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-checkpoint
+          path: verification-journal.json
+          if-no-files-found: error
+  resume:
+    needs: retrieve
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verification-checkpoint
+      - name: Verify restored checkpoint
+        run: python3 -c "import json; j=json.load(open('verification-journal.json')); assert len(j['results']) == 20; assert not j['retrievalComplete']"
       - name: Run retrieval engine
         run: python3 careers/verification_engine.py --journal verification-journal.json
       - name: Check coverage
@@ -31,6 +54,7 @@ jobs:
           assert j['retrievalComplete']
           from collections import Counter
           print(Counter(x['outcome'] for x in j['results'].values()))
+          print('Classification counts:', Counter(x.get('classification','retrieval_exception') for x in j['results'].values()))
           PY
       - name: Preserve journal
         if: always()
