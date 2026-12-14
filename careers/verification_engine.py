@@ -23,11 +23,28 @@ class Page(HTMLParser):
         if not self.skip:
             self.parts.append(data.strip())
             if self.control: self.control["label"]+=" "+data.strip()
+def structured_jobs(html):
+    def walk(obj):
+        if isinstance(obj,list):
+            for item in obj: yield from walk(item)
+        elif isinstance(obj,dict):
+            types=obj.get("@type",[])
+            if isinstance(types,str): types=[types]
+            if "JobPosting" in types:
+                yield {k:obj[k] for k in ("title","identifier","hiringOrganization","jobLocation","validThrough","datePosted","url","directApply") if k in obj}
+            if "@graph" in obj: yield from walk(obj["@graph"])
+    records=[]
+    for m in re.finditer(r'<script\b[^>]*type\s*=\s*["\']application/ld\+json["\'][^>]*>(.*?)</script\s*>',html,re.I|re.S):
+        try: records.extend(walk(json.loads(m.group(1))))
+        except (ValueError,TypeError): continue
+    return records[:20]
 def inspect(body, content_type, job):
     if "html" not in (content_type or "").lower():
         return {"classification":"non_html_review"}
     page=Page()
-    page.feed(body.decode("utf-8",errors="replace"))
+    html=body.decode("utf-8",errors="replace")
+    page.feed(html)
+    metadata=structured_jobs(html)
     text=" ".join(" ".join(page.parts).split())
     lower=text.lower()
     title=job["title"].lower()
@@ -43,7 +60,7 @@ def inspect(body, content_type, job):
     if "access_candidate" in evidence: classification="access_candidate"
     elif "closure_candidate" in evidence: classification="closure_candidate"
     elif matched and apply_controls: classification="open_candidate"
-    return {"classification":classification,"titleTokensPresent":matched,"applyControls":apply_controls[:10],"evidence":evidence,"textExcerpt":text[:3500]}
+    return {"classification":classification,"titleTokensPresent":matched,"applyControls":apply_controls[:10],"structuredJobs":metadata,"evidence":evidence,"textExcerpt":text[:3500]}
 
 def save(path, data):
     tmp=path.with_suffix(".tmp")
