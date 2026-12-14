@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Free, reusable AI workflows for educators. Start with Lesson Prep to plan, build, and review classroom materials.">
+  <link rel="canonical" href="https://geneseelearninglab.com/teaching-skills.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Teaching Skills for Educators | Genesee Learning Lab">
+  <meta property="og:description" content="Start with a free workflow for planning, building, and reviewing classroom materials.">
+  <meta property="og:url" content="https://geneseelearninglab.com/teaching-skills.html">
+  <title>Teaching Skills for Educators | Genesee Learning Lab</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .skills-top { padding: 1rem 0; background: var(--nav-bg); color: var(--color-text-inverse); }
+    .skills-top a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+    .skills-hero { background: var(--color-hero-start); color: var(--color-text-inverse); padding: clamp(2.5rem, 7vw, 5rem) 0; }
+    .skills-hero p { color: #dbeafe; max-width: 58ch; font-size: var(--font-size-lg); margin: .75rem 0 0; }
+    .skills-hero .label { color: #bfdbfe; font-size: var(--font-size-sm); font-weight: 700; }
+    .skills-hero h1 { font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.12; margin: .5rem 0 0; }
+    .skills-content { width: min(100%, 58rem); }
+    .skills-panel { border: 1px solid var(--color-border); background: var(--color-surface); border-radius: var(--radius-lg); padding: clamp(1.1rem, 4vw, 2.25rem); }
+    .skills-content h2 { margin: 0 0 .55rem; }
+    .skills-content h3 { margin: 1.5rem 0 .5rem; }
+    .skills-content ol, .skills-content ul { margin: .6rem 0 1rem; padding-inline-start: 1.4rem; }
+    .skills-content li + li { margin-top: .4rem; }
+    .skills-content p { max-width: 66ch; }
+    .skill-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin: 1.15rem 0; }
+    .skill-actions a:not(.btn), .skills-footer a { text-decoration: underline; text-underline-offset: .2em; }
+    .skills-panel textarea { display: block; width: 100%; min-height: 10rem; resize: vertical; padding: .8rem; border: 1px solid #64748b; border-radius: var(--radius-md); color: var(--color-text); background: var(--color-surface-alt); font: inherit; line-height: 1.55; }
+    #copy-lesson-prompt[hidden] { display: none; }
+    .skill-status { min-height: 1.55em; color: var(--color-text-muted); margin: 0; font-size: var(--font-size-sm); }
+    .skills-footer { padding: 0 0 2.5rem; color: var(--color-text-muted); }
+    .skills-page :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 4px; }
+    .skills-top :focus-visible { outline-color: #bfdbfe; }
+    @media (max-width: 30rem) { .skills-panel textarea { min-height: 14rem; } }
+  </style>
+</head>
+<body class="skills-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="skills-top">
+    <div class="container"><a href="index.html">Genesee Learning Lab home</a></div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section class="skills-hero" aria-labelledby="skills-title">
+      <div class="container">
+        <p class="label">FOR EDUCATORS</p>
+        <h1 id="skills-title">Teaching Skills for Educators</h1>
+        <p>Reusable instructions for working with an AI assistant on everyday teaching tasks. Start with one skill, try it on a real lesson, and adapt it to your classroom.</p>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="lesson-prep">
+      <div class="container skills-content">
+        <article class="skills-panel">
+          <h2 id="lesson-prep">Lesson Prep</h2>
+          <p>Start from one learning goal and keep your slides, student handout, and assignment draft in sync. Use it for a full lesson or just to review materials you already have.</p>
+          <ol>
+            <li>Open the skill and paste its instructions into an AI tool your school allows.</li>
+            <li>Tell it the subject, time, learning goal, and what you want students to turn in.</li>
+            <li>Check the drafts before posting. Use fictional or approved examples, not student records.</li>
+          </ol>
+          <div class="skill-actions">
+            <a class="btn btn--primary" href="https://github.com/aspiece/teaching-skills-for-educators/blob/main/skills/lesson-prep/SKILL.md">Open the Lesson Prep skill</a>
+            <a href="https://github.com/aspiece/teaching-skills-for-educators/blob/main/examples/loop-tracing.md">See the worked loop-tracing example</a>
+          </div>
+          <h3><label for="lesson-prompt">Try this starter prompt</label></h3>
+          <textarea id="lesson-prompt" readonly spellcheck="false">Use the Lesson Prep skill I pasted above. Plan a 45-minute introductory programming lesson where students can predict when a loop stops and explain why. Draft slides, a short student handout, and assignment instructions. Leave due dates and points blank. Run the five review passes and tell me what you couldn't verify.</textarea>
+          <div class="skill-actions">
+            <button type="button" id="copy-lesson-prompt" class="btn btn--outline" hidden>Copy starter prompt</button>
+            <p id="copy-status" class="skill-status" role="status"></p>
+          </div>
+          <h3>Five ways to review the lesson</h3>
+          <ul>
+            <li><strong>Usability:</strong> Can students tell how to start and what to submit?</li>
+            <li><strong>Accessibility:</strong> Can students read, navigate, and use the materials?</li>
+            <li><strong>Graphic design:</strong> Are the slides readable from across the room?</li>
+            <li><strong>Instructional design:</strong> Does the work show what students learned?</li>
+            <li><strong>Neurodiversity:</strong> Are there clear steps, completion cues, and a way to pick up after an interruption?</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="skills-footer">
+    <div class="container skills-content">
+      <p>Original teaching resources by Andrew Spiece, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. View the <a href="https://github.com/aspiece/teaching-skills-for-educators">public skill collection and source files</a>.</p>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const prompt = document.getElementById('lesson-prompt');
+      const button = document.getElementById('copy-lesson-prompt');
+      const status = document.getElementById('copy-status');
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(prompt.value);
+          status.textContent = 'Starter prompt copied.';
+        } catch {
+          prompt.focus();
+          prompt.select();
+          status.textContent = 'Prompt selected. Use your device’s Copy command.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
