@@ -1,5 +1,9 @@
 name: Careers cross-run recovery
 on:
+  push:
+    branches: [careers-verification-engine]
+    paths:
+      - '.github/workflows/careers-verification-recovery.yml'
   workflow_dispatch:
     inputs:
       source_run_id:
@@ -21,7 +25,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: verification-checkpoint
-          run-id: ${{ inputs.source_run_id }}
+          run-id: ${{ inputs.source_run_id || '49418887410' }}
           github-token: ${{ github.token }}
       - name: Validate restored checkpoint
         run: python3 careers/validate_verification_checkpoint.py
