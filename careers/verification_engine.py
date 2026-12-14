@@ -7,12 +7,22 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.parts=[]
         self.skip=0
+        self.controls=[]
+        self.control=None
     def handle_starttag(self,tag,attrs):
         if tag in ("script","style"): self.skip+=1
+        if tag in ("a","button") and not self.skip:
+            a=dict(attrs)
+            self.control={"tag":tag,"href":a.get("href"),"disabled":"disabled" in a or a.get("aria-disabled")=="true","label":a.get("aria-label","")}
     def handle_endtag(self,tag):
         if tag in ("script","style"): self.skip=max(0,self.skip-1)
+        if self.control and tag==self.control["tag"]:
+            self.controls.append(self.control)
+            self.control=None
     def handle_data(self,data):
-        if not self.skip: self.parts.append(data.strip())
+        if not self.skip:
+            self.parts.append(data.strip())
+            if self.control: self.control["label"]+=" "+data.strip()
 def inspect(body, content_type, job):
     if "html" not in (content_type or "").lower():
         return {"classification":"non_html_review"}
@@ -28,11 +38,12 @@ def inspect(body, content_type, job):
     for key,pattern in patterns.items():
         m=re.search(pattern,lower)
         if m: evidence[key]=text[max(0,m.start()-90):m.end()+90]
+    apply_controls=[x for x in page.controls if not x["disabled"] and re.search(r"\bapply\b",x["label"],re.I)]
     classification="manual_review"
     if "access_candidate" in evidence: classification="access_candidate"
     elif "closure_candidate" in evidence: classification="closure_candidate"
-    elif matched and "apply_candidate" in evidence: classification="open_candidate"
-    return {"classification":classification,"titleTokensPresent":matched,"evidence":evidence,"textExcerpt":text[:3500]}
+    elif matched and apply_controls: classification="open_candidate"
+    return {"classification":classification,"titleTokensPresent":matched,"applyControls":apply_controls[:10],"evidence":evidence,"textExcerpt":text[:3500]}
 
 def save(path, data):
     tmp=path.with_suffix(".tmp")
