@@ -48,5 +48,27 @@ class Maintenance(unittest.TestCase):
                 validate(p,set())
 
 
-if __name__ == "__main__":
-    unittest.main()
+
+class Recovery(unittest.TestCase):
+    def test_evidence_resumes_without_repeating_completed_requests(self):
+        from unittest.mock import patch
+        from collect import collect
+        import maintenance
+        board,roster,_=load(ROOT)
+        board["jobs"]=board["jobs"][:3]
+        roster["sources"]=[]
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name,value in zip(maintenance.FILES,(board,roster,{})):
+                maintenance.write(root/name,value)
+            data={"classification":"open_candidate"}
+            with patch("collect.time.sleep"), patch("collect.retrieve",side_effect=[data,RuntimeError("interrupted")]):
+                with self.assertRaises(RuntimeError):
+                    collect(root/"evidence",root)
+            with patch("collect.time.sleep"), patch("collect.retrieve",return_value=data) as fetch:
+                collect(root/"evidence",root)
+                self.assertEqual(fetch.call_count,2)
+                board["jobs"][0]["title"]+=" changed"
+                maintenance.write(root/"jobs.json",board)
+                collect(root/"evidence",root)
+                self.assertEqual(fetch.call_count,3)

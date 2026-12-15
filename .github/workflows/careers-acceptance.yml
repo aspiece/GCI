@@ -23,9 +23,10 @@ jobs:
       - name: Audit production against pre-maintenance data and the independent public endpoint
         working-directory: production
         run: |
-          cp ../engine/careers/{maintenance,acceptance_gate,test_maintenance}.py careers/
-          python -m unittest discover -s careers -p 'test_maintenance.py'
+          cp ../engine/careers/{maintenance,acceptance_gate,test_maintenance,collect,verification_engine,browser_verification,test_verification_engine}.py careers/
+          python -m unittest discover -s careers -p 'test_*.py'
           python careers/acceptance_gate.py
+          python careers/collect.py
       - uses: actions/upload-artifact@v4
         with:
           name: careers-acceptance

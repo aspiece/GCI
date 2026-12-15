@@ -1,4 +1,4 @@
-"""Read-only vacancy retrieval experiment. Never publishes or renews jobs."""
+"""Collect HTTP evidence. Signal matches always require review."""
 import argparse, json, pathlib, hashlib, datetime, urllib.request, urllib.error, time, os
 from html.parser import HTMLParser
 import re
