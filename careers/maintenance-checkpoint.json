@@ -1922,6 +1922,48 @@
         "after": "b39204c344721f0a15e513d59a16154da7828315a0e7322f191bfbcd0b8d05d1",
         "reason": "2026-12-14 review. Employer-linked vacancy with Apply visible: CNC 5 Axis Machinist III in Auburn Hills, MI. Individual employer detail reviewed (web index age: last week). No submission.",
         "observedAt": "2026-12-15T01:15:33+00:00"
+      },
+      "job-indeed-b637a9a53e851352": {
+        "after": "e552a341b8ccb13465f5c6f49f03bd4616dd7027e6f7339e47a9d27fe3534f14",
+        "observedAt": "2026-12-15T01:45:48.279Z",
+        "reason": "2026-12-14 Indeed individual detail, Apply with Indeed visible. No fixed closing date found. Final form not tested.",
+        "url": "https://www.indeed.com/viewjob?jk=b637a9a53e851352"
+      },
+      "job-indeed-9cb51115fb386599": {
+        "after": "4cbddacb3c617535fff39b02cc33f7f16be20b80270cee8ecc8501640b0dc457",
+        "observedAt": "2026-12-15T01:45:48.279Z",
+        "reason": "2026-12-14 Indeed individual detail, Apply with Indeed visible. No fixed closing date found. Final form not tested.",
+        "url": "https://www.indeed.com/viewjob?jk=9cb51115fb386599"
+      },
+      "job-indeed-06d5d15666d149d2": {
+        "after": "2e4fc718741cbc08e512e6a50e54f9bc8401962984a4174044dc166ed802610c",
+        "observedAt": "2026-12-15T01:45:48.279Z",
+        "reason": "2026-12-14 Indeed individual detail, Apply with Indeed visible. No fixed closing date found. Final form not tested.",
+        "url": "https://www.indeed.com/viewjob?jk=06d5d15666d149d2"
+      },
+      "job-indeed-7055e111e7c4f809": {
+        "after": "444648a3d48db886b37b68965f3e01c26bbd839d2cbc64c80caa499057933a07",
+        "observedAt": "2026-12-15T01:45:48.279Z",
+        "reason": "2026-12-14 Indeed individual detail, Apply with Indeed visible. No fixed closing date found. Final form not tested.",
+        "url": "https://www.indeed.com/viewjob?jk=7055e111e7c4f809"
+      },
+      "job-indeed-24e485c7c79d34dd": {
+        "after": "b22ed26ae914047e676565dbe7dcd260d471168d385ac710b0ce777214010f3b",
+        "observedAt": "2026-12-15T01:45:48.279Z",
+        "reason": "2026-12-14 Indeed individual detail, Apply with Indeed visible. No fixed closing date found. Final form not tested.",
+        "url": "https://www.indeed.com/viewjob?jk=24e485c7c79d34dd"
+      },
+      "job-indeed-57ef1c0e11c2d917": {
+        "after": "73cc730a42f321e4e77b5e72ecf9d9cef5c6b787554987ae49966db83ae7c47f",
+        "observedAt": "2026-12-15T01:45:48.279Z",
+        "reason": "2026-12-14 Indeed individual detail, Apply on company site visible. No fixed closing date found. Final form not tested.",
+        "url": "https://www.indeed.com/viewjob?jk=57ef1c0e11c2d917"
+      },
+      "job-indeed-05a73853f4a2fd98": {
+        "after": "3729ef45170dad30a3f0f3462f8df5636483b52ef79b5a7e1d561cac83fcd85d",
+        "observedAt": "2026-12-15T01:45:48.279Z",
+        "reason": "2026-12-14 Indeed individual detail, Apply on company site visible. No fixed closing date found. Final form not tested.",
+        "url": "https://www.indeed.com/viewjob?jk=05a73853f4a2fd98"
       }
     }
   },
@@ -4229,12 +4271,12 @@
   },
   "publication": {
     "status": "public_matches_commit",
-    "digest": "6a620a0e1b35261bfcb0f9051ce5847d3cc55e1931ce5661a29cac5711483d04",
-    "commit": "b762e24cf47295835959d5980a74b654bc1b51d1",
-    "observedAt": "2026-12-14T20:20:07.183717-05:00",
-    "publicDigest": "6a620a0e1b35261bfcb0f9051ce5847d3cc55e1931ce5661a29cac5711483d04",
-    "healthRun": 49436625794,
-    "acceptanceRun": 49437262261
+    "digest": "4bb6210fcaadbb9ff32d96db838b19d17c60840219501308151791945363effe",
+    "publicDigest": "4bb6210fcaadbb9ff32d96db838b19d17c60840219501308151791945363effe",
+    "observedAt": "2026-12-14T20:46:54.126173-05:00",
+    "commit": "6059bfc180389bc9623754799719a0e25972b78b",
+    "healthRun": 49441062604,
+    "qualityRun": 49441062631
   },
   "execution": {
     "date": "2026-12-14",
@@ -4261,5 +4303,14 @@
       "job-bluebird-81b80f8b8273677b",
       "job-cbre-4464678896"
     ]
+  },
+  "scheduledPublication": {
+    "status": "public_matches_commit",
+    "digest": "6a620a0e1b35261bfcb0f9051ce5847d3cc55e1931ce5661a29cac5711483d04",
+    "commit": "b762e24cf47295835959d5980a74b654bc1b51d1",
+    "observedAt": "2026-12-14T20:20:07.183717-05:00",
+    "publicDigest": "6a620a0e1b35261bfcb0f9051ce5847d3cc55e1931ce5661a29cac5711483d04",
+    "healthRun": 49436625794,
+    "acceptanceRun": 49437262261
   }
 }
