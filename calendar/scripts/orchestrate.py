@@ -18,7 +18,15 @@ def execute(manifest, master, evidence, checkpoint, archive, run_id, today, fetc
                   review.get("complete") is True and
                   review.get("all_pages_reviewed") is True)
         result=compare(master,review.get("rows",[]),{tuple(s) for s in source["scope"]},complete)
-        proposals.extend(result["proposals"])
+        # Absence is not evidence of a normal attendance day.
+        # Removal requires explicit, date-specific reviewed evidence.
+        removals={tuple(k) for k in review.get("verified_removals",[])}
+        proposals.extend(p for p in result["proposals"]
+                         if p["new"] is not None or tuple(p["key"]) in removals)
+        if complete:
+            observed["verified_baseline"]=observed["observed"]
+            observed["last_full_comparison"]=str(today)
+            observed["comparison"]="compared"
         coverage.append({"url":url,"status":result["status"]})
     current={(r["school"],r["year"],r["date"],r.get("group","all")):r["event"] for r in master}
     records=reconcile(proposals,state.get("findings",{}),current)
