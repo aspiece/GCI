@@ -9,3 +9,7 @@
 - Required regression gates: locate an earlier-head scheduled artifact; reject wrong date/hash; initialize and persist dated checkpoint before broad research; resume exact frozen base; validate manifest; independently verify public digest. These gates are proposed, not yet all implemented or passed.
 
 Preserve the existing single authorized writer, 10 AM Detroit and one noon recovery. No extra writer, lease or legacy guard. This development-branch note is not a production policy change or a completed maintenance run.
+
+## Snapshot packaging regression
+
+Development commit 4a03cb8d313f643783e476807a55dfa521418465 adds exact input packaging to the existing read-only collector. Executed the packaging shell commands locally against a temporary Git fixture: all eight required files passed SHA-256 validation; modifying jobs.json caused verification to fail as expected. This tests packaging only, not the production engine or scheduled runtime. GitHub workflow lookup for the development commit returned no runs. A real collector artifact and exact current production baseline are still required before deployment can be called verified.
