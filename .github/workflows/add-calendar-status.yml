@@ -1,15 +1,14 @@
 name: Update calendar availability notice
 
 on:
-  push:
-    paths:
-      - '.github/workflows/add-calendar-status.yml'
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
   update-page:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,20 +24,20 @@ jobs:
           text = path.read_text(encoding='utf-8')
 
           replacement = '''    <section id="calendar-availability" class="calendar-availability panel p-4" aria-labelledby="calendar-availability-heading">
-      <h2 id="calendar-availability-heading">Calendars Not Yet Publicly Available</h2>
-      <p class="calendar-availability-intro">We are actively tracking 2026–27 school calendars across Genesee County. The schools below do not currently have a complete 2026–27 calendar publicly posted on their website. Where possible, we are using official event feeds, district announcements, and the Genesee County Common Calendar until a full school calendar becomes available.</p>
-      <ul class="calendar-availability-list">
-        <li class="calendar-availability-item">
-          <strong>Genesee Jr/Sr High School</strong>
-          <span class="calendar-availability-status">Partial official calendar available; later 2026–27 dates have not yet been published.</span>
-        </li>
-        <li class="calendar-availability-item">
-          <strong>Genesee Early College</strong>
-          <span class="calendar-availability-status">Official calendar is available, but a complete 2026–27 school-year schedule has not yet been published.</span>
-        </li>
-      </ul>
-      <p class="calendar-availability-help"><strong>Know of a calendar we missed?</strong> If your school has published an official 2026–27 calendar that is not listed here, please send us the link so we can verify and update the schedule.</p>
-    </section>'''
+                <h2 id="calendar-availability-heading">Calendars Not Yet Publicly Available</h2>
+                <p class="calendar-availability-intro">We are actively tracking 2026–27 school calendars across Genesee County. The schools below do not currently have a complete 2026–27 calendar publicly posted on their website. Where possible, we are using official event feeds, district announcements, and the Genesee County Common Calendar until a full school calendar becomes available.</p>
+                <ul class="calendar-availability-list">
+                  <li class="calendar-availability-item">
+                    <strong>Genesee Jr/Sr High School</strong>
+                    <span class="calendar-availability-status">Partial official calendar available; later 2026–27 dates have not yet been published.</span>
+                  </li>
+                  <li class="calendar-availability-item">
+                    <strong>Genesee Early College</strong>
+                    <span class="calendar-availability-status">Official calendar is available, but a complete 2026–27 school-year schedule has not yet been published.</span>
+                  </li>
+                </ul>
+                <p class="calendar-availability-help"><strong>Know of a calendar we missed?</strong> If your school has published an official 2026–27 calendar that is not listed here, please send us the link so we can verify and update the schedule.</p>
+              </section>'''
 
           pattern = r'    <section id="calendar-availability".*?</section>'
           updated, count = re.subn(pattern, replacement, text, count=1, flags=re.S)
