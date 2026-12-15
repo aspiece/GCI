@@ -1,5 +1,5 @@
 """Collect browser evidence; never click Apply or publish."""
-import argparse, json, pathlib, datetime, re, time
+import argparse, json, pathlib, datetime, re, time, hashlib
 from playwright.sync_api import sync_playwright
 from verification_engine import save
 
@@ -30,7 +30,24 @@ def main():
     a=p.parse_args()
     jobs=json.loads(pathlib.Path(a.jobs).read_text())["jobs"]
     queue=json.loads(pathlib.Path(a.queue).read_text())
-    print("Queue loaded; inspect schema before selecting browser targets")
-    # Explicit IDs avoid treating unrelated queue records as verified.
+    assert queue["baseline"]==hashlib.sha256(pathlib.Path(a.jobs).read_bytes()).hexdigest()
+    by_id={j["id"]:j for j in jobs}
+    targets=[q for q in queue["queue"] if q["nextAction"] in ("official_employer_search","inspect_exact_posting")]
+    output=pathlib.Path(a.output)
+    state={"baseline":queue["baseline"],"results":{}}
+    with sync_playwright() as p:
+        browser=p.chromium.launch(headless=True)
+        for q in targets[:a.limit]:
+            context=browser.new_context()
+            try:
+                result=collect(context.new_page(),by_id[q["id"]])
+                state["results"][q["id"]]=result
+                save(output,state)
+                print(q["id"],result["outcome"],len(result.get("applyControls",[])),flush=True)
+            finally: context.close()
+            time.sleep(1)
+        browser.close()
+    save(output,state)
+    print("Browser attempts:",len(state["results"]))
     return 0
 if __name__=="__main__": raise SystemExit(main())
