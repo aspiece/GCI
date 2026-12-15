@@ -1,4 +1,5 @@
 """Google API adapter. No spreadsheet write methods are exposed."""
+import os
 import google.auth
 from googleapiclient.discovery import build
 
@@ -9,7 +10,10 @@ SCOPES = ["https://www.googleapis.com/auth/spreadsheets.readonly",
 
 def load_inputs(credentials=None):
     if credentials is None:
-        credentials, _ = google.auth.default(scopes=SCOPES)
+        path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
+        if not path:
+            raise RuntimeError("Supply an explicit Google credential file or use authenticated exports")
+        credentials, _ = google.auth.load_credentials_from_file(path, scopes=SCOPES)
     sheets = build("sheets","v4",credentials=credentials,cache_discovery=False)
     docs = build("docs","v1",credentials=credentials,cache_discovery=False)
     response = sheets.spreadsheets().values().batchGet(

@@ -1,5 +1,5 @@
-# Live integration gate
-The existing ChatGPT Monday automation remains the production maintainer.
-GitHub CI currently tests offline fixtures only.
-For standalone execution, configure Google Application Default Credentials using a dedicated identity, preferably workload identity federation rather than a long-lived key. Enable Sheets, Docs and Drive APIs. Grant viewer access to the master spreadsheet, and editor access only to the existing history document and designated archive folder. Do not grant spreadsheet edit access to the scheduled identity.
-Run python calendar/scripts/preflight.py in the intended runtime. Do not enable scheduled writes until archive deduplication, durable state, live roster mapping, visual review and complete operational coverage have been validated. Never store credentials or private spreadsheet contents in this public repository.
+# Authentication boundary
+
+The default operator uses the connected Google account for authenticated exports, private archive uploads and revision-guarded history writes. The CLI consumes only local files and public HTTPS responses. It never needs a pasted token. The private checkpoint excludes the master, history and credential files.
+
+For standalone input reads, --google uses an explicitly configured GOOGLE_APPLICATION_CREDENTIALS file with Sheets and Docs read-only scopes. Use an operator-controlled identity with viewer access. No metadata discovery. The standalone option still needs the authenticated Drive export and checkpoint handoff documented in README.md. It does not authorize unattended publication. Do not enable a production schedule until the intended runtime can authenticate, restore, archive, review and persist end to end.

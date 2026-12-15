@@ -42,12 +42,17 @@ def check(url, previous, archive, fetch=retrieve):
     state["last_check"] = datetime.now(timezone.utc).isoformat()
     try:
         data = fetch(url)
+        if not data or len(data)>50_000_000:
+            raise ValueError("Invalid document size")
+        state.pop("error", None)
         fp = fingerprint(data)
         archive = Path(archive)
         archive.mkdir(parents=True, exist_ok=True)
         target = archive / fp["sha256"]
-        if not target.exists():
-            target.write_bytes(data)
+        if not target.exists() or digest(target.read_bytes()) != fp["sha256"]:
+            with tempfile.NamedTemporaryFile(dir=archive, delete=False) as f:
+                f.write(data)
+            os.replace(f.name, target)
         state.update(observed=fp, retrieval="retrieved", missing_attempts=0,
                      comparison="pending", original_url=url)
     except Exception as exc:
