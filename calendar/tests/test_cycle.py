@@ -75,3 +75,23 @@ class CycleTests(unittest.TestCase):
         (self.root / "resume.json").write_text("{}")
         with self.assertRaises(ValueError):
             cycle(self.data, self.root, self.day, calls.append)
+
+    def test_pdf_audit_proposal_and_archive(self):
+        import fitz
+        with fitz.open() as doc:
+            doc.new_page()
+            data = doc.tobytes()
+        fp = fingerprint(data)
+        review = dict(complete=True, all_pages_reviewed=True, legend=True,
+                      exceptions=True, official=True, scope=[["A", "2026-27"]],
+                      fingerprint=fp,
+                      rows=[dict(school="A", year="2026-27", date="2026-12-21", event="Half Day")])
+        save(self.root / "reviews.json", {self.url: review})
+        r = cycle(self.data, self.root, self.day, lambda _: data)
+        self.assertEqual(r["audited"], [self.url])
+        self.assertEqual(r["findings"][0][1]["url"], self.url)
+        self.assertEqual(r["archive_pending"], [self.url])
+        save(self.root / "archive-index.json", {fp["sha256"]: "existing"})
+        r = cycle(self.data, self.root, self.day, lambda _: self.fail("refetched"))
+        self.assertEqual(r["archive_pending"], [])
+        self.assertEqual(r["findings"][0][1]["fingerprint"], fp)

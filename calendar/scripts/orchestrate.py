@@ -21,7 +21,8 @@ def execute(manifest, master, evidence, checkpoint, archive, run_id, today, fetc
         # Absence is not evidence of a normal attendance day.
         # Removal requires explicit, date-specific reviewed evidence.
         removals={tuple(k) for k in review.get("verified_removals",[])}
-        proposals.extend(p for p in result["proposals"]
+        proposals.extend({**p, "url": url, "fingerprint": observed["observed"]}
+                         for p in result["proposals"]
                          if p["new"] is not None or tuple(p["key"]) in removals)
         if complete:
             observed["verified_baseline"]=observed["observed"]
