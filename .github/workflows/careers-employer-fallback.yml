@@ -1,0 +1,52 @@
+name: Careers employer fallback test
+on:
+  push:
+    branches: [careers-verification-engine]
+    paths: ['.github/workflows/careers-employer-fallback.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fallback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verification-journal
+          run-id: '49426887744'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: browser-evidence
+          run-id: '49427708540'
+          github-token: ${{ github.token }}
+      - run: python careers/build_employer_fallback.py
+      - name: Retrieve known official inventories
+        run: |
+          PYTHONPATH=careers python - <<'PY'
+          import json, pathlib, time
+          from verification_engine import retrieve, save
+          plan=json.load(open('employer-fallback.json'))
+          results={}
+          for q in plan['queue']:
+              if q['nextAction']!='retrieve_official_inventory': continue
+              for source in q['officialSources']:
+                  key=q['id']+'|'+source['url']
+                  r=retrieve({'id':q['id'],'title':q['title'],'url':source['url']})
+                  results[key]=r
+                  save(pathlib.Path('fallback-evidence.json'),{'baseline':plan['baseline'],'results':results})
+                  print(q['id'],r['outcome'],r.get('classification'),flush=True)
+                  time.sleep(1)
+          save(pathlib.Path('fallback-evidence.json'),{'baseline':plan['baseline'],'results':results})
+          print('Official inventory attempts:',len(results))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: employer-fallback-evidence
+          path: |
+            employer-fallback.json
+            fallback-evidence.json
+          if-no-files-found: error
