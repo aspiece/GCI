@@ -1,19 +1,36 @@
-"""Read-only acceptance audit. Retrieval alone never passes maintenance."""
-import json, pathlib, hashlib
-from collections import Counter
-def read(p):
-    return json.loads(pathlib.Path(p).read_text())
+"""Verify a committed maintenance change against its actual parent data and public feed."""
+import datetime as dt
+import json
+import subprocess
+import tempfile
+from pathlib import Path
+
+from maintenance import FILES, ROOT, ZONE, audit, check, digest, load, plan, readback
+
+
 def main():
-    raw=pathlib.Path("careers/jobs.json").read_bytes()
-    ids={j["id"] for j in json.loads(raw)["jobs"]}
-    baseline=hashlib.sha256(raw).hexdigest()
-    journal=read("verification-journal.json")
-    browser=read("browser-evidence.json")
-    fallback=read("fallback-evidence.json")
-    assert all(x["baseline"]==baseline for x in (journal,browser,fallback))
-    assert set(journal["results"])==ids
-    report={"baseline":baseline,"vacancies":len(ids),"httpAttempts":len(journal["results"]),"browserAttempts":len(browser["results"]),"inventoryAttempts":len(fallback["results"]),"httpClassifications":dict(Counter(r.get("classification","retrieval_exception") for r in journal["results"].values())),"verifiedDecisions":0,"discoveryComplete":False,"publicationVerified":False,"accepted":False,"blockers":["Exact vacancy decisions not yet established","New vacancy discovery not executed","Validated publication not executed"]}
-    pathlib.Path("acceptance-report.json").write_text(json.dumps(report,indent=2))
-    print(json.dumps(report,indent=2))
-    return 1
-if __name__=="__main__": raise SystemExit(main())
+    day = dt.datetime.now(ZONE).date()
+    board, sources, journal = load(ROOT)
+    base = journal["baseCommit"]
+    check(len(base) == 40 and all(c in "0123456789abcdef" for c in base), "invalid base")
+    subprocess.run(["git", "merge-base", "--is-ancestor", base, "HEAD"], check=True)
+    with tempfile.TemporaryDirectory() as directory:
+        tmp = Path(directory)
+        for name in (*FILES, "validation.js"):
+            (tmp / name).write_bytes(subprocess.check_output(["git", "show", base + ":careers/" + name]))
+        report = audit(tmp, ROOT, day)
+        original, roster, previous = load(tmp)
+        check(plan(original, roster, previous, day)["vacancies"], "empty baseline")
+    resumed = plan(board, sources, journal, day)
+    check(not resumed["vacancies"] and not resumed["sources"], "incomplete journal")
+    check(journal['publication']['digest'] == digest(board), 'different publication payload')
+    report.update(readback(board))
+    report["commit"] = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    report["publicMatch"] = report["digest"] == report["publicDigest"]
+    report["resumeRemaining"] = 0
+    print(json.dumps(report, indent=2))
+    Path("acceptance-report.json").write_text(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()

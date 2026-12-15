@@ -1,60 +1,33 @@
-name: Careers maintenance acceptance
+name: Careers production acceptance
 on:
   push:
     branches: [careers-verification-engine]
-    paths: ['.github/workflows/careers-acceptance.yml']
+    paths: ['.github/workflows/careers-acceptance.yml', 'careers/maintenance.py', 'careers/acceptance_gate.py']
 permissions:
   contents: read
-  actions: read
 jobs:
   acceptance:
     runs-on: ubuntu-24.04
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: pip install playwright && python -m playwright install chromium
-      - name: Inspect employer-linked local details with navigation context
+        with:
+          path: engine
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: production
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Audit production against pre-maintenance data and the independent public endpoint
+        working-directory: production
         run: |
-          python - <<'PY'
-          import json,re
-          from playwright.sync_api import sync_playwright
-          out={}
-          with sync_playwright() as p:
-            browser=p.chromium.launch()
-            for u,pattern in [('https://geneseecountymi.applicantpro.com/jobs/','IT NETWORK|IT SYSTEMS'),('https://learnbaker.isolvedhire.com/jobs/','Sports Information'),('https://www.millc.com/apply-now/','Electrical Drafter|Engineering Document Control|Experienced Electrical Apprentice|Quality Technician|Systems Support'),('https://www.amigomobility.com/open-positions/','Customer Service Technician|Community Relations'),('https://www.applitrack.com/lapeercisd/onlineapp/','^All Vacancies$'),('https://jobs.redroverk12.com/org/1375','^$')]:
-              page=browser.new_page()
-              page.set_default_timeout(10000)
-              try:
-                page.goto(u,wait_until='domcontentloaded')
-                page.wait_for_timeout(2500)
-                fr=next((f for f in page.frames if 'paycor' in f.url),page.main_frame)
-                out[u]=[fr.locator('body').inner_text()[:5000],fr.locator('a').evaluate_all("els=>els.map(e=>[e.innerText,e.href]).filter(([t,h])=>/jobs\\/\\d+|network engineer|systems engineer|sports information/i.test(t+h))")]
-                links=fr.locator('a').filter(has_text=re.compile(pattern,re.I))
-                names=[t.strip() for t in links.all_inner_texts() if t.strip()]
-                for name in names:
-                  try:
-                    if 'paycor' in fr.url:
-                      item=fr.get_by_text(name,exact=True).first
-                      link=item.get_attribute('href')
-                      item.click()
-                      page.wait_for_timeout(1750)
-                      out[name]=[link,fr.locator('body').inner_text()[:15000]]
-                      page.goto(u,wait_until='domcontentloaded')
-                      page.wait_for_timeout(2200)
-                      fr=next(f for f in page.frames if 'paycor' in f.url)
-                    else:
-                      link=fr.locator('a').filter(has_text=name).first.evaluate('el=>el.href')
-                      if not link.startswith('https://'):continue
-                      d=browser.new_page()
-                      d.goto(link,wait_until='domcontentloaded',timeout=14000)
-                      d.wait_for_timeout(2200)
-                      out[name]=[d.url,d.locator('body').inner_text()[:16000]]
-                      d.close()
-                  except Exception as e:out[name]=str(e)[:120]
-              except Exception as e:out[u]=str(e)[:120]
-              page.close()
-          json.dump(out,open('linked.json','w'))
-          PY
+          cp ../engine/careers/{maintenance,acceptance_gate,test_maintenance}.py careers/
+          python -m unittest discover -s careers -p 'test_maintenance.py'
+          python careers/acceptance_gate.py
       - uses: actions/upload-artifact@v4
         with:
-          name: linked-inventory-review
-          path: linked.json
+          name: careers-acceptance
+          path: production/acceptance-report.json
+          if-no-files-found: error
