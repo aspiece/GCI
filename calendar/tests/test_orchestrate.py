@@ -29,3 +29,17 @@ class IntegrationTests(unittest.TestCase):
             third=execute(manifest,[row],evidence,*args2)
             self.assertFalse(third["complete"])
             self.assertEqual(third["coverage"][0]["status"],"incomplete")
+
+    def test_absence_does_not_remove(self):
+        import json
+        url="https://example.org/calendar"
+        row={"school":"A","year":"2026-27","date":"2026-12-21","event":"No School"}
+        manifest=[{"url":url,"scope":[["A","2026-27"]]}]
+        review={"fingerprint":fingerprint(b"calendar"),"complete":True,"all_pages_reviewed":True,"rows":[]}
+        with tempfile.TemporaryDirectory() as d:
+            checkpoint=Path(d)/"state.json"
+            args=(checkpoint,Path(d)/"archive","week1","2026-12-14",lambda _:b"calendar")
+            self.assertEqual(execute(manifest,[row],{url:review},*args)["findings"],[])
+            self.assertEqual(json.loads(checkpoint.read_text())["sources"][url]["verified_baseline"],review["fingerprint"])
+            review["verified_removals"]=[["A","2026-27","2026-12-21","all"]]
+            self.assertEqual(len(execute(manifest,[row],{url:review},*args)["findings"]),1)
