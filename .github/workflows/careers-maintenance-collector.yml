@@ -5,12 +5,12 @@ on:
     - cron: '15 14 * * *'
   workflow_dispatch:
   push:
-    branches: [main, careers-verification-engine]
+    branches: [main]
     paths: ['.github/workflows/careers-maintenance-collector.yml']
 permissions:
   contents: read
 concurrency:
-  group: careers-maintenance-collector-${{ github.ref_name }}
+  group: careers-maintenance-collector
   cancel-in-progress: false
 jobs:
   gate:
