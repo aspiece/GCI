@@ -44,6 +44,12 @@ def check(url, previous, archive, fetch=retrieve):
         data = fetch(url)
         if not data or len(data)>50_000_000:
             raise ValueError("Invalid document size")
+        head = data[:4096].lstrip().lower()
+        if b"<html" in head and (b"/sgcaptcha/" in head or b"g-recaptcha" in head and b"http-equiv=" in head):
+            raise ValueError("Calendar request returned a CAPTCHA")
+        if (urlparse(url).path.lower().endswith(".pdf")
+                or (previous.get("observed") or {}).get("page_hashes")) and not data.startswith(b"%PDF-"):
+            raise ValueError("Expected a calendar PDF")
         state.pop("error", None)
         fp = fingerprint(data)
         archive = Path(archive)
