@@ -3047,7 +3047,7 @@
       "complete": 9,
       "blocked": 9
     },
-    "status": "manual recovery after incomplete scheduled attempts",
+    "status": "complete",
     "added": [
       "job-amigo-1091",
       "job-umflint-286249",
@@ -3209,8 +3209,25 @@
       "job-bestbuy-1056765br",
       "job-bw-r2026-3583"
     ],
-    "publication": "awaiting_readback",
-    "blockers": [
+    "publication": "public_matches_commit",
+    "validation": "passed",
+    "endedAt": "2026-12-14T20:20:07.183717-05:00",
+    "commit": "b762e24cf47295835959d5980a74b654bc1b51d1",
+    "acceptanceRun": 49437262261,
+    "publicDigest": "6a620a0e1b35261bfcb0f9051ce5847d3cc55e1931ce5661a29cac5711483d04",
+    "remainingWeeklySources": 163,
+    "pending": [
+      "job-6wovsb",
+      "job-eqp8lb",
+      "job-1hbv9h",
+      "job-1cycdrk",
+      "job-jdyfrf",
+      "job-zyxi02",
+      "job-1empwh8",
+      "job-bluebird-81b80f8b8273677b",
+      "job-cbre-4464678896"
+    ],
+    "incompleteInventories": [
       "Mott Community College",
       "Genesee County government",
       "City of Flint",
@@ -3258,7 +3275,7 @@
       "Communications Technologies Incorporated",
       "Genesee County Road Commission"
     ],
-    "validation": "passed"
+    "blockers": []
   },
   "ownerReferralPublications": [
     {

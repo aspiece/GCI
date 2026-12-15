@@ -4228,19 +4228,38 @@
     ]
   },
   "publication": {
-    "status": "awaiting_readback",
-    "digest": "6a620a0e1b35261bfcb0f9051ce5847d3cc55e1931ce5661a29cac5711483d04"
+    "status": "public_matches_commit",
+    "digest": "6a620a0e1b35261bfcb0f9051ce5847d3cc55e1931ce5661a29cac5711483d04",
+    "commit": "b762e24cf47295835959d5980a74b654bc1b51d1",
+    "observedAt": "2026-12-14T20:20:07.183717-05:00",
+    "publicDigest": "6a620a0e1b35261bfcb0f9051ce5847d3cc55e1931ce5661a29cac5711483d04",
+    "healthRun": 49436625794,
+    "acceptanceRun": 49437262261
   },
   "execution": {
     "date": "2026-12-14",
-    "status": "in_progress",
+    "status": "complete",
     "primaryStarted": true,
     "retryUsed": true,
-    "publicationVerified": false,
+    "publicationVerified": true,
     "vacanciesComplete": true,
     "coreSourcesComplete": true,
     "discoveryCheckpointed": true,
     "validationPassed": true,
-    "lastProgressAt": "2026-12-15T01:15:33+00:00"
+    "lastProgressAt": "2026-12-14T20:20:07.183717-05:00",
+    "publication": "public_matches_commit",
+    "completedAt": "2026-12-14T20:20:07.183717-05:00",
+    "blockers": [],
+    "pending": [
+      "job-6wovsb",
+      "job-eqp8lb",
+      "job-1hbv9h",
+      "job-1cycdrk",
+      "job-jdyfrf",
+      "job-zyxi02",
+      "job-1empwh8",
+      "job-bluebird-81b80f8b8273677b",
+      "job-cbre-4464678896"
+    ]
   }
 }
