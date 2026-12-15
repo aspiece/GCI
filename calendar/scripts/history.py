@@ -14,10 +14,12 @@ def latest(document):
             return json.loads(line[len(PREFIX):])
     return None
 
-def persist(docs, checkpoint):
+def persist(docs, checkpoint, expected=...):
     document=docs.documents().get(documentId=HISTORY_ID).execute()
     if latest(document)==checkpoint:
         return False
+    if expected is not ... and latest(document) != expected:
+        raise RuntimeError("History changed before write")
     revision=document.get("revisionId")
     if not revision:
         raise RuntimeError("Missing revision guard")

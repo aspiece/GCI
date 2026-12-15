@@ -19,3 +19,9 @@ class FindingsTests(unittest.TestCase):
     def test_conflict(self):
         r=reconcile([self.p],{}, {self.p["key"]:"Early release"})
         self.assertEqual(r[identity(self.p)]["status"],"conflict")
+
+    def test_reopened_change_requires_notification(self):
+        ident = identity(self.p)
+        prior = {ident: dict(self.p, status="resolved", notified=True)}
+        result = reconcile([self.p], prior, {self.p["key"]: "Half day"})
+        self.assertEqual(len(digest(result, "2026-12-14")), 1)

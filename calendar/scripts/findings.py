@@ -15,6 +15,8 @@ def reconcile(proposals, prior, current):
         status="resolved" if actual==p.get("new") else ("conflict" if actual!=p.get("old") else old.get("status","pending"))
         if status=="resolved" and actual!=p.get("new"):
             status="pending"
+        if old.get("status") != status:
+            old = {k:v for k,v in old.items() if k != "notified"}
         records[ident]={**old,**p,"status":status}
     for ident,p in records.items():
         if current.get(tuple(p["key"]))==p.get("new"):

@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 
 from bundle import pack, restore
 from audit import rediscovery_due, select_audits
+from discovery import new_links
 from engine import digest, retrieve, run, save
 from google_io import load_inputs
 from live_plan import plan
@@ -120,7 +121,8 @@ def cycle(inputs, root, today, fetch, retry=False):
     for item in manifest:
         url = item["url"]
         review = reviews.get(url, {})
-        if eligible(item, review, state["sources"][url]):
+        if eligible(item, review, state["sources"][url]) and (
+                not item["audit_due"] or review.get("reviewed", run_id) == run_id):
             accepted.append({**item, "scope": review["scope"]})
         note = dispositions.get(url, {})
         record = state["sources"][url]
@@ -132,13 +134,12 @@ def cycle(inputs, root, today, fetch, retry=False):
             for pair in note.get("not_published", []):
                 if pair in item["scope"] and note["status"] == "listing_checked":
                     unavailable.add(tuple(pair))
-    save(checkpoint, state)
     result = execute(accepted, master, reviews, checkpoint, archive, run_id, run_id, fetch)
     state = read(checkpoint)
     for item in accepted:
         record = state["sources"][item["url"]]
         record["verified_scope"] = item["scope"]
-        if item["audit_due"]:
+        if item["audit_due"] or reviews[item["url"]].get("reviewed") == run_id:
             record["last_full_audit"] = run_id
     audited = [s["url"] for s in accepted if s["audit_due"]]
     covered = {tuple(pair) for s in accepted for pair in s["scope"]}
@@ -158,7 +159,8 @@ def cycle(inputs, root, today, fetch, retry=False):
                        if state["sources"][s["url"]]["retrieval"] == "retrieved"
                        and state["sources"][s["url"]]["observed"].get("page_hashes")
                        and not state["sources"][s["url"]].get("archive_id")]
-    report = {"archive_pending": archive_pending, **summary, "outcomes": outcomes, "not_published": sorted(unavailable - covered),
+    discoveries = new_links(manifest, state, archive, summary["years"])
+    report = {"discovery": discoveries, "archive_pending": archive_pending, **summary, "outcomes": outcomes, "not_published": sorted(unavailable - covered),
               "status": "review_required", "run_id": run_id,
               "cycle_complete": (not summary["unresolved"] and bool(outcomes)
                                  and len(audited) == len(state["audits"])
@@ -169,7 +171,7 @@ def cycle(inputs, root, today, fetch, retry=False):
               "findings": result["findings"], "coverage": result["coverage"]}
     if (not summary["unresolved"] and not missing and needed == covered | unavailable
             and len(audited) == len(state["audits"]) and result["complete"]
-            and not report["review_queue"] and not archive_pending):
+            and not report["review_queue"] and not archive_pending and not discoveries):
         report["status"] = "compared"
     save(checkpoint, state)
     save(root / "report.json", report)

@@ -4,7 +4,7 @@ import json
 from engine import digest, save
 
 FILES = ("state.json", "routes.json", "reviews.json", "audit-priority.json",
-         "dispositions.json", "archive-index.json")
+         "dispositions.json", "archive-index.json", "archive-years.json")
 
 
 def pack(root):
