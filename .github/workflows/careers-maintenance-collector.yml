@@ -44,7 +44,10 @@ jobs:
           python -m unittest discover -s careers -p 'test_*.py'
           python careers/maintenance.py plan
       - name: Install browser for dynamic postings
-        run: pip install playwright && python -m playwright install chromium
+        run: |
+          command -v pdftotext || sudo apt-get install -y poppler-utils
+          pip install playwright
+          python -m playwright install chromium
       - name: Collect evidence or resume the completed production journal
         run: python careers/collect.py
       - uses: actions/upload-artifact@v4

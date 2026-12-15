@@ -2,6 +2,8 @@
 import argparse, json, pathlib, hashlib, datetime, urllib.request, urllib.error, time, os
 from html.parser import HTMLParser
 import re
+import subprocess
+from urllib.parse import urljoin, urlsplit
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -39,6 +41,15 @@ def structured_jobs(html):
         except (ValueError,TypeError): continue
     return records[:20]
 def inspect(body, content_type, job):
+    if body.startswith(b"%PDF"):
+        try:
+            raw = subprocess.check_output(["pdftotext", "-", "-"],input=body,
+                                          timeout=12,stderr=subprocess.DEVNULL)
+            return dict(classification="non_html_review", textExcerpt=raw.decode(errors="replace")[:32000],
+                        inventoryRequired=True)
+        except (OSError,subprocess.SubprocessError):
+            return dict(classification="non_html_review",inventoryRequired=True,
+                        error="PDF text unavailable, inspect the original notice")
     if "html" not in (content_type or "").lower():
         return {"classification":"non_html_review"}
     page=Page()
@@ -60,7 +71,16 @@ def inspect(body, content_type, job):
     if "access_candidate" in evidence: classification="access_candidate"
     elif "closure_candidate" in evidence: classification="closure_candidate"
     elif matched and apply_controls: classification="open_candidate"
-    return {"classification":classification,"titleTokensPresent":matched,"applyControls":apply_controls[:10],"structuredJobs":metadata,"evidence":evidence,"textExcerpt":text[:3500]}
+    links = []
+    for c in page.controls:
+        if c.get("href") and not c["disabled"]:
+            try:
+                url = urljoin(job.get("url",""), c["href"])
+                if urlsplit(url).scheme=="https" and re.search(r"\.pdf|browsefile|job|career|apply|position|opening|vacanc|employment",url+" "+c["label"],re.I):
+                    links.append([c["label"].strip()[:100],url[:2048]])
+            except ValueError:
+                continue
+    return {"reviewLinks":links[:150],"classification":classification,"titleTokensPresent":matched,"applyControls":apply_controls[:10],"structuredJobs":metadata,"evidence":evidence,"textExcerpt":text[:18000]}
 
 def save(path, data):
     tmp=path.with_suffix(".tmp")
