@@ -1,0 +1,36 @@
+name: Careers browser recovery
+on:
+  push:
+    branches: [careers-verification-engine]
+    paths: ['.github/workflows/careers-browser-recovery.yml']
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Run containing verification-journal artifact
+        required: true
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: careers-verification-prototype
+  cancel-in-progress: false
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verification-journal
+          run-id: ${{ inputs.source_run_id || '49426887744' }}
+          github-token: ${{ github.token }}
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python careers/browser_verification.py --limit 70
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence
+          path: browser-evidence.json
+          if-no-files-found: error
