@@ -28,6 +28,16 @@ class EngineTests(unittest.TestCase):
             (b"<h1>Network Technician</h1><button disabled>Apply now</button>","manual_review"),
             (b"<h1>Network Technician</h1><a href=\"/apply\">Apply now</a>","open_candidate")]:
             self.assertEqual(engine.inspect(body,"text/html",job)["classification"],expected)
+    def test_inventory_pdf_is_not_a_decision(self):
+        job={"title":"Analyst","url":"https://example.org/openings"}
+        listing=engine.inspect(b'<a href="/role.pdf">Analyst</a>',"text/html",job)
+        self.assertEqual(listing["reviewLinks"],[["Analyst","https://example.org/role.pdf"]])
+        with patch.object(engine.subprocess,"check_output",return_value=b"Apply until filled"):
+            notice=engine.inspect(b"%PDF-1.4", "application/pdf",job)
+        self.assertTrue(notice["inventoryRequired"])
+        self.assertEqual(notice["classification"],"non_html_review")
+        self.assertEqual(notice["textExcerpt"],"Apply until filled")
+
     def test_structured_metadata(self):
         body=b'<script type="application/ld+json">{"@graph":[{"@type":"JobPosting","title":"Network Technician","identifier":{"value":"123"},"validThrough":"2027-01-01"}]}</script>'
         result=engine.inspect(body,"text/html",{"title":"Network Technician"})
