@@ -32,3 +32,27 @@ jobs:
           name: careers-acceptance
           path: production/acceptance-report.json
           if-no-files-found: error
+      - name: Compare live job cards and application URLs to the published feed
+        working-directory: production
+        run: |
+          pip install playwright
+          python -m playwright install chromium
+          python - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          expected={j['id']:j['url'] for j in json.load(open('careers/jobs.json'))['jobs']}
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              page=browser.new_page()
+              page.goto('https://geneseelearninglab.com/careers.html', wait_until='domcontentloaded')
+              cards=page.locator('#jobs .career-card')
+              cards.first.wait_for(state='attached',timeout=35000)
+              print(page.locator('#count').inner_text())
+              rows=cards.evaluate_all("cards=>cards.map(c=>[c.id,Array.from(c.querySelectorAll('a'),a=>a.getAttribute('href'))])")
+              print('Rendered cards:',len(rows))
+              assert len(rows)==len(expected) and {key for key,_ in rows}==set(expected)
+              mismatch=[key for key,urls in rows if expected[key] not in urls]
+              assert not mismatch, mismatch
+              print('All rendered IDs and application destinations match')
+              browser.close()
+          PY
