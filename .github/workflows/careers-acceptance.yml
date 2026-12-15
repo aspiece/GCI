@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install playwright && python -m playwright install chromium
-      - name: Follow local hiring portals to actual postings
+      - name: Inspect employer-linked local details with navigation context
         run: |
           python - <<'PY'
           import json,re
@@ -20,25 +20,41 @@ jobs:
           out={}
           with sync_playwright() as p:
             browser=p.chromium.launch()
-            def visit(u):
+            for u,pattern in [('https://geneseecountymi.applicantpro.com/jobs/','IT NETWORK|IT SYSTEMS'),('https://learnbaker.isolvedhire.com/jobs/','Sports Information'),('https://www.millc.com/apply-now/','Electrical Drafter|Engineering Document Control|Experienced Electrical Apprentice|Quality Technician|Systems Support'),('https://www.amigomobility.com/open-positions/','Customer Service Technician|Community Relations'),('https://www.applitrack.com/lapeercisd/onlineapp/','^All Vacancies$'),('https://jobs.redroverk12.com/org/1375','^$')]:
               page=browser.new_page()
-              page.set_default_timeout(12000)
+              page.set_default_timeout(10000)
               try:
                 page.goto(u,wait_until='domcontentloaded')
-                page.wait_for_timeout(2800)
-                out[u]=[[f.url.split('?')[0], f.locator('body').inner_text(timeout=3000)[:30000], f.locator('a').evaluate_all("els => els.map(e=>[e.innerText,e.href]).filter(([t,h])=>/applitrack|redrover|openings|vacancies|jobintro|employment opportunities|paycor|apply now|job postings/i.test(t+h))")] for f in page.frames if f.url.startswith('https:')]
-              except Exception as e: out[u]=str(e)[:120]
+                page.wait_for_timeout(2500)
+                fr=next((f for f in page.frames if 'paycor' in f.url),page.main_frame)
+                out[u]=[fr.locator('body').inner_text()[:5000],fr.locator('a').evaluate_all("els=>els.map(e=>[e.innerText,e.href]).filter(([t,h])=>/jobs\\/\\d+|network engineer|systems engineer|sports information/i.test(t+h))")]
+                links=fr.locator('a').filter(has_text=re.compile(pattern,re.I))
+                names=[t.strip() for t in links.all_inner_texts() if t.strip()]
+                for name in names:
+                  try:
+                    if 'paycor' in fr.url:
+                      item=fr.get_by_text(name,exact=True).first
+                      link=item.get_attribute('href')
+                      item.click()
+                      page.wait_for_timeout(1750)
+                      out[name]=[link,fr.locator('body').inner_text()[:15000]]
+                      page.goto(u,wait_until='domcontentloaded')
+                      page.wait_for_timeout(2200)
+                      fr=next(f for f in page.frames if 'paycor' in f.url)
+                    else:
+                      link=fr.locator('a').filter(has_text=name).first.evaluate('el=>el.href')
+                      if not link.startswith('https://'):continue
+                      d=browser.new_page()
+                      d.goto(link,wait_until='domcontentloaded',timeout=14000)
+                      d.wait_for_timeout(2200)
+                      out[name]=[d.url,d.locator('body').inner_text()[:16000]]
+                      d.close()
+                  except Exception as e:out[name]=str(e)[:120]
+              except Exception as e:out[u]=str(e)[:120]
               page.close()
-            u='https://www.millc.com/apply-now/'
-            visit(u)
-            todo=[h for _,_,links in out[u] for t,h in links if re.search('Electrical Drafter|Systems Support|Electrical Apprentice|Quality Technician|Document Control',t)]
-            for h in todo:
-              visit(h)
-            for h in ['https://www.amigomobility.com/open-positions/','https://jobs.redroverk12.com/org/1377','https://www.hask12.org/departments/human-resources/employment-opportunities/','https://www.lapeerisd.org/page/employment-opportunities/','https://www.byron.k12.mi.us/district-information/employment','https://geneseecountymi.applicantpro.com/jobs/','https://learnbaker.isolvedhire.com/jobs/']:
-              visit(h)
-          json.dump(out,open('portals.json','w'))
+          json.dump(out,open('linked.json','w'))
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: portal-review
-          path: portals.json
+          name: linked-inventory-review
+          path: linked.json
