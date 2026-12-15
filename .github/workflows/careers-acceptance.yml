@@ -48,7 +48,16 @@ jobs:
               cards=page.locator('#jobs .career-card')
               cards.first.wait_for(state='attached',timeout=35000)
               print(page.locator('#count').inner_text())
-              rows=cards.evaluate_all("cards=>cards.map(c=>[c.id,Array.from(c.querySelectorAll('a'),a=>a.getAttribute('href'))])")
+              rows=[]
+              while True:
+                  current=cards.first.get_attribute('id')
+                  rows.extend(cards.evaluate_all("cards=>cards.map(c=>[c.id,Array.from(c.querySelectorAll('a'),a=>a.getAttribute('href'))])"))
+                  print('Page cards:', cards.count())
+                  assert len(rows)<=len(expected)
+                  step=page.locator('#next-page')
+                  if not step.is_visible() or not step.is_enabled(): break
+                  step.click()
+                  page.wait_for_function("id => document.querySelector('#jobs .career-card')?.id !== id",arg=current)
               print('Rendered cards:',len(rows))
               assert len(rows)==len(expected) and {key for key,_ in rows}==set(expected)
               mismatch=[key for key,urls in rows if expected[key] not in urls]
