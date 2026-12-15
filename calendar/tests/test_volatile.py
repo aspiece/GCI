@@ -39,3 +39,18 @@ class ShadowEvidence(unittest.TestCase):
         from alerts import grouped
         items=[dict(url='https://example.org/'+str(i),publication=d) for i,d in enumerate(['December 15, 2026','Dec 15 2026','Dec 16 2026'])]
         self.assertEqual([len(g['evidence']) for g in grouped(items)],[2,1])
+    def test_inline_closure(self):
+        from alerts import grouped
+        import json
+        message='District Schools will be closed for today.'
+        url='https://school.example/live-feed'
+        def inspect_post(text, stamp):
+            html=('<html><div class="page-container-item"><div class="status">'+text+
+                  '</div></div><script>['+json.dumps(message)+',"about 9 hours ago",[],[],"'+stamp+'"]</script></html>').encode()
+            state=dict(completed=[url],sources={url:dict(retrieval='retrieved',observed={'sha256':sha(html)})})
+            with tempfile.TemporaryDirectory() as d:
+                (Path(d)/sha(html)).write_bytes(html)
+                return grouped(collect(state,Path(d),lambda _:self.fail()))
+        self.assertEqual(inspect_post(message,'2026-12-15 03:58:43')[0]['date_candidate'],'2026-12-15')
+        self.assertIsNone(inspect_post(message,'invalid')[0]['date_candidate'])
+        self.assertFalse(inspect_post('Athletic events canceled today','2026-12-15 03:58:43'))

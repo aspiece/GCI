@@ -1,5 +1,7 @@
 """Collect official closure notices for review. Never infer attendance from a headline."""
 import re
+import json
+from datetime import date as calendar_date
 from urllib.parse import urljoin,urlsplit
 from bs4 import BeautifulSoup
 from engine import digest
@@ -19,6 +21,29 @@ def collect(state,archive,fetch):
         if b'<html' not in data[:4096].lower() or urlsplit(url).hostname in ('docs.google.com','drive.google.com'):
             continue
         page=BeautifulSoup(data,'html.parser')
+        # Only visible status posts qualify. Match the same post in the site's
+        # serialized data to obtain its publication date, never the fetch date.
+        for block in page.select('.page-container-item .status, article .status'):
+            message=' '.join(block.stripped_strings)
+            if not re.search(r'\b(?:schools? (?:will be |are )?closed (?:for )?(?:today|tomorrow)|no school (?:today|tomorrow))\b',message,re.I):
+                continue
+            key=digest(message.encode())
+            notice=dict(source=url,url=url,sha256=path.name,post_sha256=key,status='unverified')
+            notices[(url,key)]=notice
+            dates=set()
+            needle=json.dumps(message,ensure_ascii=False)
+            markup=json.dumps(block.decode_contents().replace('<br/>','<br>').strip(),ensure_ascii=False).replace('<',r'\u003C')
+            for script in page.find_all('script'):
+                raw=script.string or ''
+                for hit in re.finditer('|'.join(map(re.escape,{needle,markup})),raw):
+                    stamp=re.match(r',"(?:about )?[^"]{1,40} ago",\[\],\[\],"(\d{4}-\d{2}-\d{2}) \d{2}:\d{2}:\d{2}"',raw[hit.end():])
+                    if stamp:
+                        try:
+                            dates.add(calendar_date.fromisoformat(stamp[1]))
+                        except ValueError:
+                            pass
+            if len(dates)==1:
+                notice.update(status='review',publication=dates.pop().strftime('%b %d %Y'))
         for link in page.select('a[href]'):
             target=urljoin(url,link['href']).split('#')[0]
             parsed=urlsplit(target)
