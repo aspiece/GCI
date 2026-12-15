@@ -46,7 +46,7 @@ class CycleTests(unittest.TestCase):
         self.assertNotIn("error", state["sources"][self.url])
 
     def test_year_scope_and_new_bytes(self):
-        review = dict(complete=True, all_pages_reviewed=True, legend=True,
+        review = dict(reviewed=self.day.isoformat(), complete=True, all_pages_reviewed=True, legend=True,
                       exceptions=True, official=True, scope=[["A", "2026-27"]],
                       fingerprint=fingerprint(b"v1"),
                       rows=[dict(school="A", year="2026-27", date="2026-12-21", event="No School")])
@@ -82,7 +82,7 @@ class CycleTests(unittest.TestCase):
             doc.new_page()
             data = doc.tobytes()
         fp = fingerprint(data)
-        review = dict(complete=True, all_pages_reviewed=True, legend=True,
+        review = dict(reviewed=self.day.isoformat(), complete=True, all_pages_reviewed=True, legend=True,
                       exceptions=True, official=True, scope=[["A", "2026-27"]],
                       fingerprint=fp,
                       rows=[dict(school="A", year="2026-27", date="2026-12-21", event="Half Day")])
@@ -95,3 +95,14 @@ class CycleTests(unittest.TestCase):
         r = cycle(self.data, self.root, self.day, lambda _: self.fail("refetched"))
         self.assertEqual(r["archive_pending"], [])
         self.assertEqual(r["findings"][0][1]["fingerprint"], fp)
+
+    def test_old_change_held_after_lost_access(self):
+        review = dict(complete=True, all_pages_reviewed=True, legend=True, official=True,
+                      exceptions=True, scope=[["A", "2026-27"]], fingerprint=fingerprint(b"v1"),
+                      rows=[dict(school="A", year="2026-27", date="2026-12-21", event="Half Day")])
+        save(self.root / "reviews.json", {self.url: review})
+        first = cycle(self.data, self.root, self.day, lambda _: b"v1")
+        self.assertEqual(len(first["findings"]), 1)
+        later = cycle(self.data, self.root, date(2026,12,21), lambda _: b"")
+        self.assertEqual(later["findings"], [])
+        self.assertEqual(later["recheck"], [first["findings"][0][0]])

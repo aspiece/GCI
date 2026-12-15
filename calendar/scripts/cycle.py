@@ -17,6 +17,7 @@ from history import latest
 from orchestrate import execute
 from review_queue import review_queue
 from roster import map_roster
+from targeted import targeted_changes
 
 
 def read(path, default=None):
@@ -66,6 +67,8 @@ def eligible(item, review, record):
             or not all(review.get(k) is True for k in
                        ("official", "complete", "all_pages_reviewed", "legend", "exceptions"))
             or not review.get("rows")):
+        return False
+    if {tuple(pair) for pair in scope} != {(r["school"], r["year"]) for r in review["rows"]}:
         return False
     for row in review["rows"]:
         if [row["school"], row["year"]] not in scope or not row["event"]:
@@ -118,11 +121,18 @@ def cycle(inputs, root, today, fetch, retry=False):
     dispositions = read(root / "dispositions.json", {})
     reviewed = set()
     unavailable = set()
+    active_urls = {x["url"] for x in manifest}
     for item in manifest:
         url = item["url"]
         review = reviews.get(url, {})
+        if any(link not in active_urls or state["sources"][link].get("retrieval") != "retrieved"
+               or state["sources"][link].get("observed") != fp
+               for link, fp in review.get("supporting", {}).items()):
+            held_link = {"url": url, "reason": "Supporting evidence changed or unavailable"}
+            item["review_block"] = held_link
+            continue
         if eligible(item, review, state["sources"][url]) and (
-                not item["audit_due"] or review.get("reviewed", run_id) == run_id):
+                not item["audit_due"] or review.get("reviewed") == run_id):
             accepted.append({**item, "scope": review["scope"]})
         note = dispositions.get(url, {})
         record = state["sources"][url]
@@ -134,7 +144,10 @@ def cycle(inputs, root, today, fetch, retry=False):
             for pair in note.get("not_published", []):
                 if pair in item["scope"] and note["status"] == "listing_checked":
                     unavailable.add(tuple(pair))
-    result = execute(accepted, master, reviews, checkpoint, archive, run_id, run_id, fetch)
+    partial, held = targeted_changes(read(root / "targeted.json", []), manifest, state, master)
+    held.extend(m["review_block"] for m in manifest if "review_block" in m)
+    result = execute(accepted, master, reviews, checkpoint, archive, run_id, run_id, fetch,
+                     additional=partial)
     state = read(checkpoint)
     for item in accepted:
         record = state["sources"][item["url"]]
@@ -155,12 +168,14 @@ def cycle(inputs, root, today, fetch, retry=False):
         outcomes.append(dict(url=url, scope=item["scope"], retrieval=record["retrieval"],
                              compared=[p for p in item["scope"] if tuple(p) in covered],
                              pending=[p for p in item["scope"] if tuple(p) not in covered | unavailable]))
+    recheck = [ident for ident, finding in state["findings"].items()
+               if finding["status"] == "recheck"]
     archive_pending = [s["url"] for s in manifest
                        if state["sources"][s["url"]]["retrieval"] == "retrieved"
                        and state["sources"][s["url"]]["observed"].get("page_hashes")
                        and not state["sources"][s["url"]].get("archive_id")]
     discoveries = new_links(manifest, state, archive, summary["years"])
-    report = {"discovery": discoveries, "archive_pending": archive_pending, **summary, "outcomes": outcomes, "not_published": sorted(unavailable - covered),
+    report = {"recheck": recheck, "held": held, "discovery": discoveries, "archive_pending": archive_pending, **summary, "outcomes": outcomes, "not_published": sorted(unavailable - covered),
               "status": "review_required", "run_id": run_id,
               "cycle_complete": (not summary["unresolved"] and bool(outcomes)
                                  and len(audited) == len(state["audits"])
@@ -171,7 +186,7 @@ def cycle(inputs, root, today, fetch, retry=False):
               "findings": result["findings"], "coverage": result["coverage"]}
     if (not summary["unresolved"] and not missing and needed == covered | unavailable
             and len(audited) == len(state["audits"]) and result["complete"]
-            and not report["review_queue"] and not archive_pending and not discoveries):
+            and not report["review_queue"] and not archive_pending and not discoveries and not held and not recheck):
         report["status"] = "compared"
     save(checkpoint, state)
     save(root / "report.json", report)

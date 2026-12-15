@@ -1,13 +1,13 @@
 """Offline orchestration; explicit normalized evidence required."""
 from engine import run, save
 from compare import compare
-from findings import reconcile, digest
+from findings import reconcile, digest, identity
 from pathlib import Path
 import json
 
-def execute(manifest, master, evidence, checkpoint, archive, run_id, today, fetch):
+def execute(manifest, master, evidence, checkpoint, archive, run_id, today, fetch, additional=()):
     state=run([s["url"] for s in manifest],checkpoint,archive,run_id,fetch)
-    proposals=[]
+    proposals=list(additional)
     coverage=[]
     for source in manifest:
         url=source["url"]
@@ -30,7 +30,14 @@ def execute(manifest, master, evidence, checkpoint, archive, run_id, today, fetc
             observed["comparison"]="compared"
         coverage.append({"url":url,"status":result["status"]})
     current={(r["school"],r["year"],r["date"],r.get("group","all")):r["event"] for r in master}
-    records=reconcile(proposals,state.get("findings",{}),current)
+    prior = state.get("findings", {})
+    # Superseded or inaccessible evidence remains in history but must
+    # never appear as an actionable change without a matching review.
+    active = {identity(p) for p in proposals}
+    for ident, p in prior.items():
+        if ident not in active and p["status"] != "resolved":
+            p["status"] = "recheck"
+    records=reconcile(proposals,prior,current)
     state.update(findings=records,coverage=coverage)
     save(checkpoint,state)
     return {"coverage":coverage,"findings":digest(records,today),

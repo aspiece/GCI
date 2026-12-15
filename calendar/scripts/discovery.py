@@ -22,6 +22,11 @@ def candidates(url, data, years):
         if ("calendar" in name or "school-year" in name) and any(
                 y[:4] in name or y[2:] in name for y in years):
             found.add(link)
+    # School pages can embed an escaped link whose year is only in the label.
+    clean = text.replace(chr(92) + '"', '"').replace(chr(92) + "u003C", "<")
+    for link, label in re.findall(r'href="(https://aptg[.]co/[A-Za-z0-9_-]+)"[^>]*>([^<]{1,120})<', clean):
+        if "calendar" in label.lower() and any(y[:4] in label or y[2:] in label for y in years):
+            found.add(link)
     return sorted(found)
 
 

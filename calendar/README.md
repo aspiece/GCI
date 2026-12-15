@@ -13,3 +13,9 @@ Run SKILL.md and OPERATING-POLICY.md in shadow mode. The Monday automation remai
 Run python -m unittest discover -s calendar/tests -v after installing calendar/requirements.txt.
 
 For the optional standalone Google adapter, see AUTHENTICATION.md. The discovery list in report.json contains new HTTPS calendar files found in retrieved HTML. Inspect each candidate and add approved official URLs to routes.json. A link by itself cannot change a baseline. Put the actual ISO review date in reviewed for every audit. Preserve the old review for unchanged evidence, but require a fresh check when the URL is selected for audit.
+
+## Partial comparisons
+
+Use private targeted.json for a verified change limited to a date. Each entry contains school, year, date, old (null for an absent row), new, reason, official (true), and evidence (a map of official URL to the full observed fingerprint). Use only approved roster routes or vetted official links in routes.json. A different master value, failed link or changed fingerprint holds the change for review. This never grants school-year coverage. Date-specific deletions require a separate full review and explicit removal evidence.
+
+Full reviews may also include supporting, a map of additional URLs to fingerprints. Changed supporting evidence blocks reuse. Review the held and recheck lists before notifying anyone. A past proposal without current supporting evidence cannot be presented as a new change. External closures displayed as temporary alerts need a separate dated history entry if there is no durable source document.

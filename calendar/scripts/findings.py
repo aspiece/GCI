@@ -13,7 +13,7 @@ def reconcile(proposals, prior, current):
         old=records.get(ident,{})
         actual=current.get(key)
         status="resolved" if actual==p.get("new") else ("conflict" if actual!=p.get("old") else old.get("status","pending"))
-        if status=="resolved" and actual!=p.get("new"):
+        if status in ("resolved","recheck") and actual!=p.get("new"):
             status="pending"
         if old.get("status") != status:
             old = {k:v for k,v in old.items() if k != "notified"}
