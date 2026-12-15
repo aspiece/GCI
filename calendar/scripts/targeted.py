@@ -1,10 +1,11 @@
 """Validate date-specific evidence without certifying an entire calendar."""
+from volatile import matches
 from datetime import date
 from urllib.parse import urlparse
 
 
 def supported(item, sources, scopes):
-    """All supporting URLs must be live, in scope and byte-identical to review."""
+    """All supporting URLs must be live, in scope and content matched to review."""
     pair = (item["school"], item["year"])
     evidence = item.get("evidence", {})
     if not evidence or not item.get("reason") or item.get("official") is not True:
@@ -14,7 +15,7 @@ def supported(item, sources, scopes):
         if (urlparse(url).hostname in ("docs.google.com", "drive.google.com")
                 or pair not in scopes.get(url, set())
                 or record.get("retrieval") != "retrieved"
-                or not fp or record.get("observed") != fp):
+                or not fp or not matches(record,fp)):
             return False
     return True
 

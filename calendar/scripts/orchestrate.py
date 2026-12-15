@@ -1,4 +1,5 @@
 """Offline orchestration; explicit normalized evidence required."""
+from volatile import matches
 from engine import run, save
 from compare import compare
 from findings import reconcile, digest, identity
@@ -14,7 +15,7 @@ def execute(manifest, master, evidence, checkpoint, archive, run_id, today, fetc
         observed=state["sources"][url]
         review=evidence.get(url,{})
         complete=(observed["retrieval"]=="retrieved" and
-                  review.get("fingerprint")==observed.get("observed") and
+                  matches(observed,review.get("fingerprint")) and
                   review.get("complete") is True and
                   review.get("all_pages_reviewed") is True)
         result=compare(master,review.get("rows",[]),{tuple(s) for s in source["scope"]},complete)

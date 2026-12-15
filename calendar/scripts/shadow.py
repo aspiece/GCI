@@ -1,4 +1,6 @@
 """Isolated connector-backed fresh check and no-network replay, never a publisher."""
+from volatile import mark
+from alerts import collect, grouped
 import argparse
 import json
 import os
@@ -66,6 +68,11 @@ def trial(root, day, fetch=retrieve):
         return fetch(url)
 
     count = prefetch(urls, state, root, fresh, day)
+    prior = read(root / "resume.json")["state.json"]
+    mark(state, root / "archive", prior)
+    if count or "closure_notices" not in state:
+        state["closure_notices"] = grouped(collect(state, root / "archive", fetch))
+    save(root / "state.json",state)
     report = cycle(inputs, root, day, offline)
     first = read(root / "checkpoint.json")
     replay = Path(tempfile.mkdtemp(dir=root, prefix="replay-"))

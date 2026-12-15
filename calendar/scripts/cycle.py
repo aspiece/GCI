@@ -1,4 +1,5 @@
 """Run a shadow cycle against authenticated exports or explicit Google credentials."""
+from volatile import matches
 import argparse
 import json
 import os
@@ -63,7 +64,7 @@ def eligible(item, review, record):
     if (not scope or any(pair not in item["scope"] for pair in scope)
             or urlparse(item["url"]).hostname in ("docs.google.com", "drive.google.com")
             or record.get("retrieval") != "retrieved"
-            or not record.get("observed") or review.get("fingerprint") != record["observed"]
+            or not record.get("observed") or not matches(record, review.get("fingerprint"))
             or not all(review.get(k) is True for k in
                        ("official", "complete", "all_pages_reviewed", "legend", "exceptions"))
             or not review.get("rows")):
@@ -126,7 +127,7 @@ def cycle(inputs, root, today, fetch, retry=False):
         url = item["url"]
         review = reviews.get(url, {})
         if any(link not in active_urls or state["sources"][link].get("retrieval") != "retrieved"
-               or state["sources"][link].get("observed") != fp
+               or not matches(state["sources"][link], fp)
                for link, fp in review.get("supporting", {}).items()):
             held_link = {"url": url, "reason": "Supporting evidence changed or unavailable"}
             item["review_block"] = held_link
@@ -175,7 +176,7 @@ def cycle(inputs, root, today, fetch, retry=False):
                        and state["sources"][s["url"]]["observed"].get("page_hashes")
                        and not state["sources"][s["url"]].get("archive_id")]
     discoveries = new_links(manifest, state, archive, summary["years"])
-    report = {"recheck": recheck, "held": held, "discovery": discoveries, "archive_pending": archive_pending, **summary, "outcomes": outcomes, "not_published": sorted(unavailable - covered),
+    report = {"closure_notices": state.get("closure_notices", []), "recheck": recheck, "held": held, "discovery": discoveries, "archive_pending": archive_pending, **summary, "outcomes": outcomes, "not_published": sorted(unavailable - covered),
               "status": "review_required", "run_id": run_id,
               "cycle_complete": (not summary["unresolved"] and bool(outcomes)
                                  and len(audited) == len(state["audits"])
@@ -184,7 +185,7 @@ def cycle(inputs, root, today, fetch, retry=False):
               "audited": audited, "pending_scope": sorted(needed - covered - unavailable),
               "review_queue": [q for q in queue if q["url"] not in audited and q["url"] not in reviewed],
               "findings": result["findings"], "coverage": result["coverage"]}
-    if (not summary["unresolved"] and not missing and needed == covered | unavailable
+    if (not report["closure_notices"] and not summary["unresolved"] and not missing and needed == covered | unavailable
             and len(audited) == len(state["audits"]) and result["complete"]
             and not report["review_queue"] and not archive_pending and not discoveries and not held and not recheck):
         report["status"] = "compared"
