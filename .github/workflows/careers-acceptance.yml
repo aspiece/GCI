@@ -2,7 +2,7 @@ name: Careers production acceptance
 on:
   push:
     branches: [careers-verification-engine]
-    paths: ['.github/workflows/careers-acceptance.yml', 'careers/maintenance.py', 'careers/acceptance_gate.py']
+    paths: ['.github/workflows/careers-acceptance.yml', 'careers/maintenance.py', 'careers/acceptance_gate.py', 'careers/test_maintenance.py']
 permissions:
   contents: read
 jobs:
