@@ -2906,9 +2906,9 @@
       "lastCompleteInventoryReviewDate": null,
       "inventoryScope": "partial",
       "outcome": "partial",
-      "notes": "Discovery only. Owosso, Oster Manufacturing die tech trainee. Employer submission process unconfirmed. Seek employer or approved platform posting before publication. https://sedpweb.org/job-board/details/general-labor-die-tech-trainee-and-or-assembly-tech-trainee",
+      "notes": "Dec 14, 2026. SEDP lists this Dec 10 opening with direct application instructions at ostermfg.com. Owner approved this listing. Employer submission process unconfirmed. No deadline shown. https://sedpweb.org/job-board/details/general-labor-die-tech-trainee-and-or-assembly-tech-trainee",
       "portalDiscoveryNeeded": false,
-      "nextReviewPriority": "verify employer posting process",
+      "nextReviewPriority": "Recheck Oster detail and application instructions",
       "regionalReview": {
         "reviewedDate": "2026-12-14",
         "finding": "Confirmed regional job board for SEDP client businesses. SEDP identifies Oster Superior Threading as a funded client. Chamber listing links to the same domain and phone as Oster Manufacturing in Owosso.",
@@ -2921,8 +2921,8 @@
           "https://sedpweb.org/job-board/details/general-labor-die-tech-trainee-and-or-assembly-tech-trainee"
         ],
         "vacancy": "December 10 trainee listing present in current inventory. Direct employer-domain instructions, $18/hour, diploma or equivalent, clean driving record and valid license, shop math, supervised CNC training. No prior manufacturing experience required.",
-        "limitation": "Public documents establish the client relationship and purpose of the board. No employer submission or approval procedure found. Discovery only pending corroboration.",
-        "nextStep": "Check for employer or approved-platform confirmation of this exact vacancy, or direct confirmation from SEDP of employer submission or authorization."
+        "limitation": "Employer submission procedure unconfirmed. Owner approval applies to this specific posting only.",
+        "nextStep": "Recheck Oster detail and application instructions"
       }
     }
   ],
@@ -4247,7 +4247,6 @@
       }
     ],
     "held": [
-      "Oster Manufacturing, employer authorization of regional posting unresolved",
       "Milnes Ford, conventional vehicle work without sufficient technical scope"
     ],
     "publication": {
@@ -4259,5 +4258,11 @@
       "healthRun": 49441062604,
       "qualityRun": 49441062631
     }
+  },
+  "osterApproval": {
+    "id": "job-oster-owosso-die-assembly-trainee",
+    "date": "2026-12-14",
+    "url": "https://sedpweb.org/job-board/details/general-labor-die-tech-trainee-and-or-assembly-tech-trainee",
+    "note": "Dec 14, 2026. SEDP lists this Dec 10 opening with direct application instructions at ostermfg.com. Owner approved this listing. Employer submission process unconfirmed. No deadline shown."
   }
 }
