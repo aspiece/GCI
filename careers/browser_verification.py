@@ -34,7 +34,10 @@ def main():
     by_id={j["id"]:j for j in jobs}
     targets=[q for q in queue["queue"] if q["nextAction"] in ("official_employer_search","inspect_exact_posting")]
     output=pathlib.Path(a.output)
-    state={"baseline":queue["baseline"],"results":{}}
+    state=json.loads(output.read_text()) if output.exists() else {"baseline":queue["baseline"],"results":{}}
+    assert state["baseline"]==queue["baseline"], "Browser checkpoint snapshot mismatch"
+    assert set(state["results"]) <= {q["id"] for q in targets}, "Unexpected browser checkpoint IDs"
+    targets=[q for q in targets if q["id"] not in state["results"]]
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True)
         for q in targets[:a.limit]:
@@ -48,6 +51,6 @@ def main():
             time.sleep(1)
         browser.close()
     save(output,state)
-    print("Browser attempts:",len(state["results"]))
+    print("Browser attempts (cumulative):",len(state["results"]))
     return 0
 if __name__=="__main__": raise SystemExit(main())
