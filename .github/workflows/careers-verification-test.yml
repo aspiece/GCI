@@ -68,3 +68,21 @@ jobs:
             verification-journal.json
             verification-review-queue.json
           if-no-files-found: error
+  browser:
+    needs: resume
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verification-journal
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python careers/browser_verification.py --limit 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence
+          path: browser-evidence.json
+          if-no-files-found: error
