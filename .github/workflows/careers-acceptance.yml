@@ -11,24 +11,33 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: verification-journal
-          run-id: '49426887744'
-          github-token: ${{ github.token }}
-      - uses: actions/download-artifact@v4
-        with:
-          name: browser-evidence
-          run-id: '49427708540'
-          github-token: ${{ github.token }}
-      - uses: actions/download-artifact@v4
-        with:
-          name: employer-fallback-evidence
-          run-id: '49428886475'
-          github-token: ${{ github.token }}
       - run: sudo apt-get install -y poppler-utils
-      - run: python careers/detail_review.py
+      - run: pip install playwright && python -m playwright install chromium
+      - name: Resolve dynamic inventories and new candidate documents
+        run: |
+          PYTHONPATH=careers python - <<'PY'
+          import json
+          from detail_review import detail
+          from playwright.sync_api import sync_playwright
+          urls=['https://jobs.redroverk12.com/org/GECS/opening/215622','https://hyosungamericas.com/careers/job-postings/','https://www.millc.com/apply-now/','https://www.amigomobility.com/careers/','https://3dimensional.com/about-us/careers/','https://secure10.saashr.com/ta/6174972.careers?CareersSearch=&lang=en-US','https://jobs.dayforcehcm.com/en-US/loomis/Burroughs','https://jobs.redroverk12.com/org/1376','https://jobs.redroverk12.com/org/GECS']
+          results=[]
+          with sync_playwright() as p:
+            browser=p.chromium.launch()
+            for u in urls:
+              page=browser.new_page()
+              try:
+                page.goto(u,wait_until='domcontentloaded',timeout=18000)
+                if '3dimensional' in u:
+                  page.goto(page.get_by_text('Job Opportunities',exact=True).first.get_attribute('href'),wait_until='domcontentloaded',timeout=14000)
+                page.wait_for_timeout(4000)
+                results.append([u,[(fr.url.split('?')[0],fr.locator('body').inner_text(timeout=3000)[:42000],fr.locator('a').evaluate_all("els => els.map(e => [e.innerText,e.href]).filter(([t])=>/Flint|Lapeer|drafter|iot|apply|coordinator|support|technician/i.test(t))")) for fr in page.frames if fr.url.startswith('https:')]])
+              except Exception as e: results.append([u,str(e)[:100]])
+              page.close()
+          for u in ['https://www.gcdcwws.com/_files/ugd/aeedb5_24e2e29ff6f544afa804fc688890e104.pdf','https://www.gcdcwws.com/_files/ugd/aeedb5_e36d2689cd0549059c27cf572c023bf3.pdf']:
+            results.append([u,detail(u)])
+          json.dump(results,open('extra.json','w'))
+          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: detailed-review
-          path: detail.json
+          name: additional-review
+          path: extra.json
