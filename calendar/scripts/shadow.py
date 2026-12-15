@@ -37,11 +37,16 @@ def offline(url):
     raise RuntimeError("Unexpected network request during replay")
 
 
-def trial(root, day, fetch=retrieve):
+def trial(root, day, fetch=retrieve, shadow_parent=None):
     inputs = read(root / "inputs.json")
     pointer = latest(inputs["history"])
     if not pointer or not pointer.get("bundle_sha256"):
         raise ValueError("A verified prior checkpoint is required")
+    # A separately pinned private bundle leaves the live history intact.
+    if shadow_parent is not None:
+        if len(shadow_parent) != 64 or any(c not in "0123456789abcdef" for c in shadow_parent):
+            raise ValueError("Invalid shadow parent SHA-256")
+        pointer = {"bundle_sha256": shadow_parent}
     marker = root / "trial.json"
     origin = {"day": day.isoformat(), "parent": pointer["bundle_sha256"],
               "inputs": digest((root / "inputs.json").read_bytes())}
@@ -101,5 +106,6 @@ if __name__ == "__main__":
     os.umask(0o077)
     parser = argparse.ArgumentParser()
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--shadow-parent", help="SHA-256 of the private shadow checkpoint")
     args = parser.parse_args()
-    print(json.dumps(trial(args.directory, datetime.now(ZoneInfo("America/Detroit")).date())))
+    print(json.dumps(trial(args.directory, datetime.now(ZoneInfo("America/Detroit")).date(), shadow_parent=args.shadow_parent)))

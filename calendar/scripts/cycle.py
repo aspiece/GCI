@@ -9,7 +9,7 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 from bundle import pack, restore
-from audit import rediscovery_due, select_audits
+from audit import exception_audits, rediscovery_due, select_audits
 from discovery import new_links
 from engine import digest, retrieve, run, save
 from google_io import load_inputs
@@ -176,10 +176,14 @@ def cycle(inputs, root, today, fetch, retry=False):
                        and state["sources"][s["url"]]["observed"].get("page_hashes")
                        and not state["sources"][s["url"]].get("archive_id")]
     discoveries = new_links(manifest, state, archive, summary["years"])
-    report = {"closure_notices": state.get("closure_notices", []), "recheck": recheck, "held": held, "discovery": discoveries, "archive_pending": archive_pending, **summary, "outcomes": outcomes, "not_published": sorted(unavailable - covered),
+    exceptions = exception_audits(state, manifest, needed - covered - unavailable, today)
+    exceptions = [entry for entry in exceptions if entry["url"] not in audited]
+    for entry in exceptions:
+        state["sources"][entry["url"]]["last_exception_audit"] = entry["reviewed"]
+    report = {"exception_audits": exceptions, "closure_notices": state.get("closure_notices", []), "recheck": recheck, "held": held, "discovery": discoveries, "archive_pending": archive_pending, **summary, "outcomes": outcomes, "not_published": sorted(unavailable - covered),
               "status": "review_required", "run_id": run_id,
               "cycle_complete": (not summary["unresolved"] and bool(outcomes)
-                                 and len(audited) == len(state["audits"])
+                                 and len(audited) + len(exceptions) == len(state["audits"])
                                  and all(x["retrieval"] in ("retrieved", "failed") for x in outcomes)),
               "manifest": manifest, "failed": missing, "audits": state["audits"],
               "audited": audited, "pending_scope": sorted(needed - covered - unavailable),
@@ -195,7 +199,7 @@ def cycle(inputs, root, today, fetch, retry=False):
         "run_id": run_id, "status": report["status"],
         "state_sha256": digest(checkpoint.read_bytes()), "bundle_sha256": pack(root),
         "cycle_complete": report["cycle_complete"],
-        "routes": len(outcomes), "audits": len(audited), "failed": len(missing)
+        "routes": len(outcomes), "exception_audits": len(exceptions), "audits": len(audited), "failed": len(missing)
     })
     return report
 
