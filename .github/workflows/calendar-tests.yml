@@ -1,0 +1,19 @@
+name: Calendar regression tests
+on:
+  push:
+    branches: [calendar-maintenance]
+    paths: ['calendar/**', '.github/workflows/calendar-tests.yml']
+  pull_request:
+    paths: ['calendar/**', '.github/workflows/calendar-tests.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r calendar/requirements.txt
+      - run: python -m unittest discover -s calendar/tests -v
