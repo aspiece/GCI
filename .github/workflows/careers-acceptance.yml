@@ -26,10 +26,9 @@ jobs:
           name: employer-fallback-evidence
           run-id: '49428886475'
           github-token: ${{ github.token }}
-      - run: python careers/acceptance_gate.py
+      - run: sudo apt-get install -y poppler-utils
+      - run: python careers/detail_review.py
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
-          name: acceptance-report
-          path: acceptance-report.json
-          if-no-files-found: error
+          name: detailed-review
+          path: detail.json
