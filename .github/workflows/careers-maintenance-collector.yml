@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, careers-verification-engine]
-    paths: ['.github/workflows/careers-maintenance-collector.yml']
+    paths: ['.github/workflows/careers-maintenance-collector.yml', 'careers/maintenance.py', 'careers/collect.py', 'careers/test_*.py', 'careers/validation.js']
 permissions:
   contents: read
 concurrency:
