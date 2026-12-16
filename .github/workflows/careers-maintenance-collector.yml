@@ -52,6 +52,24 @@ jobs:
         run: |
           python -m unittest discover -s careers -p 'test_*.py'
           python careers/maintenance.py plan
+      - name: Verify hosted public readback against frozen main revision
+        if: github.ref_name == 'careers-verification-engine'
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          git rev-parse FETCH_HEAD > evidence/readback-commit
+          git show FETCH_HEAD:careers/jobs.json > evidence/readback-expected.json
+          PYTHONPATH=careers python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from maintenance import readback
+          root = Path("evidence")
+          result = readback(json.loads((root / "readback-expected.json").read_text()))
+          result.update(expectedCommit=(root / "readback-commit").read_text().strip(),
+                        runId=os.environ["GITHUB_RUN_ID"])
+          (root / "readback.json").write_text(json.dumps(result, indent=2) + "\n")
+          print(json.dumps(result))
+          PY
       - name: Install browser for dynamic postings
         run: |
           command -v pdftotext || sudo apt-get install -y poppler-utils
