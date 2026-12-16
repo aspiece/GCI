@@ -1,0 +1,49 @@
+name: Careers public readback
+on:
+  workflow_dispatch:
+    inputs:
+      expected_commit:
+        description: Exact production commit containing the expected jobs feed
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch expected production revision
+        env:
+          EXPECTED: ${{ inputs.expected_commit }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED" =~ ^[0-9a-f]{40}$ ]]
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor "$EXPECTED" FETCH_HEAD
+          mkdir -p evidence
+          git show "$EXPECTED:careers/jobs.json" > evidence/jobs.json
+      - name: Verify exact public feed
+        env:
+          EXPECTED: ${{ inputs.expected_commit }}
+        run: |
+          set -euo pipefail
+          PYTHONPATH=careers python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from maintenance import readback
+          root = Path("evidence")
+          result = readback(json.loads((root / "jobs.json").read_text()))
+          result.update(expectedCommit=os.environ["EXPECTED"], runId=os.environ["GITHUB_RUN_ID"])
+          (root / "readback.json").write_text(json.dumps(result, indent=2) + "\n")
+          print(json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: careers-public-readback
+          path: evidence/readback.json
+          if-no-files-found: error
+          retention-days: 14
