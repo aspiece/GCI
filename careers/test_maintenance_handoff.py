@@ -79,5 +79,69 @@ class SnapshotAndCheckpointTests(unittest.TestCase):
                 stage(ROOT, Path(temp) / "stale", stale, today)
 
 
+
+    def test_public_readback_retries_mismatch_and_rejects_persistent_mismatch(self):
+        import io
+        from unittest.mock import patch
+        from maintenance import PUBLIC, readback
+        board = {"jobs": [{"id": "synthetic"}]}
+        def response(payload):
+            stream = io.BytesIO(json.dumps(payload).encode())
+            stream.url = PUBLIC + "?maintenance=test"
+            return stream
+        with patch("maintenance.urllib.request.urlopen",
+                   side_effect=[response({"jobs": []}), response(board)]) as fetch, patch("maintenance.time.sleep"):
+            result = readback(board)
+            self.assertEqual(result["publicDigest"], digest(board))
+            self.assertEqual(fetch.call_count, 2)
+        with patch("maintenance.urllib.request.urlopen",
+                   side_effect=lambda *a, **k: response({"jobs": []})) as fetch, patch("maintenance.time.sleep"):
+            with self.assertRaisesRegex(ValueError, "public feed mismatch"):
+                readback(board)
+            self.assertEqual(fetch.call_count, 8)
+
+    def test_full_synthetic_cycle_and_live_conflict(self):
+        import shutil
+        from maintenance import manifest
+        today = dt.datetime.now(ZONE).date()
+        board, roster, prior = load(ROOT)
+        observed = dt.datetime.now(ZONE).isoformat()
+        assigned = plan(board, roster, prior, today)["assigned"]
+        decisions = dict(date=str(today), baseCommit="a"*40, baseline=digest(board),
+                         roster=digest(roster), summary={}, jobs={}, sources={})
+        for job in board["jobs"]:
+            decisions["jobs"][job["id"]] = dict(before=digest(job), observedAt=observed,
+                outcome="pending", reason="Synthetic test only", evidenceUrl=job["url"],
+                followUp="Synthetic test only")
+        for source in roster["sources"]:
+            name = source["name"]
+            if name in assigned:
+                decisions["sources"][name] = dict(before=digest(source), observedAt=observed,
+                    outcome="blocked", notes="Synthetic test only",
+                    routes={route: dict(target="Synthetic test only", outcome="blocked")
+                            for route in ("official", "indeed", "linkedin", "web")})
+        if today.weekday() == 6:
+            decisions["sundayResearch"] = {"notes": "Synthetic test only"}
+        with tempfile.TemporaryDirectory() as temp:
+            proposed, live = Path(temp)/"proposed", Path(temp)/"live"
+            live.mkdir()
+            for name in ("jobs.json","source-review.json","maintenance-checkpoint.json","validation.js"):
+                shutil.copyfile(ROOT/name, live/name)
+            remaining = stage(ROOT, proposed, decisions, today)
+            self.assertFalse(remaining["vacancies"])
+            self.assertFalse(remaining["sources"])
+            result = manifest(ROOT, proposed, live, today)
+            self.assertEqual(result["report"]["reviewed"], len(board["jobs"]))
+            self.assertEqual(result["report"]["sources"], len(assigned))
+            self.assertEqual(result["report"]["added"], 0)
+            self.assertEqual(result["report"]["removed"], 0)
+            self.assertEqual({entry["path"] for entry in result["tree_elements"]},
+                             {"careers/jobs.json","careers/source-review.json","careers/maintenance-checkpoint.json"})
+            with (live/"jobs.json").open("a") as stream:
+                stream.write(" ")
+            with self.assertRaisesRegex(ValueError, "live conflict"):
+                manifest(ROOT, proposed, live, today)
+
+
 if __name__ == "__main__":
     unittest.main()
