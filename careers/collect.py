@@ -51,9 +51,12 @@ def collect(folder, root=ROOT):
             return {"outcome":"official route research needed"}
         return retrieve(dict(id=name,title=name,url=u))
     batch("inventories",targets.items(),inventory)
+    inventory_targets = [(name, dict(id=name,title=name,url=s["officialUrl"]))
+                         for name,s in targets.items()
+                         if urlsplit(s.get("officialUrl") or "").scheme == "https"]
     unresolved=[(k,j) for k,j in todo if http[k]["observation"].get("classification") not in
                 ("open_candidate","non_html_review")]
-    if unresolved:
+    if unresolved or inventory_targets:
         from browser_verification import collect as render, sync_playwright
         with sync_playwright() as pw:
             browser=pw.chromium.launch()
@@ -64,6 +67,7 @@ def collect(folder, root=ROOT):
                 finally:
                     context.close()
             batch("rendered",unresolved,view)
+            batch("rendered-inventories",inventory_targets,view)
             browser.close()
     print(f"{len(todo)} vacancy targets, {len(targets)} source targets. Review required.")
 
