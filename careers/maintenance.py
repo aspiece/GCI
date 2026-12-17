@@ -73,6 +73,20 @@ def validate(root, new_ids):
     return json.loads(subprocess.check_output(["node", "-e", js, str(root), json.dumps(sorted(new_ids))], stderr=subprocess.PIPE))
 
 
+def required_discovery_routes(source):
+    """School discovery uses official district and authorized hiring portals only."""
+    name = source["name"]
+    school = (name.endswith((" Schools", " School District", " School academies", " ISD", " RESD"))
+              or name in {"GISD/GECS", "GISD Red Rover", "GECS Red Rover",
+                          "GISD official hiring hub", "GISD school directory",
+                          "Mid-Michigan Area Public Schools Consortium",
+                          "Genesee County public school academies",
+                          "Shiawassee County Employment Consortium",
+                          "Oakland Human Resources Consortium", "Livingston ESA",
+                          "Livingston ESA Application Consortium"})
+    return ("official",) if school else ("official", "indeed", "linkedin", "web")
+
+
 def audit(base, root, day):
     old, roster, prior = load(base)
     board, updated, journal = load(root)
@@ -118,7 +132,7 @@ def audit(base, root, day):
         e = discovery["reviews"][name]
         check(e["after"] == digest(sources[name]) and e["notes"] and
               sources[name]["lastAttemptedDate"] == day.isoformat(), name)
-        for route in ("official", "indeed", "linkedin", "web"):
+        for route in required_discovery_routes(sources[name]):
             r = e["routes"][route]
             check(r["target"] and r["outcome"] in ("partial","blocked","complete","no match returned"), name)
     if day.weekday() == 6:
