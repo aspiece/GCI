@@ -106,4 +106,30 @@ jobs:
             exit 1
           fi
           echo 'BRIDGE_CONFLICT_REJECTED'
+          # Persist the isolated journal in a disposable Git repository, then restore it.
+          git init "$work/journal-store"
+          cp "$work/batch/maintenance-checkpoint.json" "$work/journal-store/checkpoint.json"
+          git -C "$work/journal-store" add checkpoint.json
+          git -C "$work/journal-store" -c user.name=Bridge -c user.email=bridge@example.invalid commit -m checkpoint
+          rm "$work/journal-store/checkpoint.json"
+          git -C "$work/journal-store" show HEAD:checkpoint.json > "$work/restored.json"
+          python - "$work" <<'PY'
+          import json,pathlib,sys
+          p=pathlib.Path(sys.argv[1])
+          assert (p/'restored.json').read_bytes()==(p/'batch/maintenance-checkpoint.json').read_bytes()
+          (p/'restored-decisions.json').write_text(json.dumps(json.loads((p/'restored.json').read_text())['decisions']))
+          PY
+          python careers/maintenance.py stage --base careers --root "$work/restored-stage" --input "$work/restored-decisions.json" > "$work/restored-remaining.json"
+          cmp "$work/restored-remaining.json" "$work/batch-remaining.json"
+          mkdir -p "$RUNNER_TEMP/bridge-results"
+          cp "$work/plan.json" "$work/decisions.json" "$work/restored.json" "$work/restored-remaining.json" "$RUNNER_TEMP/bridge-results/"
+          (cd "$RUNNER_TEMP/bridge-results" && sha256sum *.json > SHA256SUMS)
+          echo BRIDGE_GIT_RESTORE_OK
           git diff --exit-code
+      - name: Retain isolated bridge results
+        uses: actions/upload-artifact@v4
+        with:
+          name: careers-bridge-test-results
+          path: ${{ runner.temp }}/bridge-results
+          if-no-files-found: error
+          retention-days: 3
