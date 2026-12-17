@@ -1,0 +1,43 @@
+name: Careers engine bridge test
+on:
+  push:
+    branches: [careers-verification-engine]
+    paths:
+      - '.github/workflows/careers-engine-bridge-test.yml'
+      - 'careers/bridge-test/request.json'
+permissions:
+  contents: read
+concurrency:
+  group: careers-engine-bridge-test
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Execute frozen production engine without publishing
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=$(git rev-parse HEAD)
+          work=$(mktemp -d)
+          python careers/maintenance.py plan --root careers > "$work/plan.json"
+          python careers/maintenance.py init --root careers --commit "$base" > "$work/decisions.json"
+          python careers/maintenance.py stage --base careers --root "$work/proposed" --input "$work/decisions.json" > "$work/remaining.json"
+          python - "$work" "$base" <<'PY'
+          import json, pathlib, sys
+          p = pathlib.Path(sys.argv[1])
+          plan = json.loads((p/'plan.json').read_text())
+          remaining = json.loads((p/'remaining.json').read_text())
+          journal = json.loads((p/'proposed/maintenance-checkpoint.json').read_text())
+          assert journal['baseCommit'] == sys.argv[2]
+          assert journal['date'] == plan['date']
+          assert remaining['vacancies'] == plan['vacancies']
+          assert remaining['sources'] == plan['sources']
+          print(json.dumps(dict(base=sys.argv[2], date=plan['date'], vacancies=len(plan['vacancies']), sources=len(plan['sources']), checkpoint=journal['publication']['status'])))
+          PY
+          git diff --exit-code
