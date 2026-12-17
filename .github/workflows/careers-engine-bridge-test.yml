@@ -40,4 +40,37 @@ jobs:
           assert remaining['sources'] == plan['sources']
           print(json.dumps(dict(base=sys.argv[2], date=plan['date'], vacancies=len(plan['vacancies']), sources=len(plan['sources']), checkpoint=journal['publication']['status'])))
           PY
+          python - "$work" <<'PY'
+          import json, pathlib, sys, datetime
+          from zoneinfo import ZoneInfo
+          p = pathlib.Path(sys.argv[1])
+          d = json.loads((p/'proposed/maintenance-checkpoint.json').read_text())['decisions']
+          assert d == json.loads((p/'decisions.json').read_text())
+          jobs = json.loads(pathlib.Path('careers/jobs.json').read_text())['jobs']
+          j = jobs[0]
+          d['jobs'][j['id']] = dict(before=d['before'][j['id']], observedAt=datetime.datetime.now(ZoneInfo('America/Detroit')).isoformat(), outcome='pending', reason='Synthetic bridge rehearsal only', evidenceUrl=j['url'], followUp='Synthetic test; never publish')
+          (p/'batch.json').write_text(json.dumps(d))
+          PY
+          python careers/maintenance.py stage --base careers --root "$work/batch" --input "$work/batch.json" > "$work/batch-remaining.json"
+          python - "$work" <<'PY'
+          import json, pathlib, sys
+          p = pathlib.Path(sys.argv[1])
+          j = json.loads((p/'batch/maintenance-checkpoint.json').read_text())
+          assert len(j['decisions']['jobs']) == 1
+          (p/'resume.json').write_text(json.dumps(j['decisions']))
+          PY
+          python careers/maintenance.py stage --base careers --root "$work/resumed" --input "$work/resume.json" > "$work/resumed-remaining.json"
+          cmp "$work/batch-remaining.json" "$work/resumed-remaining.json"
+          python - "$work" <<'PY'
+          import base64, hashlib, pathlib, sys
+          p = pathlib.Path(sys.argv[1])
+          for name in ('plan.json','decisions.json','proposed/maintenance-checkpoint.json','resumed-remaining.json'):
+              data = (p/name).read_bytes()
+              encoded = base64.b64encode(data).decode()
+              chunks = [encoded[i:i+2000] for i in range(0,len(encoded),2000)]
+              print(f'BRIDGE_META {name} {hashlib.sha256(data).hexdigest()} {len(chunks)}')
+              for i, chunk in enumerate(chunks):
+                  print(f'BRIDGE_DATA {name} {i} {chunk}')
+          print('BRIDGE_RESUME_OK synthetic only')
+          PY
           git diff --exit-code
