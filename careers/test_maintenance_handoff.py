@@ -102,7 +102,7 @@ class SnapshotAndCheckpointTests(unittest.TestCase):
 
     def test_full_synthetic_cycle_and_live_conflict(self):
         import shutil
-        from maintenance import manifest
+        from maintenance import manifest, required_discovery_routes
         today = dt.datetime.now(ZONE).date()
         board, roster, prior = load(ROOT)
         observed = dt.datetime.now(ZONE).isoformat()
@@ -119,7 +119,7 @@ class SnapshotAndCheckpointTests(unittest.TestCase):
                 decisions["sources"][name] = dict(before=digest(source), observedAt=observed,
                     outcome="blocked", notes="Synthetic test only",
                     routes={route: dict(target="Synthetic test only", outcome="blocked")
-                            for route in ("official", "indeed", "linkedin", "web")})
+                            for route in required_discovery_routes(source)})
         if today.weekday() == 6:
             decisions["sundayResearch"] = {"notes": "Synthetic test only"}
         with tempfile.TemporaryDirectory() as temp:
@@ -141,6 +141,29 @@ class SnapshotAndCheckpointTests(unittest.TestCase):
                 stream.write(" ")
             with self.assertRaisesRegex(ValueError, "live conflict"):
                 manifest(ROOT, proposed, live, today)
+
+
+
+    def test_school_discovery_routes(self):
+        from maintenance import required_discovery_routes
+        _, roster, _ = load(ROOT)
+        schools = {"GISD/GECS", "GISD Red Rover", "GECS Red Rover",
+                   "GISD official hiring hub", "GISD school directory",
+                   "Mid-Michigan Area Public Schools Consortium",
+                   "Genesee County public school academies",
+                   "Shiawassee County Employment Consortium",
+                   "Oakland Human Resources Consortium", "Livingston ESA",
+                   "Livingston ESA Application Consortium", "Shiawassee RESD",
+                   "Lapeer County ISD", "Oakland Schools ISD"}
+        schools.update(s["name"] for s in roster["sources"]
+                       if s["name"].endswith((" Schools", " School District")))
+        for source in roster["sources"]:
+            with self.subTest(source=source["name"]):
+                expected = ("official",) if source["name"] in schools else (
+                    "official", "indeed", "linkedin", "web")
+                self.assertEqual(required_discovery_routes(source), expected)
+        self.assertEqual(required_discovery_routes({"name": "Future Community Schools"}), ("official",))
+        self.assertEqual(required_discovery_routes({"name": "Future Manufacturing"}), ("official", "indeed", "linkedin", "web"))
 
 
 if __name__ == "__main__":
