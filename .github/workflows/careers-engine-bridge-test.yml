@@ -73,4 +73,37 @@ jobs:
                   print(f'BRIDGE_DATA {name} {i} {chunk}')
           print('BRIDGE_RESUME_OK synthetic only')
           PY
+          python - "$work" <<'PY'
+          import json, pathlib, sys, datetime
+          from zoneinfo import ZoneInfo
+          p=pathlib.Path(sys.argv[1])
+          d=json.loads((p/'decisions.json').read_text())
+          now=datetime.datetime.now(ZoneInfo('America/Detroit')).isoformat()
+          jobs=json.loads(pathlib.Path('careers/jobs.json').read_text())['jobs']
+          roster=json.loads(pathlib.Path('careers/source-review.json').read_text())['sources']
+          plan=json.loads((p/'plan.json').read_text())
+          for j in jobs:
+              d['jobs'][j['id']]=dict(before=d['before'][j['id']],observedAt=now,outcome='pending',reason='Synthetic isolated test',evidenceUrl=j['url'],followUp='Never publish synthetic test')
+          for name in plan['assigned']:
+              d['sources'][name]=dict(before=d['sourceBefore'][name],observedAt=now,outcome='blocked',notes='Synthetic isolated test',followUp='Never publish synthetic test',routes={r:dict(target='Synthetic fixture',outcome='blocked',reason='Synthetic test') for r in ('official','indeed','linkedin','web')})
+          (p/'full.json').write_text(json.dumps(d))
+          PY
+          python careers/maintenance.py stage --base careers --root "$work/full" --input "$work/full.json"
+          python careers/maintenance.py manifest --base careers --root "$work/full" --live careers > "$work/manifest.json"
+          python careers/maintenance.py audit --base careers --root "$work/full"
+          python - "$work" <<'PY'
+          import json,pathlib,sys,shutil
+          p=pathlib.Path(sys.argv[1])
+          m=json.loads((p/'manifest.json').read_text())
+          assert {e['path'] for e in m['tree_elements']} <= {'careers/jobs.json','careers/source-review.json','careers/maintenance-checkpoint.json'}
+          assert m['report']['reverified']==m['report']['added']==m['report']['removed']==0
+          shutil.copytree('careers',p/'conflict')
+          with (p/'conflict/jobs.json').open('a') as f: f.write('\n')
+          print('BRIDGE_MANIFEST_OK synthetic only')
+          PY
+          if python careers/maintenance.py manifest --base careers --root "$work/full" --live "$work/conflict"; then
+            echo 'ERROR: conflicting live data accepted'
+            exit 1
+          fi
+          echo 'BRIDGE_CONFLICT_REJECTED'
           git diff --exit-code
