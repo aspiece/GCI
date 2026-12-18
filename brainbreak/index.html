@@ -1,3 +1,94 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Brain Break Wheel | Genesee Learning Lab</title><style>body{font:1.2rem system-ui,sans-serif;background:#f1f5f9;color:#172033;margin:0}main{max-width:850px;margin:auto;padding:24px}button,select{font:inherit;padding:12px;border-radius:8px}button{background:#1749a0;color:white;border:0;cursor:pointer}canvas{width:min(100%,420px);height:auto;display:block;margin:12px auto}article{background:white;padding:24px;border-radius:16px;margin-top:20px}a{color:#1749a0}label{display:block;margin:12px 0}li{margin:8px 0}</style><main><a href="../">Genesee Learning Lab</a><h1>Brain Break Wheel</h1><p>Reset. Recharge. Reconnect.</p><label>Maximum minutes <select id="minutes"><option value="999">Any</option><option>3</option><option>5</option><option>10</option></select></label><canvas id="wheel" width="420" height="420" aria-label="Activity selection wheel"></canvas><button id="spin" disabled>Spin the wheel</button><article id="result" aria-live="polite">Loading activities…</article></main><script>
-const $=id=>document.getElementById(id),ctx=$('wheel').getContext('2d');let all=[],last='',busy=false,angle=0;const colors=['#1749a0','#087c75','#9b4811','#6933a0'];const eligible=()=>all.filter(a=>a.minutes<=Number($('minutes').value));function draw(a){ctx.clearRect(0,0,420,420);if(!a.length)return;const step=2*Math.PI/a.length;a.forEach((v,i)=>{let s=angle+i*step;ctx.beginPath();ctx.moveTo(210,210);ctx.arc(210,210,190,s,s+step);ctx.closePath();ctx.fillStyle=colors[i%colors.length];ctx.fill();ctx.save();ctx.translate(210,210);ctx.rotate(s+step/2);ctx.fillStyle='white';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillText(v.title,110,0,145);ctx.restore()});ctx.fillStyle='#172033';ctx.beginPath();ctx.moveTo(210,35);ctx.lineTo(195,5);ctx.lineTo(225,5);ctx.fill()}function show(a){let r=$('result');r.replaceChildren();function add(tag,t){let e=document.createElement(tag);e.textContent=t;r.append(e);return e}add('h2',a.title);add('p',a.minutes+' minutes · '+a.categories.join(' · '));add('p','Preparation: '+a.prep);let ol=add('ol','');a.steps.forEach(s=>{let li=document.createElement('li');li.textContent=s;ol.append(li)});if(a.variation)add('p','Variation: '+a.variation);if(a.source){if(a.source.url){let link=add('a',a.source.name);link.href=a.source.url}else{add('p','Source: '+a.source.name)}}}function refresh(){angle=0;draw(eligible());$('spin').disabled=!eligible().length;if(!eligible().length)$('result').textContent='No activities match this time limit.';else $('result').textContent='Ready to spin.'}$('minutes').onchange=refresh;$('spin').onclick=()=>{if(busy)return;let a=eligible(),pool=a.filter(v=>v.id!==last);if(!pool.length)pool=a;if(!pool.length)return;let chosen=pool[Math.floor(Math.random()*pool.length)],i=a.indexOf(chosen),step=2*Math.PI/a.length,target=-Math.PI/2-(i+.5)*step,start=angle,end=start+Math.PI*6+((target-start)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);busy=true;$('spin').disabled=true;$('minutes').disabled=true;let duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1300,t=performance.now();function frame(now){let p=duration?Math.min(1,(now-t)/duration):1;angle=start+(end-start)*(1-Math.pow(1-p,3));draw(a);if(p<1)requestAnimationFrame(frame);else{last=chosen.id;show(chosen);busy=false;$('spin').disabled=false;$('minutes').disabled=false}}requestAnimationFrame(frame)};fetch('activities.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(a=>{all=a;refresh()}).catch(()=>{$('result').textContent='Could not load activities. Please reload.'});
-</script></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Randomly select ready-to-use classroom brain breaks."><link rel="canonical" href="https://geneseelearninglab.com/brainbreak/"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css"><title>Brain Break Wheel | Genesee Learning Lab</title><style>.brainbreak-layout{max-width:850px;margin:auto}.brainbreak-layout canvas{width:min(100%,420px);height:auto;display:block;margin:var(--space-4) auto}.brainbreak-layout label{display:block;margin:var(--space-4) 0}.brainbreak-layout select{font:inherit;padding:.6rem;border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text)}.brainbreak-layout #result{margin-top:var(--space-6);font-size:var(--font-size-lg)}.brainbreak-layout li{margin:.5rem 0}.brainbreak-layout button:disabled{opacity:.55;cursor:not-allowed}</style></head><body><a class="skip-link" href="#main-content">Skip to main content</a><nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-brand" aria-label="Genesee Learning Lab — Home">
+        <span class="nav-brand-icon" aria-hidden="true">GL</span>
+        Genesee Learning Lab
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-list" aria-label="Open navigation menu">&#9776;</button>
+      <ul id="primary-nav-list" class="nav-links" role="list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../programs.html">Programs</a></li>
+        <li><a href="../careers.html">Careers</a></li>
+        <li><a href="../teaching-skills.html">Teaching Skills</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav><main id="main-content" tabindex="-1"><section class="section section--alt"><div class="container"><header class="section-header"><p class="section-header__eyebrow">For educators</p><h1>Brain Break Wheel</h1><p>Reset. Recharge. Reconnect.</p></header><div class="brainbreak-layout"><label>Maximum minutes <select id="minutes"><option value="999">Any</option><option>3</option><option>5</option><option>10</option></select></label><canvas id="wheel" width="420" height="420" aria-label="Activity selection wheel"></canvas><button class="btn btn--primary btn--lg" id="spin" disabled>Spin the wheel</button><article class="card" id="result" aria-live="polite">Loading activities…</article></div></div></section></main><footer class="site-footer" aria-labelledby="footer-heading">
+    <div class="footer-inner">
+      <h2 id="footer-heading" class="sr-only">Site Footer</h2>
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Genesee Learning Lab</p>
+          <p class="footer-tagline">Hands-on computer science and technology education for students, families, and communities across Genesee County.</p>
+        </div>
+        <nav aria-label="Footer navigation: Site">
+          <div class="footer-col">
+            <h4>Site</h4>
+            <ul role="list">
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="../projects.html">Projects</a></li>
+              <li><a href="../programs.html">Programs</a></li>
+              <li><a href="../careers.html">Careers</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+        <nav aria-label="Footer navigation: Learning">
+          <div class="footer-col">
+            <h4>Learning</h4>
+            <ul role="list">
+              <li><a href="../programs.html">Programming</a></li>
+              <li><a href="../programs.html">Hardware &amp; IT</a></li>
+              <li><a href="../programs.html">Cybersecurity</a></li>
+              <li><a href="../programs.html">AI &amp; Data</a></li>
+              <li><a href="../programs.html">Engineering</a></li>
+            </ul>
+          </div>
+        </nav>
+        <nav aria-label="Footer navigation: Connect">
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <ul role="list">
+              <li><a href="../contact.html">Get Involved</a></li>
+              <li><a href="../contact.html">Partner With Us</a></li>
+              <li><a href="../contact.html">Guest Speakers</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Genesee Learning Lab. All rights reserved.</span>
+        <span>Built for students, families, and community.</span>
+      </div>
+    </div>
+  </footer><script>
+    (function () {
+      var toggle = document.querySelector('.nav-toggle');
+      var navList = document.getElementById('primary-nav-list');
+      if (!toggle || !navList) return;
+      toggle.addEventListener('click', function () {
+        var isOpen = navList.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      });
+      navList.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          navList.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Open navigation menu');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && navList.classList.contains('is-open')) {
+          navList.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Open navigation menu');
+          toggle.focus();
+        }
+      });
+    }());
+  </script><script>
+const $=id=>document.getElementById(id),ctx=$('wheel').getContext('2d');let all=[],last='',busy=false,angle=0;const colors=['#294454','#92613c','#365c58','#66516e'];const eligible=()=>all.filter(a=>a.minutes<=Number($('minutes').value));function draw(a){ctx.clearRect(0,0,420,420);if(!a.length)return;const step=2*Math.PI/a.length;a.forEach((v,i)=>{let s=angle+i*step;ctx.beginPath();ctx.moveTo(210,210);ctx.arc(210,210,190,s,s+step);ctx.closePath();ctx.fillStyle=colors[i%colors.length];ctx.fill();ctx.save();ctx.translate(210,210);ctx.rotate(s+step/2);ctx.fillStyle='white';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillText(v.title,110,0,145);ctx.restore()});ctx.fillStyle='#172033';ctx.beginPath();ctx.moveTo(210,35);ctx.lineTo(195,5);ctx.lineTo(225,5);ctx.fill()}function show(a){let r=$('result');r.replaceChildren();function add(tag,t){let e=document.createElement(tag);e.textContent=t;r.append(e);return e}add('h2',a.title);add('p',a.minutes+' minutes · '+a.categories.join(' · '));add('p','Preparation: '+a.prep);let ol=add('ol','');a.steps.forEach(s=>{let li=document.createElement('li');li.textContent=s;ol.append(li)});if(a.variation)add('p','Variation: '+a.variation);if(a.source){if(a.source.url){let link=add('a',a.source.name);link.href=a.source.url}else{add('p','Source: '+a.source.name)}}}function refresh(){angle=0;draw(eligible());$('spin').disabled=!eligible().length;if(!eligible().length)$('result').textContent='No activities match this time limit.';else $('result').textContent='Ready to spin.'}$('minutes').onchange=refresh;$('spin').onclick=()=>{if(busy)return;let a=eligible(),pool=a.filter(v=>v.id!==last);if(!pool.length)pool=a;if(!pool.length)return;let chosen=pool[Math.floor(Math.random()*pool.length)],i=a.indexOf(chosen),step=2*Math.PI/a.length,target=-Math.PI/2-(i+.5)*step,start=angle,end=start+Math.PI*6+((target-start)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);busy=true;$('spin').disabled=true;$('minutes').disabled=true;let duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1300,t=performance.now();function frame(now){let p=duration?Math.min(1,(now-t)/duration):1;angle=start+(end-start)*(1-Math.pow(1-p,3));draw(a);if(p<1)requestAnimationFrame(frame);else{last=chosen.id;show(chosen);busy=false;$('spin').disabled=false;$('minutes').disabled=false}}requestAnimationFrame(frame)};fetch('activities.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(a=>{all=a;refresh()}).catch(()=>{$('result').textContent='Could not load activities. Please reload.'});
+</script></body></html>
