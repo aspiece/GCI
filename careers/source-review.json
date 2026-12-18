@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-18",
   "scope": "Detroit Monday rotation. See maintenance-checkpoint.json for source evidence. Prior audits are historical.",
   "sources": [
     {
@@ -2924,6 +2924,30 @@
         "limitation": "Employer submission procedure unconfirmed. Owner approval applies to this specific posting only.",
         "nextStep": "Recheck Oster detail and application instructions"
       }
+    },
+    {
+      "name": "Automated Health Systems",
+      "officialUrl": "https://www.automated-health.com/careers/",
+      "lastAttemptedDate": "2026-12-18",
+      "lastSuccessfulReviewDate": null,
+      "lastCompleteInventoryReviewDate": null,
+      "inventoryScope": "partial",
+      "outcome": "partial",
+      "notes": "2026-12-18: Exact junior software developer remote listing and Indeed Apply reviewed; Michigan eligibility not stated. Verify before further additions. Full employer inventory not reviewed.",
+      "portalDiscoveryNeeded": false,
+      "nextReviewPriority": "Confirm Michigan remote eligibility and review inventory"
+    },
+    {
+      "name": "MobileIT LLC",
+      "officialUrl": "https://mobileitllc.com/",
+      "lastAttemptedDate": "2026-12-18",
+      "lastSuccessfulReviewDate": null,
+      "lastCompleteInventoryReviewDate": null,
+      "inventoryScope": "partial",
+      "outcome": "partial",
+      "notes": "2026-12-18: Exact junior software developer remote listing and Indeed Apply reviewed; Michigan eligibility not stated. Verify before further additions. Full employer inventory not reviewed.",
+      "portalDiscoveryNeeded": true,
+      "nextReviewPriority": "Confirm Michigan remote eligibility and review inventory"
     }
   ],
   "baselineReview": {
