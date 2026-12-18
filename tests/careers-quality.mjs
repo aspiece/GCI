@@ -104,7 +104,7 @@ test('All local shell dependencies exist and job JSON is excluded from cache',as
   assert.ok(!html.includes("'unsafe-inline'"));
   for(const match of html.matchAll(/<script src="([^"]+)"/g)){
     assert.ok(sw.includes("'"+match[1]+"'"),match[1]+' must be in the offline shell');
-    await read(match[1]);
+    await read(match[1].split('?')[0]);
   }
   assert.ok(sw.includes("'careers/careers.css'"));
   assert.ok(!sw.includes("'careers/jobs.json'"));
