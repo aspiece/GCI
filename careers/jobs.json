@@ -4440,9 +4440,103 @@
         "reviewBasis": "December 18 exact individual Indeed posting and visible Apply option reviewed; remote Michigan eligibility must be confirmed.",
         "equivalentAccepted": null
       }
+    },
+    {
+      "area": "Remote",
+      "category": "Programming",
+      "type": "Full-time",
+      "level": "Entry level – No experience required",
+      "source": "Employer posting",
+      "applicationMethod": "Employer application portal",
+      "verificationStatus": "verified",
+      "applicationEvidence": "official_apply_visible",
+      "checked": "2026-12-18",
+      "added": "2026-12-18",
+      "applicationVerified": "2026-12-18",
+      "lastAttemptedDate": "2026-12-18",
+      "certifications": [],
+      "status": "active",
+      "location": "Remote (United States)",
+      "pay": "Not disclosed",
+      "eligibility": [
+        "High school graduates",
+        "Equivalent experience accepted"
+      ],
+      "features": [
+        "Remote or hybrid"
+      ],
+      "id": "job-hirehawk-75f5135280",
+      "title": "Junior Backend Software Engineer",
+      "employer": "HireHawk",
+      "url": "https://apply.workable.com/hirehawk/j/75F5135280/",
+      "description": "Develop Python backend services, APIs, integrations and data pipelines using FastAPI, PostgreSQL and AWS.",
+      "experience": "Foundational Python, API, SQL and cloud knowledge. Coursework, training and personal projects are accepted; professional software engineering experience is not required.",
+      "education": "Related technical education is preferred, not required; demonstrable projects and technical training accepted.",
+      "details": "US remote. HireHawk recruits on behalf of an unnamed US advertising technology company; salary not disclosed. Medical, dental, vision and retirement benefits listed.",
+      "verificationNote": "2026-12-18: Individual Workable posting and Apply for this job button verified in live browser. US remote designation and qualifications reviewed; no application submitted.",
+      "qualifications": {
+        "requiredYears": 0,
+        "preferredYears": null,
+        "experienceText": "Foundational Python, API, SQL and cloud knowledge. Coursework, training and personal projects are accepted; professional software engineering experience is not required.",
+        "educationText": "Related technical education is preferred, not required; demonstrable projects and technical training accepted.",
+        "needsReview": false,
+        "equivalentAccepted": true,
+        "pathwayHints": [
+          "first",
+          "cte"
+        ],
+        "pathwayBasis": "Employer explicitly accepts technical learning and personal projects without prior professional experience or a specified degree."
+      }
+    },
+    {
+      "area": "Remote",
+      "category": "Programming",
+      "type": "Full-time",
+      "level": "Entry level – No experience required",
+      "source": "Employer posting",
+      "applicationMethod": "Employer application portal",
+      "verificationStatus": "verified",
+      "applicationEvidence": "official_apply_visible",
+      "checked": "2026-12-18",
+      "added": "2026-12-18",
+      "applicationVerified": "2026-12-18",
+      "lastAttemptedDate": "2026-12-18",
+      "certifications": [],
+      "status": "active",
+      "location": "Remote (United States)",
+      "pay": "Not disclosed",
+      "eligibility": [
+        "High school graduates",
+        "Equivalent experience accepted"
+      ],
+      "features": [
+        "Remote or hybrid"
+      ],
+      "id": "job-pixoate-fresher-software-engineer-us",
+      "title": "Fresher Software Engineer (Entry-Level)",
+      "employer": "Pixoate",
+      "url": "https://pixoate.com/careers/fresher-software-engineer-united-states",
+      "description": "Develop frontend and backend features for image and document tools, using Node.js, Next.js, React and Python.",
+      "experience": "Working knowledge of Node.js, Next.js, Python, web fundamentals, APIs, Git and databases; personal and open-source projects accepted. No professional experience required.",
+      "education": "No specific degree required; employer values demonstrated learning and programming fundamentals.",
+      "details": "Fully remote, applicants must be based in the United States. Practical coding assessment and technical interviews; salary not disclosed.",
+      "verificationNote": "2026-12-18: Official individual posting and resume application form with Submit application button verified. No application submitted.",
+      "qualifications": {
+        "requiredYears": 0,
+        "preferredYears": null,
+        "experienceText": "Working knowledge of Node.js, Next.js, Python, web fundamentals, APIs, Git and databases; personal and open-source projects accepted. No professional experience required.",
+        "educationText": "No specific degree required; employer values demonstrated learning and programming fundamentals.",
+        "needsReview": false,
+        "equivalentAccepted": true,
+        "pathwayHints": [
+          "first",
+          "cte"
+        ],
+        "pathwayBasis": "Employer explicitly accepts technical learning and personal projects without prior professional experience or a specified degree."
+      }
     }
   ],
-  "updatedAt": "2026-12-18T21:07:11.946Z",
+  "updatedAt": "2026-12-18T21:31:13.854Z",
   "schemaVersion": 2,
   "approvedHosts": {
     "Spectrum": [
@@ -4550,6 +4644,12 @@
     ],
     "Oster Manufacturing": [
       "sedpweb.org"
+    ],
+    "HireHawk": [
+      "apply.workable.com"
+    ],
+    "Pixoate": [
+      "pixoate.com"
     ]
   }
 }
