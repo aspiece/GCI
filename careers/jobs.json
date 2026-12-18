@@ -4765,9 +4765,108 @@
         ],
         "pathwayBasis": "Employer accepts high-school education or shop/technical training; skills still required."
       }
+    },
+    {
+      "area": "Remote",
+      "category": "Programming",
+      "source": "Employer posting",
+      "applicationMethod": "Employer application portal",
+      "verificationStatus": "verified",
+      "applicationEvidence": "official_apply_visible",
+      "checked": "2026-12-18",
+      "added": "2026-12-18",
+      "applicationVerified": "2026-12-18",
+      "lastAttemptedDate": "2026-12-18",
+      "status": "active",
+      "location": "Remote (United States)",
+      "certifications": [
+        "Salesforce Associate (preferred)",
+        "Salesforce Administrator (preferred)"
+      ],
+      "features": [
+        "Remote or hybrid",
+        "Training provided",
+        "Certification preferred"
+      ],
+      "id": "job-i4dm-02-67e",
+      "title": "Associate Salesforce QA Engineer",
+      "employer": "i4DM",
+      "type": "Full-time",
+      "level": "Entry level – No experience required",
+      "pay": "$65,000–$75,000/year",
+      "url": "https://www.comeet.com/jobs/i4dm/85.006/position/02.67E",
+      "description": "Test Salesforce applications, reproduce defects, document results in Jira and learn automated testing with senior engineers.",
+      "experience": "0–2 years in testing, QA or related technical roles; internships, academic projects and bootcamps count. Basic testing concepts or willingness to learn; Salesforce familiarity from coursework, personal environments or work.",
+      "education": "Bachelor’s degree or equivalent training and experience preferred, not required. Salesforce Associate or Administrator certification or progress toward one preferred.",
+      "eligibility": [
+        "High school graduates",
+        "Equivalent experience accepted"
+      ],
+      "details": "Must be able to obtain Public Trust clearance. Remote role supporting a federal program; US-only eligibility corroborated by recruiting listings. Confirm state-specific requirements with employer.",
+      "verificationNote": "2026-12-18: Official Spark Hire/Comeet individual vacancy and Apply for this job button verified in live browser; no application submitted.",
+      "qualifications": {
+        "requiredYears": 0,
+        "preferredYears": null,
+        "experienceText": "0–2 years in testing, QA or related technical roles; internships, academic projects and bootcamps count. Basic testing concepts or willingness to learn; Salesforce familiarity from coursework, personal environments or work.",
+        "educationText": "Bachelor’s degree or equivalent training and experience preferred, not required. Salesforce Associate or Administrator certification or progress toward one preferred.",
+        "needsReview": false,
+        "reviewBasis": "2026-12-18: Official Spark Hire/Comeet individual vacancy and Apply for this job button verified in live browser; no application submitted.",
+        "equivalentAccepted": true,
+        "pathwayHints": [
+          "first",
+          "cte"
+        ],
+        "pathwayBasis": "Employer expressly accepts academic projects and technical training; minimum experience range starts at zero."
+      }
+    },
+    {
+      "area": "Remote",
+      "category": "Programming",
+      "source": "Employer posting",
+      "applicationMethod": "Employer application portal",
+      "verificationStatus": "verified",
+      "applicationEvidence": "official_apply_visible",
+      "checked": "2026-12-18",
+      "added": "2026-12-18",
+      "applicationVerified": "2026-12-18",
+      "lastAttemptedDate": "2026-12-18",
+      "status": "active",
+      "location": "Remote (United States)",
+      "certifications": [],
+      "features": [
+        "Remote or hybrid"
+      ],
+      "id": "job-le-fant-4731382",
+      "title": "Testing Technician (BES)",
+      "employer": "Le Fant LLC",
+      "type": "Not specified",
+      "level": "Entry level – Skills required",
+      "pay": "$16–$18/hour",
+      "url": "https://recruiting.paylocity.com/Recruiting/Jobs/Details/4731382",
+      "description": "Create and execute manual software test cases, document defects and support developers evaluating veterans’ affairs applications.",
+      "experience": "Experience with test methodologies, QA processes and software release cycles; knowledge of object-oriented programming, defect tracking and test case design. No minimum professional years specified.",
+      "education": "No degree or certification requirement stated.",
+      "eligibility": [
+        "High school graduates"
+      ],
+      "details": "US work authorization and permanent US residence for the last 36 months required. Security investigation and possible classified-access eligibility. Rotating coverage across extended weekday and weekend hours.",
+      "verificationNote": "2026-12-18: Current official Paylocity requisition 4731382 and Apply link verified; no application submitted.",
+      "qualifications": {
+        "requiredYears": null,
+        "preferredYears": null,
+        "experienceText": "Experience with test methodologies, QA processes and software release cycles; knowledge of object-oriented programming, defect tracking and test case design. No minimum professional years specified.",
+        "educationText": "No degree or certification requirement stated.",
+        "needsReview": false,
+        "reviewBasis": "2026-12-18: Current official Paylocity requisition 4731382 and Apply link verified; no application submitted.",
+        "equivalentAccepted": null,
+        "pathwayHints": [
+          "cte"
+        ],
+        "pathwayBasis": "Technical testing knowledge and skills required; no degree or mandatory duration of professional experience stated. Confirm fit with employer."
+      }
     }
   ],
-  "updatedAt": "2026-12-18T21:41:16.809Z",
+  "updatedAt": "2026-12-18T21:46:07.350Z",
   "schemaVersion": 2,
   "approvedHosts": {
     "Spectrum": [
@@ -4881,6 +4980,12 @@
     ],
     "Pixoate": [
       "pixoate.com"
+    ],
+    "i4DM": [
+      "www.comeet.com"
+    ],
+    "Le Fant LLC": [
+      "recruiting.paylocity.com"
     ]
   }
 }
