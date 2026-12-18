@@ -1,5 +1,5 @@
 /* Versioned, coherent offline shell. Never cache live job records. */
-const VERSION='v14';
+const VERSION='v15';
 const CACHE='gll-careers-shell-'+VERSION;
 const ROOT=new URL('./',self.location.href);
 const PAGE=new URL('careers.html',ROOT).href;
@@ -14,5 +14,5 @@ self.addEventListener('fetch',event=>{
   if(!SHELL.includes(bare))return;
   // Network-first avoids pinning users to old code. The fallback is the complete installed snapshot,
   // not a mix of assets updated independently. Job data is deliberately excluded from SHELL.
-  event.respondWith((async()=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000);try{const response=await fetch(request,{signal:controller.signal});if(response.ok)return response;throw Error('Shell fetch failed')}catch(error){const cached=await caches.open(CACHE).then(cache=>cache.match(bare));return cached||Response.error()}finally{clearTimeout(timer)}})());
+  event.respondWith((async()=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000);try{const response=await fetch(request,{signal:controller.signal,cache:'no-cache'});if(response.ok)return response;throw Error('Shell fetch failed')}catch(error){const cached=await caches.open(CACHE).then(cache=>cache.match(bare));return cached||Response.error()}finally{clearTimeout(timer)}})());
 });
