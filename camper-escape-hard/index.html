@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#152d2a"><title>Camper Escape: Hard Mode</title><link rel="icon" type="image/png" href="../camper-escape/camper-escape-icon.png">
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#152d2a;color:#fff7da}*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;overscroll-behavior:none}main{width:min(920px,100%);height:min(650px,100dvh);padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:9px}header{display:flex;gap:8px;align-items:center;justify-content:space-between}.brand{font-weight:950;letter-spacing:.025em;text-transform:uppercase;font-size:clamp(.9rem,3vw,1.35rem)}.stats{display:flex;gap:6px;font-size:.88rem;font-weight:750}.stats span.boost{background:#ad7028;color:#fff}.stats span{border-radius:8px;padding:5px 8px;background:#234640;white-space:nowrap}#stage{background:#f4cf83;color:#392a18}@media(max-width:350px){header{flex-wrap:wrap;gap:3px}}.screen{position:relative;overflow:hidden;border:2px solid #4c7465;border-radius:14px;background:#38634e}canvas{display:block;width:100%;height:100%}.overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#122f2cdd;padding:9px;overflow:auto}.overlay[hidden]{display:none}
+.start-badge{display:none}
+.show-brand .start-badge{display:block;justify-self:center;width:clamp(82px,26vw,156px);height:auto;aspect-ratio:1;margin:0 0 6px;object-fit:contain}
+.show-brand #title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(orientation:landscape) and (min-width:460px){
+ .overlay.show-brand{grid-template-columns:auto minmax(0,330px);gap:1px 16px;align-items:center}
+ .show-brand .start-badge{grid-column:1;grid-row:1/span 6;width:clamp(72px,25vh,144px);margin:0}
+ .show-brand>:not(.start-badge):not(#title){grid-column:2}
+}.overlay p{margin:3px 0 9px;line-height:1.3}.mode-picker{display:flex;align-items:center;justify-content:center;gap:5px;margin:0 0 5px}.mode-picker button{padding:0 10px;background:#274c43}.mode-picker button[aria-pressed=true]{background:#fff0ca;color:#312816}.solo-assist{min-width:78px;text-align:center;color:#d7e5be;font-size:.82rem;font-weight:800}.solo-assist[hidden],#spotterControls[hidden]{display:none}.menu-actions{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.menu-actions button{padding:0 12px}.projects-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 9px;color:#fff1c5;font-weight:750;font-size:.85rem;text-underline-offset:3px}.projects-link:focus-visible{outline:3px solid #fff;border-radius:5px}.shop{width:min(480px,calc(100% - 20px));max-height:calc(100dvh - 18px);background:#163934;color:#fff7da;border:2px solid #86a991;border-radius:14px;padding:14px;overflow:auto}.shop::backdrop{background:#0d211eea}.shop h2{margin:0}.shop p{margin:4px 0 9px;line-height:1.3}.shop-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #608176}.shop-row button,.shop #closeShop{padding:0 12px}.shop-row button:disabled{opacity:.65;cursor:default}.shop small{display:block;font-size:.85rem;line-height:1.2}.shop-head{display:flex;justify-content:space-between;align-items:center;gap:8px}#gearStatus{margin:0 0 6px}.tag{color:#ffce74;text-transform:uppercase;font-weight:800;letter-spacing:.11em;font-size:.8rem}h1{margin:0 0 4px;font-size:clamp(1.5rem,5.8vw,3rem);line-height:1}button{font:inherit;font-weight:850;border:0;border-radius:11px;cursor:pointer;color:#fff9e6;background:#346459;min-height:44px;touch-action:none;-webkit-user-select:none;user-select:none}button:active{filter:brightness(1.25)}button:focus-visible{outline:3px solid #fff;outline-offset:2px}#start,#plank{background:#ffd277;color:#382009}#start{padding:0 22px;justify-self:center}.roles{display:flex;align-items:center;justify-content:space-between;gap:10px}.driver{display:flex;gap:5px;align-items:center}.driver span{margin-right:3px}.roles span{font-size:.82rem;font-weight:800}.driver button{padding:0 10px;min-width:54px}#plank{padding:0 13px}#music{min-width:44px;width:44px;padding:0;background:#2b5148;color:#fff3cd;font-size:1.25rem;flex-shrink:0}#music[aria-pressed="false"]{background:#253a35;color:#c6ccba;text-decoration:line-through}#music:disabled{opacity:.55}.spotter{display:flex;gap:6px;align-items:center}.hint{position:absolute;bottom:6px;left:5px;right:5px;margin:0;text-align:center;pointer-events:none;font-size:.85rem;font-weight:850;text-shadow:0 2px 4px #111;background:#152d2ad9;border-radius:8px;padding:4px}.hint:empty{display:none}.checkpoint{position:absolute;left:50%;top:8px;transform:translateX(-50%);white-space:nowrap;background:#ffd277;color:#382009;padding:4px 9px;border-radius:8px;font-weight:900;font-size:.83rem;pointer-events:none}.checkpoint[hidden]{display:none}#pauseGame{position:absolute;top:5px;left:5px;z-index:1;min-height:44px;padding:0 9px;font-size:.8rem;background:#1d423b;border:1px solid #acc3a1}#pauseGame[hidden]{display:none}.pause-actions{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}.pause-actions button{padding:0 11px}.pause-actions #resumeGame{background:#ffd277;color:#382009}.plank-cluster{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:5px}.assist-switches{display:flex;justify-content:flex-end;gap:5px}.assist-switches[hidden]{display:none}@media(max-width:560px){.roles{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:5px}.roles #music{justify-self:center}.plank-cluster{flex-direction:column;align-items:flex-end;gap:4px}.assist-switches{flex-wrap:wrap}.assist-switches button{padding-inline:5px;font-size:.72rem}}.assist-switches button{min-height:44px;padding:0 9px;font-size:.78rem;background:#1f483e;color:#fff7da;border:1px solid #acc3a1}.assist-switches button[aria-pressed=true]{background:#ffe098;color:#302619;border-color:#ffe098}.roles button.demo-key{background:#ffd277;color:#382009;box-shadow:inset 0 0 0 2px #fff5ce}@media(max-width:400px){.stats{gap:3px;font-size:.77rem}.stats span{padding:4px 5px}.brand{font-size:.8rem}}.rotate{font-size:.83rem;color:#e5e1b7}@media(orientation:landscape){.rotate{display:none}}@media(max-width:450px){.roles span{display:none}}@media(max-height:360px){main{gap:5px}.overlay p{font-size:.86rem;margin:2px 0 5px}.tag{display:none}}
+</style></head><body><main><header><div class="brand" id="location">Camper Escape</div><div class="stats"><span id="stage" aria-label="Stage number">Stage 1/10</span><span id="speed" aria-label="Speed level">Speed 1/3</span><span id="time">25s</span><span id="mud">Mud 0/3</span></div></header>
+<div class="screen"><button id="pauseGame" type="button" hidden>Pause</button><canvas id="trail" aria-label="Camper driving along a three-lane forest trail"></canvas><p class="hint" id="hint" role="status"></p><div class="checkpoint" id="checkpoint" role="status" hidden></div><section class="overlay show-brand" id="overlay"><img class="start-badge" src="../camper-escape/camper-escape-badge.webp" width="384" height="384" alt="" decoding="async"><div class="tag" id="modeTag">Two players · One phone</div><h1 id="title">Camper Escape: Hard Mode</h1><p id="help"><b>Driver:</b> steer around logs.<br><b>Spotter:</b> drop a plank when “Drop now!” appears.<br>Each stage is longer than the last. Checkpoints speed you up.</p><p class="rotate">Turn your phone sideways for more room.</p><p id="gearStatus" hidden></p><div class="mode-picker" role="group" aria-label="Number of players"><button id="soloMode" type="button" aria-pressed="false">1 player</button><button id="duoMode" type="button" aria-pressed="true">2 players</button></div><div class="menu-actions"><button id="start">Start stage 1</button><button id="restartStageOne" type="button" hidden>Start over at Stage 1</button><button id="openShop" type="button">Trail Shop · 0 bolts</button><a class="projects-link" href="../camper-escape/">Regular Camper Escape</a><a class="projects-link" href="../projects.html#camper-escape">Back to Projects</a></div></section></div>
+<div class="roles"><div class="driver"><span>Driver</span><button id="left" aria-label="Steer left">◀ Left</button><button id="right" aria-label="Steer right">Right ▶</button></div><button id="music" type="button" aria-label="Music" aria-pressed="true" title="Music on">♪</button><div class="plank-cluster"><div class="spotter" id="spotterControls"><span>Spotter</span><button id="plank">Drop plank</button></div><div class="solo-assist" id="soloAssist" hidden>Auto plank</div><div class="assist-switches" id="assistSwitches" hidden><button id="autopilot" type="button" aria-label="Autopilot" aria-pressed="true">Autopilot on</button><button id="autoPlank" type="button" aria-label="Auto-plank" aria-pressed="true">Auto-plank on</button></div></div></div></main>
+<dialog class="shop" id="pauseMenu" aria-labelledby="pauseTitle"><div class="shop-head"><h2 id="pauseTitle">Paused</h2></div><p>Take a break. The stage timer is stopped.</p><div class="pause-actions"><button id="resumeGame" type="button">Resume</button><button id="pauseShop" type="button">Trail Shop</button><button id="pauseMain" type="button">Main Menu</button></div></dialog>
+<dialog class="shop" id="shop" aria-labelledby="shopTitle">
+ <div class="shop-head"><h2 id="shopTitle">Trail Shop</h2><button id="closeShop" type="button">Done</button></div>
+ <p id="wallet" role="status">0 bolts</p><p>Earn 5 bolts each time you finish a stage. Upgrades stay on your camper.</p>
+ <div class="shop-row"><div><b id="tireLevel">Reinforced Tires: 0 / 10</b><small>Each tire protects you from one log hit per stage. Max: 10.</small></div><button id="buyWheels" type="button">Buy · 2 bolts</button></div>
+ <div class="shop-row"><div><b>Heavy-Duty Mud Blade</b><small>Get through one mud puddle without a plank per stage.</small></div><button id="buyBlade" type="button">Buy · 2 bolts</button></div>
+ <p id="shopNote" role="status"></p>
+</dialog>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), canvas=el('trail'), ctx=canvas.getContext('2d');
+const mud=t=>({t,kind:'mud'}), log=(t,lane)=>({t,kind:'log',lane});
+function longCourse(end,lanes){
+ const course=[];
+ const types=[1,-1,0,-1,2,1,-1,0,2,-1,1,-1];
+ for(let t=4,i=0;t<end-3;i++){
+  const type=types[(i+lanes)%types.length];
+  course.push(type<0?mud(t):log(t,(type+lanes)%3));
+  t+=i%4===2?6:i%3===2?4:5;
+ }
+ return course;
+}
+const trails=[
+ {name:'Pine Loop',end:24,gates:[9,17],speed:.9,ground:'#588162',dirt:'#b5936a',course:[log(4,1),mud(8),log(13,2),mud(20)]},
+ {name:'Muddy Creek',end:39,gates:[13,26],speed:1,ground:'#4d776f',dirt:'#b8a179',course:[log(4,1),mud(8),log(12,0),mud(17),log(21,2),mud(25),log(29,1),mud(33),log(36,0)]},
+ {name:'Ridge Run',end:55,gates:[18,37],speed:1.04,ground:'#6f805a',dirt:'#c49c72',course:[log(4,1),log(7,0),mud(11),log(15,2),mud(20),log(24,1),mud(29),log(34,0),mud(39),log(44,2),mud(50)]},
+ {name:'Sunset Woods',end:71,gates:[24,47],speed:1.08,ground:'#77605b',dirt:'#bd916e',course:[log(4,1),mud(8),log(12,0),log(16,2),mud(20),log(26,1),mud(30),log(34,0),mud(39),log(43,2),mud(49),log(54,1),mud(59),log(65,0)]},
+ {name:'Lakeside Camp',end:90,gates:[30,60],speed:1.13,ground:'#3d6466',dirt:'#ad8c73',course:[log(4,1),mud(8),log(12,0),mud(16),log(20,2),log(25,1),mud(29),log(34,0),mud(39),log(44,2),mud(49),log(54,1),mud(59),log(64,0),mud(69),log(74,2),mud(79),log(84,1)]},
+ {name:'Sandstone Canyon',end:99,gates:[33,66],speed:1.15,ground:'#bd805f',dirt:'#d0a078',course:longCourse(99,1)},
+ {name:'Firefly Marsh',end:107,gates:[36,71],speed:1.17,ground:'#435f55',dirt:'#a18763',course:longCourse(107,2)},
+ {name:'Snowy Pass',end:115,gates:[38,77],speed:1.19,ground:'#c0d7dd',dirt:'#87999c',course:longCourse(115,3)},
+ {name:'Windmill Flats',end:126,gates:[42,84],speed:1.21,ground:'#a7a65b',dirt:'#c3a171',course:longCourse(126,4)},
+ {name:'Summit Camp',end:137,gates:[46,92],speed:1.23,ground:'#363e5d',dirt:'#a28781',course:longCourse(137,5)}
+];
+const shopKey='camper-hard-escape-shop-v1', upgradePrice=2,maxTires=10;
+let garage={tires:0,blade:false,cleared:[],replayBolts:0}, wheelsReady=0,bladeReady=false;
+try{
+ const g=JSON.parse(localStorage.getItem(shopKey));
+ if(g && Array.isArray(g.cleared)){
+  garage.cleared=[...new Set(g.cleared.filter(x=>Number.isInteger(x)&&x>=0&&x<trails.length))];
+  garage.tires=Number.isInteger(g.tires)?Math.max(0,Math.min(maxTires,g.tires)):Number(g.wheels===true);garage.blade=g.blade===true;garage.replayBolts=Number.isSafeInteger(g.replayBolts)?Math.max(0,g.replayBolts):0;
+ }
+}catch{}
+const balance=()=>Math.max(0,5*garage.cleared.length+garage.replayBolts-upgradePrice*(garage.tires+Number(garage.blade)));
+const boltsText=n=>n+' '+(n===1?'bolt':'bolts');
+function saveGarage(){try{localStorage.setItem(shopKey,JSON.stringify(garage));}catch{}}
+function renderShop(){
+ const cash=balance();
+ el('wallet').textContent=boltsText(cash)+' available';
+ el('openShop').textContent='Trail Shop · '+boltsText(cash);
+ const tires=el('buyWheels'), blade=el('buyBlade'), maxed=garage.tires===maxTires;
+ el('tireLevel').textContent='Reinforced Tires: '+garage.tires+' / '+maxTires;
+ tires.disabled=maxed||cash<upgradePrice;tires.textContent=maxed?'MAX 10/10':cash<upgradePrice?'Need 2 bolts':'Buy tire · 2 bolts';
+ tires.setAttribute('aria-label','Reinforced Tires: '+tires.textContent);
+ blade.disabled=garage.blade||cash<upgradePrice;blade.textContent=garage.blade?'Equipped':cash<upgradePrice?'Need 2 bolts':'Buy · 2 bolts';
+ blade.setAttribute('aria-label','Heavy-Duty Mud Blade: '+blade.textContent);
+ const gear=[garage.tires?garage.tires+' reinforced '+(garage.tires===1?'tire':'tires'):'',garage.blade?'Heavy-Duty Mud Blade':''].filter(Boolean);
+ el('gearStatus').hidden=!gear.length;el('gearStatus').textContent=gear.join(' + ')+' equipped';
+}
+function buy(key,name){
+ if(state==='run'&&!paused||balance()<upgradePrice)return;
+ if(key==='wheels'){if(garage.tires>=maxTires)return;garage.tires++;}
+ else{if(garage.blade)return;garage.blade=true;}
+ saveGarage();renderShop();el('shopNote').textContent=(key==='wheels'?'Tire '+garage.tires+' of '+maxTires:name)+(paused?' ready for your next attempt.':' equipped for your next stage.');
+}
+function reward(){
+ if(garage.cleared.includes(trailIndex))garage.replayBolts+=5;
+ else garage.cleared.push(trailIndex);
+ saveGarage();renderShop();return ' You earned 5 bolts.';
+}
+let trailIndex=0;
+try {
+ const saved=Number(localStorage.getItem('camper-hard-escape-trail'));
+ if(Number.isInteger(saved)&&saved>=0&&saved<trails.length)trailIndex=saved;
+ if(localStorage.getItem('camper-hard-ten-stages')!=='yes'){
+  if(trailIndex===4&&[0,1,2,3,4].every(i=>garage.cleared.includes(i))){
+   trailIndex=5;localStorage.setItem('camper-hard-escape-trail','5');
+  }
+  localStorage.setItem('camper-hard-ten-stages','yes');
+ }
+} catch {}
+try{
+ const url=new URL(window.location.href);
+ if(url.searchParams.get('start')==='1'){
+  trailIndex=0;
+  saveTrail();
+  url.searchParams.delete('start');
+  window.history.replaceState(null,'',url.href);
+ }
+}catch{}
+let course,checkpoints,speeds,finishLine,ground,dirt,goal;
+function hardCourse(end,i){
+ const layout=[0,-1,1,0,-1,2,-1,1,2,-1], course=[];
+ for(let t=3.25,k=0;t<end-2;k++){
+  const token=layout[(k+i*2)%layout.length];
+  course.push(token<0?mud(t):log(t,(token+i)%3));
+  t+=Math.max(2.55,3.65-i*.115)+(k%3===1?.25:0);
+ }
+ return course;
+}
+function selectTrail(){
+ const t=trails[trailIndex];
+ el('restartStageOne').hidden=trailIndex===0;
+ ({ground,dirt}=t);checkpoints=t.gates;finishLine=t.end;speeds=[1,1.34,1.67].map(mult=>mult*t.speed*1.28);course=hardCourse(t.end,trailIndex);goal=course.filter(e=>e.kind==='mud').length;
+ el('stage').textContent='Stage '+(trailIndex+1)+'/'+trails.length;
+ el('location').textContent=t.name;
+ canvas.setAttribute('aria-label','Camper driving through '+t.name);
+}
+function saveTrail(){try{localStorage.setItem('camper-hard-escape-trail',String(trailIndex));}catch{}}
+
+let state='ready',paused=false,elapsed=0,last=0,lane=1,position=1,bridged=0,events=[],note='',noteUntil=0,stage=0,boostUntil=0,players=2,tutorialStep=0,tutorialHold=0,autopilot=false,travelAutopilot=false,autoPlank=true,demoKey='',steerVelocity=0,steerAngle=0;
+try{if(localStorage.getItem('camper-hard-player-count')==='1')players=1;travelAutopilot=localStorage.getItem('camper-hard-autopilot')==='on';}catch{}
+function renderMode(){
+ const solo=players===1;
+ el('soloMode').setAttribute('aria-pressed',String(solo));
+ el('duoMode').setAttribute('aria-pressed',String(!solo));
+ el('modeTag').textContent=solo?'Hard Mode · One player':'Hard Mode · Two players';
+ refreshPlankControls();
+ if(state==='ready'){
+  const prefix='<b>Hard Mode: faster trails and tight plank timing.</b><br>';
+  el('help').innerHTML=prefix+(solo?'<b>Solo:</b> Steer around logs. Use the Auto-plank switch to choose who drops planks.':'<b>Driver:</b> Steer around logs.<br><b>Spotter:</b> Tap Drop plank when “Drop now!” appears.');
+ }
+}
+function setMode(n){
+ if(state==='run')return;
+ players=n;autoPlank=plankDefault();
+ try{localStorage.setItem('camper-hard-player-count',String(players));}catch{}
+ renderMode();
+}
+el('soloMode').addEventListener('click',()=>setMode(1));
+el('duoMode').addEventListener('click',()=>setMode(2));
+const AudioEngine=window.AudioContext||window.webkitAudioContext;
+let musicOn=true,audio=null,bus=null,beat=0,nextBeat=0;
+try{musicOn=localStorage.getItem('camper-hard-music')!=='off';}catch{}
+const melody=[0,4,7,9,7,null,4,2,0,null,2,4,7,null,9,7,5,9,12,14,12,null,9,5,7,null,11,14,12,11,7,null];
+const trailKeys=[62,64,60,57,62,65,60,67,65,62];
+function musicButton(){
+ const b=el('music');
+ b.setAttribute('aria-pressed',String(musicOn&&!!AudioEngine));
+ b.title=!AudioEngine?'Music unavailable':musicOn?'Music on: tap to mute':'Music off: tap to unmute';
+ b.disabled=!AudioEngine;
+}
+function musicVolume(){
+ if(!audio||!bus)return;
+ const now=audio.currentTime;
+ bus.gain.cancelScheduledValues(now);
+ bus.gain.setTargetAtTime(musicOn&&!document.hidden&&!paused?0.23:0,now,.018);
+}
+function unlockMusic(){
+ if(!AudioEngine||!musicOn)return;
+ try{
+  if(!audio){audio=new AudioEngine();bus=audio.createGain();bus.gain.value=0;bus.connect(audio.destination);}
+  if(audio.state!=='running')Promise.resolve(audio.resume()).catch(()=>{});
+  musicVolume();
+ }catch{audio=null;bus=null;}
+}
+function tone(note,when,length,peak,type='triangle'){
+ const osc=audio.createOscillator(), env=audio.createGain();
+ osc.type=type;osc.frequency.setValueAtTime(440*Math.pow(2,(note-69)/12),when);
+ env.gain.setValueAtTime(.0001,when);
+ env.gain.exponentialRampToValueAtTime(peak,when+.015);
+ env.gain.exponentialRampToValueAtTime(.0001,when+length);
+ osc.connect(env);env.connect(bus);osc.start(when);osc.stop(when+length+.02);
+}
+function beatLength(){return 60/([100,119,138][stage]+trailIndex*3)/2;}
+function playMusic(){
+ if(!musicOn||!audio||audio.state!=='running'||document.hidden)return;
+ const now=audio.currentTime;
+ if(!nextBeat||nextBeat<now-.06)nextBeat=now+.015;
+ while(nextBeat<=now+.075){
+  const key=trailKeys[trailIndex], step=beat%melody.length, gap=beatLength(), note=melody[step];
+  if(note!==null)tone(key+note,nextBeat,gap*1.18,.25);
+  if(step%4===0)tone(key-24+(step<16?0:step<24?5:7),nextBeat,gap*2.1,.23,'sine');
+  if(step%8===4)tone(key-5+(step>=24?2:0),nextBeat,gap*.8,.13,'sine');
+  beat++;nextBeat+=gap;
+ }
+}
+el('music').addEventListener('click',()=>{
+ musicOn=!musicOn;
+ try{localStorage.setItem('camper-hard-music',musicOn?'on':'off');}catch{}
+ if(musicOn)unlockMusic();else musicVolume();
+ nextBeat=0;musicButton();
+});
+musicButton();
+function secondsTo(target){
+ let sum=0;
+ for(let i=0;i<speeds.length;i++){
+  const start=Math.max(elapsed,checkpoints[i-1]??0), end=Math.min(target,checkpoints[i]??finishLine);
+  if(end>start)sum+=(end-start)/speeds[i];
+ }
+ return sum;
+}
+function advance(dt){
+ while(dt>0 && elapsed<finishLine){
+  const edge=checkpoints[stage]??finishLine, span=(edge-elapsed)/speeds[stage];
+  if(dt+1e-9<span){elapsed+=dt*speeds[stage];return;}
+  elapsed=edge;dt=Math.max(0,dt-span);
+  if(stage<checkpoints.length){stage++;boostUntil=elapsed+2.5*speeds[stage];}
+ }
+}
+function renderBoost(){
+ const active=state==='run'&&elapsed<boostUntil;
+ const badge=el('checkpoint'), label=stage?'Checkpoint '+stage+' of 2: Speed up!':'';
+ if(active&&badge.textContent!==label)badge.textContent=label;
+ badge.hidden=!active;
+ el('speed').textContent='Speed '+(stage+1)+'/3';
+ el('speed').classList.toggle('boost',active);
+}
+function reset(){paused=false;selectTrail();autoPlank=plankDefault();renderMode();unlockMusic();beat=0;nextBeat=0;tutorialStep=0;tutorialHold=0;elapsed=0;last=0;lane=position=1;steerVelocity=0;steerAngle=0;bridged=0;stage=0;boostUntil=0;autopilot=travelAutopilot;demoKey='';wheelsReady=garage.tires;bladeReady=garage.blade;events=course.map(x=>({...x,done:false,safe:false}));note='';noteUntil=0;state='run';renderStats();el('overlay').hidden=true;el('hint').textContent='';el('start').blur();el('left').focus({preventScroll:true});}
+function renderStats(){
+ renderBoost();
+ const pilot=el('autopilot'), plankSwitch=el('autoPlank'), switches=el('assistSwitches');
+ switches.hidden=state!=='run';el('pauseGame').hidden=state!=='run';
+ pilot.setAttribute('aria-pressed',String(autopilot));
+ pilot.textContent=autopilot?'Autopilot on':'Autopilot off';
+ plankSwitch.setAttribute('aria-pressed',String(autoPlank));
+ plankSwitch.textContent=autoPlank?'Auto-plank on':'Auto-plank off';
+ for(const id of ['left','right','plank'])el(id).classList.toggle('demo-key',!switches.hidden&&elapsed<noteUntil&&demoKey===id&&((id==='plank'&&autoPlank)||(id!=='plank'&&autopilot)));
+ el('time').textContent=Math.ceil(secondsTo(finishLine))+'s';
+ el('mud').textContent='Mud '+bridged+'/'+goal;
+}
+function end(win,message){
+ el('overlay').classList.remove('show-brand');
+ state=win?(trailIndex===trails.length-1?'complete':'won'):'lost';
+ const earned=win?reward():'';
+ el('title').textContent=state==='complete'?'You beat all ten stages!':win?trails[trailIndex].name+' cleared!':'Stuck on '+trails[trailIndex].name+'!';
+ if(state==='complete'){el('help').textContent='You made it to the campfire together.'+earned;el('start').textContent='Play from stage 1';}
+ else if(win){el('help').textContent='Up next: '+trails[trailIndex+1].name+'.'+earned;el('start').textContent= 'Start stage '+(trailIndex+2);try{localStorage.setItem('camper-hard-escape-trail',String(trailIndex+1));}catch{}}
+ else {el('help').textContent=message+' You only need to retry this stage.';el('start').textContent='Retry stage '+(trailIndex+1);}
+ el('overlay').hidden=false;el('restartStageOne').hidden=trailIndex===0&&state!=='won';
+ renderStats();el('hint').textContent='';el('start').focus({preventScroll:true});
+}
+function move(dir){if(state==='run'&&!paused)lane=Math.max(0,Math.min(2,lane+dir));}
+function plank(){if(state!=='run'||paused)return;const next=events.find(e=>e.kind==='mud'&&!e.done);if(next&&!next.safe&&secondsTo(next.t)<=.82&&next.t>=elapsed){next.safe=true;note='Plank down!';}else if(next&&next.safe){note='Plank is already down.';}else{note='Not yet. Wait for “Drop now!”';}noteUntil=elapsed+.65;}
+const bindings=[['left',()=>move(-1)],['right',()=>move(1)],['plank',plank]];
+for(const [id,fn] of bindings){const b=el(id);b.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();fn();});b.addEventListener('click',e=>{if(e.detail===0)fn();});}
+el('openShop').addEventListener('click',()=>{
+ if(state==='run')return;
+ el('shopNote').textContent='';renderShop();el('shop').showModal();
+});
+el('closeShop').addEventListener('click',()=>el('shop').close());
+function openPause(){
+ if(state!=='run'||paused)return;
+ paused=true;last=0;nextBeat=0;musicVolume();
+ el('pauseMenu').showModal();el('resumeGame').focus({preventScroll:true});
+}
+function resumePause(){
+ if(!paused)return;
+ paused=false;last=0;nextBeat=0;
+ el('pauseMenu').close();unlockMusic();musicVolume();el('pauseGame').focus({preventScroll:true});
+}
+el('pauseGame').addEventListener('click',openPause);
+el('resumeGame').addEventListener('click',resumePause);
+el('pauseMenu').addEventListener('cancel',e=>{e.preventDefault();resumePause();});
+el('pauseShop').addEventListener('click',()=>{
+ if(!paused)return;
+ el('pauseMenu').close();renderShop();el('shopNote').textContent='Upgrades apply from your next attempt.';el('shop').showModal();el('closeShop').focus({preventScroll:true});
+});
+el('shop').addEventListener('close',()=>{
+ if(paused&&state==='run'){el('pauseMenu').showModal();el('resumeGame').focus({preventScroll:true});}
+});
+el('pauseMain').addEventListener('click',()=>{
+ if(!paused)return;
+ paused=false;state='ready';last=0;nextBeat=0;elapsed=0;lane=position=1;steerVelocity=steerAngle=0;stage=0;boostUntil=0;bridged=0;events=[];
+ el('pauseMenu').close();renderMode();renderStats();el('hint').textContent='';
+ el('title').textContent=trailIndex===0?'Camper Escape: Hard Mode':trails[trailIndex].name;
+ el('start').textContent='Start stage '+(trailIndex+1);
+ el('overlay').hidden=false;el('start').focus({preventScroll:true});
+});
+el('buyWheels').addEventListener('click',()=>buy('wheels','Reinforced Wheels'));
+el('buyBlade').addEventListener('click',()=>buy('blade','Heavy-Duty Mud Blade'));
+el('restartStageOne').addEventListener('click',()=>{
+ if(state==='run')return;
+ trailIndex=0;saveTrail();
+ state='ready';elapsed=0;last=0;lane=position=1;steerVelocity=0;steerAngle=0;stage=0;bridged=0;boostUntil=0;note='';noteUntil=0;events=[];
+ selectTrail();renderMode();renderStats();
+ el('hint').textContent='';
+ el('title').textContent='Camper Escape: Hard Mode';
+ el('start').textContent='Start stage 1';
+ el('overlay').classList.add('show-brand');
+ el('start').focus({preventScroll:true});
+});
+function plankDefault(){
+ try{
+  const saved=localStorage.getItem('camper-hard-auto-plank-'+players);
+  if(saved==='on'||saved==='off')return saved==='on';
+ }catch{}
+ return false;
+}
+function refreshPlankControls(){
+ const showAssist=players===1&&autoPlank;
+ el('spotterControls').hidden=showAssist;
+ el('soloAssist').hidden=!showAssist;
+}
+el('autoPlank').addEventListener('click',()=>{
+ if(state!=='run')return;
+ autoPlank=!autoPlank;tutorialHold=0;
+ try{localStorage.setItem('camper-hard-auto-plank-'+players,autoPlank?'on':'off');}catch{}
+ refreshPlankControls();renderStats();
+});
+el('autopilot').addEventListener('click',()=>{
+ if(state!=='run')return;
+ autopilot=!autopilot;
+ {
+  travelAutopilot=autopilot;
+  try{localStorage.setItem('camper-hard-autopilot',autopilot?'on':'off');}catch{}
+ }
+ if(!autopilot){
+  if(trailIndex===0&&elapsed<2.35)tutorialStep=0;
+  tutorialHold=0;demoKey='';
+ }
+ note=autopilot?'Watch the camper drive.':'Your turn to steer!';
+ noteUntil=elapsed+.9;renderStats();
+});
+el('start').addEventListener('click',()=>{
+ if(state==='won')trailIndex++;
+ if(state==='complete')trailIndex=0;
+ saveTrail();reset();
+});
+window.addEventListener('keydown',e=>{if(state!=='run'||paused||e.repeat)return;if(e.key==='Escape'){e.preventDefault();openPause();return;}if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}if(e.key==='ArrowRight'){e.preventDefault();move(1);}if(e.code==='Space'&&e.target?.tagName!=='BUTTON'){e.preventDefault();plank();}if(e.key.toLowerCase()==='b'){e.preventDefault();plank();}});
+document.addEventListener('visibilitychange',()=>{last=0;nextBeat=0;musicVolume();});
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}
+function oval(x,y,a,b,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,a,b,0,0,7);ctx.fill();}
+function tree(x,y,s,i){
+ const z=s*.19;
+ block(x-s*.1,y-s*.08,s*.21,s*.66,z*.52,'#69513b','#413728','#4e3a2c');
+ block(x-s*.53,y-s*.37,s*1.02,s*.54,z,i%2?'#3b7955':'#4a8e61','#265844','#30674a');
+ block(x-s*.36,y-s*.67,s*.70,s*.44,z,'#548f5d','#32634a','#3c7850');
+ block(x-s*.21,y-s*.9,s*.42,s*.35,z*.8,'#6c9b62','#3a6950','#4c8556');
+}
+function poly(points,fill){
+ ctx.fillStyle=fill;ctx.beginPath();ctx.moveTo(...points[0]);for(const point of points.slice(1))ctx.lineTo(...point);ctx.closePath();ctx.fill();
+}
+function rock(x,y,r,color,facet){
+ poly([[x-r,y+r*.3],[x-r*.52,y-r*.53],[x+r*.34,y-r*.69],[x+r,y+r*.13],[x+r*.55,y+r*.47]],color);
+ poly([[x-r*.52,y-r*.53],[x+r*.34,y-r*.69],[x+r*.48,y-.2*r],[x-r*.38,y-.03*r]],facet);
+}
+function campsite(x,y,s,alt){
+ oval(x,y+s*.48,s*1.12,s*.26,'#2d4541');
+ poly([[x-s,y+s*.48],[x,y-s],[x+s,y+s*.48]],alt?'#d49b55':'#d77b52');
+ poly([[x,y-s],[x+s,y+s*.48],[x+s*.24,y+s*.32]],alt?'#a37442':'#a9523e');
+ poly([[x-s*.28,y+s*.4],[x-.06*s,y-s*.34],[x+s*.18,y+s*.4]],'#423a3a');
+}
+function scenery(w,h,edge){
+ const stride=59;
+ if(trailIndex===1){
+  for(let k=0;k<h+22;k+=7){
+   const y=k-8, wave=Math.sin((k-elapsed*50)*.033);
+   const a=edge*(.1+wave*.09),b=w-edge*(.56+wave*.1);
+   rect(0,y,Math.max(0,edge*.57+a),8,'#327888');
+   rect(a+edge*.12,y,edge*.37,8,'#4897a6');
+   rect(b,y,w-b,8,'#3c8793');
+  }
+ }else if(trailIndex===2){
+  for(const sign of [-1,1]){
+   const x=sign<0?0:w;
+   poly([[x,0],[x+sign*(-edge*.65),0],[x+sign*(-edge*.38),h*.25],[x+sign*(-edge*.6),h*.48],[x+sign*(-edge*.29),h*.8],[x+sign*(-edge*.54),h],[x,h]],'#596355');
+  }
+ }else if(trailIndex===4){
+  rect(0,0,edge*.54,h,'#284c62');
+  rect(edge*.48,0,edge*.13,h,'#668e91');
+ }else if(trailIndex===6){
+  rect(0,0,edge*.64,h,'#304f4c');rect(w-edge*.53,0,edge*.53,h,'#294743');
+ }else if(trailIndex===8){
+  for(let k=1;k<6;k++){
+   rect(edge*k/8,0,2,h,'#d6c983');rect(w-edge*k/8,0,2,h,'#d6c983');
+  }
+ }
+ for(let i=0;i<24;i++){
+  const y=((i*stride+elapsed*56)%(h+100))-50, side=i%2?1:-1;
+  const x=side<0?edge*(.18+(i%5)*.16):w-edge*(.18+(i%5)*.16);
+  const s=Math.min(edge*.27,23)+(i%4)*2;
+  switch(trailIndex){
+  case 0:
+   tree(x,y,s*1.28,i);
+   oval(x+s*.82,y+s*.51,s*.16,s*.1,'#a0ba76');
+   if(i%4===0)oval(x-s*.62,y+s*.45,s*.15,s*.13,'#e2b26e');
+   break;
+  case 1:{
+   const bank=side<0?Math.max(edge*.78,x):Math.min(w-edge*.76,x);
+   rock(bank,y,s*.41,'#6c8e79','#b0b5a0');
+   const water=side<0?edge*.3:w-edge*.22;
+   rect(water-s*.3,y,s*.6,1.5,'#9fced0');
+   if(i%3===0){rect(bank-3,y-s*.43,2,s*.65,'#677334');oval(bank-2,y-s*.46,2,s*.15,'#927656');}
+   break;}
+  case 2:
+   rock(x,y,s*1.05,'#77796d','#b9b3a7');
+   rock(x-s*.68,y+s*.62,s*.37,'#857b6b','#c9beaa');
+   if(i%5===0)tree(x+s*.2,y+17,s*.65,i);
+   break;
+  case 3:{
+   const leaves=['#ad513b','#c56b43','#da994b','#c28751'];
+   rect(x-s*.1,y-s*.12,s*.21,s*.79,'#563e32');
+   oval(x,y-s*.2,s*.68,s*.57,leaves[i%leaves.length]);
+   oval(x-s*.38,y-s*.07,s*.39,s*.4,leaves[(i+1)%leaves.length]);
+   oval(x+s*.31,y-s*.26,s*.41,s*.36,leaves[(i+3)%leaves.length]);
+   if(i%2===0)oval(x+s*.51,y+s*.62,s*.12,s*.08,'#f6cd72');
+   break;}
+  case 4:
+   if(side===1&&i%3!==0)campsite(x,y,s*.68,i%4===0);
+   else if(side===1)tree(x,y,s*.85,i);
+   else{rect(edge*.16,y,s*.71,1.5,'#648da4');oval(Math.min(edge*.81,x+s*.08),y+s*.4,s*.1,s*.1,'#f6cb79');}
+   break;
+  case 5:
+   rock(x,y,s,'#994b3d','#e49a63');
+   if(i%3===0){rect(x+s*.49,y-s*.48,4,s*.68,'#42664a');rect(x+s*.2,y-s*.18,s*.34,3,'#42664a');rect(x+s*.25,y-s*.35,3,s*.2,'#42664a');}
+   break;
+  case 6:
+   oval(x,y,s*.5,s*.16,'#6b8157');
+   for(let j=0;j<3;j++)rect(x+j*3,y-s*.5+j*2,2,s*.7,'#839565');
+   oval(x+s*.51,y-s*.09,2+(i%2),2+(i%2),'#ffe078');
+   break;
+  case 7:
+   tree(x,y,s*.98,i);
+   poly([[x,y-s*.92],[x+s*.3,y-s*.15],[x-s*.28,y-s*.22]],'#f5fbf6');
+   oval(x+s*.48,y+s*.31,s*.24,s*.11,'#e9f2f1');
+   break;
+  case 8:
+   if(i%4===0||i%4===1){
+    rect(x-s*.16,y-s*.45,s*.32,s*.82,'#875c41');oval(x,y-s*.48,s*.25,s*.22,'#603f2b');
+    ctx.save();ctx.translate(x,y-s*.48);ctx.rotate(elapsed*.4+i);
+    for(let j=0;j<4;j++){rect(-s*.09,-s*.75,s*.18,s*.67,'#fff0b9');ctx.rotate(Math.PI*.5);}
+    ctx.restore();
+   }else oval(x,y,s*.26,s*.16,'#ecc875');
+   break;
+  case 9:
+   rock(x,y,s*.68,'#53516c','#91849a');
+   if(i%4===0)campsite(x,y,s*.65,true);
+   oval(x+s*.43,y-s*.35,1.6,1.6,'#fbdb9e');
+   break;
+  }
+ }
+ if(trailIndex===4||trailIndex===9){
+  const fy=h*.76-(finishLine-elapsed)*h*.18;
+  if(fy>0&&fy<h){
+   const fx=w-edge*.46,r=Math.min(edge*.2,14);
+   oval(fx,fy,r*1.6,r,'#c8945c55');
+   oval(fx,fy+r*.2,r,r*.55,'#47483f');
+   poly([[fx-r*.6,fy+r*.23],[fx-r*.38,fy-r*.36],[fx-r*.02,fy-r],[fx+r*.45,fy-r*.21],[fx+r*.62,fy+r*.27]],'#f3924d');
+   poly([[fx-r*.32,fy+r*.23],[fx,fy-r*.51],[fx+r*.32,fy+r*.23]],'#ffe098');
+  }
+ }
+}
+function block(x,y,w,h,z,top,side,front){
+ rect(x,y,w,h,top);
+ poly([[x+w,y],[x+w+z,y+z*.65],[x+w+z,y+h+z*.65],[x+w,y+h]],side);
+ poly([[x,y+h],[x+w,y+h],[x+w+z,y+h+z*.65],[x+z,y+h+z*.65]],front);
+}
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio||1,2);if(w<1||h<1)return;
+ if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);}
+ ctx.setTransform(d,0,0,d,0,0);
+ const road=w*.58,left=(w-road)/2,Y=h*.76;
+ const scale=y=>.58+.42*Math.max(0,Math.min(1,y/h));
+ const roadX=(y,f)=>w/2+(f-.5)*road*scale(y);
+ const strip=(y,z,f,g,color)=>poly([[roadX(y,f),y],[roadX(y,g),y],[roadX(z,g),z],[roadX(z,f),z]],color);
+ rect(0,0,w,h,ground);scenery(w,h,left);
+ strip(0,h,-.037,1.037,'#614a3a');
+ strip(0,h,-.015,1.015,'#e0b685');
+ strip(0,h,0,1,dirt);
+ for(let i=0;i<14;i++){
+  const y=(i*41+elapsed*58)%(h+82)-41, z=y+15*scale(y);
+  if(i%2===0)strip(y,z,0,1,'#fff2d30c');
+  for(let j=1;j<3;j++)strip(y,z,j/3-.004,j/3+.004,'#ffecc27c');
+ }
+ for(const e of (state==='ready'?course:events)){
+  const y=Y-(e.t-elapsed)*h*.18;if(y<-36||y>h+36)continue;
+  const k=scale(y), l=road*k/3;
+  if(e.kind==='mud'){
+   const q=Math.min(h*.075,21)*k;
+   poly([[roadX(y,.025),y-q*.55],[roadX(y,.19),y-q],[roadX(y,.79),y-q],[roadX(y,.97),y-q*.42],[roadX(y,.965),y+q*.76],[roadX(y,.76),y+q],[roadX(y,.14),y+q],[roadX(y,.035),y+q*.48]],'#5d392f');
+   strip(y-q*.28,y+q*.27,.095,.94,'#825541');
+   strip(y+q*.40,y+q*.58,.29,.66,'#b17b5d');
+   if(e.safe){
+    const z=roadX(y,(lane+.5)/3);
+    for(let i=-2;i<=2;i++)block(z-l*.40,y+i*4*k,l*.79,3*k,1.5*k,'#f4d696','#9b7246','#d29964');
+   }
+  }else{
+   const x=roadX(y,(e.lane+.5)/3), b=Math.min(h*.045,10)*k;
+   rect(x-l*.43+3,y-b+4,l*.86,2*b,'#37282063');
+   block(x-l*.43,y-b,l*.79,1.7*b,5*k,'#a06b44','#623f32','#764633');
+   rect(x-l*.34,y-b*.56,l*.48,1.4*k,'#cf9a6e');
+   rect(x-l*.22,y+b*.12,l*.32,1.2*k,'#70452f');
+  }
+ }
+ for(const [i,t] of checkpoints.entries()){
+   const y=Y-(t-elapsed)*h*.18;if(y<-22||y>h+22)continue;
+   strip(y-2,y+3,0,1,'#ffc96f');
+   for(const x of [roadX(y,0)-4,roadX(y,1)-2]){
+    block(x,y-17,5,20,2,'#b47b49','#523929','#6b4230');
+    block(x-2,y-19,9,7,3,'#ffe1a0','#c68a37','#a46321');
+   }
+   ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillStyle='#332618';ctx.fillText('CHECKPOINT '+(i+1),w/2,y-6);
+ }
+ const finish=Y-(finishLine-elapsed)*h*.18;
+ if(finish>-10&&finish<h+10){
+  strip(finish,finish+9,0,1,'#fff3cd');
+  for(let i=0;i<12;i+=2)strip(finish,finish+9,i/12,(i+1)/12,'#263d37');
+ }
+ const x=roadX(Y,(position+.5)/3),v=Math.min(1,road*scale(Y)/180,h/178);
+ ctx.save();ctx.translate(x,Y);ctx.scale(v,v);ctx.rotate(steerAngle);
+ poly([[-22,-24],[18,-24],[27,-15],[28,20],[21,29],[-15,29],[-24,22]],'#231b196b');
+ for(const ix of [-23,15])for(const iy of [-21,13]){
+  block(ix,iy,7,11,2,'#333d38','#141e1c','#212521');
+  rect(ix+1,iy+3,5,1.1,'#5d675f');rect(ix+1,iy+7,5,1.1,'#5d675f');
+ }
+ block(-18,-27,35,49,4,'#db783f','#89492a','#ad542c');
+ block(-17,-26,33,15,2,'#ee8e4a','#954727','#bc652d');
+ rect(-13,-20,25,7,'#405b61');rect(-11,-19,17,1,'#9db5af');
+ rect(-15,-25,7,2,'#fff6c6');rect(8,-25,6,2,'#fff6c6');
+ block(-20,-9,39,29,5,'#fff0c5','#bd9c69','#d8bb87');
+ block(-16,-7,32,9,2,'#fff2d3','#c0a475','#d5b989');
+ block(-8,5,16,9,2,'#789998','#365e63','#527d7c');
+ rect(-16,15,3,3,'#d98c4a');rect(13,15,3,3,'#d98c4a');
+ rect(-13,22,7,3,'#a83327');rect(7,22,7,3,'#a83327');
+ ctx.restore();
+}
+function tutorialAdvance(dt){tutorialStep=2;advance(dt);}
+function runAutopilot(){
+ if(!autopilot)return;
+ const upcoming=events.find(e=>e.kind==='log'&&!e.done);
+ const passed=[...events].reverse().find(e=>e.kind==='log'&&e.done);
+ let target=lane;
+ if(upcoming&&secondsTo(upcoming.t)<=1.45){
+  if(lane===upcoming.lane)target=lane>0?lane-1:lane+1;
+ }else if(passed&&elapsed>=passed.t+.42&&lane!==1)target=1;
+ if(target!==lane){
+  demoKey=target<lane?'left':'right';lane=target;
+  note='Autopilot: Steer '+demoKey+'.';noteUntil=elapsed+speeds[stage]*.98;
+ }
+}
+function runAutoPlank(){
+ if(!autoPlank)return;
+ const mud=events.find(e=>e.kind==='mud'&&!e.done&&!e.safe);
+ if(mud&&secondsTo(mud.t)<=.52){
+  mud.safe=true;demoKey='plank';note='Auto-plank down!';noteUntil=elapsed+speeds[stage]*1.02;
+ }
+}
+// Critically damped lane movement: same feel at different display refresh rates.
+function glide(dt){
+ if(dt<=0)return;
+ const stiffness=16, error=position-lane, follow=steerVelocity+stiffness*error, decay=Math.exp(-stiffness*dt);
+ const next=lane+(error+follow*dt)*decay;
+ steerVelocity=(steerVelocity-stiffness*follow*dt)*decay;
+ position=Math.max(0,Math.min(2,next));
+ if(position!==next||Math.abs(position-lane)<.001&&Math.abs(steerVelocity)<.02)steerVelocity=0;
+ if(Math.abs(position-lane)<.001&&Math.abs(steerVelocity)<.02)position=lane;
+ const tilt=Math.max(-.3,Math.min(.3,steerVelocity*.06));
+ steerAngle+=(tilt-steerAngle)*(1-Math.exp(-19*dt));
+}
+function frame(now){
+ if(state==='run'&&!paused&&!document.hidden){
+ const dt=last?Math.min((now-last)/1000,.1):0;
+ last=now;
+ if(dt)tutorialAdvance(dt);
+ runAutopilot();
+ glide(dt);
+ runAutoPlank();
+ for(const e of events){if(e.done||elapsed<e.t)continue;e.done=true;if(e.kind==='mud'){
+  if(!e.safe){
+   if(!bladeReady){end(false,'That mud needed a plank.');break;}
+   bladeReady=false;note='Mud blade saved you!';noteUntil=elapsed+1.35;
+  }
+  bridged++;
+ }
+ if(e.kind==='log'&&lane===e.lane){
+  if(!wheelsReady){end(false,'That lane had a log.');break;}
+  wheelsReady--;note='A reinforced tire saved you. '+wheelsReady+' left this stage.';noteUntil=elapsed+1.35;
+ }}
+ if(state==='run'&&elapsed>=finishLine)end(true,'');
+ if(state==='run')playMusic();
+ if(state==='run'){const next=events.find(e=>!e.done);let msg=noteUntil>elapsed?note:'';if(!autoPlank&&next?.kind==='mud'&&!next.safe&&secondsTo(next.t)<=.82)msg='Drop now!';else if(!msg&&next?.kind==='log'&&secondsTo(next.t)<2.65)msg='Log ahead. Switch lanes!';else if(!msg&&next?.kind==='mud'&&!next.safe&&secondsTo(next.t)<3.3)msg=autoPlank?'Mud ahead. Auto-plank ready.':'Mud ahead. Get ready.';if(trailIndex===0&&!autopilot&&tutorialStep===0&&elapsed>=2.35)msg='Driver: Tap Left or Right to dodge the log.';
+ else if(trailIndex===0&&tutorialStep===1&&elapsed>=7.25)msg=autoPlank?'Watch the camper drop a plank.':'Tap Drop plank to cross the mud.';
+ if(el('hint').textContent!==msg)el('hint').textContent=msg;}
+ renderStats();
+ }
+ draw();requestAnimationFrame(frame);
+}
+selectTrail();
+autoPlank=plankDefault();
+renderStats();
+renderShop();
+if(trailIndex>0){
+ el('title').textContent=trails[trailIndex].name;
+ el('help').textContent='Pick up at stage '+(trailIndex+1)+' of '+trails.length+'. Driver steers around logs. Spotter drops planks.';
+ el('start').textContent= 'Start stage '+(trailIndex+1);
+}
+renderMode();
+requestAnimationFrame(frame);
+</script></body></html>
