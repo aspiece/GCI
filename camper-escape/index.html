@@ -15,8 +15,8 @@
 <div class="roles"><div class="driver"><span>Driver</span><button id="left" aria-label="Steer left">◀ Left</button><button id="right" aria-label="Steer right">Right ▶</button></div><button id="music" type="button" aria-label="Music" aria-pressed="true" title="Music on">♪</button><div class="spotter" id="spotterControls"><span>Spotter</span><button id="plank">Drop plank</button></div><div class="solo-assist" id="soloAssist" hidden>Auto plank</div></div></main>
 <dialog class="shop" id="shop" aria-labelledby="shopTitle">
  <div class="shop-head"><h2 id="shopTitle">Trail Shop</h2><button id="closeShop" type="button">Done</button></div>
- <p id="wallet" role="status">0 bolts</p><p>Earn 2 bolts the first time you beat each stage. Upgrades stay on your camper.</p>
- <div class="shop-row"><div><b>Reinforced Wheels</b><small>Survive one hit from a log per stage.</small></div><button id="buyWheels" type="button">Buy · 2 bolts</button></div>
+ <p id="wallet" role="status">0 bolts</p><p>Earn 2 bolts each time you finish a stage. Upgrades stay on your camper.</p>
+ <div class="shop-row"><div><b id="tireLevel">Reinforced Tires: 0 / 10</b><small>Each tire protects you from one log hit per stage. Max: 10.</small></div><button id="buyWheels" type="button">Buy · 2 bolts</button></div>
  <div class="shop-row"><div><b>Heavy-Duty Mud Blade</b><small>Get through one mud puddle without a plank per stage.</small></div><button id="buyBlade" type="button">Buy · 2 bolts</button></div>
  <p id="shopNote" role="status"></p>
 </dialog>
@@ -46,36 +46,41 @@ const trails=[
  {name:'Windmill Flats',end:126,gates:[42,84],speed:1.21,ground:'#a7a65b',dirt:'#c3a171',course:longCourse(126,4)},
  {name:'Summit Camp',end:137,gates:[46,92],speed:1.23,ground:'#363e5d',dirt:'#a28781',course:longCourse(137,5)}
 ];
-const shopKey='camper-escape-shop-v1', upgradePrice=2;
-let garage={wheels:false,blade:false,cleared:[]}, wheelsReady=false,bladeReady=false;
+const shopKey='camper-escape-shop-v1', upgradePrice=2,maxTires=10;
+let garage={tires:0,blade:false,cleared:[],replayBolts:0}, wheelsReady=0,bladeReady=false;
 try{
  const g=JSON.parse(localStorage.getItem(shopKey));
  if(g && Array.isArray(g.cleared)){
   garage.cleared=[...new Set(g.cleared.filter(x=>Number.isInteger(x)&&x>=0&&x<trails.length))];
-  garage.wheels=g.wheels===true;garage.blade=g.blade===true;
+  garage.tires=Number.isInteger(g.tires)?Math.max(0,Math.min(maxTires,g.tires)):Number(g.wheels===true);garage.blade=g.blade===true;garage.replayBolts=Number.isSafeInteger(g.replayBolts)?Math.max(0,g.replayBolts):0;
  }
 }catch{}
-const balance=()=>Math.max(0,2*garage.cleared.length-upgradePrice*(Number(garage.wheels)+Number(garage.blade)));
+const balance=()=>Math.max(0,2*garage.cleared.length+garage.replayBolts-upgradePrice*(garage.tires+Number(garage.blade)));
 const boltsText=n=>n+' '+(n===1?'bolt':'bolts');
 function saveGarage(){try{localStorage.setItem(shopKey,JSON.stringify(garage));}catch{}}
 function renderShop(){
  const cash=balance();
  el('wallet').textContent=boltsText(cash)+' available';
  el('openShop').textContent='Trail Shop · '+boltsText(cash);
- for(const [key,id,name] of [['wheels','buyWheels','Reinforced Wheels'],['blade','buyBlade','Heavy-Duty Mud Blade']]){
-  const b=el(id);b.disabled=garage[key]||cash<upgradePrice;b.textContent=garage[key]?'Equipped':cash<upgradePrice?'Need 2 bolts':'Buy · 2 bolts';
-  b.setAttribute('aria-label',name+': '+b.textContent);
- }
- const gear=[garage.wheels?'Reinforced Wheels':'',garage.blade?'Heavy-Duty Mud Blade':''].filter(Boolean);
+ const tires=el('buyWheels'), blade=el('buyBlade'), maxed=garage.tires===maxTires;
+ el('tireLevel').textContent='Reinforced Tires: '+garage.tires+' / '+maxTires;
+ tires.disabled=maxed||cash<upgradePrice;tires.textContent=maxed?'MAX 10/10':cash<upgradePrice?'Need 2 bolts':'Buy tire · 2 bolts';
+ tires.setAttribute('aria-label','Reinforced Tires: '+tires.textContent);
+ blade.disabled=garage.blade||cash<upgradePrice;blade.textContent=garage.blade?'Equipped':cash<upgradePrice?'Need 2 bolts':'Buy · 2 bolts';
+ blade.setAttribute('aria-label','Heavy-Duty Mud Blade: '+blade.textContent);
+ const gear=[garage.tires?garage.tires+' reinforced '+(garage.tires===1?'tire':'tires'):'',garage.blade?'Heavy-Duty Mud Blade':''].filter(Boolean);
  el('gearStatus').hidden=!gear.length;el('gearStatus').textContent=gear.join(' + ')+' equipped';
 }
 function buy(key,name){
- if(state==='run'||garage[key]||balance()<upgradePrice)return;
- garage[key]=true;saveGarage();renderShop();el('shopNote').textContent=name+' equipped for your next stage.';
+ if(state==='run'||balance()<upgradePrice)return;
+ if(key==='wheels'){if(garage.tires>=maxTires)return;garage.tires++;}
+ else{if(garage.blade)return;garage.blade=true;}
+ saveGarage();renderShop();el('shopNote').textContent=key==='wheels'?'Tire '+garage.tires+' of '+maxTires+' equipped.':name+' equipped for your next stage.';
 }
 function reward(){
- if(garage.cleared.includes(trailIndex))return '';
- garage.cleared.push(trailIndex);saveGarage();renderShop();return ' You earned 2 bolts.';
+ if(garage.cleared.includes(trailIndex))garage.replayBolts+=2;
+ else garage.cleared.push(trailIndex);
+ saveGarage();renderShop();return ' You earned 2 bolts.';
 }
 let trailIndex=0;
 try {
@@ -206,7 +211,7 @@ function renderBoost(){
  el('speed').textContent='Speed '+(stage+1)+'/3';
  el('speed').classList.toggle('boost',active);
 }
-function reset(){selectTrail();autoPlank=plankDefault();renderMode();unlockMusic();beat=0;nextBeat=0;tutorialStep=0;tutorialHold=0;elapsed=0;last=0;lane=position=1;steerVelocity=0;steerAngle=0;bridged=0;stage=0;boostUntil=0;autopilot=trailIndex===0||travelAutopilot;demoKey='';wheelsReady=garage.wheels;bladeReady=garage.blade;events=course.map(x=>({...x,done:false,safe:false}));note='';noteUntil=0;state='run';renderStats();el('overlay').hidden=true;el('hint').textContent='';el('start').blur();el('left').focus({preventScroll:true});}
+function reset(){selectTrail();autoPlank=plankDefault();renderMode();unlockMusic();beat=0;nextBeat=0;tutorialStep=0;tutorialHold=0;elapsed=0;last=0;lane=position=1;steerVelocity=0;steerAngle=0;bridged=0;stage=0;boostUntil=0;autopilot=trailIndex===0||travelAutopilot;demoKey='';wheelsReady=garage.tires;bladeReady=garage.blade;events=course.map(x=>({...x,done:false,safe:false}));note='';noteUntil=0;state='run';renderStats();el('overlay').hidden=true;el('hint').textContent='';el('start').blur();el('left').focus({preventScroll:true});}
 function renderStats(){
  renderBoost();
  const pilot=el('autopilot'), plankSwitch=el('autoPlank'), switches=el('assistSwitches');
@@ -554,7 +559,7 @@ function frame(now){
  }
  if(e.kind==='log'&&lane===e.lane){
   if(!wheelsReady){end(false,'That lane had a log.');break;}
-  wheelsReady=false;note='Reinforced wheels saved you!';noteUntil=elapsed+1.35;
+  wheelsReady--;note='A reinforced tire saved you. '+wheelsReady+' left this stage.';noteUntil=elapsed+1.35;
  }}
  if(state==='run'&&elapsed>=finishLine)end(true,'');
  if(state==='run')playMusic();
