@@ -19,7 +19,7 @@
  <p id="wallet" role="status">0 bolts</p><p>Earn 2 bolts each time you finish a stage. Upgrades stay on your camper.</p>
  <div class="shop-row"><div><b id="tireLevel">Reinforced Tires: 0 / 10</b><small>Each tire protects you from one log hit per stage. Max: 10.</small></div><button id="buyWheels" type="button">Buy · 2 bolts</button></div>
  <div class="shop-row"><div><b>Heavy-Duty Mud Blade</b><small>Get through one mud puddle without a plank per stage.</small></div><button id="buyBlade" type="button">Buy · 2 bolts</button></div>
- <div class="shop-row"><div><b>New Camper</b><small>Unlock a different look for 10 bolts. Pick any camper you own.</small></div><button id="buyCamper" type="button">Buy · 10 bolts</button></div>
+ <div class="shop-row"><div><b>New Camper</b><small>Unlock five new campers for 10 bolts each. Drive any camper you own.</small></div><button id="buyCamper" type="button">Buy · 10 bolts</button></div>
  <div class="shop-row"><label for="chooseCamper">Camper to drive</label><select class="camper-select" id="chooseCamper"></select></div>
  <p id="shopNote" role="status"></p>
 </dialog>
@@ -49,14 +49,14 @@ const trails=[
  {name:'Windmill Flats',end:126,gates:[42,84],speed:1.21,ground:'#a7a65b',dirt:'#c3a171',course:longCourse(126,4)},
  {name:'Summit Camp',end:137,gates:[46,92],speed:1.23,ground:'#363e5d',dirt:'#a28781',course:longCourse(137,5)}
 ];
-const shopKey='camper-escape-shop-v1', upgradePrice=2,maxTires=10,camperPrice=10,maxBolts=100,stageReward=2;
+const shopKey='camper-escape-shop-v1', upgradePrice=2,maxTires=10,camperPrice=10,maxCampers=5,maxBolts=100,stageReward=2;
 let garage={tires:0,blade:false,cleared:[],replayBolts:0,campers:0,selectedCamper:0,overflowBolts:0}, wheelsReady=0,bladeReady=false;
 try{
  const g=JSON.parse(localStorage.getItem(shopKey));
  if(g && Array.isArray(g.cleared)){
   garage.cleared=[...new Set(g.cleared.filter(x=>Number.isInteger(x)&&x>=0&&x<trails.length))];
   garage.tires=Number.isInteger(g.tires)?Math.max(0,Math.min(maxTires,g.tires)):Number(g.wheels===true);garage.blade=g.blade===true;garage.replayBolts=Number.isSafeInteger(g.replayBolts)?Math.max(0,g.replayBolts):0;
-  garage.campers=Number.isSafeInteger(g.campers)?Math.min(1000,Math.max(0,g.campers)):0;
+  garage.campers=Number.isSafeInteger(g.campers)?Math.min(maxCampers,Math.max(0,g.campers)):0;
   garage.selectedCamper=Number.isInteger(g.selectedCamper)?Math.min(garage.campers,Math.max(0,g.selectedCamper)):0;
   garage.overflowBolts=Number.isSafeInteger(g.overflowBolts)?Math.max(0,g.overflowBolts):0;
  }
@@ -81,8 +81,8 @@ const camperLooks=[
  }
  function renderCamperShop(cash){
   const b=el('buyCamper'), pick=el('chooseCamper');
-  b.disabled=cash<camperPrice||garage.campers>=1000;
-  b.textContent=garage.campers>=1000?'MAX':cash<camperPrice?'Need 10 bolts':'Buy · 10 bolts';
+  b.disabled=cash<camperPrice||garage.campers>=maxCampers;
+  b.textContent=garage.campers>=maxCampers?'MAX':cash<camperPrice?'Need 10 bolts':'Buy · 10 bolts';
   if(pick.options.length!==garage.campers+1){
    pick.replaceChildren();
    for(let i=0;i<=garage.campers;i++)pick.add(new Option(camperLook(i)[0],String(i)));
@@ -279,7 +279,7 @@ el('openShop').addEventListener('click',()=>{
  el('shopNote').textContent='';renderShop();el('shop').showModal();
 });
 el('buyCamper').addEventListener('click',()=>{
-  if(state==='run'&&!paused||balance()<camperPrice||garage.campers>=1000)return;
+  if(state==='run'&&!paused||balance()<camperPrice||garage.campers>=maxCampers)return;
   garage.campers++;garage.selectedCamper=garage.campers;
   saveGarage();renderShop();el('shopNote').textContent=camperLook(garage.selectedCamper)[0]+' unlocked. It’s ready to drive!';
  });
