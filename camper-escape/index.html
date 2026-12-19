@@ -67,7 +67,7 @@ function renderShop(){
  el('tireLevel').textContent='Reinforced Tires: '+garage.tires+' / '+maxTires;
  tires.disabled=maxed||cash<upgradePrice;tires.textContent=maxed?'MAX 10/10':cash<upgradePrice?'Need 2 bolts':'Buy tire · 2 bolts';
  tires.setAttribute('aria-label','Reinforced Tires: '+tires.textContent);
- blade.disabled=garage.blade||cash<upgradePrice;blade.textContent=garage.blade?'Equipped':cash<upgradePrice?'Need 2 bolts':'Buy · 2 bolts';
+ blade.disabled=garage.blade||cash<upgradePrice;blade.textContent=garage.blade?'MAX':cash<upgradePrice?'Need 2 bolts':'Buy · 2 bolts';
  blade.setAttribute('aria-label','Heavy-Duty Mud Blade: '+blade.textContent);
  const gear=[garage.tires?garage.tires+' reinforced '+(garage.tires===1?'tire':'tires'):'',garage.blade?'Heavy-Duty Mud Blade':''].filter(Boolean);
  el('gearStatus').hidden=!gear.length;el('gearStatus').textContent=gear.join(' + ')+' equipped';
