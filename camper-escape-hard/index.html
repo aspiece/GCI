@@ -10,9 +10,40 @@
  .show-brand .start-badge{grid-column:1;grid-row:1/span 6;width:clamp(72px,25vh,144px);margin:0}
  .show-brand>:not(.start-badge):not(#title){grid-column:2}
 }.overlay p{margin:3px 0 9px;line-height:1.3}.mode-picker{display:flex;align-items:center;justify-content:center;gap:5px;margin:0 0 5px}.mode-picker button{padding:0 10px;background:#274c43}.mode-picker button[aria-pressed=true]{background:#fff0ca;color:#312816}.solo-assist{min-width:78px;text-align:center;color:#d7e5be;font-size:.82rem;font-weight:800}.solo-assist[hidden],#spotterControls[hidden]{display:none}.menu-actions{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.menu-actions button{padding:0 12px}.projects-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 9px;color:#fff1c5;font-weight:750;font-size:.85rem;text-underline-offset:3px}.projects-link:focus-visible{outline:3px solid #fff;border-radius:5px}.shop{width:min(480px,calc(100% - 20px));max-height:calc(100dvh - 18px);background:#163934;color:#fff7da;border:2px solid #86a991;border-radius:14px;padding:14px;overflow:auto}.shop::backdrop{background:#0d211eea}.shop h2{margin:0}.shop p{margin:4px 0 9px;line-height:1.3}.shop-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #608176}.shop-row button,.shop #closeShop{padding:0 12px}.camper-select{font:inherit;background:#254942;color:#fff7da;border:1px solid #8aa798;border-radius:6px;min-height:44px;width:min(100%,180px)}.shop-row button:disabled{opacity:.65;cursor:default}.shop small{display:block;font-size:.85rem;line-height:1.2}#closeThemes{padding:0 12px}#finishGreeting{color:#ffdc88;font-weight:900;font-size:1.2rem}body[data-holiday="christmas"]{background:#173c33}body[data-holiday="halloween"]{background:#34243e}.shop-head{display:flex;justify-content:space-between;align-items:center;gap:8px}#gearStatus{margin:0 0 6px}.tag{color:#ffce74;text-transform:uppercase;font-weight:800;letter-spacing:.11em;font-size:.8rem}h1{margin:0 0 4px;font-size:clamp(1.5rem,5.8vw,3rem);line-height:1}button{font:inherit;font-weight:850;border:0;border-radius:11px;cursor:pointer;color:#fff9e6;background:#346459;min-height:44px;touch-action:none;-webkit-user-select:none;user-select:none}button:active{filter:brightness(1.25)}button:focus-visible{outline:3px solid #fff;outline-offset:2px}#start,#plank{background:#ffd277;color:#382009}#start{padding:0 22px;justify-self:center}.roles{display:flex;align-items:center;justify-content:space-between;gap:10px}.driver{display:flex;gap:5px;align-items:center}.driver span{margin-right:3px}.roles span{font-size:.82rem;font-weight:800}.driver button{padding:0 10px;min-width:54px}#plank{padding:0 13px}#music{min-width:44px;width:44px;padding:0;background:#2b5148;color:#fff3cd;font-size:1.25rem;flex-shrink:0}#music[aria-pressed="false"]{background:#253a35;color:#c6ccba;text-decoration:line-through}#music:disabled{opacity:.55}.spotter{display:flex;gap:6px;align-items:center}.hint{position:absolute;bottom:6px;left:5px;right:5px;margin:0;text-align:center;pointer-events:none;font-size:.85rem;font-weight:850;text-shadow:0 2px 4px #111;background:#152d2ad9;border-radius:8px;padding:4px}.hint:empty{display:none}.checkpoint{position:absolute;left:50%;top:8px;transform:translateX(-50%);white-space:nowrap;background:#ffd277;color:#382009;padding:4px 9px;border-radius:8px;font-weight:900;font-size:.83rem;pointer-events:none}.checkpoint[hidden]{display:none}#pauseGame{position:absolute;top:5px;left:5px;z-index:1;min-height:44px;padding:0 9px;font-size:.8rem;background:#1d423b;border:1px solid #acc3a1}#pauseGame[hidden]{display:none}.pause-actions{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}.pause-actions button{padding:0 11px}.pause-actions #resumeGame{background:#ffd277;color:#382009}.plank-cluster{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:5px}.assist-switches{display:flex;justify-content:flex-end;gap:5px}.assist-switches[hidden]{display:none}@media(max-width:560px){.roles{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:5px}.roles #music{justify-self:center}.plank-cluster{flex-direction:column;align-items:flex-end;gap:4px}.assist-switches{flex-wrap:wrap}.assist-switches button{padding-inline:5px;font-size:.72rem}}.assist-switches button{min-height:44px;padding:0 9px;font-size:.78rem;background:#1f483e;color:#fff7da;border:1px solid #acc3a1}.assist-switches button[aria-pressed=true]{background:#ffe098;color:#302619;border-color:#ffe098}.roles button.demo-key{background:#ffd277;color:#382009;box-shadow:inset 0 0 0 2px #fff5ce}@media(max-width:400px){.stats{gap:3px;font-size:.77rem}.stats span{padding:4px 5px}.brand{font-size:.8rem}}.rotate{font-size:.83rem;color:#e5e1b7}@media(orientation:landscape){.rotate{display:none}}@media(max-width:450px){.roles span{display:none}}@media(max-height:360px){main{gap:5px}.overlay p{font-size:.86rem;margin:2px 0 5px}.tag{display:none}}
+
+/* Phone controls and the primary stage action. */
+.overlay{place-content:normal;align-content:safe center;justify-items:center;gap:4px}
+.overlay p{max-width:39ch;text-wrap:pretty}
+.overlay .rotate{margin:0;font-size:.82rem}
+.overlay #start{grid-column:auto;width:min(100%,17rem);padding:0 16px;min-height:50px;font-size:1.05rem}
+.overlay .menu-actions{gap:5px}
+.menu-actions button{background:#254b44;font-size:.875rem}
+.mode-picker{margin:0}.mode-picker button{font-size:.875rem}
+.role-label{display:block;color:#d9eddf;font-weight:800;font-size:.85rem}
+.roles .role-label{display:block}
+.roles .driver,.roles .spotter{flex-flow:column;align-items:stretch;gap:3px}
+.drive-buttons{display:flex;gap:5px}.drive-buttons button{min-height:52px}
+#plank{min-height:52px;min-width:112px;font-size:1rem}
+.assist-switches button{padding:0 7px;font-size:.875rem}
+body:not([data-playing]) .roles{justify-content:center}
+body:not([data-playing]) .driver,body:not([data-playing]) .plank-cluster{display:none}
+@media(orientation:landscape) and (min-width:460px){
+ .overlay.show-brand{grid-template-columns:auto minmax(0,355px);justify-content:center;gap:3px 15px}
+ .overlay.show-brand #start{grid-column:2}
+ .show-brand .start-badge{align-self:center;grid-row:1/span 8}
+}
+@media(max-width:560px){
+ .roles{display:flex;gap:4px;align-items:flex-end}
+ .plank-cluster{gap:4px}.assist-switches{flex-wrap:nowrap}
+ .drive-buttons button{min-width:44px;padding:0 5px;font-size:.875rem;white-space:nowrap}
+ .assist-switches button{padding-inline:4px;font-size:.78rem;white-space:nowrap}
+ #plank{min-width:104px}
+}
+@media(max-width:345px){.roles{flex-wrap:wrap}.roles #music{order:-1}.assist-switches{flex-wrap:wrap}}
+@media(max-height:390px) and (orientation:landscape){.overlay p{margin:0}.mode-picker button,.menu-actions button,.projects-link{padding-inline:7px}}
 </style></head><body><main><header><div class="brand" id="location">Camper Escape</div><div class="stats"><span id="stage" aria-label="Stage number">Stage 1/10</span><span id="speed" aria-label="Speed level">Speed 1/3</span><span id="time">25s</span><span id="mud">Mud 0/3</span></div></header>
-<div class="screen"><button id="pauseGame" type="button" hidden>Pause</button><canvas id="trail" aria-label="Camper driving along a three-lane forest trail"></canvas><p class="hint" id="hint" role="status"></p><div class="checkpoint" id="checkpoint" role="status" hidden></div><section class="overlay show-brand" id="overlay"><img class="start-badge" src="../camper-escape/camper-escape-badge.webp" width="384" height="384" alt="" decoding="async"><div class="tag" id="modeTag">Two players · One phone</div><h1 id="title">Camper Escape: Hard Mode</h1><p id="help"><b>Driver:</b> steer around logs.<br><b>Spotter:</b> drop a plank when “Drop now!” appears.<br>Each stage is longer than the last. Checkpoints speed you up.</p><p class="rotate">Turn your phone sideways for more room.</p><p id="finishGreeting" hidden></p><p id="gearStatus" hidden></p><div class="mode-picker" role="group" aria-label="Number of players"><button id="soloMode" type="button" aria-pressed="false">1 player</button><button id="duoMode" type="button" aria-pressed="true">2 players</button></div><div class="menu-actions"><button id="start">Start stage 1</button><button id="restartStageOne" type="button" hidden>Start over at Stage 1</button><button id="openThemes" type="button">Themes</button><button id="openShop" type="button">Trail Shop · 0 bolts</button><a class="projects-link" href="../camper-escape/">Regular Camper Escape</a><a class="projects-link" href="../projects.html#camper-escape">Back to Projects</a></div></section></div>
-<div class="roles"><div class="driver"><span>Driver</span><button id="left" aria-label="Steer left">◀ Left</button><button id="right" aria-label="Steer right">Right ▶</button></div><button id="music" type="button" aria-label="Music" aria-pressed="true" title="Music on">♪</button><div class="plank-cluster"><div class="spotter" id="spotterControls"><span>Spotter</span><button id="plank">Drop plank</button></div><div class="solo-assist" id="soloAssist" hidden>Auto plank</div><div class="assist-switches" id="assistSwitches" hidden><button id="autopilot" type="button" aria-label="Autopilot" aria-pressed="true">Autopilot on</button><button id="autoPlank" type="button" aria-label="Auto-plank" aria-pressed="true">Auto-plank on</button></div></div></div></main>
+<div class="screen"><button id="pauseGame" type="button" hidden>Pause</button><canvas id="trail" aria-label="Camper driving along a three-lane forest trail"></canvas><p class="hint" id="hint" role="status"></p><div class="checkpoint" id="checkpoint" role="status" hidden></div><section class="overlay show-brand" id="overlay"><img class="start-badge" src="../camper-escape/camper-escape-badge.webp" width="384" height="384" alt="" decoding="async"><div class="tag" id="modeTag">Two players · One phone</div><h1 id="title">Camper Escape: Hard Mode</h1><p id="help"><b>Driver:</b> steer around logs.<br><b>Spotter:</b> drop a plank when “Drop now!” appears.<br>Each stage is longer than the last. Checkpoints speed you up.</p><p class="rotate">Turn your phone sideways for more room.</p><p id="finishGreeting" hidden></p><p id="gearStatus" hidden></p><button id="start" type="button">Play Stage 1</button><div class="mode-picker" role="group" aria-label="Number of players"><button id="soloMode" type="button" aria-pressed="false">Solo</button><button id="duoMode" type="button" aria-pressed="true">Two Players</button></div><div class="menu-actions"><button id="restartStageOne" type="button" hidden>Start over at Stage 1</button><button id="openThemes" type="button">Themes</button><button id="openShop" type="button">Trail Shop · 0 bolts</button><a class="projects-link" href="../camper-escape/">Regular Camper Escape</a><a class="projects-link" href="../projects.html#camper-escape">Back to Projects</a></div></section></div>
+<div class="roles"><div class="driver"><span class="role-label" id="driverRole">Driver: steer</span><div class="drive-buttons"><button id="left" aria-label="Steer left">◀ Left</button><button id="right" aria-label="Steer right">Right ▶</button></div></div><button id="music" type="button" aria-label="Music" aria-pressed="true" title="Music on">♪</button><div class="plank-cluster"><div class="spotter" id="spotterControls"><span class="role-label" id="builderRole">Builder: planks</span><button id="plank">Drop Plank</button></div><div class="solo-assist" id="soloAssist" hidden>Auto plank</div><div class="assist-switches" id="assistSwitches" hidden><button id="autopilot" type="button" aria-pressed="true">Autopilot on</button><button id="autoPlank" type="button" aria-pressed="true">Auto-plank on</button></div></div></div></main>
 <dialog class="shop" id="themes" aria-labelledby="themesTitle">
  <div class="shop-head"><h2 id="themesTitle">Holiday themes</h2><button id="closeThemes" type="button">Done</button></div>
  <p>Pick a look for your next drive. Themes change the scenery, not the challenge.</p>
@@ -206,19 +237,23 @@ function saveTrail(){try{localStorage.setItem('camper-hard-escape-trail',String(
 
 let state='ready',paused=false,elapsed=0,last=0,lane=1,position=1,bridged=0,events=[],note='',noteUntil=0,stage=0,boostUntil=0,players=2,tutorialStep=0,tutorialHold=0,autopilot=false,travelAutopilot=false,autoPlank=true,demoKey='',steerVelocity=0,steerAngle=0;
 try{if(localStorage.getItem('camper-hard-player-count')==='1')players=1;travelAutopilot=localStorage.getItem('camper-hard-autopilot')==='on';}catch{}
+function readyAction(){return trailIndex===0?'Play Stage 1':'Continue Stage '+(trailIndex+1);}
 function renderMode(){
  const solo=players===1;
  el('soloMode').setAttribute('aria-pressed',String(solo));
  el('duoMode').setAttribute('aria-pressed',String(!solo));
- el('modeTag').textContent=solo?'Hard Mode · One player':'Hard Mode · Two players';
+ el('modeTag').textContent=solo?'Hard Mode · Solo':'Hard Mode · Two Players';
+ el('driverRole').textContent=solo?'Steer':'Driver: steer';
+ el('builderRole').textContent=solo?'Planks':'Builder: planks';
  refreshPlankControls();
  if(state==='ready'){
-  const prefix='<b>Hard Mode: faster trails and tight plank timing.</b><br>';
-  el('help').innerHTML=prefix+(solo?'<b>Solo:</b> Steer around logs. Use the Auto-plank switch to choose who drops planks.':'<b>Driver:</b> Steer around logs.<br><b>Spotter:</b> Tap Drop plank when “Drop now!” appears.');
+  el('start').textContent=readyAction();
+  const lead='Faster trails and tighter plank timing.';
+  el('help').textContent=lead+' '+(solo?'Steer left or right. Auto-plank can help.':'Driver steers. Builder drops planks.');
  }
 }
 function setMode(n){
- if(state==='run')return;
+ if(state==='run'||players===n)return;
  players=n;autoPlank=plankDefault();
  try{localStorage.setItem('camper-hard-player-count',String(players));}catch{}
  renderMode();
@@ -302,15 +337,17 @@ function renderBoost(){
  el('speed').textContent='Speed '+(stage+1)+'/3';
  el('speed').classList.toggle('boost',active);
 }
-function reset(){paused=false;el('finishGreeting').hidden=true;selectTrail();autoPlank=plankDefault();renderMode();unlockMusic();beat=0;nextBeat=0;tutorialStep=0;tutorialHold=0;elapsed=0;last=0;lane=position=1;steerVelocity=0;steerAngle=0;bridged=0;stage=0;boostUntil=0;autopilot=travelAutopilot;demoKey='';wheelsReady=garage.tires;bladeReady=garage.blade;events=course.map(x=>({...x,done:false,safe:false}));note='';noteUntil=0;state='run';renderStats();el('overlay').hidden=true;el('hint').textContent='';el('start').blur();el('left').focus({preventScroll:true});}
+function reset(){const retry=state==='lost';paused=false;el('finishGreeting').hidden=true;selectTrail();if(!retry)autoPlank=plankDefault();renderMode();unlockMusic();beat=0;nextBeat=0;tutorialStep=0;tutorialHold=0;elapsed=0;last=0;lane=position=1;steerVelocity=0;steerAngle=0;bridged=0;stage=0;boostUntil=0;if(!retry)autopilot=travelAutopilot;demoKey='';wheelsReady=garage.tires;bladeReady=garage.blade;events=course.map(x=>({...x,done:false,safe:false}));note='';noteUntil=0;state='run';renderStats();el('overlay').hidden=true;el('hint').textContent='';el('start').blur();el('left').focus({preventScroll:true});}
 function renderStats(){
+ document.body.toggleAttribute('data-playing',state==='run');
+ refreshPlankControls();
  renderBoost();
  const pilot=el('autopilot'), plankSwitch=el('autoPlank'), switches=el('assistSwitches');
  switches.hidden=state!=='run';el('pauseGame').hidden=state!=='run';
  pilot.setAttribute('aria-pressed',String(autopilot));
- pilot.textContent=autopilot?'Autopilot on':'Autopilot off';
+ pilot.textContent=autopilot?'Autopilot: On':'Autopilot: Off';
  plankSwitch.setAttribute('aria-pressed',String(autoPlank));
- plankSwitch.textContent=autoPlank?'Auto-plank on':'Auto-plank off';
+ plankSwitch.textContent=autoPlank?'Auto-plank: On':'Auto-plank: Off';
  for(const id of ['left','right','plank'])el(id).classList.toggle('demo-key',!switches.hidden&&elapsed<noteUntil&&demoKey===id&&((id==='plank'&&autoPlank)||(id!=='plank'&&autopilot)));
  el('time').textContent=Math.ceil(secondsTo(finishLine))+'s';
  el('mud').textContent='Mud '+bridged+'/'+goal;
@@ -322,7 +359,7 @@ function end(win,message){
  el('title').textContent=state==='complete'?'You beat all ten stages!':win?trails[trailIndex].name+' cleared!':'Stuck on '+trails[trailIndex].name+'!';
  if(state==='complete'){el('help').textContent='You made it to the campfire together.'+earned;el('start').textContent='Play from stage 1';}
  else if(win){el('help').textContent='Up next: '+trails[trailIndex+1].name+'.'+earned;el('start').textContent= 'Start stage '+(trailIndex+2);try{localStorage.setItem('camper-hard-escape-trail',String(trailIndex+1));}catch{}}
- else {el('help').textContent=message+' You only need to retry this stage.';el('start').textContent='Retry stage '+(trailIndex+1);}
+ else {el('help').textContent=message;el('start').textContent='Retry Stage '+(trailIndex+1);}
  el('overlay').hidden=false;showGreeting();el('restartStageOne').hidden=trailIndex===0&&state!=='won';
  renderStats();el('hint').textContent='';el('start').focus({preventScroll:true});
 }
@@ -385,7 +422,7 @@ el('pauseMain').addEventListener('click',()=>{
  paused=false;state='ready';last=0;nextBeat=0;elapsed=0;lane=position=1;steerVelocity=steerAngle=0;stage=0;boostUntil=0;bridged=0;events=[];
  el('pauseMenu').close();renderMode();renderStats();el('hint').textContent='';
  el('title').textContent=trailIndex===0?'Camper Escape: Hard Mode':trails[trailIndex].name;
- el('start').textContent='Start stage '+(trailIndex+1);
+ el('start').textContent=readyAction();
  el('overlay').hidden=false;el('start').focus({preventScroll:true});
 });
 el('buyWheels').addEventListener('click',()=>buy('wheels','Reinforced Wheels'));
@@ -397,7 +434,7 @@ el('restartStageOne').addEventListener('click',()=>{
  selectTrail();renderMode();renderStats();
  el('hint').textContent='';
  el('title').textContent='Camper Escape: Hard Mode';
- el('start').textContent='Start stage 1';
+ el('start').textContent=readyAction();
  el('overlay').classList.add('show-brand');
  el('start').focus({preventScroll:true});
 });
@@ -710,13 +747,13 @@ function frame(now){
  runAutoPlank();
  for(const e of events){if(e.done||elapsed<e.t)continue;e.done=true;if(e.kind==='mud'){
   if(!e.safe){
-   if(!bladeReady){end(false,'That mud needed a plank.');break;}
+   if(!bladeReady){end(false,'Missed the creek crossing.');break;}
    bladeReady=false;note='Mud blade saved you!';noteUntil=elapsed+1.35;
   }
   bridged++;
  }
  if(e.kind==='log'&&lane===e.lane){
-  if(!wheelsReady){end(false,'That lane had a log.');break;}
+  if(!wheelsReady){end(false,'Hit a log.');break;}
   wheelsReady--;note='A reinforced tire saved you. '+wheelsReady+' left this stage.';noteUntil=elapsed+1.35;
  }}
  if(state==='run'&&elapsed>=finishLine)end(true,'');
@@ -735,7 +772,7 @@ renderShop();
 if(trailIndex>0){
  el('title').textContent=trails[trailIndex].name;
  el('help').textContent='Pick up at stage '+(trailIndex+1)+' of '+trails.length+'. Driver steers around logs. Spotter drops planks.';
- el('start').textContent= 'Start stage '+(trailIndex+1);
+ el('start').textContent=readyAction();
 }
 renderMode();
 requestAnimationFrame(frame);
