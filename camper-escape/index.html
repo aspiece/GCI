@@ -41,9 +41,12 @@ body:not([data-playing]) .driver,body:not([data-playing]) .plank-cluster{display
 }
 @media(max-width:345px){.roles{flex-wrap:wrap}.roles #music{order:-1}.assist-switches{flex-wrap:wrap}}
 @media(max-height:390px) and (orientation:landscape){.overlay p{margin:0}.mode-picker button,.menu-actions button,.projects-link{padding-inline:7px}}
+
+#openRanger{display:inline-flex;align-items:center;justify-content:center;gap:6px}.ranger-portrait{display:block;width:24px;height:24px;border-radius:5px;flex:none}.ranger-intro{display:flex;align-items:center;gap:10px}.ranger-intro .ranger-portrait{width:42px;height:42px}.ranger-intro h2{font-size:1.2rem}.ranger-dialog #rangerTrail{color:#ffdc88;font-weight:850;margin:12px 0 4px}.ranger-dialog #rangerTip{line-height:1.5}.ranger-dialog #closeRanger{padding:0 12px}
 </style></head><body><main><header><div class="brand" id="location">Camper Escape</div><div class="stats"><span id="stage" aria-label="Stage number">Stage 1/10</span><span id="speed" aria-label="Speed level">Speed 1/3</span><span id="time">25s</span><span id="mud">Mud 0/3</span></div></header>
-<div class="screen"><button id="pauseGame" type="button" hidden>Pause</button><canvas id="trail" aria-label="Camper driving along a three-lane forest trail"></canvas><p class="hint" id="hint" role="status"></p><div class="checkpoint" id="checkpoint" role="status" hidden></div><section class="overlay show-brand" id="overlay"><img class="start-badge" src="camper-escape-badge.webp" width="384" height="384" alt="" decoding="async"><div class="tag" id="modeTag">Two players · One phone</div><h1 id="title">Camper Escape</h1><p id="help"><b>Driver:</b> steer around logs.<br><b>Spotter:</b> drop a plank when “Drop now!” appears.<br>Each stage is longer than the last. Checkpoints speed you up.</p><p class="rotate">Turn your phone sideways for more room.</p><p id="finishGreeting" hidden></p><p id="gearStatus" hidden></p><button id="start" type="button">Play Stage 1</button><div class="mode-picker" role="group" aria-label="Number of players"><button id="soloMode" type="button" aria-pressed="false">Solo</button><button id="duoMode" type="button" aria-pressed="true">Two Players</button></div><div class="menu-actions"><button id="restartStageOne" type="button" hidden>Start over at Stage 1</button><button id="openThemes" type="button">Themes</button><button id="openShop" type="button">Trail Shop · 0 bolts</button><a class="projects-link" href="../projects.html#teamwork">Back to Projects</a><a class="projects-link" href="../camper-escape-hard/">Play Hard Mode</a></div></section></div>
+<div class="screen"><button id="pauseGame" type="button" hidden>Pause</button><canvas id="trail" aria-label="Camper driving along a three-lane forest trail"></canvas><p class="hint" id="hint" role="status"></p><div class="checkpoint" id="checkpoint" role="status" hidden></div><section class="overlay show-brand" id="overlay"><img class="start-badge" src="camper-escape-badge.webp" width="384" height="384" alt="" decoding="async"><div class="tag" id="modeTag">Two players · One phone</div><h1 id="title">Camper Escape</h1><p id="help"><b>Driver:</b> steer around logs.<br><b>Spotter:</b> drop a plank when “Drop now!” appears.<br>Each stage is longer than the last. Checkpoints speed you up.</p><p class="rotate">Turn your phone sideways for more room.</p><p id="finishGreeting" hidden></p><p id="gearStatus" hidden></p><button id="start" type="button">Play Stage 1</button><div class="mode-picker" role="group" aria-label="Number of players"><button id="soloMode" type="button" aria-pressed="false">Solo</button><button id="duoMode" type="button" aria-pressed="true">Two Players</button></div><div class="menu-actions"><button id="restartStageOne" type="button" hidden>Start over at Stage 1</button><button id="openRanger" type="button" aria-haspopup="dialog"><svg class="ranger-portrait" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#284539" d="M4 0h16v24H4z"/><path fill="#80a16b" d="M7 3h10v3h4v3H3V6h4z"/><path fill="#efbd88" d="M7 9h10v7H7z"/><path fill="#211b15" d="M9 11h2v2H9zm4 0h2v2h-2z"/><path fill="#4e835b" d="M5 16h14v8H5z"/><path fill="#ffd277" d="M11 17h3v3h-3z"/></svg>Ask the Ranger</button><button id="openThemes" type="button">Themes</button><button id="openShop" type="button">Trail Shop · 0 bolts</button><a class="projects-link" href="../projects.html#teamwork">Back to Projects</a><a class="projects-link" href="../camper-escape-hard/">Play Hard Mode</a></div></section></div>
 <div class="roles"><div class="driver"><span class="role-label" id="driverRole">Driver: steer</span><div class="drive-buttons"><button id="left" aria-label="Steer left">◀ Left</button><button id="right" aria-label="Steer right">Right ▶</button></div></div><button id="music" type="button" aria-label="Music" aria-pressed="true" title="Music on">♪</button><div class="plank-cluster"><div class="spotter" id="spotterControls"><span class="role-label" id="builderRole">Builder: planks</span><button id="plank">Drop Plank</button></div><div class="solo-assist" id="soloAssist" hidden>Auto plank</div><div class="assist-switches" id="assistSwitches" hidden><button id="autopilot" type="button" aria-pressed="true">Autopilot on</button><button id="autoPlank" type="button" aria-pressed="true">Auto-plank on</button></div></div></div></main>
+<dialog class="shop ranger-dialog" id="rangerDialog" aria-labelledby="rangerTitle" aria-describedby="rangerTip"><div class="shop-head"><div class="ranger-intro"><svg class="ranger-portrait" aria-hidden="true" viewBox="0 0 24 24" shape-rendering="crispEdges"><path fill="#284539" d="M4 0h16v24H4z"/><path fill="#80a16b" d="M7 3h10v3h4v3H3V6h4z"/><path fill="#efbd88" d="M7 9h10v7H7z"/><path fill="#211b15" d="M9 11h2v2H9zm4 0h2v2h-2z"/><path fill="#4e835b" d="M5 16h14v8H5z"/><path fill="#ffd277" d="M11 17h3v3h-3z"/></svg><h2 id="rangerTitle">Ranger Scout</h2></div><button id="closeRanger" type="button" autofocus>Done</button></div><p id="rangerTrail"></p><p id="rangerTip"></p></dialog>
 <dialog class="shop" id="themes" aria-labelledby="themesTitle">
  <div class="shop-head"><h2 id="themesTitle">Holiday themes</h2><button id="closeThemes" type="button">Done</button></div>
  <p>Pick a look for your next drive. Themes change the scenery, not the challenge.</p>
@@ -360,7 +363,16 @@ const bindings=[['left',()=>move(-1)],['right',()=>move(1)],['plank',plank]];
 for(const [id,fn] of bindings){const b=el(id);b.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();fn();});b.addEventListener('click',e=>{if(e.detail===0)fn();});}
 el('themePick').add(new Option('Automatic', 'auto'));
  for(const [key,value] of Object.entries(holidayLooks))el('themePick').add(new Option(value[0],key));
- el('openThemes').addEventListener('click',()=>{
+ const rangerTips=["Welcome to Pine Loop! Watch the camper practice steering and dropping a plank. You can turn either helper off when you’re ready.","Muddy Creek lives up to its name. Get your thumb on Drop Plank, but wait for “Drop now!” before you tap.","Two logs come up early on Ridge Run. Pick an open lane for each one instead of weaving back to the middle right away.","In Sunset Woods, call out what you see: “log” for the driver, “mud” for the builder.","On Lakeside Camp, don’t let the scenery fool you. After a plank crossing, look for the next log before changing lanes.","Sandstone Canyon is a long haul. When you cross a checkpoint and speed up, start watching farther ahead.","In Firefly Marsh, let the driver watch the lanes and the builder watch for “Drop now!” One job each makes the trail easier.","Take it one lane at a time on Snowy Pass. A quick move to the nearest open lane is usually enough.","The second checkpoint on Windmill Flats is your cue to get ready early. The camper speeds up again, but you still need to wait for “Drop now!”","One trail left! At Summit Camp, keep calling out logs and mud even after the last checkpoint."];
+el('openRanger').addEventListener('click',()=>{
+ if(state==='run')return;
+ const i=state==='won'?trailIndex+1:state==='complete'?0:trailIndex;
+ el('rangerTrail').textContent='Stage '+(i+1)+': '+trails[i].name;
+ el('rangerTip').textContent=rangerTips[i];
+ el('rangerDialog').showModal();
+});
+el('closeRanger').addEventListener('click',()=>el('rangerDialog').close());
+el('openThemes').addEventListener('click',()=>{
   if(state==='run')return;
   setTheme();el('themes').showModal();
  });
@@ -624,6 +636,16 @@ function block(x,y,w,h,z,top,side,front){
  poly([[x+w,y],[x+w+z,y+z*.65],[x+w+z,y+h+z*.65],[x+w,y+h]],side);
  poly([[x,y+h],[x+w,y+h],[x+w+z,y+h+z*.65],[x+z,y+h+z*.65]],front);
 }
+function drawRanger(x,y,k){
+ ctx.save();ctx.translate(x,y);ctx.scale(k,k);
+ rect(-8,-2,16,4,'#1c2c2d80');
+ rect(-5,-7,4,7,'#333841');rect(1,-7,4,7,'#333841');
+ rect(-7,-16,14,10,'#4e835b');rect(2,-15,3,3,'#ffd277');
+ rect(-5,-23,10,8,'#efbd88');rect(-3,-21,2,2,'#211b15');rect(1,-21,2,2,'#211b15');
+ rect(-8,-25,16,3,'#405843');rect(-5,-29,10,5,'#80a16b');
+ rect(6,-18,5,3,'#4e835b');rect(10,-23,3,6,'#efbd88');
+ ctx.restore();
+}
 function draw(){
  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio||1,2);if(w<1||h<1)return;
  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);}
@@ -669,6 +691,7 @@ function draw(){
     block(x-2,y-19,9,7,3,'#ffe1a0','#c68a37','#a46321');
    }
    ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillStyle='#332618';ctx.fillText('CHECKPOINT '+(i+1),w/2,y-6);
+   if(i===0)drawRanger(roadX(y,1)+18,y+3,Math.max(.75,scale(y)));
  }
  const finish=Y-(finishLine-elapsed)*h*.18;
  if(finish>-10&&finish<h+10){
