@@ -4743,7 +4743,7 @@
     ],
     "validation": "107/107 accepted, zero errors; all 107 visible, GitHub readback matches",
     "publication": "github_readback_matches",
-    "publicDeployment": "pending_latest_health_check",
+    "publicDeployment": "matches_checked_out_board",
     "healthWorkflowRun": 51394222510,
     "qualityWorkflowRun": 51394222781,
     "targetedEmployerFollowups": [
@@ -4797,7 +4797,12 @@
       "Solucient Security"
     ],
     "completeInventories": 0,
-    "notes": "All 111 starting vacancies accounted for: 61 successful rechecks, 46 pending (successful dates retained), 4 expired postings removed. Source rotation not comprehensive; focused alternatives and current inventory confirmation only. Latest scheduled run ID 2518cc80-1ee4-8329-801e-a48827d59b4e stopped before repository retrieval, no GitHub error established. Three reported leads were existing listings (McLaren, Triple D, Structured Technologies); TEKsystems employer posting explicitly no longer available; no new eligible lead added. Updated Financial Plus title; replaced HireHawk inaccessible direct application detail with official exact requisition detail linking to same Apply. Skill updated to require repo retrieval and expired-removal publication before web research; scheduled task updated without changing cadence. Previous health workflow 51393503053 verified prior 107-listing snapshot, not the final updated snapshot."
+    "notes": "All 111 starting vacancies accounted for: 61 successful rechecks, 46 pending (successful dates retained), 4 expired postings removed. Source rotation not comprehensive; focused alternatives and current inventory confirmation only. Latest scheduled run ID 2518cc80-1ee4-8329-801e-a48827d59b4e stopped before repository retrieval, no GitHub error established. Three reported leads were existing listings (McLaren, Triple D, Structured Technologies); TEKsystems employer posting explicitly no longer available; no new eligible lead added. Updated Financial Plus title; replaced HireHawk inaccessible direct application detail with official exact requisition detail linking to same Apply. Skill updated to require repo retrieval and expired-removal publication before web research; scheduled task updated without changing cadence. Previous health workflow 51393503053 verified prior 107-listing snapshot, not the final updated snapshot. Final independent health workflow matched committed and live digests; 107 visible.",
+    "publicDigest": "2d73f9d960b3cff1c98366b2214af03792caa6d87465666ddad0d251166aa7bd",
+    "committedDigest": "2d73f9d960b3cff1c98366b2214af03792caa6d87465666ddad0d251166aa7bd",
+    "publicVerifiedAt": "2026-12-23T17:27:34.351Z",
+    "healthWorkflowConclusion": "success",
+    "qualityWorkflowStatus": "in_progress"
   },
   "previousManualRecovery": {
     "date": "2026-12-21",
