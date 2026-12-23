@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Browse seven illustrated Python cheat sheets, accurate text references, runnable examples and downloadable images."><link rel="canonical" href="https://geneseelearninglab.com/cheatsheets/"><title>Cheat Sheets | Genesee Learning Lab</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css">
+<style>
+.ref-hero{background:var(--color-hero-start);color:var(--color-text-inverse);padding:clamp(2.5rem,6vw,4rem) 0}
+.ref-hero h1{margin:.4rem 0 .6rem;font-family:var(--font-family-display);font-size:clamp(2rem,5vw,3.5rem);line-height:1.12}
+.ref-hero p{color:#e2e8f0;max-width:64ch;margin:0}
+.ref-kicker{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ref-main{padding:2rem 0 3rem}
+.ref-topline{display:flex;gap:1rem;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:1.5rem}
+.ref-topline p{margin:0;color:var(--color-text-muted)}
+.ref-tools{background:var(--color-surface);border:1px solid var(--color-border);padding:1rem 1.25rem;border-radius:var(--radius-lg);display:grid;gap:.8rem;margin-bottom:2rem}
+.ref-searchrow{display:flex;flex-wrap:wrap;align-items:end;gap:.75rem}
+.ref-searchrow label{display:block;font-weight:700;margin-bottom:.3rem}
+.ref-searchrow>div{flex:1;min-width:min(100%,16rem)}
+#ref-search{font:inherit;width:100%;padding:.7rem .85rem;min-height:44px;color:var(--color-text);background:var(--color-bg);border:1px solid #64748b;border-radius:var(--radius-md)}
+.ref-jump{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .65rem}
+.ref-jump a{display:inline-block;padding:.55rem .7rem;font-weight:600;min-height:44px;border:1px solid var(--color-border);border-radius:var(--radius-sm);color:var(--color-text);text-underline-offset:.2em}
+.ref-group{margin-bottom:2.25rem;scroll-margin-top:6rem}
+.ref-group h2{margin:0 0 1rem;font-family:var(--font-family-display);font-size:clamp(1.5rem,3vw,2.1rem)}
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;align-items:start}
+.ref-card{background:var(--color-surface);border:1px solid var(--color-border);border-top:3px solid #b58a5d;border-radius:var(--radius-lg);overflow:hidden;min-width:0;max-width:100%}
+.ref-card-body{padding:1rem}
+.ref-card h3{font-family:var(--font-family-display);font-size:1.38rem;margin:.3rem 0 .4rem;line-height:1.25}
+.ref-card p{margin:.1rem 0 .75rem;font-size:1rem;line-height:1.55}
+.ref-card .ref-tag{font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;font-weight:700;color:var(--color-text-muted);margin:0}
+.ref-image{display:block;background:#f4f1e9;padding:.8rem;border-block:1px solid var(--color-border)}
+.ref-image img{max-height:300px;width:100%;height:300px;object-fit:contain}
+.ref-actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:.8rem}
+.ref-actions a{min-height:44px;display:inline-flex;align-items:center}
+.ref-download{font-weight:600;color:var(--color-primary);padding:.5rem;text-underline-offset:.18em}
+.ref-card details{margin-top:.4rem;border-top:1px solid var(--color-border);padding-top:.45rem}
+.ref-card summary{cursor:pointer;padding:.65rem 0;font-weight:700;min-height:44px;color:var(--color-text);text-decoration:underline;text-underline-offset:.2em}
+.ref-card details li+li{margin-top:.5rem}
+.ref-card details ul{padding-inline-start:1.25rem}
+.ref-card pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#132540;color:#f5f9ff;padding:.85rem;border-radius:6px;line-height:1.6}
+.ref-card .ref-note{font-size:.92rem;margin:.65rem 0 0;padding:.75rem;background:var(--color-surface-alt);border-left:3px solid #b58a5d}
+.ref-page :focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}
+.ref-page [hidden]{display:none!important}
+.ref-note-end{font-size:.92rem;color:var(--color-text-muted);margin-top:2rem}
+@media (min-width: 900px){#topic-1 .ref-grid{grid-template-columns:minmax(0,1fr)}#topic-1 .ref-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}#topic-1 .ref-image{grid-row:1 / span 2;grid-column:1;border-block:0;border-right:1px solid var(--color-border);height:100%;display:flex;align-items:center;justify-content:center}#topic-1 .ref-image img{height:350px;max-height:350px}#topic-1 .ref-card-body{grid-column:2}#topic-1 .ref-card-body:first-child{padding-bottom:0}}
+@media (max-width:450px){.ref-image img{max-height:255px;height:255px}.ref-main{padding-top:1rem}}
+@media print{.site-nav,.site-footer,.ref-tools,.ref-actions,.ref-topline,.ref-hero{display:none}.ref-card{break-inside:avoid}.ref-grid{display:block}.ref-image img{height: auto;max-height:none;max-width:100%}}
+</style></head>
+<body class="ref-page"><a class="skip-link" href="#main-content">Skip to main content</a>
+<nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-brand" aria-label="Genesee Learning Lab — Home">
+        <span class="nav-brand-icon" aria-hidden="true">GL</span>
+        Genesee Learning Lab
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-list" aria-label="Open navigation menu">&#9776;</button>
+      <ul id="primary-nav-list" class="nav-links" role="list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../programs.html">Programs</a></li>
+        <li><a href="../careers.html">Careers</a></li>
+        <li><a href="../teaching-skills.html">Skills</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+<main id="main-content" tabindex="-1"><header class="ref-hero"><div class="container"><p class="ref-kicker">Student reference library</p><h1>Cheat Sheets</h1><p>Keep a quick reference close as you code. Find a Python topic, enlarge the visual, or read and copy the examples in the text reference.</p></div></header>
+<div class="container ref-main"><div class="ref-topline"><p><a href="../projects.html#programming-tools">← Programming &amp; Coding Tools</a></p><p id="ref-count">7 Python references</p></div>
+<div class="ref-tools" aria-label="Find a reference"><div class="ref-searchrow" hidden id="search-controls"><div><label for="ref-search">Search cheat sheets</label><input type="search" id="ref-search" placeholder="Try list, return, import or dictionary" autocomplete="off"></div><button class="btn btn--outline" type="button" id="ref-clear">Clear search</button></div><nav class="ref-jump" aria-label="Browse Python topics"><a href="#topic-1">Foundations</a><a href="#topic-2">Collections</a><a href="#topic-3">Reuse &amp; modules</a></nav><p id="search-status" role="status" hidden></p></div>
+<section class="ref-group" id="topic-1" aria-labelledby="heading-1"><h2 id="heading-1">Foundations</h2><div class="ref-grid"><article class="ref-card" data-topic="Foundations" data-search="Python basics Variables, syntax, data types, and the rules that make Python code run. print input int float str bool assignment identifier keywords case indentation comments" aria-labelledby="basics-title">
+<div class="ref-card-body"><p class="ref-tag">Start here</p><h3 id="basics-title">Python basics</h3><p>Variables, syntax, data types, and the rules that make Python code run.</p></div>
+<a class="ref-image" href="basics.webp" target="_blank" rel="noopener" aria-label="Open Python basics visual cheat sheet full size (new tab)"><img src="basics.webp" width="1080" height="1350" loading="eager" decoding="async" alt="Python basics illustrated cheat sheet. Select to open the full-size image. A readable reference and clarifications follow."></a>
+<div class="ref-card-body"><div class="ref-actions"><a class="btn btn--primary" href="basics.webp" target="_blank" rel="noopener" aria-label="View full-size Python basics (new tab)">View full size <span aria-hidden="true">↗</span></a><a class="ref-download" href="basics.webp" download="basics-cheat-sheet.webp" aria-label="Download Python basics cheat sheet">Download</a></div>
+<details id="basics-notes"><summary>Read the Python 3 reference</summary><ul><li>Python uses indentation to group statements; a colon introduces blocks such as if, for, while, and def.</li><li>Names are case-sensitive. Use meaningful names; a name cannot start with a digit or be a reserved keyword.</li><li>A name refers to an object. You do not declare its type before assignment. Common types: int, float, str, bool, list, tuple, set, dict, and NoneType.</li><li>Use = to assign and == to compare. Use type(value) to inspect a value's type.</li></ul><pre><code>name = 'Ada'
+score = 10
+passed = score &gt;= 7
+print(name, passed)  # Ada True</code></pre><a href="https://docs.python.org/3/tutorial/introduction.html">Official Python documentation</a></details><p class="ref-note"><strong>Python 3 note:</strong> Use # for comments. Triple-quoted text is a string literal; it can be a docstring, but it is not a comment. Variable names can include supported Unicode letters; for beginner code, stick to clear ASCII names.</p></div></article></div></section><section class="ref-group" id="topic-2" aria-labelledby="heading-2"><h2 id="heading-2">Collections</h2><div class="ref-grid"><article class="ref-card" data-topic="Collections" data-search="Python lists Store multiple items, use indexes and slices, and add or remove values. append insert extend remove pop sort reverse clear index count comprehension slicing len mutable" aria-labelledby="lists-title">
+<div class="ref-card-body"><p class="ref-tag">Changeable sequence</p><h3 id="lists-title">Python lists</h3><p>Store multiple items, use indexes and slices, and add or remove values.</p></div>
+<a class="ref-image" href="lists.webp" target="_blank" rel="noopener" aria-label="Open Python lists visual cheat sheet full size (new tab)"><img src="lists.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Python lists illustrated cheat sheet. Select to open the full-size image. A readable reference and clarifications follow."></a>
+<div class="ref-card-body"><div class="ref-actions"><a class="btn btn--primary" href="lists.webp" target="_blank" rel="noopener" aria-label="View full-size Python lists (new tab)">View full size <span aria-hidden="true">↗</span></a><a class="ref-download" href="lists.webp" download="lists-cheat-sheet.webp" aria-label="Download Python lists cheat sheet">Download</a></div>
+<details id="lists-notes"><summary>Read the Python 3 reference</summary><ul><li>Lists use square brackets and preserve item order. They can change, contain mixed types, and contain duplicates.</li><li>Indexes start at 0; -1 selects the last item. Slices use start:stop:step with stop excluded.</li><li>append(x) adds one item; extend(items) adds each item; insert(i, x) inserts before index i.</li><li>remove(x) deletes the first matching value; pop(i) removes and returns an item; clear() empties the list.</li><li>index(x) finds the first match, count(x) counts matches, len(items) gives the length. Use a comprehension to create a new list.</li></ul><pre><code>scores = [82, 91, 76]
+scores.append(95)
+print(scores[-1])         # 95
+print(scores[1:3])        # [91, 76]
+print([n for n in scores if n &gt;= 90])</code></pre><a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">Official Python documentation</a></details><p class="ref-note"><strong>Python 3 note:</strong> List sort() changes the existing list and returns None. To make a new sorted list, use sorted().</p></div></article><article class="ref-card" data-topic="Collections" data-search="Python tuples Use ordered, fixed-length collections and unpack values into variables. immutable packing unpacking coordinates indexing slicing count index len min max" aria-labelledby="tuples-title">
+<div class="ref-card-body"><p class="ref-tag">Fixed sequence</p><h3 id="tuples-title">Python tuples</h3><p>Use ordered, fixed-length collections and unpack values into variables.</p></div>
+<a class="ref-image" href="tuples.webp" target="_blank" rel="noopener" aria-label="Open Python tuples visual cheat sheet full size (new tab)"><img src="tuples.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Python tuples illustrated cheat sheet. Select to open the full-size image. A readable reference and clarifications follow."></a>
+<div class="ref-card-body"><div class="ref-actions"><a class="btn btn--primary" href="tuples.webp" target="_blank" rel="noopener" aria-label="View full-size Python tuples (new tab)">View full size <span aria-hidden="true">↗</span></a><a class="ref-download" href="tuples.webp" download="tuples-cheat-sheet.webp" aria-label="Download Python tuples cheat sheet">Download</a></div>
+<details id="tuples-notes"><summary>Read the Python 3 reference</summary><ul><li>Tuples preserve order and allow duplicates. They are commonly written with parentheses.</li><li>A tuple with one item requires a trailing comma: (5,). An empty tuple is ().</li><li>Use indexing and slicing just as with lists. Concatenation and repetition create new tuples.</li><li>Use count(value), index(value), len(), min(), max(), and in where appropriate. Tuples can be packed and unpacked; they cannot use append().</li></ul><pre><code>point = (12, 8)
+x, y = point
+print(x, y)  # 12 8
+single = (5,)</code></pre><a href="https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences">Official Python documentation</a></details><p class="ref-note"><strong>Python 3 note:</strong> A tuple cannot replace its items, but an item that is itself mutable (like a list) can still change. Whether tuples are faster than lists depends on the operation.</p></div></article><article class="ref-card" data-topic="Collections" data-search="Python dictionaries Look up, update, and loop through labeled data with keys and values. dict dictionary key value get update pop items keys values mapping hashable" aria-labelledby="dictionaries-title">
+<div class="ref-card-body"><p class="ref-tag">Key-value mapping</p><h3 id="dictionaries-title">Python dictionaries</h3><p>Look up, update, and loop through labeled data with keys and values.</p></div>
+<a class="ref-image" href="dictionaries.webp" target="_blank" rel="noopener" aria-label="Open Python dictionaries visual cheat sheet full size (new tab)"><img src="dictionaries.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Python dictionaries illustrated cheat sheet. Select to open the full-size image. A readable reference and clarifications follow."></a>
+<div class="ref-card-body"><div class="ref-actions"><a class="btn btn--primary" href="dictionaries.webp" target="_blank" rel="noopener" aria-label="View full-size Python dictionaries (new tab)">View full size <span aria-hidden="true">↗</span></a><a class="ref-download" href="dictionaries.webp" download="dictionaries-cheat-sheet.webp" aria-label="Download Python dictionaries cheat sheet">Download</a></div>
+<details id="dictionaries-notes"><summary>Read the Python 3 reference</summary><ul><li>Dictionaries store pairs of keys and values inside curly braces. Keys are unique; values may repeat and have different types.</li><li>d[key] retrieves a value or raises KeyError when absent. d.get(key, default) can provide a fallback.</li><li>Assign d[key] = value to add or replace; del d[key] deletes; pop(key) removes and returns.</li><li>keys(), values(), and items() expose views of a dictionary. Loop over d.items() to work with both parts. update() merges entries; copy() makes a shallow copy.</li></ul><pre><code>student = {'name': 'Ada', 'score': 91}
+student['score'] = 95
+print(student.get('grade', 'Not graded'))
+for key, value in student.items():
+    print(key, value)</code></pre><a href="https://docs.python.org/3/library/stdtypes.html#mapping-types-dict">Official Python documentation</a></details><p class="ref-note"><strong>Python 3 note:</strong> Important Python 3 correction: dictionaries preserve insertion order in Python 3.7 and newer. Keys must be hashable, not simply described as immutable; list and dict objects cannot be keys.</p></div></article></div></section><section class="ref-group" id="topic-3" aria-labelledby="heading-3"><h2 id="heading-3">Reuse &amp; modules</h2><div class="ref-grid"><article class="ref-card" data-topic="Reuse &amp; modules" data-search="Python functions Define and call functions, pass arguments, return values, and understand scope. def return print parameter argument default keyword lambda scope local global args kwargs" aria-labelledby="functions-title">
+<div class="ref-card-body"><p class="ref-tag">Reusable code</p><h3 id="functions-title">Python functions</h3><p>Define and call functions, pass arguments, return values, and understand scope.</p></div>
+<a class="ref-image" href="functions.webp" target="_blank" rel="noopener" aria-label="Open Python functions visual cheat sheet full size (new tab)"><img src="functions.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Python functions illustrated cheat sheet. Select to open the full-size image. A readable reference and clarifications follow."></a>
+<div class="ref-card-body"><div class="ref-actions"><a class="btn btn--primary" href="functions.webp" target="_blank" rel="noopener" aria-label="View full-size Python functions (new tab)">View full size <span aria-hidden="true">↗</span></a><a class="ref-download" href="functions.webp" download="functions-cheat-sheet.webp" aria-label="Download Python functions cheat sheet">Download</a></div>
+<details id="functions-notes"><summary>Read the Python 3 reference</summary><ul><li>Use def function_name(parameters): then indent the body. Calling the function executes it.</li><li>A function can take positional or keyword arguments; default parameters provide fallbacks. *args gathers extra positional arguments; **kwargs gathers extra keyword arguments.</li><li>return passes a value to the caller; a function with no explicit return value returns None. print displays text.</li><li>lambda creates a small anonymous function containing a single expression. A name assigned inside a function is usually local.</li></ul><pre><code>def square(number):
+    return number * number
+
+result = square(5)
+print(result)  # 25</code></pre><a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">Official Python documentation</a></details><p class="ref-note"><strong>Python 3 note:</strong> Parameters are placeholders in the function definition; arguments are actual values supplied when calling. A default value makes a parameter optional at the call site. Returning a result is different from printing it.</p></div></article><article class="ref-card" data-topic="Reuse &amp; modules" data-search="Python imports Bring modules and specific functions into a program, using aliases when helpful. import from module math alias as module not found error importerror sys path" aria-labelledby="imports-title">
+<div class="ref-card-body"><p class="ref-tag">Use existing code</p><h3 id="imports-title">Python imports</h3><p>Bring modules and specific functions into a program, using aliases when helpful.</p></div>
+<a class="ref-image" href="imports.webp" target="_blank" rel="noopener" aria-label="Open Python imports visual cheat sheet full size (new tab)"><img src="imports.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Python imports illustrated cheat sheet. Select to open the full-size image. A readable reference and clarifications follow."></a>
+<div class="ref-card-body"><div class="ref-actions"><a class="btn btn--primary" href="imports.webp" target="_blank" rel="noopener" aria-label="View full-size Python imports (new tab)">View full size <span aria-hidden="true">↗</span></a><a class="ref-download" href="imports.webp" download="imports-cheat-sheet.webp" aria-label="Download Python imports cheat sheet">Download</a></div>
+<details id="imports-notes"><summary>Read the Python 3 reference</summary><ul><li>Modules organize reusable Python definitions and statements. Import a module with import module_name and access members with module_name.member.</li><li>Use from module import name for selected members, or import module as alias for a shorter name.</li><li>Python searches installed modules using its module search path. A local filename such as math.py can accidentally shadow a standard module.</li><li>ModuleNotFoundError may mean a misspelled name or missing dependency in the active Python environment. ImportError may mean the requested name is not available.</li></ul><pre><code>import math
+from random import randint
+
+print(math.sqrt(81))  # 9.0
+print(randint(1, 6))  # a number from 1 to 6</code></pre><a href="https://docs.python.org/3/tutorial/modules.html">Official Python documentation</a></details><p class="ref-note"><strong>Python 3 note:</strong> import math is not the same as from math import sqrt: the first uses math.sqrt(), the second uses sqrt(). Avoid wildcard imports in ordinary code because they can hide where names come from.</p></div></article><article class="ref-card" data-topic="Reuse &amp; modules" data-search="Python libraries Understand standard and third-party libraries, common packages, and installation. numpy pandas matplotlib seaborn requests beautifulsoup os pathlib datetime math json random collections pip package library virtual environment" aria-labelledby="libraries-title">
+<div class="ref-card-body"><p class="ref-tag">Explore more tools</p><h3 id="libraries-title">Python libraries</h3><p>Understand standard and third-party libraries, common packages, and installation.</p></div>
+<a class="ref-image" href="libraries.webp" target="_blank" rel="noopener" aria-label="Open Python libraries visual cheat sheet full size (new tab)"><img src="libraries.webp" width="1080" height="1350" loading="lazy" decoding="async" alt="Python libraries illustrated cheat sheet. Select to open the full-size image. A readable reference and clarifications follow."></a>
+<div class="ref-card-body"><div class="ref-actions"><a class="btn btn--primary" href="libraries.webp" target="_blank" rel="noopener" aria-label="View full-size Python libraries (new tab)">View full size <span aria-hidden="true">↗</span></a><a class="ref-download" href="libraries.webp" download="libraries-cheat-sheet.webp" aria-label="Download Python libraries cheat sheet">Download</a></div>
+<details id="libraries-notes"><summary>Read the Python 3 reference</summary><ul><li>Standard library examples include math, random, datetime, json, collections, and pathlib (file paths).</li><li>Third-party libraries include NumPy for arrays, pandas for tabular data, Matplotlib for plots, Requests for HTTP, and Beautiful Soup for parsing HTML.</li><li>Use aliases such as import numpy as np when the convention makes code clearer. Import the parts you need.</li><li>Use a virtual environment for project dependencies when possible. Follow school policies and never install unknown packages just to try them.</li></ul><pre><code>import json
+import math
+
+print(math.pi)
+print(json.dumps({'score': 95}))</code></pre><a href="https://docs.python.org/3/library/">Official Python documentation</a></details><p class="ref-note"><strong>Python 3 note:</strong> The standard library is distributed with Python, although some modules depend on platform or optional components. Third-party packages must be installed in the correct environment. Prefer python -m pip install package_name if your teacher has approved installing it.</p></div></article></div></section><p id="ref-empty" hidden>No matching cheat sheets. Try another term or clear your search.</p>
+<p class="ref-note-end">Visual references supplied for classroom use. Creator credit not provided in the original images. The text references and Python 3 notes clarify the concepts and link to the official documentation. Use them to support practice, not replace it. <a href="https://ide.geneseelearninglab.com/">Try your code in Python Lab.</a></p>
+</div></main><footer class="site-footer" aria-labelledby="reference-footer-heading">
+    <div class="footer-inner">
+      <h2 id="reference-footer-heading" class="sr-only">Site Footer</h2>
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Genesee Learning Lab</p>
+          <p class="footer-tagline">Hands-on computer science and technology education for students, families, and communities across Genesee County.</p>
+        </div>
+        <nav aria-label="Footer navigation: Site">
+          <div class="footer-col">
+            <h4>Site</h4>
+            <ul role="list">
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="../projects.html">Projects</a></li>
+              <li><a href="../programs.html">Programs</a></li>
+              <li><a href="../careers.html">Careers</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </nav>
+        <nav aria-label="Footer navigation: Learning">
+          <div class="footer-col">
+            <h4>Learning</h4>
+            <ul role="list">
+              <li><a href="../programs.html">Programming</a></li>
+              <li><a href="../programs.html">Hardware &amp; IT</a></li>
+              <li><a href="../programs.html">Cybersecurity</a></li>
+              <li><a href="../programs.html">AI &amp; Data</a></li>
+              <li><a href="../programs.html">Engineering</a></li>
+            </ul>
+          </div>
+        </nav>
+        <nav aria-label="Footer navigation: Connect">
+          <div class="footer-col">
+            <h4>Connect</h4>
+            <ul role="list">
+              <li><a href="../contact.html">Get Involved</a></li>
+              <li><a href="../contact.html">Partner With Us</a></li>
+              <li><a href="../contact.html">Guest Speakers</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Genesee Learning Lab. All rights reserved.</span>
+        <span>Built for students, families, and community.</span>
+      </div>
+    </div>
+  </footer>
+<script>
+    (function () {
+      var toggle = document.querySelector('.nav-toggle');
+      var navList = document.getElementById('primary-nav-list');
+      if (!toggle || !navList) return;
+      toggle.addEventListener('click', function () {
+        var isOpen = navList.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      });
+      navList.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          navList.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Open navigation menu');
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && navList.classList.contains('is-open')) {
+          navList.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Open navigation menu');
+          toggle.focus();
+        }
+      });
+    }());
+  </script>
+<script>(()=>{const search=document.getElementById('ref-search'),clear=document.getElementById('ref-clear'),cards=[...document.querySelectorAll('.ref-card')],groups=[...document.querySelectorAll('.ref-group')],status=document.getElementById('search-status'),controls=document.getElementById('search-controls'),empty=document.getElementById('ref-empty'),count=document.getElementById('ref-count');controls.hidden=false;status.hidden=false;function filter(){const words=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;cards.forEach(card=>{card.hidden=!words.every(word=>card.dataset.search.toLowerCase().includes(word));if(!card.hidden)n++});groups.forEach(group=>group.hidden=![...group.querySelectorAll('.ref-card')].some(card=>!card.hidden));empty.hidden=n!==0;count.textContent=n+' Python reference'+(n===1?'':'s');status.textContent=words.length?n+' matching reference'+(n===1?'':'s')+'.':'';}document.querySelectorAll('.ref-jump a').forEach(link=>link.addEventListener('click',()=>{if(search.value){search.value='';filter()}}));search.addEventListener('input',filter);clear.addEventListener('click',()=>{search.value='';filter();search.focus()});})();</script>
+</body></html>
