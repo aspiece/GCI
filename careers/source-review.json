@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "scope": "Detroit Monday rotation. See maintenance-checkpoint.json for source evidence. Prior audits are historical.",
   "sources": [
     {
@@ -2278,10 +2278,10 @@
       "name": "CBRE",
       "officialUrl": "https://www.cbre.com/careers",
       "lastCompleteInventoryReviewDate": null,
-      "notes": "2026-12-02: Pontiac LinkedIn 4464678896 RME Operator and 4464671984 Mechatronic Apprentice individual Apply visible; older indexed snapshots, official CBRE technical training program corroborates beginner paid apprenticeship pathways; Unmudl and Michigan Talent Connect leads corroborate location/title but official vacancy not independently established. Published under narrow extended-travel policy as platform-listed; prioritize direct ATS verification.\n2026-12-13: roster page screening. Limited page/search review. Further inventory review needed. Follow-up searches on Indeed, LinkedIn and web recorded in careers-skill-reset at skills/genesee-careers-maintenance/test-20261213/discovery-replay-108.json. Recheck incomplete inventory.\n2026-12-19 Pontiac RME Operator on LinkedIn lacks a confirmed application route. No matching employer result in targeted search. Retry portal.\n2026-12-21 manual recovery, individual vacancy follow-up only (does not count as full employer inventory): Exact LinkedIn route inaccessible and targeted alternative search did not confirm an approved individual application. Recheck retained.",
-      "lastSuccessfulReviewDate": "2026-12-02",
-      "lastAttemptedDate": "2026-12-19",
-      "lastAttemptedAt": "2026-12-19T15:41:42.000Z",
+      "notes": "2026-12-02: Pontiac LinkedIn 4464678896 RME Operator and 4464671984 Mechatronic Apprentice individual Apply visible; older indexed snapshots, official CBRE technical training program corroborates beginner paid apprenticeship pathways; Unmudl and Michigan Talent Connect leads corroborate location/title but official vacancy not independently established. Published under narrow extended-travel policy as platform-listed; prioritize direct ATS verification.\n2026-12-13: roster page screening. Limited page/search review. Further inventory review needed. Follow-up searches on Indeed, LinkedIn and web recorded in careers-skill-reset at skills/genesee-careers-maintenance/test-20261213/discovery-replay-108.json. Recheck incomplete inventory.\n2026-12-19 Pontiac RME Operator on LinkedIn lacks a confirmed application route. No matching employer result in targeted search. Retry portal.\n2026-12-21 manual recovery, individual vacancy follow-up only (does not count as full employer inventory): Exact LinkedIn route inaccessible and targeted alternative search did not confirm an approved individual application. Recheck retained.\n2026-12-24: Live CBRE employer career portal (browser-rendered, US and Pontiac MI selected; no keyword filter) returned No jobs found. Specific RME Operator requisition 293907 (identified by employer-requisition metadata on ZipRecruiter listing) redirected to CBRE ClosedJob displaying This job is no longer accepting applications. Removed matching existing LinkedIn vacancy. Previously referenced Pontiac Mechatronic Apprentice 4464671984 absent from current production and no current employer inventory match; do not restore. Pontiac-only inventory check, broader regional inventory not examined.",
+      "lastSuccessfulReviewDate": "2026-12-24",
+      "lastAttemptedDate": "2026-12-24",
+      "lastAttemptedAt": "2026-12-24T15:57:38.510Z",
       "outcome": "partial",
       "inventoryScope": "partial",
       "portalDiscoveryNeeded": false,
@@ -4458,6 +4458,23 @@
       "lastSuccessfulAvailability": "2026-12-17",
       "lastSuccessfulApplication": "2026-12-17",
       "scope": "December 19 maintenance"
+    },
+    {
+      "observedAt": "2026-12-24T15:57:38.510Z",
+      "id": "job-cbre-4464678896",
+      "employer": "CBRE",
+      "title": "Reliability Maintenance & Engineering Operator (RME Operator)",
+      "location": "Pontiac, MI",
+      "outcome": "removed_confirmed",
+      "reason": "Official CBRE exact requisition 293907 redirected to ClosedJob with explicit statement that the job is no longer accepting applications; separate live employer Pontiac search returned no jobs.",
+      "evidenceUrl": "https://careers.cbre.com/en_US/careers/JobDetail/RME-Operator/293907",
+      "resolvedUrl": "https://careers.cbre.com/en_US/careers/ClosedJob",
+      "requisition": "293907",
+      "corroborationUrl": "https://www.ziprecruiter.com/c/CBRE/Job/RME-Operator/-in-Pontiac%2CMI?jid=f0f31f393f17bf67",
+      "lastSuccessfulAvailability": "2026-12-08",
+      "lastSuccessfulApplication": "2026-12-08",
+      "jobCommit": "ff21950226228a2ac5f79711bc6ed301f3de9776",
+      "scope": "Owner-directed CBRE-only review; no full scheduled run completion implied."
     }
   ],
   "latestManualRecovery": {
