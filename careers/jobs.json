@@ -4709,9 +4709,85 @@
         "reviewBasis": "2026-12-22 County ApplicantPro inventory and posting 4236032 confirm Flint, full time, current college enrollment and open until filled. Owner-approved records and data internship. No application submitted.",
         "equivalentAccepted": null
       }
+    },
+    {
+      "employer": "CBRE",
+      "location": "Auburn Hills, MI",
+      "area": "Nearby",
+      "category": "AI & automation",
+      "type": "Full-time",
+      "level": "Entry level – Skills required",
+      "pay": "Pay not disclosed",
+      "source": "Employer posting",
+      "checked": "2026-12-24",
+      "added": "2026-12-24",
+      "certifications": [],
+      "status": "active",
+      "verificationStatus": "verified",
+      "applicationMethod": "Employer application portal",
+      "applicationVerified": "2026-12-24",
+      "lastAttemptedDate": "2026-12-24",
+      "eligibility": [],
+      "features": [],
+      "id": "job-cbre-298209",
+      "title": "Automation Maintenance Technician",
+      "description": "Maintain and troubleshoot industrial robotics, autonomous mobile robots, automated storage and retrieval systems, machine vision, sensors, conveyors and electrical/mechanical controls.",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Automation-Maintenance-Technician-Auburn-Hills-MI/298209",
+      "experience": "Hands-on automation exposure and mechanical maintenance experience preferred; robotics or electromechanical exposure helpful but not required. Willingness to learn schematics, electrical principles and controls emphasized. No required years stated.",
+      "education": "No education requirement stated in the posting.",
+      "applicationEvidence": "application_route_confirmed",
+      "details": "Potential pathway for new technical graduates with relevant skills; employer does not explicitly guarantee high school graduate eligibility. Flexible scheduling to meet operational needs, including off-shifts and overtime; significant physical demands. US work authorization required without sponsorship. No closing date stated.",
+      "verificationNote": "2026-12-24: Live official CBRE US regional inventory and exact requisition 298209 checked. Full-time Auburn Hills detail posted Sep 28, 2026, matches job-specific Apply. Opened official ApplicationMethods route for jobId=298209; same title and resume/profile application options rendered. No applicant data entered. No minimum years or education requirement stated; experience/exposure preferred, prior robotic/electromechanical exposure helpful but not required.",
+      "qualifications": {
+        "requiredYears": null,
+        "preferredYears": null,
+        "experienceText": "Automation or mechanical maintenance experience preferred; prior robotic/electromechanical exposure helpful but not required; ability or willingness to learn schematic interpretation and electrical principles.",
+        "educationText": "No education requirement stated.",
+        "needsReview": false,
+        "equivalentAccepted": null,
+        "reviewBasis": "Current official detail and actual job-specific application options; explicit learning and preferred-experience language, no mandatory year minimum."
+      }
+    },
+    {
+      "employer": "CBRE",
+      "location": "Auburn Hills, MI",
+      "area": "Nearby",
+      "category": "AI & automation",
+      "type": "Full-time",
+      "level": "Entry level – Skills required",
+      "pay": "Pay not disclosed",
+      "source": "Employer posting",
+      "checked": "2026-12-24",
+      "added": "2026-12-24",
+      "certifications": [],
+      "status": "active",
+      "verificationStatus": "verified",
+      "applicationMethod": "Employer application portal",
+      "applicationVerified": "2026-12-24",
+      "lastAttemptedDate": "2026-12-24",
+      "eligibility": [],
+      "features": [],
+      "id": "job-cbre-298210",
+      "title": "Building Automation Systems Engineer",
+      "description": "Analyze performance and reliability of automated storage and retrieval systems, autonomous industrial vehicles, robotics, vision systems and maintenance programs; collaborate with operations and technical teams.",
+      "url": "https://careers.cbre.com/en_US/careers/JobDetail/Building-Automation-Systems-Engineer-Auburn-Hills-MI/298210",
+      "experience": "Experience with automated material handling, robotics, autonomous vehicles or vision systems preferred; strong analytical and communication skills emphasized. Manufacturing/automation experience preferred. No required years stated.",
+      "education": "Technical degree or equivalent preferred; engineering degree preferred but not required.",
+      "applicationEvidence": "official_apply_visible",
+      "details": "Alumni-oriented technical systems analysis; not a guaranteed first-job pathway. US work authorization without sponsorship required. No closing date stated.",
+      "verificationNote": "2026-12-24: Live official CBRE US regional inventory and individual job 298210 reviewed. Auburn Hills full-time posting dated Oct 6, 2026; exact job-specific Apply link visible. Final form not tested. Technical degree or equivalent and related experience appear under preferred qualifications; engineering degree is not required. No minimum years stated.",
+      "qualifications": {
+        "requiredYears": null,
+        "preferredYears": null,
+        "experienceText": "Automated material handling/robotics/vision experience preferred; analytical, technical communication and continuous improvement skills.",
+        "educationText": "Technical degree or equivalent preferred; engineering degree preferred but not required.",
+        "needsReview": false,
+        "equivalentAccepted": true,
+        "reviewBasis": "Live official individual posting with clearly labeled preferred qualifications and visible requisition-specific Apply; suitable for alumni with documented technical skills."
+      }
     }
   ],
-  "updatedAt": "2026-12-24T15:57:38.510Z",
+  "updatedAt": "2026-12-24T16:11:33.261Z",
   "schemaVersion": 2,
   "approvedHosts": {
     "Spectrum": [
@@ -4845,6 +4921,9 @@
     ],
     "Genesee County": [
       "geneseecountymi.applicantpro.com"
+    ],
+    "CBRE": [
+      "careers.cbre.com"
     ]
   }
 }
