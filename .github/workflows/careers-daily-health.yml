@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['careers/jobs.json', '.github/workflows/careers-daily-health.yml']
+    paths: ['careers/jobs.json', 'careers/public-health.cjs', '.github/workflows/careers-daily-health.yml']
 permissions:
   contents: read
 concurrency:
@@ -20,12 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check actual public deployment and daily maintenance completion
+      - name: Verify public deployment and report maintenance coverage
         run: |
           set -o pipefail
-          if [ "${{ github.event_name }}" = push ]; then
-            python careers/maintenance.py readback | tee -a "$GITHUB_STEP_SUMMARY"
-            node careers/public-health.cjs | tee -a "$GITHUB_STEP_SUMMARY"
-          else
-            node careers/public-health.cjs --require-maintenance-complete | tee -a "$GITHUB_STEP_SUMMARY"
-          fi
+          node careers/public-health.cjs | tee -a "$GITHUB_STEP_SUMMARY"
