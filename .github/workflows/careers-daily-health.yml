@@ -3,9 +3,7 @@ on:
   schedule:
     - cron: '15 18 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['careers/jobs.json', 'careers/public-health.cjs', '.github/workflows/careers-daily-health.yml']
+  # The daily check runs after maintenance; pushing job data can precede Pages deployment.
 permissions:
   contents: read
 concurrency:
