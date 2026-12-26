@@ -4524,7 +4524,7 @@
     ],
     "jobCommit": "b5ff1c7381f1e5cba73e4eb545d5d4153a8ec38d",
     "publication": "github_readback_matches",
-    "publicDeployment": "pending_independent_readback",
+    "publicDeployment": "live_page_spot_check_matches_key_changes_and_count; full_digest_not_checked",
     "sourceNames": [
       "Davison Community Schools",
       "Disc Replay",
@@ -4564,7 +4564,26 @@
     "completeInventories": 0,
     "sourceNotes": "33 actual source attempts, all partial or inaccessible, not complete inventories. Express individual follow-up yielded one verified eligible addition; ES MFG process technician location conflict remains unverified. No exhaustive inventory claim.",
     "scheduledRunFinding": "10 AM invocation completed after reporting 2/17 vacancy and 1/33 source checks, without persisting any outcomes. Direct manual publication worked.",
-    "jobBlobSha": "7e77c8f90435734334f90a714cd2128816526163"
+    "jobBlobSha": "7e77c8f90435734334f90a714cd2128816526163",
+    "publicSpotCheck": {
+      "date": "2026-12-26",
+      "publicUpdated": "December 26, 2026 at 10:16 AM EST",
+      "visibleCount": 113,
+      "newId": "job-express-14487481",
+      "correctedGmUrl": "https://search-careers.gm.com/en/jobs/jr-202620600/software-engineer/",
+      "removedId": "job-element-innovation-9e6827745b3a8204",
+      "confirmedCBREIds": [
+        "job-cbre-298209",
+        "job-cbre-298210"
+      ],
+      "note": "Live page showed removal and corrected GM link in 10:09 AM build; refreshed 10:16 AM build showed matching 113 total and exact new Express job link, plus both CBRE jobs. Independent full digest is scheduled separately."
+    },
+    "qualityCheck": {
+      "runId": 51967028060,
+      "conclusion": "success",
+      "metadataCommit": "fe05ab47d5ff4320a078fa91cc0ccaa53a663a1f",
+      "healthTriggerCommit": "f652b640baae06ea672b743609334a48f6f0e6d5"
+    }
   },
   "previousManualRecovery": {
     "date": "2026-12-25",
