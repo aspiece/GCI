@@ -2723,11 +2723,11 @@
       "name": "Express Employment Professionals – Flint",
       "officialUrl": "https://www.expresspros.com/us-michigan-flint/search-jobs",
       "lastAttemptedDate": "2026-12-26",
-      "lastSuccessfulReviewDate": null,
+      "lastSuccessfulReviewDate": "2026-12-26",
       "lastCompleteInventoryReviewDate": null,
       "inventoryScope": "partial",
       "outcome": "partial",
-      "notes": "910 S Center Rd, Flint. Check job-specific Apply pages for availability before listing.\n2026-12-26: Official Flint branch inventory retrieved; technical-adjacent quality, injection molding, mechanical assembly and fabrication leads identified for individual eligibility screening. No new publication yet.",
+      "notes": "910 S Center Rd, Flint. Check job-specific Apply pages for availability before listing.\n2026-12-26: Official Flint branch inventory retrieved; technical-adjacent quality, injection molding, mechanical assembly and fabrication leads identified for individual eligibility screening. No new publication yet.\n2026-12-26 individual follow-up: official Lapeer electrical-panel assembly detail 14487481 qualified (skills required, no mandatory years stated), identical 14487480 conservatively consolidated. Published one new vacancy with individual application option. Other examined Aluminum Fitter/Fabricator 14428958 and Roll Machine Operator 14428955 primarily manual fabrication/non-CNC metalwork, not established technology scope; fabrication estimator 14428953 detail older snapshot and not established as eligible. General quality-control and injection molding listings did not establish qualifying specialized controls/automation duties. Source remains partial.",
       "portalDiscoveryNeeded": false,
       "nextReviewPriority": "complete inventory"
     },
@@ -4465,7 +4465,7 @@
     "date": "2026-12-26",
     "status": "daily_priority_batch_and_source_attempts_saved",
     "startingVacancies": 113,
-    "currentVacancies": 112,
+    "currentVacancies": 113,
     "reviewedIds": [
       "job-1vg1kro",
       "job-1cycdrk",
@@ -4505,7 +4505,9 @@
     "recheckPendingIds": [
       "job-genesee-county-4236032"
     ],
-    "addedIds": [],
+    "addedIds": [
+      "job-express-14487481"
+    ],
     "removedIds": [
       "job-element-innovation-9e6827745b3a8204"
     ],
@@ -4517,9 +4519,10 @@
     ],
     "incrementalCommits": [
       "589589d79e82c683219250451b4ae99dcfe811b9",
-      "78ca5024c2ec0737b346bccf82752f9da2903f21"
+      "78ca5024c2ec0737b346bccf82752f9da2903f21",
+      "b5ff1c7381f1e5cba73e4eb545d5d4153a8ec38d"
     ],
-    "jobCommit": "78ca5024c2ec0737b346bccf82752f9da2903f21",
+    "jobCommit": "b5ff1c7381f1e5cba73e4eb545d5d4153a8ec38d",
     "publication": "github_readback_matches",
     "publicDeployment": "pending_independent_readback",
     "sourceNames": [
@@ -4559,8 +4562,9 @@
     ],
     "sourceAttempts": 33,
     "completeInventories": 0,
-    "sourceNotes": "Partial/inaccessible results recorded as attempts, not complete inventories. Further individual screening of technical leads remains.",
-    "scheduledRunFinding": "10 AM invocation completed after reporting 2/17 vacancy and 1/33 source checks, without persisting any outcomes. Direct manual publication worked."
+    "sourceNotes": "33 actual source attempts, all partial or inaccessible, not complete inventories. Express individual follow-up yielded one verified eligible addition; ES MFG process technician location conflict remains unverified. No exhaustive inventory claim.",
+    "scheduledRunFinding": "10 AM invocation completed after reporting 2/17 vacancy and 1/33 source checks, without persisting any outcomes. Direct manual publication worked.",
+    "jobBlobSha": "7e77c8f90435734334f90a714cd2128816526163"
   },
   "previousManualRecovery": {
     "date": "2026-12-25",
