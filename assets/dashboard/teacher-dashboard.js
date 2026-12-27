@@ -125,12 +125,13 @@ if(typeof document!=='undefined'){
       for(const field of section.fields){
         const box=document.createElement('div');box.className='field'+(['area','code','list','reminders'].includes(field.kind)?' wide':'');
         const label=document.createElement('label');label.htmlFor='field-'+field.key;label.textContent=field.label;box.append(label);
+        const rich=['area','text','list','reminders'].includes(field.kind);
         let el;if(field.kind==='mode'){el=document.createElement('select');for(const mode of ['debug','codehs']){const option=document.createElement('option');option.value=mode;option.textContent=mode==='debug'?'Local Python review':'CodeHS question';el.append(option);}}
-        else if(['area','code','list','reminders'].includes(field.kind)){el=document.createElement('textarea');if(field.kind==='code')el.className='code';}
+        else if(rich||field.kind==='code'){el=document.createElement('textarea');if(field.kind==='code')el.className='code';}
         else {el=document.createElement('input');el.type=field.kind==='number'?'number':field.kind==='url'?'url':'text';if(field.kind==='number'){el.min='1';el.max='180';}}
         el.id=label.htmlFor;el.value=P.display(field,P.get(editor,field.path));
         if(activeDate>today&&['qotd_answer','qotd_explanation'].includes(field.key)){el.disabled=true;el.placeholder='Available on or after the lesson date';}
-        el.addEventListener('input',()=>{P.set(editor,field.path,P.valueFor(field.kind,el.value));save();});box.append(el);grid.append(box);
+        el.addEventListener('input',()=>{P.set(editor,field.path,P.valueFor(field.kind,el.value));save();});if(rich&&!el.disabled)GCIRichEditor.mount(box,el,field);else box.append(el);grid.append(box);
       }
       d.append(grid);form.append(d);
     }

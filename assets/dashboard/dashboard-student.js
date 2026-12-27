@@ -112,7 +112,7 @@ const GCI = (() => {
 })();
 if(typeof module!=='undefined')module.exports=GCI;
 if(typeof document!=='undefined'){
-  const $=id=>document.getElementById(id),esc=GCI.escape;
+  const $=id=>document.getElementById(id),esc=GCI.escape,md=GCIMarkdown.inline,rich=GCIMarkdown.block;
   const defaultFeedUrl='https://script.google.com/macros/s/AKfycbw4Rj6Xqlz61dI8N8jg9v8ehWSgkbLsCLF1ZSUZHk1RzSGf_s5ZDutLj4KfqQYLzQ/exec';
   let data=null,tab='starter',preview=false,feedUrl='',inflight=false,lastKey=null,manual=null,lastSession=null,announcementTimer=null,soundContext=null,generation=0,lastAttempt=0,selectedDate='',showAllCourses=false,targetGroup='auto',focusPanel='task',focusContext='';
   const openCourses=new Map();
@@ -161,14 +161,14 @@ if(typeof document!=='undefined'){
   }
   let lastAutoPhaseKey='',manualTabPhaseKey='';
   function selectTab(next){tab=next;if(next==='focus')focusPanel='task';document.querySelectorAll('[data-tab]').forEach(b=>{const selected=b.dataset.tab===tab;b.setAttribute('aria-selected',String(selected));b.tabIndex=selected?0:-1;});$('activity-panel').setAttribute('aria-labelledby',`tab-${tab}`);renderContent();}
-  function link(url,label){const safe=GCI.safeUrl(url);return safe?`<a href="${esc(safe)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`:'';}
+  function link(url,label){const safe=GCI.safeUrl(url);return safe?`<a href="${esc(safe)}" target="_blank" rel="noopener noreferrer">${md(label,0,false)} ↗</a>`:'';}
   function viewedSession(){return GCI.contentSession(data,targetGroup);}
   function renderLearningTarget(){
     const session=viewedSession();
     const target=GCI.learningTargetForSession(data,session);
     const course=session==='3rd Session'?'AP':'Intro';
     $('learning-target').hidden=!data;
-    $('target-text').textContent=target||`No ${course} learning target is available for this date.`;
+    $('target-text').innerHTML=rich(target||`No ${course} learning target is available for this date.`);
     $('target-course').textContent=course;
   }
   function renderFocus(){
@@ -182,9 +182,9 @@ if(typeof document!=='undefined'){
     const resources=[{url:plan.resourceUrl,label:plan.resourceLabel||'Open work'},...(Array.isArray(plan.resources)?plan.resources:[])].filter((item,index,all)=>GCI.safeUrl(item.url)&&all.findIndex(other=>other.url===item.url)===index).slice(0,3);
     const resourceHtml=resources.length?`<nav class="focus-resource" aria-label="Today's resources"><strong>RESOURCES</strong>${resources.map(item=>link(item.url,item.label||'Open resource')).join('')}</nav>`:'';
     let content='';
-    if(focusPanel==='criteria')content=`<h1>Success criteria</h1><ul class="focus-criteria">${criteria.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`;
-    else if(focusPanel==='support')content=`<h1>Stuck? Start here</h1><ol class="focus-criteria"><li>Reread the instructions and error message.</li><li>Trace your code or test one input.</li><li>Explain what you tried to a partner.</li><li>Ask your instructor with your expected and actual results.</li></ol>${plan.hint?`<p class="focus-hint"><strong>Lesson hint:</strong> ${esc(plan.hint)}</p>`:''}${plan.helpRoutine?`<p class="focus-hint">${esc(plan.helpRoutine)}</p>`:''}`;
-    else content=`<h1>${esc(plan.title||'Focus')}</h1>${plan.task?`<p class="focus-task">${esc(plan.task)}</p>`:''}${steps.length?`<h2 class="focus-subheading">Today's checklist</h2><ul class="focus-steps focus-checklist">${steps.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>`:''}${resourceHtml}`;
+    if(focusPanel==='criteria')content=`<h1>Success criteria</h1><ul class="focus-criteria">${criteria.map(item=>`<li>${md(item)}</li>`).join('')}</ul>`;
+    else if(focusPanel==='support')content=`<h1>Stuck? Start here</h1><ol class="focus-criteria"><li>Reread the instructions and error message.</li><li>Trace your code or test one input.</li><li>Explain what you tried to a partner.</li><li>Ask your instructor with your expected and actual results.</li></ol>${plan.hint?`<div class="focus-hint lesson-markdown"><strong>Lesson hint:</strong>${rich(plan.hint)}</div>`:''}${plan.helpRoutine?`<div class="focus-hint lesson-markdown">${rich(plan.helpRoutine)}</div>`:''}`;
+    else content=`<h1>${md(plan.title||'Focus')}</h1>${plan.task?`<div class="focus-task lesson-markdown">${rich(plan.task)}</div>`:''}${steps.length?`<h2 class="focus-subheading">Today's checklist</h2><ul class="focus-steps focus-checklist">${steps.map(item=>`<li>${md(item)}</li>`).join('')}</ul>`:''}${resourceHtml}`;
     $('activity-panel').innerHTML=`<div class="focus-topline"><div class="eyebrow">FOCUS</div><div class="focus-controls" role="group" aria-label="Focus supports">${controls.map(([key,label])=>`<button data-focus-panel="${key}" aria-pressed="${focusPanel===key}">${esc(label)}</button>`).join('')}</div></div><div class="focus-view">${content}</div>`;
   }
   let qotdStage=0,qotdDate='';
@@ -194,7 +194,7 @@ if(typeof document!=='undefined'){
     const sourceUrl=GCI.safeUrl(q.sourceUrl);
     const title=mode==='codehs'?'CODEHS · QUESTION OF THE DAY':'PYTHON · DEBUGGING CHALLENGE';
     const choices=Array.isArray(q.choices)?q.choices:[];
-    $('activity-panel').innerHTML=`<div class="qotd"><div class="eyebrow">${title}</div><h1>${esc(q.title||'Daily Python Challenge')}</h1><p class="qotd-question">${esc(q.question)}</p>${q.code?`<pre class="qotd-code"><code>${esc(q.code)}</code></pre>`:''}${choices.length?`<div class="qotd-choices">${choices.map((choice,i)=>`<div class="${revealed&&i===correctIndex?'qotd-choice-correct':''}">${String.fromCharCode(65+i)}. ${esc(choice)}${revealed&&i===correctIndex?' ✓':''}</div>`).join('')}</div>`:''}<div class="qotd-stages"><button type="button" data-qotd-stage="0" aria-pressed="${!revealed}">Predict</button><button type="button" data-qotd-stage="1" aria-pressed="${revealed}">Reveal</button></div><p class="qotd-prompt">${revealed?'Compare your prediction, explain the bug or behavior, and discuss the correction.':'Predict the behavior on your whiteboard. Discuss possible errors and fixes with your table.'}</p>${revealed?`<div class="qotd-answer"><strong>${q.answer?'Answer: '+esc(q.answer):'Solution'}</strong><p>${esc(q.explanation||'Explain the result and how you would verify it.')}</p></div>`:''}${sourceUrl&&mode==='codehs'?`<div class="qotd-actions">${link(sourceUrl,'Open CodeHS QOTD')}</div>`:''}</div>`;
+    $('activity-panel').innerHTML=`<div class="qotd"><div class="eyebrow">${title}</div><h1>${md(q.title||'Daily Python Challenge')}</h1><div class="qotd-question lesson-markdown">${rich(q.question)}</div>${q.code?`<pre class="qotd-code"><code>${esc(q.code)}</code></pre>`:''}${choices.length?`<div class="qotd-choices">${choices.map((choice,i)=>`<div class="${revealed&&i===correctIndex?'qotd-choice-correct':''}">${String.fromCharCode(65+i)}. ${md(choice)}${revealed&&i===correctIndex?' ✓':''}</div>`).join('')}</div>`:''}<div class="qotd-stages"><button type="button" data-qotd-stage="0" aria-pressed="${!revealed}">Predict</button><button type="button" data-qotd-stage="1" aria-pressed="${revealed}">Reveal</button></div><p class="qotd-prompt">${revealed?'Compare your prediction, explain the bug or behavior, and discuss the correction.':'Predict the behavior on your whiteboard. Discuss possible errors and fixes with your table.'}</p>${revealed?`<div class="qotd-answer"><strong>${q.answer?'Answer: '+md(q.answer):'Solution'}</strong><div class="lesson-markdown">${rich(q.explanation||'Explain the result and how you would verify it.')}</div></div>`:''}${sourceUrl&&mode==='codehs'?`<div class="qotd-actions">${link(sourceUrl,'Open CodeHS QOTD')}</div>`:''}</div>`;
     $('activity-panel').querySelectorAll('[data-qotd-stage]').forEach(button=>button.onclick=()=>{qotdStage=Number(button.dataset.qotdStage);renderQotd(q);});
   }
   function renderContent(){
@@ -225,19 +225,19 @@ if(typeof document!=='undefined'){
     }
     if(!s){$('activity-panel').innerHTML=`<div class="empty"><h1>${tab==='brain'?'Brain Break':tab==='exit'?'Exit Ticket':'Daily Starter'}</h1><p>No ${tab==='brain'?'brain break':tab==='exit'?'exit ticket':'starter'} is scheduled for this date.</p></div>`;return;}
     if(tab==='starter'){
-      $('activity-panel').innerHTML=`<span class="chip">${esc(s.csFocus||'Computer Science')}</span><div class="eyebrow">${esc(s.lens||'DAILY STARTER')}</div><h1>${esc(s.techIcon||s.topic||'Let’s think together')}</h1>${s.iconRole?`<p class="context">${esc(s.iconRole)}</p>`:''}${s.iconContribution?`<p class="context">${esc(s.iconContribution)}</p>`:''}<div class="prompt">${esc(s.prompt)}</div><div class="context">${esc(s.context||'')}</div><div class="routine"><span>01 THINK</span><span>02 SHARE</span><span>03 BUILD</span></div><div id="deeper-content" class="deeper-content" hidden>${esc(s.goDeeper||'')}</div>`;
+      $('activity-panel').innerHTML=`<span class="chip">${md(s.csFocus||'Computer Science')}</span><div class="eyebrow">${md(s.lens||'DAILY STARTER')}</div><h1>${md(s.techIcon||s.topic||'Let’s think together')}</h1>${s.iconRole?`<div class="context lesson-markdown">${rich(s.iconRole)}</div>`:''}${s.iconContribution?`<div class="context lesson-markdown">${rich(s.iconContribution)}</div>`:''}<div class="prompt lesson-markdown">${rich(s.prompt)}</div><div class="context lesson-markdown">${rich(s.context||'')}</div><div class="routine"><span>01 THINK</span><span>02 SHARE</span><span>03 BUILD</span></div><div id="deeper-content" class="deeper-content lesson-markdown" hidden>${rich(s.goDeeper||'')}</div>`;
       $('deeper').hidden=!s.goDeeper;$('deeper').textContent='Go deeper';
     }else if(tab==='brain'){
       const category=String(s.category||'Creative'),theme=/movement/i.test(category)?'movement':/social|teamwork/i.test(category)?'social':/unplugged|CS/i.test(category)?'cs':'creative';
       const instructions=String(s.instructions||'').split(/(?<=[.!?])\s+/).filter(Boolean);
-      $('activity-panel').innerHTML=`<div class="arcade-mission arcade-${theme}"><div class="arcade-top"><span class="arcade-category">${esc(category)}</span><span>⚡ BRAIN BREAK LIVE</span></div><div class="arcade-icon" aria-hidden="true">${({movement:'↗',social:'✦',cs:'⌘',creative:'★'})[theme]}</div><h1>${esc(s.title||'Brain Break')}</h1><div class="arcade-label">YOUR MISSION</div><ol class="arcade-steps">${instructions.map(step=>`<li>${esc(step)}</li>`).join('')}</ol><div class="arcade-timing"><span>CHALLENGE TIME</span><strong id="arcade-clock">--:--</strong></div><div class="arcade-track"><div id="arcade-progress"></div></div><p class="arcade-return" id="arcade-return" hidden>${esc(s.returnCue||'Return to your workstation ready to learn.')}</p>${s.alternative?`<details class="arcade-alternative"><summary>Alternative way to participate</summary><p>${esc(s.alternative)}</p></details>`:''}<div class="arcade-controls"><button type="button" id="arcade-shuffle">Shuffle activity</button><button type="button" id="arcade-start">Start timer</button><button type="button" id="arcade-plus">+1 minute</button><button type="button" id="arcade-reset">Today's activity</button></div>${link(s.resourceUrl,'Open activity')}</div>`;
+      $('activity-panel').innerHTML=`<div class="arcade-mission arcade-${theme}"><div class="arcade-top"><span class="arcade-category">${md(category)}</span><span>⚡ BRAIN BREAK LIVE</span></div><div class="arcade-icon" aria-hidden="true">${({movement:'↗',social:'✦',cs:'⌘',creative:'★'})[theme]}</div><h1>${md(s.title||'Brain Break')}</h1><div class="arcade-label">YOUR MISSION</div>${/\n|^\s*(?:[-+*]\s|\d+\.\s|#|>)/.test(s.instructions||'')?`<div class="arcade-steps lesson-markdown">${rich(s.instructions)}</div>`:`<ol class="arcade-steps">${instructions.map(step=>`<li>${md(step)}</li>`).join('')}</ol>`}<div class="arcade-timing"><span>CHALLENGE TIME</span><strong id="arcade-clock">--:--</strong></div><div class="arcade-track"><div id="arcade-progress"></div></div><div class="arcade-return lesson-markdown" id="arcade-return" hidden>${rich(s.returnCue||'Return to your workstation ready to learn.')}</div>${s.alternative?`<details class="arcade-alternative"><summary>Alternative way to participate</summary><div class="lesson-markdown">${rich(s.alternative)}</div></details>`:''}<div class="arcade-controls"><button type="button" id="arcade-shuffle">Shuffle activity</button><button type="button" id="arcade-start">Start timer</button><button type="button" id="arcade-plus">+1 minute</button><button type="button" id="arcade-reset">Today's activity</button></div>${link(s.resourceUrl,'Open activity')}</div>`;
       $('arcade-shuffle').onclick=()=>{const pool=Array.isArray(data?.brainPool)&&data.brainPool.length?data.brainPool:brainAlternates;const next=pool.length===1?0:(brainLastAlternate+1+Math.floor(Math.random()*(pool.length-1)))%pool.length;brainLastAlternate=next;brainOverride=pool[next];brainTimer=null;renderContent();};
       $('arcade-start').onclick=()=>{const duration=Math.max(1,Number(s.duration)||5)*60;brainTimer={duration,ends:Date.now()+duration*1000};updateArcade();};
       $('arcade-plus').onclick=()=>{if(!brainTimer){const duration=Math.max(1,Number(s.duration)||5)*60;brainTimer={duration,ends:Date.now()+duration*1000};}brainTimer.duration+=60;brainTimer.ends+=60000;updateArcade();};
       $('arcade-reset').onclick=()=>{brainOverride=null;brainTimer=null;renderContent();};
       updateArcade();
     }else{
-      $('activity-panel').innerHTML=`<div class="eyebrow">REFLECT & CONNECT</div><h1>${esc(s.title||'Exit Ticket')}</h1><div class="prompt">${esc(s.prompt)}</div>${s.instructions?`<p class="context">${esc(s.instructions)}</p>`:''}${link(s.responseUrl,'Open response form')}`;
+      $('activity-panel').innerHTML=`<div class="eyebrow">REFLECT & CONNECT</div><h1>${md(s.title||'Exit Ticket')}</h1><div class="prompt lesson-markdown">${rich(s.prompt)}</div>${s.instructions?`<div class="context lesson-markdown">${rich(s.instructions)}</div>`:''}${link(s.responseUrl,'Open response form')}`;
     }
   }
   function shortDate(date,options={month:'short',day:'numeric'}){return new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US',{...options,timeZone:'UTC'});}
@@ -286,7 +286,7 @@ if(typeof document!=='undefined'){
   function renderReminders(){
     const el=$('reminders'),items=Array.isArray(data?.reminders)?data.reminders:[];
     el.hidden=!items.length;
-    el.innerHTML=items.length?`<h3 id="reminders-title">Announcements</h3><ul>${items.map(item=>`<li><strong>${esc(item.title)}</strong>${item.message?`<p>${esc(item.message)}</p>`:''}</li>`).join('')}</ul>`:'';
+    el.innerHTML=items.length?`<h3 id="reminders-title">Announcements</h3><ul>${items.map(item=>`<li><strong>${md(item.title)}</strong>${item.message?`<div class="lesson-markdown">${rich(item.message)}</div>`:''}</li>`).join('')}</ul>`:'';
     updateRightColumn();
   }
   function renderSchoolNotices(){
@@ -338,9 +338,8 @@ if(typeof document!=='undefined'){
     if(cue){
       const wrapping=left<=30;
       cue.hidden=!wrapping;
-      cue.textContent=left===0
-        ?(currentBrain().returnCue||'Return to your workstation ready to learn.')
-        :'Wrapping up · '+(currentBrain().returnCue||'Choose your next step before returning to work.');
+      const cueHtml=rich(left===0?(currentBrain().returnCue||'Return to your workstation ready to learn.'):'Wrapping up · '+(currentBrain().returnCue||'Choose your next step before returning to work.'));
+      if(cue.innerHTML!==cueHtml)cue.innerHTML=cueHtml;
     }
     const btn=$('arcade-start');if(btn)btn.textContent=brainTimer?'Restart timer':'Start timer';
   }

@@ -6,8 +6,10 @@
   <meta name="color-scheme" content="dark">
   <title>Classroom Dashboard · GCI</title>
   <link rel="stylesheet" href="assets/dashboard/dashboard.css?v=20261118-debug-starter">
+  <link rel="stylesheet" href="assets/dashboard/dashboard-markdown.css?v=1">
+  <script src="assets/dashboard/dashboard-markdown.js?v=1" defer></script>
   <script src="assets/dashboard/dashboard-content.js?v=20261226-json" defer></script>
-  <script src="assets/dashboard/dashboard-student.js?v=20261226-json" defer></script>
+  <script src="assets/dashboard/dashboard-student.js?v=20261226-markdown" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -28,7 +30,7 @@
         <button role="tab" id="tab-brain" aria-controls="activity-panel" aria-selected="false" tabindex="-1" data-tab="brain">Brain Break</button>
         <button role="tab" id="tab-exit" aria-controls="activity-panel" aria-selected="false" tabindex="-1" data-tab="exit">Exit Ticket</button>
       </nav>
-      <section id="learning-target" class="learning-target" aria-labelledby="target-course target-label" hidden><div class="target-heading"><span id="target-course" class="target-course">Intro</span><h2 id="target-label">Learning target</h2></div><p id="target-text"></p></section>
+      <section id="learning-target" class="learning-target" aria-labelledby="target-course target-label" hidden><div class="target-heading"><span id="target-course" class="target-course">Intro</span><h2 id="target-label">Learning target</h2></div><div id="target-text" class="lesson-markdown"></div></section>
       <article id="activity-panel" class="activity-card" role="tabpanel" aria-labelledby="tab-starter" tabindex="0"></article>
       <footer class="activity-footer"><span>Think · Share · Build</span><button id="deeper" hidden>Go deeper</button><span id="content-date"></span></footer>
     </section>

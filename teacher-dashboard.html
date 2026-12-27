@@ -6,9 +6,12 @@
 <meta name="description" content="Plan daily lessons and prepare classroom content updates.">
 <link rel="canonical" href="https://geneseelearninglab.com/teacher-dashboard.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="assets/dashboard/teacher-dashboard.css?v=1">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="assets/dashboard/teacher-dashboard.css?v=2">
 <script src="assets/dashboard/dashboard-content.js?v=20261226-json" defer></script>
-<script src="assets/dashboard/teacher-dashboard.js?v=1" defer></script>
+<link rel="stylesheet" href="assets/dashboard/dashboard-markdown.css?v=1">
+<script src="assets/dashboard/dashboard-markdown.js?v=1" defer></script>
+<script src="assets/dashboard/teacher-rich-editor.js?v=1" defer></script>
+<script src="assets/dashboard/teacher-dashboard.js?v=2" defer></script>
 </head>
 <body class="teacher-planner">
 <a class="skip-link" href="#lesson">Skip to lesson editor</a>
@@ -26,6 +29,7 @@
   <div id="planner-status" class="planner-status" role="status" aria-live="polite">Loading the classroom JSON.</div>
   <div class="planner-note"><strong>Drafts are saved on this device.</strong> They do not change the live student dashboard. Export the validated JSON and publish through your authenticated GitHub account or ask Jeff to publish it. Do not enter student records or private assessment answers.</div>
   <div id="editor-controls" hidden>
+    <p class="formatting-help">Use <strong>Visual</strong> to format text or <strong>Markdown</strong> to type or paste Markdown directly. Supports headings, bold, italic, strikethrough, lists, quotes, HTTPS links and code. Titles and one-item-per-line fields use inline formatting; code, URLs and numbers stay plain.</p>
     <div class="planner-toolbar"><label class="check-inline"><input type="checkbox" id="is-instructional"> Instructional day</label><button type="button" id="reset-day" class="secondary">Discard this day's draft</button></div>
     <form id="lesson-form" autocomplete="off"></form>
     <section class="planner-panel" aria-labelledby="csv-title">
