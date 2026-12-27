@@ -1,4 +1,4 @@
-/** Standalone, read-only feed for Classroom_Dashboard.html.
+/** School-authenticated, read-only dashboard service.
  * Deploy separately from the existing dashboard. See README.md before enabling.
  * Script properties: DASHBOARD_SPREADSHEET_ID, PUBLIC_FEED_ENABLED.
  */
@@ -16,41 +16,54 @@ const DASHBOARD_SESSIONS = [
   {name:'3rd Session',start:'12:05',end:'13:50'}
 ];
 
-function doGet(e) {
-  const params=e&&e.parameter||{};
-  const callback=params.callback;
-  if(callback&&!['gciDashboardFeed','gciDashboardCoursesFeed'].includes(callback))return ContentService.createTextOutput('Invalid callback.');
-  const requestId=/^\d{1,10}$/.test(params.requestId||'')?params.requestId:'';
-  let result;
-  try {
-    const selectedDate=params.date?dashboardValidDate_(params.date):'';
-    if(params.date&&!selectedDate)throw new Error('Invalid requested date');
-    const properties=PropertiesService.getScriptProperties();
-    if(properties.getProperty('PUBLIC_FEED_ENABLED')!=='true')throw new Error('Feed disabled');
-    const id=properties.getProperty('DASHBOARD_SPREADSHEET_ID');
-    if(!id)throw new Error('Missing spreadsheet configuration');
-    const mode=params.mode==='content'?'content':params.mode==='courses'?'courses':'full';
-    const cache=CacheService.getScriptCache(),key='dashboard:v11:split:'+mode+':'+id+':'+(selectedDate||'today');
-    const cached=cache.get(key);
-    const today=Utilities.formatDate(new Date(),'America/Detroit','yyyy-MM-dd');
-    result=cached?JSON.parse(cached):null;
-    if(!result||(mode==='courses'?result.date!==(selectedDate||today):result.today!==today)){
-      const ss=SpreadsheetApp.openById(id),now=new Date();
-      if(mode==='courses'){
-        const date=selectedDate||Utilities.formatDate(now,'America/Detroit','yyyy-MM-dd');
-        result={date:date,courses:dashboardCourseSummaries_(ss,date,'America/Detroit')};
-      }else result=dashboardData_(ss,now,selectedDate,mode==='content');
-      const encoded=JSON.stringify(result);
-      if(encoded.length<85000)cache.put(key,encoded,60);
-    }
-  } catch(error) {
-    console.error(error);
-    // Never expose stack traces, spreadsheet IDs, or authorization details.
-    result={error:'Dashboard feed unavailable. Check configuration in Apps Script.'};
+const DASHBOARD_SITE_='https://geneseelearninglab.com/';
+const DASHBOARD_TEMPLATE_='https://raw.githubusercontent.com/aspiece/GCI/main/assets/dashboard/student-template.txt';
+function dashboardSchoolEmail_(){
+  return String(Session.getActiveUser().getEmail()||'').trim().toLowerCase();
+}
+function requireSchool_(){
+  const email=dashboardSchoolEmail_();
+  if(!/^[^@\s]+@(geneseeisd\.org|students\.geneseeisd\.org)$/.test(email))throw Error('Sign in with your Genesee ISD school Google account.');
+  return email;
+}
+function requireDashboardOwner_(){
+  if(requireSchool_()!=='aspiece@geneseeisd.org')throw Error('Teacher-only setup.');
+}
+function doGet(e){
+  try{requireSchool_();}catch{
+    return HtmlService.createHtmlOutput('<h1>School Google account required</h1><p>Use your @geneseeisd.org or @students.geneseeisd.org account. Switch accounts if necessary.</p><p><a target="_top" href="https://geneseelearninglab.com/Classroom_Dashboard.html">Back to sign-in</a></p>').setTitle('School sign-in required').addMetaTag('viewport','width=device-width, initial-scale=1');
   }
-  const output=JSON.stringify(Object.assign({},result,{requestId:requestId})).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
-  return ContentService.createTextOutput(callback?callback+'('+output+');':output)
-    .setMimeType(callback?ContentService.MimeType.JAVASCRIPT:ContentService.MimeType.JSON);
+  const params=e&&e.parameter||{};
+  const initial=dashboardValidDate_(params.date)||'';
+  const template=UrlFetchApp.fetch(DASHBOARD_TEMPLATE_,{muteHttpExceptions:true});
+  if(template.getResponseCode()!==200||!template.getContentText().includes('id="classroom-assignments"'))throw Error('Classroom dashboard is temporarily unavailable. Try again shortly.');
+  const context=JSON.stringify({date:initial,webAppUrl:ScriptApp.getService().getUrl()}).replace(/</g,'\\u003c');
+  const html=template.getContentText().replace('<head>','<head><base href="'+DASHBOARD_SITE_+'" target="_self"><script>window.GCI_SCHOOL_CONTEXT='+context+';</script>');
+  return HtmlService.createHtmlOutput(html).setTitle('Classroom Dashboard | GCI').addMetaTag('viewport','width=device-width, initial-scale=1');
+}
+/** Only the authenticated school dashboard may request these allowlisted summaries. */
+function getDashboardData(mode,date,requestId){
+  requireSchool_();
+  if(!['content','courses'].includes(mode)||!/^\d{1,10}$/.test(String(requestId)))throw Error('Invalid request');
+  const selectedDate=date?dashboardValidDate_(date):'';
+  if(date&&!selectedDate)throw Error('Invalid requested date');
+  const properties=PropertiesService.getScriptProperties();
+  if(properties.getProperty('PUBLIC_FEED_ENABLED')!=='true')throw Error('Feed disabled');
+  const id=properties.getProperty('DASHBOARD_SPREADSHEET_ID');
+  if(!id)throw Error('Missing dashboard configuration');
+  const cache=CacheService.getScriptCache(),key='dashboard:v12:school:'+mode+':'+id+':'+(selectedDate||'today');
+  const cached=cache.get(key),today=Utilities.formatDate(new Date(),'America/Detroit','yyyy-MM-dd');
+  let result=cached?JSON.parse(cached):null;
+  if(!result||(mode==='courses'?result.date!==(selectedDate||today):result.today!==today)){
+    const ss=SpreadsheetApp.openById(id),now=new Date();
+    if(mode==='courses'){
+      const day=selectedDate||today;
+      result={date:day,courses:dashboardCourseSummaries_(ss,day,'America/Detroit')};
+    }else result=dashboardData_(ss,now,selectedDate,true);
+    const encoded=JSON.stringify(result);
+    if(encoded.length<85000)cache.put(key,encoded,60);
+  }
+  return JSON.parse(JSON.stringify(Object.assign({},result,{requestId:String(requestId)})));
 }
 
 function dashboardData_(ss,now,selectedDate,skipCourses) {
@@ -320,6 +333,7 @@ function dashboardGciClosed_(item){
  * Does not change existing rows, sharing settings, or PUBLIC_FEED_ENABLED.
  */
 function setupDashboardTabs(){
+  requireDashboardOwner_();
   const id=PropertiesService.getScriptProperties().getProperty('DASHBOARD_SPREADSHEET_ID');
   if(!id)throw new Error('Set DASHBOARD_SPREADSHEET_ID in Project Settings first.');
   const ss=SpreadsheetApp.openById(id);
@@ -342,6 +356,7 @@ function setupDashboardTabs(){
 
 /** Run from editor to identify course IDs; output stays in your private execution log. */
 function listDashboardClassroomCourses(){
+  requireDashboardOwner_();
   let token;
   do{
     const response=Classroom.Courses.list({teacherId:'me',courseStates:['ACTIVE'],pageSize:100,pageToken:token,fields:'nextPageToken,courses(id,name,section)'});
@@ -352,6 +367,7 @@ function listDashboardClassroomCourses(){
 
 /** Test privately in the editor before enabling the public feed. */
 function testDashboardFeed(){
+  requireDashboardOwner_();
   const id=PropertiesService.getScriptProperties().getProperty('DASHBOARD_SPREADSHEET_ID');
   const data=dashboardData_(SpreadsheetApp.openById(id),new Date());
   console.log(JSON.stringify({date:data.date,instructionalDay:data.instructionalDay,starter:!!data.starter,brainBreak:!!data.brain,exitTicket:!!data.exit,courses:data.courses.map(c=>({name:c.name,status:c.status,count:c.assignments.length,submissionCountsReady:c.assignments.filter(a=>a.submissions!==null).length}))},null,2));

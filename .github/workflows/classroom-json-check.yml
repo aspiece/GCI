@@ -11,6 +11,9 @@ on:
       - assets/dashboard/teacher-rich-editor.js
       - assets/dashboard/dashboard-markdown.*
       - data/classroom-content.json
+      - apps-script/classroom-dashboard/**
+      - assets/dashboard/student-template.txt
+      - tests/classroom-school-auth.test.cjs
       - apps-script/classroom-publisher/**
       - tests/classroom-publisher.test.cjs
       - tests/classroom-json*
@@ -27,7 +30,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test tests/classroom-json.test.cjs tests/teacher-dashboard.test.cjs tests/classroom-markdown.test.cjs tests/classroom-publisher.test.cjs
+      - run: node --test tests/classroom-json.test.cjs tests/teacher-dashboard.test.cjs tests/classroom-markdown.test.cjs tests/classroom-publisher.test.cjs tests/classroom-school-auth.test.cjs
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: npx playwright install --with-deps chromium
       - run: |

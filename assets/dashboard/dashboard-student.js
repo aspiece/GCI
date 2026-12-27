@@ -118,6 +118,8 @@ const GCI = (() => {
 if(typeof module!=='undefined')module.exports=GCI;
 if(typeof document!=='undefined'){
   const $=id=>document.getElementById(id),esc=GCI.escape,md=GCIMarkdown.inline,rich=GCIMarkdown.block;
+  const schoolContext=window.GCI_SCHOOL_CONTEXT||null;
+  const schoolRun=()=>window.google?.script?.run;
   const defaultFeedUrl='https://script.google.com/macros/s/AKfycbw4Rj6Xqlz61dI8N8jg9v8ehWSgkbLsCLF1ZSUZHk1RzSGf_s5ZDutLj4KfqQYLzQ/exec';
   let data=null,tab='starter',preview=false,feedUrl='',inflight=false,lastKey=null,manual=null,lastSession=null,announcementTimer=null,soundContext=null,generation=0,lastAttempt=0,selectedDate='',assignmentSession='all',targetGroup='auto',focusPanel='task',focusContext='';
   const openCourses=new Map();
@@ -405,6 +407,7 @@ if(typeof document!=='undefined'){
   // Show a recent validated snapshot immediately while the live feed refreshes.
   const snapshotKey='gci.dashboard.snapshot.v1';
   function restoreSnapshot(){
+    if(schoolContext)return;
     try{
       const saved=JSON.parse(store.get(snapshotKey));
       const today=GCI.localParts(new Date(),'America/Detroit').date;
@@ -417,6 +420,7 @@ if(typeof document!=='undefined'){
     }catch{return false;}
   }
   function saveSnapshot(payload){
+    if(schoolContext)return;
     try{
       const today=GCI.localParts(new Date(),'America/Detroit').date;
       if(payload.date!==today||JSON.stringify(payload).length>200000)return;
@@ -468,6 +472,10 @@ if(typeof document!=='undefined'){
       courseStatus(available===payload.courses.length&&available>0?'updated':available>0?'partial':'unavailable',token);
     };
     script.onerror=()=>{if(finish())courseStatus('unavailable',token,true);};
+    if(schoolContext){
+      const run=schoolRun();if(!run){script.onerror();return;}
+      run.withSuccessHandler(window.gciDashboardCoursesFeed).withFailureHandler(script.onerror).getDashboardData('courses',date,String(token));return;
+    }
     script.src=`${feedUrl}?callback=gciDashboardCoursesFeed&mode=courses&requestId=${token}&date=${encodeURIComponent(date)}&t=${Date.now()}`;
     document.head.appendChild(script);
   }
@@ -545,10 +553,12 @@ if(typeof document!=='undefined'){
       if(requestDate&&payload.date&&payload.date!==requestDate){fail('Update the Apps Script feed for date navigation. Showing the previously loaded date.');return;}
       try{if(payload.error)throw new Error(payload.error);apply(payload);saveSnapshot(payload);cleanup();status('Sheet fallback · Loading Classroom deadlines…');refreshCoursework(data.date);}catch{fail();}
     };
-    script.onerror=fail;script.src=`${feedUrl}?callback=gciDashboardFeed&mode=content&requestId=${token}${requestDate?'&date='+encodeURIComponent(requestDate):''}&t=${Date.now()}`;document.head.appendChild(script);
+    script.onerror=fail;
+    if(schoolContext){const run=schoolRun();if(!run){fail();return;}run.withSuccessHandler(window.gciDashboardFeed).withFailureHandler(fail).getDashboardData('content',requestDate,String(token));return;}
+    script.src=`${feedUrl}?callback=gciDashboardFeed&mode=content&requestId=${token}${requestDate?'&date='+encodeURIComponent(requestDate):''}&t=${Date.now()}`;document.head.appendChild(script);
   }
   function setDateBusy(busy){['date-previous','date-next','date-today','date-picker','published-lesson-date'].forEach(id=>$(id).disabled=busy);}
-  function chooseDate(value){if(inflight||!GCI.validDate(value))return;const today=GCI.localParts(new Date(),data?.timezone||'America/Detroit').date;selectedDate=value===today?'':value;const url=new URL(location.href);if(selectedDate)url.searchParams.set('date',selectedDate);else url.searchParams.delete('date');history.replaceState(null,'',url);refresh();}
+  function chooseDate(value){if(inflight||!GCI.validDate(value))return;const today=GCI.localParts(new Date(),data?.timezone||'America/Detroit').date;selectedDate=value===today?'':value;const url=new URL(location.href);if(selectedDate)url.searchParams.set('date',selectedDate);else url.searchParams.delete('date');if(schoolContext){window.google?.script?.history?.replace(null,selectedDate?{date:selectedDate}:{},'');}else history.replaceState(null,'',url);refresh();}
   $('date-previous').onclick=()=>chooseDate(GCI.addDays(data?.date||GCI.localParts(new Date()).date,-1));
   $('date-next').onclick=()=>chooseDate(GCI.addDays(data?.date||GCI.localParts(new Date()).date,1));
   $('date-today').onclick=()=>chooseDate(GCI.localParts(new Date(),data?.timezone||'America/Detroit').date);
@@ -608,7 +618,8 @@ if(typeof document!=='undefined'){
   tabs.forEach((button,i)=>{button.onclick=()=>{manualTabPhaseKey=currentPhase()?.key||'outside';selectTab(button.dataset.tab);};button.onkeydown=event=>{let index;if(event.key==='ArrowRight')index=(i+1)%tabs.length;else if(event.key==='ArrowLeft')index=(i+tabs.length-1)%tabs.length;else if(event.key==='Home')index=0;else if(event.key==='End')index=tabs.length-1;else return;event.preventDefault();tabs[index].focus();manualTabPhaseKey=currentPhase()?.key||'outside';selectTab(tabs[index].dataset.tab);};});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();renderCountdown();if(!inflight)refresh();}});
   feedUrl=GCI.validFeed(store.get('gci.dashboard.feed'))||defaultFeedUrl;preview=new URLSearchParams(location.search).get('preview')==='1';
-  const linkedDate=new URLSearchParams(location.search).get('date');if(GCI.validDate(linkedDate))selectedDate=linkedDate;
+  if(schoolContext){preview=false;document.querySelector('.assignment-jump').addEventListener('click',e=>{e.preventDefault();$('classroom-assignments').scrollIntoView();$('classroom-assignments').focus();});}
+  const linkedDate=schoolContext?schoolContext.date:new URLSearchParams(location.search).get('date');if(GCI.validDate(linkedDate))selectedDate=linkedDate;
   if(!preview&&useSheet&&!selectedDate)restoreSnapshot();
   refresh();tick();renderCountdown();setInterval(tick,1000);setInterval(renderCountdown,250);setInterval(refresh,300000);setInterval(checkPublishedContent,45000);
 }
