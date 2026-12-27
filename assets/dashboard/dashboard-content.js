@@ -104,6 +104,10 @@ const GCIContent = (() => {
     const closed=x=>['genesee career institute','gci','all schools'].includes(x.school.toLowerCase())&&!/half.?day|early (release|dismissal)|virtual/i.test(x.event)&&/no (school|students|regular school)|closed|holiday|winter break|spring break/i.test(x.event);
     const events=eventsFor(date);return {date,status,events,closed:events.some(closed),todayClosed:eventsFor(today).some(closed)};
   }
-  return {validate,validateQuickLinks,quickLinks,payload,parseCalendar,schoolCalendar,parseCsv:csvRows,iso,courseNames};
+  function publishedLessons(bundle,calendarRows){
+    return Object.entries(bundle?.days||{}).filter(([date,day])=>day.instructionalDay&&(day.starter||day.qotd||day.focusPlans?.shared||day.focusPlans?.third||day.brain||day.exit||day.learningTargets?.shared||day.learningTargets?.third)&&(!calendarRows?.length||!schoolCalendar(calendarRows,date,date,'snapshot').closed)).map(([date,day])=>({date,title:day.qotd?.title||day.focusPlans?.shared?.title||day.focusPlans?.third?.title||day.starter?.topic||day.brain?.title||day.exit?.title||'Published lesson'})).sort((a,b)=>a.date.localeCompare(b.date));
+  }
+  function lessonNeighbors(entries,date){return {previous:entries.filter(x=>x.date<date).at(-1)||null,next:entries.find(x=>x.date>date)||null};}
+  return {validate,validateQuickLinks,quickLinks,publishedLessons,lessonNeighbors,payload,parseCalendar,schoolCalendar,parseCsv:csvRows,iso,courseNames};
 })();
 if(typeof module!=='undefined')module.exports=GCIContent;

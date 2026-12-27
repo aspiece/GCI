@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Classroom Dashboard · GCI</title>
-  <link rel="stylesheet" href="assets/dashboard/dashboard.css?v=20261227-session-selector">
+  <link rel="stylesheet" href="assets/dashboard/dashboard.css?v=20261227-lesson-browser">
   <link rel="stylesheet" href="assets/dashboard/dashboard-markdown.css?v=2">
   <script src="assets/dashboard/dashboard-markdown.js?v=1" defer></script>
-  <script src="assets/dashboard/dashboard-content.js?v=20261226-publish" defer></script>
-  <script src="assets/dashboard/dashboard-student.js?v=20261227-session-selector" defer></script>
+  <script src="assets/dashboard/dashboard-content.js?v=20261227-lesson-browser" defer></script>
+  <script src="assets/dashboard/dashboard-student.js?v=20261227-lesson-browser" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -24,6 +24,7 @@
   <div id="connection" role="status" class="connection">Connecting to class content…</div>
   <main class="layout">
     <section class="activity">
+      <div class="lesson-browser" id="lesson-browser" hidden><label for="published-lesson-date">Browse published lessons</label><select id="published-lesson-date" aria-label="Browse published lessons"></select></div>
       <nav class="tabs" role="tablist" aria-label="Activity content">
         <button role="tab" id="tab-starter" aria-controls="activity-panel" aria-selected="true" tabindex="0" data-tab="starter">Daily Starter</button>
         <button role="tab" id="tab-focus" aria-controls="activity-panel" aria-selected="false" tabindex="-1" data-tab="focus">Focus</button>

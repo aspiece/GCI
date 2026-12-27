@@ -202,6 +202,21 @@ if(typeof document!=='undefined'){
     $('activity-panel').innerHTML=`<div class="qotd"><div class="eyebrow">${title}</div><h1>${md(q.title||'Daily Python Challenge')}</h1><div class="qotd-question lesson-markdown">${rich(q.question)}</div>${q.code?`<pre class="qotd-code"><code>${esc(q.code)}</code></pre>`:''}${choices.length?`<div class="qotd-choices">${choices.map((choice,i)=>`<div class="${revealed&&i===correctIndex?'qotd-choice-correct':''}">${String.fromCharCode(65+i)}. ${md(choice)}${revealed&&i===correctIndex?' ✓':''}</div>`).join('')}</div>`:''}<div class="qotd-stages"><button type="button" data-qotd-stage="0" aria-pressed="${!revealed}">Predict</button><button type="button" data-qotd-stage="1" aria-pressed="${revealed}">Reveal</button></div><p class="qotd-prompt">${revealed?'Compare your prediction, explain the bug or behavior, and discuss the correction.':'Predict the behavior on your whiteboard. Discuss possible errors and fixes with your table.'}</p>${revealed?`<div class="qotd-answer"><strong>${q.answer?'Answer: '+md(q.answer):'Solution'}</strong><div class="lesson-markdown">${rich(q.explanation||'Explain the result and how you would verify it.')}</div></div>`:''}${sourceUrl&&mode==='codehs'?`<div class="qotd-actions">${link(sourceUrl,'Open CodeHS QOTD')}</div>`:''}</div>`;
     $('activity-panel').querySelectorAll('[data-qotd-stage]').forEach(button=>button.onclick=()=>{qotdStage=Number(button.dataset.qotdStage);renderQotd(q);});
   }
+  let lessonEntries=[];
+  function renderLessonBrowser(){
+    const browser=$('lesson-browser'),select=$('published-lesson-date');
+    lessonEntries=staticBundle?GCIContent.publishedLessons(staticBundle,lastLiveCalendarRows||calendarRows):[];
+    browser.hidden=!lessonEntries.length;select.replaceChildren();
+    if(!lessonEntries.length)return;
+    const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='Choose a lesson date';select.append(placeholder);
+    let month='',group;
+    for(const entry of lessonEntries){
+      const key=entry.date.slice(0,7);
+      if(key!==month){month=key;group=document.createElement('optgroup');group.label=shortDate(entry.date,{month:'long',year:'numeric'});select.append(group);}
+      const opt=document.createElement('option');opt.value=entry.date;opt.textContent=shortDate(entry.date,{weekday:'short',month:'short',day:'numeric'})+' · '+String(entry.title).slice(0,100);group.append(opt);
+    }
+    select.value=lessonEntries.some(x=>x.date===data?.date)?data.date:'';
+  }
   function renderContent(){
     $('deeper').hidden=true;
     renderLearningTarget();
@@ -210,12 +225,12 @@ if(typeof document!=='undefined'){
     if(tab==='brain'&&brainContext!==data.date){brainContext=data.date;brainOverride=null;brainTimer=null;brainLastAlternate=-1;}
     const s=tab==='brain'?currentBrain():data[tab];
     if(!data.instructionalDay){
-      const today=GCI.localParts(new Date(),data.timezone||'America/Detroit').date;
-      const day=new Date(data.date+'T12:00:00Z').getUTCDay();
-      const offset=day===6?2:day===0?1:1;
-      const next=GCI.addDays(data.date,offset);
-      $('activity-panel').innerHTML=`<div class="empty"><div class="eyebrow">CLASS CALENDAR</div><h1>No class scheduled for ${esc(shortDate(data.date,{weekday:'long',month:'long',day:'numeric'}))}</h1><p>The instructional activities are hidden because this date is marked as a non-instructional day.</p><p class="context">You can preview another date without changing the class schedule.</p><button type="button" id="preview-next-day">Preview ${esc(shortDate(next,{weekday:'long',month:'short',day:'numeric'}))}</button></div>`;
-      $('preview-next-day').onclick=()=>chooseDate(next);
+      const neighbors=typeof GCIContent==='undefined'?{previous:null,next:null}:GCIContent.lessonNeighbors(lessonEntries,data.date);
+      const previous=neighbors.previous,next=neighbors.next;
+      const shortcut=(entry,id,label)=>entry?`<button type="button" class="lesson-jump" id="${id}"><span>${label} · ${esc(shortDate(entry.date,{weekday:'short',month:'short',day:'numeric'}))}</span><small>${esc(entry.title)}</small></button>`:'';
+      $('activity-panel').innerHTML=`<div class="empty"><div class="eyebrow">CLASS CALENDAR</div><h1>No class scheduled for ${esc(shortDate(data.date,{weekday:'long',month:'long',day:'numeric'}))}</h1><p>No lesson is scheduled for this date. Your published lessons are still available to review.</p><div class="lesson-jump-list">${shortcut(previous,'preview-previous-day','Previous lesson')}${shortcut(next,'preview-next-day','Next lesson')}</div><p class="context">${lessonEntries.length?'Choose a published lesson above or use the date picker. Reviewing a lesson does not change the class schedule.':'Use the date picker to review another class date.'}</p></div>`;
+      if(previous)$('preview-previous-day').onclick=()=>chooseDate(previous.date);
+      if(next)$('preview-next-day').onclick=()=>chooseDate(next.date);
       return;
     }
     if(tab==='focus'){renderFocus();return;}
@@ -385,7 +400,7 @@ if(typeof document!=='undefined'){
   }
   function apply(next){
     data=GCI.validate(next);$('app-title').textContent=data.title||'Classroom Dashboard';$('content-date').textContent=shortDate(data.date);
-    renderContent();renderCourses();renderQuickLinks();renderReminders();renderSchoolNotices();tick();
+    renderLessonBrowser();renderContent();renderCourses();renderQuickLinks();renderReminders();renderSchoolNotices();tick();
   }
   // Show a recent validated snapshot immediately while the live feed refreshes.
   const snapshotKey='gci.dashboard.snapshot.v1';
@@ -465,7 +480,7 @@ if(typeof document!=='undefined'){
       const next=GCIContent.payload(staticBundle,date,today,calendar);
       const changed=next.instructionalDay!==data.instructionalDay||next.todayInstructionalDay!==data.todayInstructionalDay;
       data.schoolCalendar=calendar;data.instructionalDay=next.instructionalDay;data.todayInstructionalDay=next.todayInstructionalDay;data.qotdStatus=next.qotdStatus;
-      if(changed)renderContent();
+      renderLessonBrowser();if(changed||!data.instructionalDay)renderContent();
       renderSchoolNotices();renderCourses();tick();
       staticState.calendar='updated';reportStatic();
     }catch{
@@ -532,12 +547,13 @@ if(typeof document!=='undefined'){
     };
     script.onerror=fail;script.src=`${feedUrl}?callback=gciDashboardFeed&mode=content&requestId=${token}${requestDate?'&date='+encodeURIComponent(requestDate):''}&t=${Date.now()}`;document.head.appendChild(script);
   }
-  function setDateBusy(busy){['date-previous','date-next','date-today','date-picker'].forEach(id=>$(id).disabled=busy);}
+  function setDateBusy(busy){['date-previous','date-next','date-today','date-picker','published-lesson-date'].forEach(id=>$(id).disabled=busy);}
   function chooseDate(value){if(inflight||!GCI.validDate(value))return;const today=GCI.localParts(new Date(),data?.timezone||'America/Detroit').date;selectedDate=value===today?'':value;const url=new URL(location.href);if(selectedDate)url.searchParams.set('date',selectedDate);else url.searchParams.delete('date');history.replaceState(null,'',url);refresh();}
   $('date-previous').onclick=()=>chooseDate(GCI.addDays(data?.date||GCI.localParts(new Date()).date,-1));
   $('date-next').onclick=()=>chooseDate(GCI.addDays(data?.date||GCI.localParts(new Date()).date,1));
   $('date-today').onclick=()=>chooseDate(GCI.localParts(new Date(),data?.timezone||'America/Detroit').date);
   $('date-picker').onchange=()=>chooseDate($('date-picker').value);
+  $('published-lesson-date').onchange=()=>{const date=$('published-lesson-date').value;if(date)chooseDate(date);};
   $('refresh').onclick=refresh;
   $('timer-open').onclick=()=>{renderCountdown();openCountdown();};
   $('timer-close').onclick=()=>$('countdown-dialog').close();
