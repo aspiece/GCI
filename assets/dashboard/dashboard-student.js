@@ -500,6 +500,16 @@ if(typeof document!=='undefined'){
     inflight=false;$('refresh').disabled=false;setDateBusy(false);reportStatic();
     refreshCoursework(date);refreshSchoolCalendar(date,today,token);
   }
+  let contentCheck=false,lastContentRaw='';
+  async function checkPublishedContent(){
+    if(contentCheck||inflight||preview||useSheet||!staticBundle||!data?.staticContent||document.hidden)return;
+    contentCheck=true;const token=generation,date=data.date;
+    try{const raw=await fetchText(contentUrl);if(token!==generation||inflight||data?.date!==date||!data.staticContent||raw===lastContentRaw)return;
+      const next=GCIContent.validate(JSON.parse(raw));lastContentRaw=raw;
+      if(JSON.stringify(next)===JSON.stringify(staticBundle))return;
+      staticBundle=next;const current=GCIContent.payload(next,date,data.today||date,data.schoolCalendar);current.courses=data.courses;apply(current);staticState.content='ready';reportStatic();
+    }catch{/* Keep the last valid content when a deployment or network request is incomplete. */}finally{contentCheck=false;}
+  }
   function refresh(){
     if(inflight)return;
     if(preview){apply(GCI.sample(new Date(),selectedDate));status('PREVIEW · Sample activities and fictional assignments. Not connected to live data.','preview');return;}
@@ -586,5 +596,5 @@ if(typeof document!=='undefined'){
   feedUrl=GCI.validFeed(store.get('gci.dashboard.feed'))||defaultFeedUrl;preview=new URLSearchParams(location.search).get('preview')==='1';
   const linkedDate=new URLSearchParams(location.search).get('date');if(GCI.validDate(linkedDate))selectedDate=linkedDate;
   if(!preview&&useSheet&&!selectedDate)restoreSnapshot();
-  refresh();tick();renderCountdown();setInterval(tick,1000);setInterval(renderCountdown,250);setInterval(refresh,300000);
+  refresh();tick();renderCountdown();setInterval(tick,1000);setInterval(renderCountdown,250);setInterval(refresh,300000);setInterval(checkPublishedContent,45000);
 }

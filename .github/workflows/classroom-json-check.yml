@@ -1,7 +1,7 @@
 name: Classroom JSON checks
 on:
   push:
-    branches: [classroom-json-migration, main]
+    branches: [classroom-json-migration, classroom-publisher, main]
     paths:
       - Classroom_Dashboard.html
       - teacher-dashboard.html
@@ -11,6 +11,8 @@ on:
       - assets/dashboard/teacher-rich-editor.js
       - assets/dashboard/dashboard-markdown.*
       - data/classroom-content.json
+      - apps-script/classroom-publisher/**
+      - tests/classroom-publisher.test.cjs
       - tests/classroom-json*
       - tests/teacher-dashboard.test.cjs
       - .github/workflows/classroom-json-check.yml
@@ -25,7 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node --test tests/classroom-json.test.cjs tests/teacher-dashboard.test.cjs tests/classroom-markdown.test.cjs
+      - run: node --test tests/classroom-json.test.cjs tests/teacher-dashboard.test.cjs tests/classroom-markdown.test.cjs tests/classroom-publisher.test.cjs
       - run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: npx playwright install --with-deps chromium
       - run: |

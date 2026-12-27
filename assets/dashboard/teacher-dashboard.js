@@ -95,6 +95,9 @@ if(typeof document!=='undefined'){
   const today=(()=>{const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return parts.year+'-'+parts.month+'-'+parts.day;})();
   let bundle,drafts={},activeDate=today,editor=null,pending=null,monthDate,linkDraft;
   const storeKey='gci.teacher.lesson-drafts.v1',linkStoreKey='gci.teacher.quick-links.v1';
+  const publishContext=window.GCI_PUBLISH_CONTEXT,live=Boolean(publishContext&&typeof google!=='undefined'&&google.script?.run);let publishedSha='',saving=false;
+  const server=(name,arg)=>new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[name](...(arg===undefined?[]:[arg])));
+  const dateUrl=date=>live?new URL('?date='+encodeURIComponent(date),publishContext.webAppUrl).href:new URL('?date='+encodeURIComponent(date),location.href).href;
   const status=(message,error=false)=>{$('planner-status').textContent=message;$('planner-status').classList.toggle('error',error);};
   const current=date=>drafts[date]||bundle.days[date];
   function persist(){
@@ -145,7 +148,7 @@ if(typeof document!=='undefined'){
   }
   $('add-quick-link').onclick=()=>{if(linkDraft.length>=20)return;linkDraft.push({label:'',url:''});buildLinks();saveLinks();$('quick-link-'+(linkDraft.length-1)+'-label').focus();};
   $('reset-quick-links').onclick=()=>{if(!confirm('Discard local Quick Links changes and restore the published list?'))return;linkDraft=C.quickLinks(bundle);try{localStorage.removeItem(linkStoreKey);}catch{}buildLinks();$('quick-links-state').classList.remove('error');$('quick-links-state').textContent='Published Quick Links restored.';};
-  document.querySelector('.quick-manager-jump').addEventListener('click',()=>{$('quick-links-details').open=true;});
+  document.querySelector('.quick-manager-jump').addEventListener('click',event=>{event.preventDefault();$('quick-links-details').open=true;$('quick-links-manager').scrollIntoView({block:'start'});$('quick-links-details').querySelector('summary').focus();});
   function buildForm(){
     const form=$('lesson-form');form.replaceChildren();
     for(const [index,section] of P.sections.entries()){
@@ -168,7 +171,7 @@ if(typeof document!=='undefined'){
   function selectDate(date){
     if(!C.iso(date))return status('Choose a valid date.',true);
     activeDate=date;monthDate=date.slice(0,7)+'-01';editor=P.forEdit(current(date));
-    const url=new URL(location.href);url.searchParams.set('date',date);history.replaceState(null,'',url);
+    if(live){google.script.history.replace({}, {date}, '');}else{const url=new URL(location.href);url.searchParams.set('date',date);history.replaceState(null,'',url);}
     $('lesson-date').value=date;$('lesson-title').textContent=fmt(date,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
     $('lesson-subtitle').textContent=bundle.days[date]?'Existing lesson date':'Unplanned date · create a new lesson draft';
     $('is-instructional').checked=editor.instructionalDay;
@@ -184,7 +187,7 @@ if(typeof document!=='undefined'){
   $('lesson-date').onchange=e=>selectDate(e.target.value);
   $('is-instructional').onchange=e=>{editor.instructionalDay=e.target.checked;save();};
   $('reset-day').onclick=()=>{if(!drafts[activeDate])return status('No local draft to discard.');if(confirm('Discard this local draft and restore the published plan?')){delete drafts[activeDate];persist();selectDate(activeDate);}};
-  $('copy-link').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);status('Edit link copied. Local drafts are not included.');}catch{status('Use the address bar to copy the date-specific edit link.',true);}};
+  $('copy-link').onclick=async()=>{try{await navigator.clipboard.writeText(dateUrl(activeDate));status('Edit link copied. Local drafts are not included.');}catch{status('Use the address bar to copy the date-specific edit link.',true);}};
   $('csv-template').onclick=()=>download('classroom-lesson-template.csv',P.csvTemplate(),'text/csv');
   $('csv-input').onchange=async e=>{
     pending=null;$('apply-import').hidden=true;$('csv-preview').hidden=true;
@@ -199,7 +202,15 @@ if(typeof document!=='undefined'){
   };
   $('apply-import').onclick=()=>{if(!pending)return;const n=Object.keys(pending).length;Object.assign(drafts,pending);pending=null;persist();$('csv-preview').hidden=true;$('apply-import').hidden=true;$('csv-input').value='';selectDate(activeDate);status(n+' lesson drafts imported. Nothing was published.');};
   $('export-json').onclick=()=>{try{const out=P.publish(bundle,drafts,today,linkDraft);download('classroom-content.json',JSON.stringify(out,null,2)+'\n','application/json');status('Validated JSON downloaded. Publish it through the authenticated GitHub content folder.');}catch(error){status('Export stopped: '+error.message,true);}};
-  (async()=>{try{const response=await fetch('data/classroom-content.json',{cache:'no-cache'});if(!response.ok)throw Error('Unable to load lesson file');bundle=C.validate(await response.json());try{const saved=JSON.parse(localStorage.getItem(storeKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))drafts=saved;}catch{}
-    loadLinks();$('editor-controls').hidden=false;const requested=new URLSearchParams(location.search).get('date');selectDate(C.iso(requested)?requested:today);
+  $('save-live').onclick=async()=>{
+    if(!live||saving)return;
+    let candidate;try{candidate=P.publish(bundle,drafts,today,linkDraft);}catch(error){status('Save stopped: '+error.message,true);return;}
+    saving=true;$('save-live').disabled=true;$('editor-controls').inert=true;$('lesson-date').disabled=true;document.querySelector('.planner-sidebar').inert=true;status('Saving and publishing to the student dashboard…');
+    try{const result=await server('publishLessonContent',{expectedSha:publishedSha,bundle:candidate});bundle=C.validate(result.bundle);publishedSha=result.sha;drafts={};persist();try{localStorage.removeItem(linkStoreKey);}catch{}loadLinks();selectDate(activeDate);status(result.unchanged?'No changes to publish.':'Saved and committed to GitHub. Student dashboard refreshes when the new version is deployed.');}
+    catch(error){status('Save did not complete: '+(error?.message||'Please reload and try again.')+' Local drafts kept.',true);}
+    finally{saving=false;$('save-live').disabled=false;$('editor-controls').inert=false;$('lesson-date').disabled=false;document.querySelector('.planner-sidebar').inert=false;}
+  };
+  (async()=>{try{if(live){const result=await server('getLessonContent');bundle=C.validate(result.bundle);publishedSha=result.sha;$('save-live').hidden=false;$('offline-note').hidden=true;$('live-note').hidden=false;}else{const response=await fetch('data/classroom-content.json',{cache:'no-cache'});if(!response.ok)throw Error('Unable to load lesson file');bundle=C.validate(await response.json());}try{const saved=JSON.parse(localStorage.getItem(storeKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))drafts=saved;}catch{}
+    loadLinks();$('editor-controls').hidden=false;const requested=live?publishContext.date:new URLSearchParams(location.search).get('date');selectDate(C.iso(requested)?requested:today);
   }catch(error){status(error.message,true);$('lesson-title').textContent='Lesson content unavailable';}})();
 }

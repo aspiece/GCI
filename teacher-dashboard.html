@@ -6,12 +6,12 @@
 <meta name="description" content="Plan daily lessons and prepare classroom content updates.">
 <link rel="canonical" href="https://geneseelearninglab.com/teacher-dashboard.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="assets/dashboard/teacher-dashboard.css?v=3">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="assets/dashboard/teacher-dashboard.css?v=4">
 <script src="assets/dashboard/dashboard-content.js?v=20261226-links" defer></script>
 <link rel="stylesheet" href="assets/dashboard/dashboard-markdown.css?v=1">
 <script src="assets/dashboard/dashboard-markdown.js?v=1" defer></script>
 <script src="assets/dashboard/teacher-rich-editor.js?v=1" defer></script>
-<script src="assets/dashboard/teacher-dashboard.js?v=3" defer></script>
+<script src="assets/dashboard/teacher-dashboard.js?v=4" defer></script>
 </head>
 <body class="teacher-planner">
 <a class="skip-link" href="#lesson">Skip to lesson editor</a>
@@ -25,9 +25,10 @@
 </aside>
 <section class="planner-main" id="lesson" aria-labelledby="lesson-title">
   <div class="lesson-heading"><div><p class="planner-kicker">DAILY LESSON PLAN</p><h1 id="lesson-title">Loading lessons…</h1><p id="lesson-subtitle">Choose a date to begin.</p></div>
-  <div class="planner-actions"><a id="student-link" class="planner-button secondary" href="Classroom_Dashboard.html" target="_blank" rel="noopener noreferrer">View published day</a><button type="button" id="copy-link">Copy edit link</button></div></div>
+  <div class="planner-actions"><a id="student-link" class="planner-button secondary" href="Classroom_Dashboard.html" target="_blank" rel="noopener noreferrer">View published day</a><button type="button" id="copy-link">Copy edit link</button><button type="button" id="save-live" hidden>Save &amp; publish</button></div></div>
   <div id="planner-status" class="planner-status" role="status" aria-live="polite">Loading the classroom JSON.</div>
-  <div class="planner-note"><strong>Drafts are saved on this device.</strong> They do not change the live student dashboard. Export the validated JSON and publish through your authenticated GitHub account or ask Jeff to publish it. Do not enter student records or private assessment answers.</div>
+  <div class="planner-note" id="offline-note"><strong>Drafts are saved on this device.</strong> They do not change the live student dashboard. Export the validated JSON and publish through your authenticated GitHub account or ask Jeff to publish it. Do not enter student records or private assessment answers.</div>
+  <div class="planner-note" id="live-note" hidden><strong>Signed-in publisher.</strong> Save &amp; publish sends all current lesson and Quick Links drafts to the student dashboard. Published content is public. Do not include private student records or future assessment answers. GitHub Pages may take a minute or two to refresh.</div>
   <div id="editor-controls" hidden>
     <section id="quick-links-manager" class="planner-panel" aria-labelledby="quick-links-heading">
       <details id="quick-links-details"><summary id="quick-links-heading">Quick Links (all lesson dates)</summary><p>Manage the links students see in the dashboard sidebar. Use public HTTPS links only. These links are shared across all dates; changes are local until you publish the JSON.</p><div id="quick-links-state" class="planner-status" role="status" aria-live="polite"></div><div id="quick-links-list"></div><div class="planner-actions"><button type="button" id="add-quick-link">Add link</button><button type="button" id="reset-quick-links" class="secondary">Restore published links</button></div></details>
