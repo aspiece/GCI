@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Classroom Dashboard · GCI</title>
-  <link rel="stylesheet" href="assets/dashboard/dashboard.css?v=20261227-assignments">
+  <link rel="stylesheet" href="assets/dashboard/dashboard.css?v=20261227-session-selector">
   <link rel="stylesheet" href="assets/dashboard/dashboard-markdown.css?v=2">
   <script src="assets/dashboard/dashboard-markdown.js?v=1" defer></script>
   <script src="assets/dashboard/dashboard-content.js?v=20261226-publish" defer></script>
-  <script src="assets/dashboard/dashboard-student.js?v=20261227-assignments" defer></script>
+  <script src="assets/dashboard/dashboard-student.js?v=20261227-session-selector" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -39,7 +39,7 @@
     <section id="reminders" class="reminders" aria-labelledby="reminders-title" hidden></section>
     <section id="classroom-assignments" class="deadlines" aria-labelledby="due-title" tabindex="-1">
       <div class="aside-heading"><div><div class="eyebrow">PLAN AHEAD</div><h2 id="due-title">Classroom Assignments</h2><div id="week-label" class="muted"></div><div id="course-scope" class="muted"></div></div><button id="refresh" aria-label="Refresh content">↻</button></div>
-      <button id="current-session" class="current-session" hidden>Show all courses</button><div id="courses"></div><p class="aside-note">Published whole-class assignments with due dates. <a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">Open Google Classroom ↗</a> for your full assignment list.</p>
+      <div class="assignment-session-control"><label for="assignment-session">Your session</label><select id="assignment-session"><option value="all">All sessions</option><option value="1st Session">1st Session</option><option value="2nd Session">2nd Session</option><option value="3rd Session">3rd Session</option></select></div><div id="courses"></div><p class="aside-note">Published whole-class assignments with due dates. <a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">Open Google Classroom ↗</a> for your full assignment list.</p>
     </section>
     <section id="school-notices" class="school-notices" aria-label="School calendar notices" hidden></section>
     </aside>

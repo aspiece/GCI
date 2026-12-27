@@ -119,7 +119,7 @@ if(typeof module!=='undefined')module.exports=GCI;
 if(typeof document!=='undefined'){
   const $=id=>document.getElementById(id),esc=GCI.escape,md=GCIMarkdown.inline,rich=GCIMarkdown.block;
   const defaultFeedUrl='https://script.google.com/macros/s/AKfycbw4Rj6Xqlz61dI8N8jg9v8ehWSgkbLsCLF1ZSUZHk1RzSGf_s5ZDutLj4KfqQYLzQ/exec';
-  let data=null,tab='starter',preview=false,feedUrl='',inflight=false,lastKey=null,manual=null,lastSession=null,announcementTimer=null,soundContext=null,generation=0,lastAttempt=0,selectedDate='',showAllCourses=false,targetGroup='auto',focusPanel='task',focusContext='';
+  let data=null,tab='starter',preview=false,feedUrl='',inflight=false,lastKey=null,manual=null,lastSession=null,announcementTimer=null,soundContext=null,generation=0,lastAttempt=0,selectedDate='',assignmentSession='all',targetGroup='auto',focusPanel='task',focusContext='';
   const openCourses=new Map();
   const store={get(key){try{return localStorage.getItem(key)||'';}catch{return '';}},set(key,value){try{localStorage.setItem(key,value);}catch{}}};
   let sound=store.get('gci.dashboard.sound')==='true';
@@ -252,20 +252,14 @@ if(typeof document!=='undefined'){
     const activeCourses=GCI.sessionCourses(active);
     const today=GCI.localParts(new Date(),data?.timezone||'America/Detroit').date;
     const anchor=data?.date||today,previewDate=anchor!==today;
-    const visibleCourses=GCI.visibleCourseNames(active,showAllCourses,previewDate);
+    const visibleCourses=GCI.visibleCourseNames(assignmentSession,assignmentSession==='all');
     document.querySelector('.deadlines').hidden=false;
     updateRightColumn();
-    const toggle=$('current-session');toggle.hidden=previewDate||!activeCourses.length;
-    toggle.textContent=showAllCourses?'Show current session':'Show all courses';toggle.setAttribute('aria-pressed',String(showAllCourses));
-    const courseScope=previewDate||!activeCourses.length?'all':showAllCourses?'all':'current';
-    if(active!==lastSession&&!showAllCourses){
-      openCourses.clear();
-      if(courseScope==='current')activeCourses.forEach(name=>openCourses.set(name,true));
-    }
+    $('assignment-session').value=assignmentSession;
     lastSession=active;
     $('week-label').textContent=previewDate?'14 days from '+shortDate(anchor):'Next 14 days';
     $('due-title').textContent='Classroom Assignments';
-    $('course-scope').textContent=courseScope==='all'?'All courses':'Current session · '+active;
+    $('course-scope').textContent=assignmentSession==='all'?'All courses':visibleCourses.join(' + ');
     if(!data){$('courses').innerHTML=visibleCourses.map(name=>`<details class="course" open><summary>${esc(name)}</summary><div class="course-body"><p class="none-due">Connecting to Google Classroom…</p></div></details>`).join('');return;}
     $('courses').innerHTML=visibleCourses.map((name,index)=>{
       const course=data.courses.find(c=>c.name===name)||{name,status:'unconfigured',assignments:[]};
@@ -277,7 +271,7 @@ if(typeof document!=='undefined'){
       let body='';
       if(course.status!=='ready')body=`<p class="none-due">${course.status==='error'?'Assignments unavailable. Try Refresh.':course.status==='loading'?'Loading Classroom assignments…':'Classroom connection not configured.'}</p>`;
       else body=upcoming.length?renderGroups(upcoming):'<p class="none-due">No published whole-class assignments due in this 14-day window.</p>';
-      const open=openCourses.has(name)?openCourses.get(name):upcoming.length>0||index===0;
+      const open=openCourses.has(name)?openCourses.get(name):assignmentSession!=='all'||upcoming.length>0||index===0;
       return `<details class="course ${activeCourses.includes(name)?'active':''}" data-course="${esc(name)}" ${open?'open':''}><summary>${esc(name)}<span class="course-count">${course.status==='ready'?upcoming.length:'—'}</span></summary><div class="course-body">${body}</div></details>`;
     }).join('');
     document.querySelectorAll('[data-course]').forEach(el=>el.addEventListener('toggle',()=>openCourses.set(el.dataset.course,el.open)));
@@ -580,7 +574,7 @@ if(typeof document!=='undefined'){
     focusPanel=button.dataset.focusPanel;renderContent();
     $('activity-panel').querySelector(`[data-focus-panel="${focusPanel}"]`)?.focus();
   });
-  $('current-session').onclick=()=>{showAllCourses=!showAllCourses;openCourses.clear();lastSession=null;renderCourses();};
+  $('assignment-session').onchange=event=>{assignmentSession=event.target.value;openCourses.clear();renderCourses();};
   document.addEventListener('pointerdown',()=>{if(sound&&!soundContext){try{soundContext=new (window.AudioContext||window.webkitAudioContext)();soundContext.resume().catch(()=>{});}catch{}}});
   $('dismiss-announcement').onclick=()=>{$('announcement').hidden=true;$('timer-phase-notice').hidden=true;clearTimeout(announcementTimer);};
   document.addEventListener('keydown',event=>{if(event.key==='Escape'){const announcementVisible=!$('announcement').hidden;$('announcement').hidden=true;$('timer-phase-notice').hidden=true;clearTimeout(announcementTimer);if(!announcementVisible&&$('countdown-dialog').open)$('countdown-dialog').close();}});
