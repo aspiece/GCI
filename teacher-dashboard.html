@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teacher Dashboard | Genesee Learning Lab</title>
+<meta name="description" content="Plan daily lessons and prepare classroom content updates.">
+<link rel="canonical" href="https://geneseelearninglab.com/teacher-dashboard.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="assets/dashboard/teacher-dashboard.css?v=1">
+<script src="assets/dashboard/dashboard-content.js?v=20261226-json" defer></script>
+<script src="assets/dashboard/teacher-dashboard.js?v=1" defer></script>
+</head>
+<body class="teacher-planner">
+<a class="skip-link" href="#lesson">Skip to lesson editor</a>
+<header class="planner-top"><a class="planner-brand" href="index.html">GCI <span>Teacher Dashboard</span></a><nav aria-label="Teacher tools"><a href="Classroom_Dashboard.html">Student dashboard</a><a href="teacher-editor.html">Legacy editor</a></nav></header>
+<main class="planner-layout">
+<aside class="planner-sidebar" aria-label="Select a lesson date">
+  <h2>Lesson dates</h2><label for="lesson-date">Jump to date</label><input type="date" id="lesson-date" min="1900-01-01" max="2100-12-31">
+  <div class="month-nav"><button type="button" id="prev-month" aria-label="Previous month">‹</button><h3 id="month-label"></h3><button type="button" id="next-month" aria-label="Next month">›</button></div>
+  <div class="date-list" id="date-list"></div>
+  <div class="planner-legend"><span>● Class day</span><span>○ No class / unplanned</span><span>✎ Draft</span></div>
+</aside>
+<section class="planner-main" id="lesson" aria-labelledby="lesson-title">
+  <div class="lesson-heading"><div><p class="planner-kicker">DAILY LESSON PLAN</p><h1 id="lesson-title">Loading lessons…</h1><p id="lesson-subtitle">Choose a date to begin.</p></div>
+  <div class="planner-actions"><a id="student-link" class="planner-button secondary" href="Classroom_Dashboard.html" target="_blank" rel="noopener noreferrer">View published day</a><button type="button" id="copy-link">Copy edit link</button></div></div>
+  <div id="planner-status" class="planner-status" role="status" aria-live="polite">Loading the classroom JSON.</div>
+  <div class="planner-note"><strong>Drafts are saved on this device.</strong> They do not change the live student dashboard. Export the validated JSON and publish through your authenticated GitHub account or ask Jeff to publish it. Do not enter student records or private assessment answers.</div>
+  <div id="editor-controls" hidden>
+    <div class="planner-toolbar"><label class="check-inline"><input type="checkbox" id="is-instructional"> Instructional day</label><button type="button" id="reset-day" class="secondary">Discard this day's draft</button></div>
+    <form id="lesson-form" autocomplete="off"></form>
+    <section class="planner-panel" aria-labelledby="csv-title">
+       <h2 id="csv-title">Import lesson plans (CSV)</h2><p>One row per date. Empty cells keep the existing field; use <code>[clear]</code> to clear a field. Import creates local drafts only.</p>
+       <div class="planner-actions"><button type="button" id="csv-template" class="secondary">Download CSV template</button><label for="csv-input" class="planner-button secondary">Choose CSV file</label><input id="csv-input" type="file" accept=".csv,text/csv"></div>
+       <div id="csv-preview" hidden></div>
+       <button type="button" id="apply-import" hidden>Apply import to drafts</button>
+    </section>
+    <section class="planner-panel" aria-labelledby="publish-title">
+      <h2 id="publish-title">Publish a revision</h2><p>Download the entire updated, validated content file, then replace <code>data/classroom-content.json</code> through GitHub. The school Sheet stays unchanged as a backup.</p>
+      <div class="planner-actions"><button type="button" id="export-json">Download JSON for publishing</button><a class="planner-button secondary" href="https://github.com/aspiece/GCI/tree/main/data" target="_blank" rel="noopener noreferrer">Open GitHub content folder</a></div>
+    </section>
+  </div>
+</section>
+</main>
+<footer class="planner-footer">Genesee Learning Lab · Computer Science · Teacher planning tools</footer>
+</body></html>

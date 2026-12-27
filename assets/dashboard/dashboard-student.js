@@ -218,7 +218,7 @@ if(typeof document!=='undefined'){
       renderQotd(data.qotd);
       return;
     }
-    if(tab==='starter'&&data.instructionalDay&&!data.qotd){
+    if(tab==='starter'&&data.instructionalDay&&!data.qotd&&(!data.staticContent||!s)){
       const legacy=!data.feedRevision;
       $('activity-panel').innerHTML=`<div class="empty"><div class="eyebrow">DAILY STARTER · PYTHON REVIEW</div><h1>Review question unavailable</h1><p>${legacy?'The connected Apps Script feed is an older version or a different deployment.':'No active QOTD question was returned for '+esc(data.date)+'.'}</p><p class="context">Refresh this page or check with your teacher. The previous discussion starter is temporarily unavailable to avoid showing the wrong lesson.</p></div>`;
       return;
@@ -271,7 +271,7 @@ if(typeof document!=='undefined'){
       const renderItems=items=>items.map(a=>`<div class="assignment"><div class="assignment-heading"><span class="assignment-title">${GCI.safeUrl(a.url)?link(a.url,a.title):esc(a.title)}</span></div></div>`).join('');
       const renderGroups=items=>[...new Set(items.map(a=>a.displayDate))].map(date=>`<section class="day-group"><div class="day-heading">${shortDate(date,{weekday:'short',month:'short',day:'numeric'})}</div>${renderItems(items.filter(a=>a.displayDate===date))}</section>`).join('');
       let body='';
-      if(course.status!=='ready')body=`<p class="none-due">${course.status==='error'?'Deadlines unavailable. Try Refresh.':'Classroom connection not configured.'}</p>`;
+      if(course.status!=='ready')body=`<p class="none-due">${course.status==='error'?'Deadlines unavailable. Try Refresh.':course.status==='loading'?'Loading Classroom deadlines…':'Classroom connection not configured.'}</p>`;
       else body=(upcoming.length?renderGroups(upcoming):'<p class="none-due">No upcoming dated assignments.</p>')
         +(overdue.length?`<details class="overdue-assignments"><summary>Past due dates (${overdue.length})</summary>${renderGroups(overdue)}</details>`:'');
       return `<details class="course ${activeCourses.includes(name)?'active':''}" data-course="${esc(name)}" ${openCourses.get(name)?'open':''}><summary>${esc(name)}<span class="course-count">${course.status==='ready'?upcoming.length:'—'}</span></summary><div class="course-body">${body}</div></details>`;
@@ -293,7 +293,7 @@ if(typeof document!=='undefined'){
     const el=$('school-notices'),calendar=data?.schoolCalendar;
     if(!calendar){el.hidden=true;updateRightColumn();return;}
     const fullLink='<a href="No_School_Viewer.html" target="_blank" rel="noopener noreferrer">Full calendar ↗</a>';
-    if(calendar.status!=='ready'){el.hidden=false;el.innerHTML='<h3 class="notice-heading">School calendar unavailable</h3>'+fullLink;updateRightColumn();return;}
+    if(!['ready','snapshot'].includes(calendar.status)){el.hidden=false;el.innerHTML='<h3 class="notice-heading">School calendar unavailable</h3>'+fullLink;updateRightColumn();return;}
     const events=calendar.events||[];
     if(!events.length){el.hidden=true;el.dataset.date='';updateRightColumn();return;}
     const isNoSchool=item=>/\bno[\s-]+(?:school|students|regular school)\b|\bschools?\s+(?:are\s+)?closed\b/i.test(String(item.event));
@@ -348,6 +348,7 @@ if(typeof document!=='undefined'){
     const now=new Date(),tz=data?.timezone||'America/Detroit',local=GCI.localParts(now,tz);
     $('clock').textContent=now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:tz});
     const displayedDate=data?.date||local.date;
+    const teacherLink=$('teacher-dashboard-link');if(teacherLink)teacherLink.href='teacher-dashboard.html?date='+encodeURIComponent(displayedDate);
     $('date-label').textContent=shortDate(displayedDate,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
     if(document.activeElement!==$('date-picker'))$('date-picker').value=displayedDate;
     $('date-label').title=displayedDate===local.date?'Today':`Viewing ${displayedDate}; class timing still follows today`;
@@ -406,27 +407,98 @@ if(typeof document!=='undefined'){
       store.set(snapshotKey,JSON.stringify({feed:feedUrl,date:today,savedAt:Date.now(),payload:snapshot}));
     }catch{}
   }
-  let courseGeneration=0;
+  let courseGeneration=0,staticBundle=null,calendarRows=null,staticState=null;
+  const useSheet=new URLSearchParams(location.search).get('source')==='sheet';
+  const contentUrl='data/classroom-content.json';
+  const calendarSnapshot='data/school-calendar.csv';
+  const calendarLive='https://docs.google.com/spreadsheets/d/e/2PACX-1vTy-L_LG8bcMsu2w8HkdMXATdm2EASK-VR_O2XglJCmvzBxSSQ-B3-R_7jfba9DLctPy2Ul6bbLZvvI/pub?gid=371846928&single=true&output=csv';
+  function reportStatic(){
+    if(!staticState)return;
+    const {content,courses,calendar}=staticState;
+    const error=courses==='unavailable'||calendar==='unavailable'||content==='saved';
+    status('Lesson content '+(content==='saved'?'saved copy':'ready (JSON)')+' · Classroom '+courses+' · Calendar '+calendar,error?'error':'');
+  }
+  async function fetchText(url,ms=5000){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);
+    try{const response=await fetch(url,{cache:'no-cache',signal:controller.signal,credentials:'omit'});
+      if(!response.ok)throw Error('Request failed');
+      return await response.text();
+    }finally{clearTimeout(timer);}
+  }
+  function courseStatus(message,token,failure=false){
+    if(token!==courseGeneration)return;
+    if(staticState&&data?.staticContent){
+      if(failure&&data){data.courses=GCI.courses.map(name=>({name,status:'error',assignments:[]}));renderCourses();}
+      staticState.courses=message;reportStatic();
+    }else status(message==='updated'?'Connected · Activity and deadlines updated':message==='partial'?'Activity ready · Some Classroom deadlines are unavailable.':'Activity ready · Classroom deadlines unavailable.',message==='updated'?'':'error');
+  }
   function refreshCoursework(date){
     const token=++courseGeneration,script=document.createElement('script');
     let finished=false;
-    const timeout=setTimeout(()=>{if(!finished){finished=true;script.remove();status('Activity ready · Classroom deadlines are taking longer to load.');}},20000);
+    const finish=()=>{if(finished)return false;finished=true;clearTimeout(timeout);script.remove();return true;};
+    const timeout=setTimeout(()=>{if(finish())courseStatus('unavailable',token,true);},20000);
     window.gciDashboardCoursesFeed=payload=>{
       if(finished||token!==courseGeneration||payload.requestId!==String(token))return;
-      finished=true;clearTimeout(timeout);script.remove();
+      finish();
       if(!data||payload.error||payload.date!==data.date||!Array.isArray(payload.courses)){
-        status('Activity ready · Classroom deadlines unavailable.','error');return;
+        courseStatus('unavailable',token,true);return;
       }
       data.courses=payload.courses;
-      renderCourses();saveSnapshot(data);
+      renderCourses();if(!data.staticContent)saveSnapshot(data);
       const errors=payload.courses.some(c=>c.status==='error');
-      status(errors?'Activity ready · Some Classroom deadlines are unavailable.':'Connected · Activity and deadlines updated',errors?'error':'');
+      courseStatus(errors?'partial':'updated',token);
     };
-    script.onerror=()=>{if(!finished){finished=true;clearTimeout(timeout);script.remove();status('Activity ready · Classroom deadlines unavailable.','error');}};
+    script.onerror=()=>{if(finish())courseStatus('unavailable',token,true);};
     script.src=`${feedUrl}?callback=gciDashboardCoursesFeed&mode=courses&requestId=${token}&date=${encodeURIComponent(date)}&t=${Date.now()}`;
     document.head.appendChild(script);
   }
+  async function refreshSchoolCalendar(date,today,token){
+    try{
+      const rows=GCIContent.parseCalendar(await fetchText(calendarLive,8000));
+      if(token!==generation||!data?.staticContent||data.date!==date||data.today!==today)return;
+      const calendar=GCIContent.schoolCalendar(rows,date,today,'ready');
+      const next=GCIContent.payload(staticBundle,date,today,calendar);
+      const changed=next.instructionalDay!==data.instructionalDay||next.todayInstructionalDay!==data.todayInstructionalDay;
+      data.schoolCalendar=calendar;data.instructionalDay=next.instructionalDay;data.todayInstructionalDay=next.todayInstructionalDay;data.qotdStatus=next.qotdStatus;
+      if(changed)renderContent();
+      renderSchoolNotices();renderCourses();tick();
+      staticState.calendar='updated';reportStatic();
+    }catch{
+      if(token!==generation||!data?.staticContent||data.date!==date)return;
+      staticState.calendar=data.schoolCalendar?.status==='snapshot'?'saved copy':'unavailable';reportStatic();
+    }
+  }
+  async function refreshStatic(){
+    if(inflight)return;
+    inflight=true;lastAttempt=Date.now();$('refresh').disabled=true;setDateBusy(true);
+    const token=++generation; ++courseGeneration;
+    const requested=selectedDate;
+    const results=await Promise.allSettled([
+      fetchText(contentUrl).then(text=>GCIContent.validate(JSON.parse(text))),
+      fetchText(calendarSnapshot).then(GCIContent.parseCalendar)
+    ]);
+    if(token!==generation)return;
+    if(results[0].status==='fulfilled')staticBundle=results[0].value;
+    if(results[1].status==='fulfilled')calendarRows=results[1].value;
+    if(!staticBundle){
+      inflight=false;$('refresh').disabled=false;setDateBusy(false);
+      staticState=null;refreshSheet();return;
+    }
+    const today=GCI.localParts(new Date(),staticBundle.timezone).date,date=requested||today;
+    const calendar=calendarRows?GCIContent.schoolCalendar(calendarRows,date,today,'snapshot'):{date,status:'error',events:[],closed:false,todayClosed:false};
+    staticState={content:results[0].status==='fulfilled'?'ready':'saved',courses:'loading',calendar:calendarRows?'saved copy':'unavailable'};
+    // Only static public records are used for lesson content; live data loads independently.
+    apply(GCIContent.payload(staticBundle,date,today,calendar));
+    inflight=false;$('refresh').disabled=false;setDateBusy(false);reportStatic();
+    refreshCoursework(date);refreshSchoolCalendar(date,today,token);
+  }
   function refresh(){
+    if(inflight)return;
+    if(preview){apply(GCI.sample(new Date(),selectedDate));status('PREVIEW · Sample activities and fictional assignments. Not connected to live data.','preview');return;}
+    if(useSheet||typeof GCIContent==='undefined'){staticState=null;refreshSheet();return;}
+    refreshStatic();
+  }
+  function refreshSheet(){
     if(inflight)return;
     if(preview){apply(GCI.sample(new Date(),selectedDate));status('PREVIEW · Sample activities and fictional assignments. Not connected to live data.','preview');return;}
     if(!feedUrl){status('Class content feed is not connected.');renderContent();renderCourses();return;}
@@ -440,12 +512,12 @@ if(typeof document!=='undefined'){
       if(finished||token!==generation)return;
       if(payload.requestId!==String(token))return;
       if(requestDate&&payload.date&&payload.date!==requestDate){fail('Update the Apps Script feed for date navigation. Showing the previously loaded date.');return;}
-      try{if(payload.error)throw new Error(payload.error);apply(payload);saveSnapshot(payload);cleanup();status('Activity ready · Loading Classroom deadlines…');refreshCoursework(data.date);}catch{fail();}
+      try{if(payload.error)throw new Error(payload.error);apply(payload);saveSnapshot(payload);cleanup();status('Sheet fallback · Loading Classroom deadlines…');refreshCoursework(data.date);}catch{fail();}
     };
     script.onerror=fail;script.src=`${feedUrl}?callback=gciDashboardFeed&mode=content&requestId=${token}${requestDate?'&date='+encodeURIComponent(requestDate):''}&t=${Date.now()}`;document.head.appendChild(script);
   }
   function setDateBusy(busy){['date-previous','date-next','date-today','date-picker'].forEach(id=>$(id).disabled=busy);}
-  function chooseDate(value){if(inflight||!GCI.validDate(value))return;const today=GCI.localParts(new Date(),data?.timezone||'America/Detroit').date;selectedDate=value===today?'':value;refresh();}
+  function chooseDate(value){if(inflight||!GCI.validDate(value))return;const today=GCI.localParts(new Date(),data?.timezone||'America/Detroit').date;selectedDate=value===today?'':value;const url=new URL(location.href);if(selectedDate)url.searchParams.set('date',selectedDate);else url.searchParams.delete('date');history.replaceState(null,'',url);refresh();}
   $('date-previous').onclick=()=>chooseDate(GCI.addDays(data?.date||GCI.localParts(new Date()).date,-1));
   $('date-next').onclick=()=>chooseDate(GCI.addDays(data?.date||GCI.localParts(new Date()).date,1));
   $('date-today').onclick=()=>chooseDate(GCI.localParts(new Date(),data?.timezone||'America/Detroit').date);
@@ -504,6 +576,7 @@ if(typeof document!=='undefined'){
   tabs.forEach((button,i)=>{button.onclick=()=>{manualTabPhaseKey=currentPhase()?.key||'outside';selectTab(button.dataset.tab);};button.onkeydown=event=>{let index;if(event.key==='ArrowRight')index=(i+1)%tabs.length;else if(event.key==='ArrowLeft')index=(i+tabs.length-1)%tabs.length;else if(event.key==='Home')index=0;else if(event.key==='End')index=tabs.length-1;else return;event.preventDefault();tabs[index].focus();manualTabPhaseKey=currentPhase()?.key||'outside';selectTab(tabs[index].dataset.tab);};});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();renderCountdown();if(!inflight)refresh();}});
   feedUrl=GCI.validFeed(store.get('gci.dashboard.feed'))||defaultFeedUrl;preview=new URLSearchParams(location.search).get('preview')==='1';
-  if(!preview)restoreSnapshot();
+  const linkedDate=new URLSearchParams(location.search).get('date');if(GCI.validDate(linkedDate))selectedDate=linkedDate;
+  if(!preview&&useSheet&&!selectedDate)restoreSnapshot();
   refresh();tick();renderCountdown();setInterval(tick,1000);setInterval(renderCountdown,250);setInterval(refresh,300000);
 }

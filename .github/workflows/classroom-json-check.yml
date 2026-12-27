@@ -1,0 +1,31 @@
+name: Classroom JSON checks
+on:
+  push:
+    branches: [classroom-json-migration, main]
+    paths:
+      - Classroom_Dashboard.html
+      - teacher-dashboard.html
+      - assets/dashboard/dashboard-content.js
+      - assets/dashboard/dashboard-student.js
+      - assets/dashboard/teacher-dashboard.*
+      - data/classroom-content.json
+      - tests/classroom-json*
+      - tests/teacher-dashboard.test.cjs
+      - .github/workflows/classroom-json-check.yml
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/classroom-json.test.cjs tests/teacher-dashboard.test.cjs
+      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 > /tmp/classroom-http.log 2>&1 &
+          node tests/classroom-json.browser.cjs
