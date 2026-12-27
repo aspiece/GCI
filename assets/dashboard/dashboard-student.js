@@ -19,6 +19,11 @@ const GCI = (() => {
     return {date:`${parts.year}-${parts.month}-${parts.day}`,minute:Number(parts.hour)*60+Number(parts.minute)+Number(parts.second)/60};
   }
   function addDays(iso,n){const d=new Date(`${iso}T12:00:00Z`);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
+  function visibleCourseNames(active,all=false,preview=false){const relevant=sessionCourses(active);return all||preview||!relevant.length?courses.slice():relevant;}
+  function dueWindow(assignments,anchor,tz='America/Detroit'){
+    const end=addDays(anchor,14);
+    return (assignments||[]).filter(a=>a.dueDate||a.dueAt).map(a=>({...a,displayDate:a.dueDate||localParts(new Date(a.dueAt),tz).date})).filter(a=>a.displayDate>=anchor&&a.displayDate<end).sort((a,b)=>a.displayDate.localeCompare(b.displayDate)||a.title.localeCompare(b.title));
+  }
   function validDate(value){return typeof value==='string'&&/^(19|20|21)\d{2}-\d{2}-\d{2}$/.test(value)&&value>='1900-01-01'&&value<='2100-12-31'&&!isNaN(Date.parse(value+'T12:00:00Z'))&&new Date(value+'T12:00:00Z').toISOString().slice(0,10)===value;}
   function weekDates(iso){const day=new Date(`${iso}T12:00:00Z`).getUTCDay();const monday=addDays(iso,-((day+6)%7));return Array.from({length:7},(_,i)=>addDays(monday,i));}
   function minuteOf(s){const [h,m]=String(s).split(':').map(Number);return h*60+m;}
@@ -108,7 +113,7 @@ const GCI = (() => {
       exit:{title:'Make your thinking visible',prompt:'Describe one conditional you tested today. What input did you try, what happened, and what would you test next?'},
       courses:courses.map((name,i)=>({name,status:'ready',assignments:i<3?[{title:['Conditionals practice','Test a decision','Explain your solution'][i],dueAt:`${week[i+1]}T20:00:00.000Z`,url:'https://classroom.google.com/',submissions:{submitted:[18,21,24][i],total:24}}]:[]}))};
   }
-  return {courses,phases,sessions,sessionCourses,localParts,weekDates,addDays,validDate,scheduled,safeUrl,validFeed,escape,submissionBadge,learningTargetForSession,contentSession,focusPlanForSession,createCountdown,timerPosition,validate,sample};
+  return {courses,phases,sessions,sessionCourses,visibleCourseNames,dueWindow,localParts,weekDates,addDays,validDate,scheduled,safeUrl,validFeed,escape,submissionBadge,learningTargetForSession,contentSession,focusPlanForSession,createCountdown,timerPosition,validate,sample};
 })();
 if(typeof module!=='undefined')module.exports=GCI;
 if(typeof document!=='undefined'){
@@ -245,36 +250,35 @@ if(typeof document!=='undefined'){
     const phase=data?GCI.scheduled(new Date(),data):null;
     const active=phase?.session;
     const activeCourses=GCI.sessionCourses(active);
-    const visibleCourses=showAllCourses?GCI.courses:activeCourses;
-    const visible=visibleCourses.length>0;
-    document.querySelector('.deadlines').hidden=!visible;
+    const today=GCI.localParts(new Date(),data?.timezone||'America/Detroit').date;
+    const anchor=data?.date||today,previewDate=anchor!==today;
+    const visibleCourses=GCI.visibleCourseNames(active,showAllCourses,previewDate);
+    document.querySelector('.deadlines').hidden=false;
     updateRightColumn();
-    $('current-session').hidden=!showAllCourses;
+    const toggle=$('current-session');toggle.hidden=previewDate||!activeCourses.length;
+    toggle.textContent=showAllCourses?'Show current session':'Show all courses';toggle.setAttribute('aria-pressed',String(showAllCourses));
+    const courseScope=previewDate||!activeCourses.length?'all':showAllCourses?'all':'current';
     if(active!==lastSession&&!showAllCourses){
       openCourses.clear();
-      activeCourses.forEach(name=>openCourses.set(name,true));
+      if(courseScope==='current')activeCourses.forEach(name=>openCourses.set(name,true));
     }
     lastSession=active;
-    if(!data){$('courses').innerHTML=visibleCourses.map(name=>`<details class="course" open><summary>${esc(name)}</summary><div class="course-body"><p class="none-due">Connect Classroom to load deadlines.</p></div></details>`).join('');return;}
-    const today=GCI.localParts(new Date(),data.timezone).date;
-    $('week-label').textContent='Next 14 days';
-    $('due-title').textContent='Upcoming Due Dates';
-    $('courses').innerHTML=visibleCourses.map(name=>{
+    $('week-label').textContent=previewDate?'14 days from '+shortDate(anchor):'Next 14 days';
+    $('due-title').textContent='Classroom Assignments';
+    $('course-scope').textContent=courseScope==='all'?'All courses':'Current session · '+active;
+    if(!data){$('courses').innerHTML=visibleCourses.map(name=>`<details class="course" open><summary>${esc(name)}</summary><div class="course-body"><p class="none-due">Connecting to Google Classroom…</p></div></details>`).join('');return;}
+    $('courses').innerHTML=visibleCourses.map((name,index)=>{
       const course=data.courses.find(c=>c.name===name)||{name,status:'unconfigured',assignments:[]};
-      const assignments=(course.assignments||[]).filter(a=>a.dueDate||a.dueAt)
-        .map(a=>({...a,displayDate:a.dueDate||GCI.localParts(new Date(a.dueAt),data.timezone).date}))
-        .sort((a,b)=>a.displayDate.localeCompare(b.displayDate)||a.title.localeCompare(b.title));
-      const endDate=new Date(today+'T12:00:00Z');endDate.setUTCDate(endDate.getUTCDate()+14);
-      const end=endDate.toISOString().slice(0,10);
-      const upcoming=assignments.filter(a=>a.displayDate>=today&&a.displayDate<end);
-      const overdue=[];
+      // The feed uses the selected lesson date; filter against the same date,
+      // not the actual current day when reviewing earlier or later lessons.
+      const upcoming=GCI.dueWindow(course.assignments,anchor,data.timezone);
       const renderItems=items=>items.map(a=>`<div class="assignment"><div class="assignment-heading"><span class="assignment-title">${GCI.safeUrl(a.url)?link(a.url,a.title):esc(a.title)}</span></div></div>`).join('');
       const renderGroups=items=>[...new Set(items.map(a=>a.displayDate))].map(date=>`<section class="day-group"><div class="day-heading">${shortDate(date,{weekday:'short',month:'short',day:'numeric'})}</div>${renderItems(items.filter(a=>a.displayDate===date))}</section>`).join('');
       let body='';
-      if(course.status!=='ready')body=`<p class="none-due">${course.status==='error'?'Deadlines unavailable. Try Refresh.':course.status==='loading'?'Loading Classroom deadlines…':'Classroom connection not configured.'}</p>`;
-      else body=(upcoming.length?renderGroups(upcoming):'<p class="none-due">No upcoming dated assignments.</p>')
-        +(overdue.length?`<details class="overdue-assignments"><summary>Past due dates (${overdue.length})</summary>${renderGroups(overdue)}</details>`:'');
-      return `<details class="course ${activeCourses.includes(name)?'active':''}" data-course="${esc(name)}" ${openCourses.get(name)?'open':''}><summary>${esc(name)}<span class="course-count">${course.status==='ready'?upcoming.length:'—'}</span></summary><div class="course-body">${body}</div></details>`;
+      if(course.status!=='ready')body=`<p class="none-due">${course.status==='error'?'Assignments unavailable. Try Refresh.':course.status==='loading'?'Loading Classroom assignments…':'Classroom connection not configured.'}</p>`;
+      else body=upcoming.length?renderGroups(upcoming):'<p class="none-due">No published whole-class assignments due in this 14-day window.</p>';
+      const open=openCourses.has(name)?openCourses.get(name):upcoming.length>0||index===0;
+      return `<details class="course ${activeCourses.includes(name)?'active':''}" data-course="${esc(name)}" ${open?'open':''}><summary>${esc(name)}<span class="course-count">${course.status==='ready'?upcoming.length:'—'}</span></summary><div class="course-body">${body}</div></details>`;
     }).join('');
     document.querySelectorAll('[data-course]').forEach(el=>el.addEventListener('toggle',()=>openCourses.set(el.dataset.course,el.open)));
   }
@@ -576,7 +580,7 @@ if(typeof document!=='undefined'){
     focusPanel=button.dataset.focusPanel;renderContent();
     $('activity-panel').querySelector(`[data-focus-panel="${focusPanel}"]`)?.focus();
   });
-  $('current-session').onclick=()=>{showAllCourses=false;lastSession=null;renderCourses();};
+  $('current-session').onclick=()=>{showAllCourses=!showAllCourses;openCourses.clear();lastSession=null;renderCourses();};
   document.addEventListener('pointerdown',()=>{if(sound&&!soundContext){try{soundContext=new (window.AudioContext||window.webkitAudioContext)();soundContext.resume().catch(()=>{});}catch{}}});
   $('dismiss-announcement').onclick=()=>{$('announcement').hidden=true;$('timer-phase-notice').hidden=true;clearTimeout(announcementTimer);};
   document.addEventListener('keydown',event=>{if(event.key==='Escape'){const announcementVisible=!$('announcement').hidden;$('announcement').hidden=true;$('timer-phase-notice').hidden=true;clearTimeout(announcementTimer);if(!announcementVisible&&$('countdown-dialog').open)$('countdown-dialog').close();}});

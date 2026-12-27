@@ -114,3 +114,6 @@ dialog{background:#101e30;color:var(--ink);border:1px solid var(--line);border-r
 .focus-resource a{padding:6px 10px;border:1px solid #648d91;border-radius:7px}
 .focus-criteria{font-size:clamp(20px,1.7vw,28px);line-height:1.35;margin:12px 0}
 .focus-hint{white-space:pre-wrap;font-size:clamp(17px,1.4vw,22px);line-height:1.35}
+
+/* Keep assignment navigation clear on narrow screens and anchored links. */
+#classroom-assignments{scroll-margin-top:1rem;outline-offset:3px}#classroom-assignments:focus-visible{outline:2px solid var(--accent)}#course-scope{font-size:12px;margin-top:.25rem}.aside-note a{color:#a4ebd6;text-decoration:underline}.assignment-jump:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

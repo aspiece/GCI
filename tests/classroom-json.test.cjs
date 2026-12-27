@@ -28,3 +28,7 @@ test('school calendar independently detects GCI closure but not feeder closure o
 test('existing school calendar snapshot is parseable',()=>{
  const rows=C.parseCalendar(fs.readFileSync(require.resolve('../data/school-calendar.csv'),'utf8'));assert.ok(rows.length>100);assert.equal(C.schoolCalendar(rows,'2026-12-28','2026-12-28','snapshot').closed,true);
 });
+
+const Student=require('../assets/dashboard/dashboard-student.js');
+test('assignment courses stay visible outside class and can expand in class',()=>{assert.deepEqual(Student.visibleCourseNames(undefined),Student.courses);assert.deepEqual(Student.visibleCourseNames('1st Session'),['1st Session','Career Essentials']);assert.deepEqual(Student.visibleCourseNames('1st Session',true),Student.courses);assert.deepEqual(Student.visibleCourseNames('3rd Session',false,true),Student.courses);});
+test('assignment window follows viewed lesson date and excludes outside dates',()=>{const items=[{title:'Previous',dueDate:'2026-12-10'},{title:'Today',dueDate:'2026-12-11'},{title:'Upcoming',dueDate:'2026-12-24'},{title:'Outside',dueDate:'2026-12-25'},{title:'Undated'}];assert.deepEqual(Student.dueWindow(items,'2026-12-11').map(a=>a.title),['Today','Upcoming']);});
