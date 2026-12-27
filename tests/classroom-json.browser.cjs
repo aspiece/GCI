@@ -25,8 +25,9 @@ const mockStudentPage=route=>route.fulfill({contentType:'text/html',body:student
  await page.getByText('Synthetic field trip', {exact:false}).first().waitFor({timeout:wait});
  await page.locator('#date-next').click();await page.getByText(/No class scheduled for Saturday, December 12/).waitFor({timeout:wait});assert.ok(page.url().includes('date=2026-12-12'));assert.match(await page.locator('#preview-previous-day').textContent(),/Dec 11/);assert.match(await page.locator('#preview-next-day').textContent(),/Dec 14/);await page.locator('#published-lesson-date').selectOption('2026-12-18');await page.getByText('Synthetic strings practice',{exact:true}).waitFor({timeout:wait});await page.goto(base+'/Classroom_Dashboard.html?date=2026-12-26');await page.getByText(/No class scheduled for Saturday, December 26/).waitFor({timeout:wait});assert.match(await page.locator('#preview-previous-day').textContent(),/Dec 18/);assert.match(await page.locator('#preview-next-day').textContent(),/Jan 4/);await page.locator('#preview-previous-day').click();await page.getByText('Synthetic readable output',{exact:true}).waitFor({timeout:wait});
  assert.equal(errors.length,0,errors.join('\n'));
+ await page.route('**/data/classroom-content.json',mockJson);
  await page.goto(base+'/teacher-dashboard.html?date=2026-12-11');
- await page.getByRole('heading',{name:'Friday, December 11, 2026'}).waitFor({timeout:wait});
+ await page.getByRole('heading',{name:'Friday, December 11, 2026'}).waitFor({timeout:wait}).catch(async error=>{console.error('Teacher fixture status:',await page.locator('#planner-status').textContent(),errors);throw error;});
  await page.getByRole('button',{name:'Markdown editing for Task',exact:true}).first().click();
  await page.locator('#field-focusplans_shared_task').fill('**Synthetic local draft**\n\n- One\n- Two');
  await page.getByRole('button',{name:'Visual editing for Task',exact:true}).first().click();
