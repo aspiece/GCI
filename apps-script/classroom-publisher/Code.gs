@@ -51,7 +51,7 @@ function publishLessonContent(request){
     }
     for(const date of Object.keys(current.bundle.days))if(!Object.prototype.hasOwnProperty.call(candidate.days,date))throw Error('Existing lesson dates may not be deleted.');
     candidate.quickLinks=GCIContent.quickLinks(candidate);
-    if(JSON.stringify(candidate.days)===JSON.stringify(current.bundle.days)&&JSON.stringify(candidate.quickLinks)===JSON.stringify(GCIContent.quickLinks(current.bundle)))return {sha:current.sha,bundle:current.bundle,unchanged:true};
+    if(Object.prototype.hasOwnProperty.call(current.bundle,'quickLinks')&&JSON.stringify(candidate.days)===JSON.stringify(current.bundle.days)&&JSON.stringify(candidate.quickLinks)===JSON.stringify(GCIContent.quickLinks(current.bundle)))return {sha:current.sha,bundle:current.bundle,unchanged:true};
     const bytes=Utilities.newBlob(JSON.stringify(candidate,null,2)+'\n','application/json').getBytes();
     if(bytes.length>950000)throw Error('Classroom content exceeds the safe file size.');
     const result=github_('put',{message:'Update classroom lesson plans and student quick links',content:Utilities.base64Encode(bytes),sha:current.sha,branch:'main'});
