@@ -15,9 +15,21 @@ const GCIContent = (() => {
   const brain=x=>x===null||(keys(x,['title','category','instructions','returnCue','duration','alternative','resourceUrl'])&&strings(x,['title','category','instructions','returnCue','alternative','resourceUrl'])&&https(x.resourceUrl)&&Number.isFinite(x.duration)&&x.duration>0);
   const qotd=x=>x===null||(keys(x,['mode','title','question','code','choices','answer','explanation','discussion','sourceUrl'])&&strings(x,['mode','title','question','code','answer','explanation','discussion','sourceUrl'])&&['debug','codehs'].includes(x.mode)&&strArray(x.choices)&&https(x.sourceUrl));
   const exit=x=>x===null||(keys(x,['title','prompt','instructions','responseUrl'])&&strings(x,['title','prompt','instructions','responseUrl'])&&https(x.responseUrl));
+  const defaultQuickLinks=()=>[{label:'Python Concepts (PDF)',url:'https://geneseelearninglab.com/cheatsheets/Python_Concepts_Classroom_Reference.pdf'}];
+  function validateQuickLinks(items){
+    if(!Array.isArray(items)||items.length>20)throw Error('Quick Links must contain 0–20 links.');
+    const seen=new Set();return items.map((item,i)=>{
+      if(!keys(item,['label','url'])||!strings(item,['label','url'])||!item.label.trim()||item.label.trim().length>100||item.url.length>2048)throw Error('Quick Link '+(i+1)+' needs a label and a valid HTTPS URL.');
+      let u;try{u=new URL(item.url.trim());}catch{throw Error('Quick Link '+(i+1)+' needs an HTTPS URL.');}
+      if(u.protocol!=='https:'||u.username||u.password||seen.has(u.href))throw Error('Quick Link '+(i+1)+' must use a unique HTTPS URL without credentials.');
+      seen.add(u.href);return {label:item.label.trim(),url:u.href};
+    });
+  }
+  const quickLinks=bundle=>own(bundle||{},'quickLinks')?validateQuickLinks(bundle.quickLinks):defaultQuickLinks();
   function validate(bundle){
-    if(!keys(bundle,['schemaVersion','updatedAt','title','timezone','sessions','phases','brainAlternates','days'])||bundle.schemaVersion!==1||!iso(bundle.updatedAt)||typeof bundle.title!=='string'||bundle.timezone!=='America/Detroit'||!Array.isArray(bundle.sessions)||bundle.sessions.length!==3||!Array.isArray(bundle.phases)||bundle.phases.length!==5||!plain(bundle.days)||!Object.keys(bundle.days).length||!Array.isArray(bundle.brainAlternates))throw Error('Invalid classroom content manifest');
+    if(!keys(bundle,['schemaVersion','updatedAt','title','timezone','sessions','phases','brainAlternates','days',...(own(bundle||{},'quickLinks')?['quickLinks']:[])])||bundle.schemaVersion!==1||!iso(bundle.updatedAt)||typeof bundle.title!=='string'||bundle.timezone!=='America/Detroit'||!Array.isArray(bundle.sessions)||bundle.sessions.length!==3||!Array.isArray(bundle.phases)||bundle.phases.length!==5||!plain(bundle.days)||!Object.keys(bundle.days).length||!Array.isArray(bundle.brainAlternates))throw Error('Invalid classroom content manifest');
     if(!bundle.phases.every(p=>keys(p,['name','minutes','icon','message'])&&strings(p,['name','icon','message'])&&Number.isInteger(p.minutes)&&p.minutes>0))throw Error('Invalid phase schedule');
+    quickLinks(bundle);
     const total=bundle.phases.reduce((n,p)=>n+p.minutes,0);
     if(!bundle.sessions.every((s,i)=>keys(s,['name','start','end'])&&s.name===courseNames[i]&&minutes(s.end)-minutes(s.start)===total))throw Error('Invalid session schedule');
     for(const [date,d] of Object.entries(bundle.days)){
@@ -34,7 +46,7 @@ const GCIContent = (() => {
     const current=own(bundle.days,today)?bundle.days[today]:empty();
     return {...selected,version:1,date,today,todayInstructionalDay:current.instructionalDay&&!calendar.todayClosed,
       instructionalDay:selected.instructionalDay&&!calendar.closed,timezone:bundle.timezone,title:bundle.title,generatedAt:bundle.updatedAt+'T00:00:00Z',
-      staticContent:true,feedRevision:'json-v1',qotdStatus:!selected.instructionalDay||calendar.closed?'non_instructional_day':selected.qotd?'ready':'missing_row',
+      quickLinks:quickLinks(bundle),staticContent:true,feedRevision:'json-v1',qotdStatus:!selected.instructionalDay||calendar.closed?'non_instructional_day':selected.qotd?'ready':'missing_row',
       learningTarget:selected.learningTargets.shared,sessions:bundle.sessions,phases:bundle.phases,schoolCalendar:calendar,
       brainPool:bundle.brainAlternates.filter(x=>x.date!==date).map(x=>x.value),
       courses:courseNames.map(name=>({name,status:coursesStatus,assignments:[]}))};
@@ -80,6 +92,6 @@ const GCIContent = (() => {
     const closed=x=>['genesee career institute','gci','all schools'].includes(x.school.toLowerCase())&&!/half.?day|early (release|dismissal)|virtual/i.test(x.event)&&/no (school|students|regular school)|closed|holiday|winter break|spring break/i.test(x.event);
     const events=eventsFor(date);return {date,status,events,closed:events.some(closed),todayClosed:eventsFor(today).some(closed)};
   }
-  return {validate,payload,parseCalendar,schoolCalendar,parseCsv:csvRows,iso,courseNames};
+  return {validate,validateQuickLinks,quickLinks,payload,parseCalendar,schoolCalendar,parseCsv:csvRows,iso,courseNames};
 })();
 if(typeof module!=='undefined')module.exports=GCIContent;

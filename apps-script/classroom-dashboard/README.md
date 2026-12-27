@@ -177,3 +177,6 @@ The student dashboard now loads `data/classroom-content.json` from the same site
 
 ### Lesson text formatting
 The teacher dashboard offers Visual and Markdown modes on prose, titles and one-item-per-line fields. The source remains Markdown text in the same JSON/CSV schema. Common Markdown headings, bold, italics, strikethrough, flat lists, quotes, fenced code and HTTPS links are supported in prose; structured lists and titles support inline formatting. Raw code, URLs, numeric and choice-mode controls are unchanged. The shared renderer escapes HTML and does not load remote images or allow script URLs. Visual edits normalize Markdown syntax; switch to Markdown mode for exact source editing. Local drafts are not published until the exported JSON is uploaded by an authenticated editor.
+
+### Quick Links
+The Quick Links manager is shared across all lesson dates. Its local draft is separate from individual lesson drafts and is included in the same validated JSON export under the optional `quickLinks` field. Older manifests without the field retain the original Python Concepts PDF shortcut. An explicit empty list hides the card. Limits: 20 unique absolute HTTPS URLs, no URL credentials; labels are plain text. Nothing is published by local edits or CSV import.

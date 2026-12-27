@@ -18,3 +18,5 @@
 
 .learning-target #target-text {min-width:0;color:#e8fff8;font-size:clamp(22px,1.8vw,28px);font-weight:600;line-height:1.35}
 :root:fullscreen .learning-target #target-text{font-size:clamp(15px,1.3vw,21px);line-height:1.25}
+
+.student-quick-links{padding:16px 18px;border-bottom:1px solid var(--line)}.student-quick-links[hidden]{display:none}.student-quick-links h2{font-size:18px;margin:0 0 .65rem;color:var(--ink)}.student-quick-links nav{display:grid;gap:.55rem}.student-quick-links a{display:block;overflow-wrap:anywhere;text-decoration:none;border:1px solid var(--line);padding:.65rem .8rem;border-radius:10px;background:#20354b;color:#d7f5f0;font-weight:650;min-height:44px}.student-quick-links a:hover,.student-quick-links a:focus-visible{text-decoration:underline;outline:2px solid #a4ebd6;outline-offset:2px}

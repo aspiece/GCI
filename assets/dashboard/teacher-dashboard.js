@@ -77,8 +77,8 @@ const GCIPlanner=(()=>{
     }
     return out;
   }
-  function publish(bundle,drafts,today){
-    const out=clone(bundle);out.updatedAt=today;
+  function publish(bundle,drafts,today,linkDraft){
+    const out=clone(bundle);out.updatedAt=today;if(linkDraft!==undefined)out.quickLinks=C.validateQuickLinks(linkDraft);
     for(const [date,day] of Object.entries(drafts)){
       if(!C.iso(date))throw Error('Invalid draft date');
       out.days[date]=normalize(day);
@@ -93,8 +93,8 @@ if(typeof module!=='undefined')module.exports=GCIPlanner;
 if(typeof document!=='undefined'){
   const $=id=>document.getElementById(id),P=GCIPlanner,C=GCIContent;
   const today=(()=>{const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return parts.year+'-'+parts.month+'-'+parts.day;})();
-  let bundle,drafts={},activeDate=today,editor=null,pending=null,monthDate;
-  const storeKey='gci.teacher.lesson-drafts.v1';
+  let bundle,drafts={},activeDate=today,editor=null,pending=null,monthDate,linkDraft;
+  const storeKey='gci.teacher.lesson-drafts.v1',linkStoreKey='gci.teacher.quick-links.v1';
   const status=(message,error=false)=>{$('planner-status').textContent=message;$('planner-status').classList.toggle('error',error);};
   const current=date=>drafts[date]||bundle.days[date];
   function persist(){
@@ -117,6 +117,35 @@ if(typeof document!=='undefined'){
   function save(){
     drafts[activeDate]=editor;const ok=persist();if(ok)status('Draft saved on this device. Not published.');dateList();
   }
+  function saveLinks(){
+    const state=$('quick-links-state');let storageOk=true;
+    try{localStorage.setItem(linkStoreKey,JSON.stringify(linkDraft));}catch{storageOk=false;}
+    try{C.validateQuickLinks(linkDraft);state.textContent=storageOk?'Quick Links draft saved on this device. Not published.':'Draft is in memory only; export before closing.';state.classList.toggle('error',!storageOk);}
+    catch(error){state.textContent=error.message+' Correct the draft before exporting.';state.classList.add('error');}
+  }
+  function buildLinks(){
+    const rows=$('quick-links-list');rows.replaceChildren();
+    linkDraft.forEach((item,i)=>{
+      const row=document.createElement('div');row.className='quick-link-row';
+      const field=(name,type,value)=>{const label=document.createElement('label'),input=document.createElement('input');label.textContent=name;input.id='quick-link-'+i+'-'+type;label.htmlFor=input.id;input.type=type==='url'?'url':'text';input.value=value;input.maxLength=type==='url'?2048:100;input.addEventListener('input',()=>{item[type==='url'?'url':'label']=input.value;saveLinks();});const wrap=document.createElement('div');wrap.className='field';wrap.append(label,input);return wrap;};
+      const controls=document.createElement('div');controls.className='quick-link-controls';
+      const control=(title,aria,disabled,run)=>{const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=title;b.setAttribute('aria-label',aria+' link '+(i+1));b.disabled=disabled;b.onclick=run;controls.append(b);};
+      const move=delta=>{const j=i+delta;[linkDraft[i],linkDraft[j]]=[linkDraft[j],linkDraft[i]];buildLinks();saveLinks();$('quick-link-'+j+'-label').focus();};
+      control('↑','Move up',i===0,()=>move(-1));control('↓','Move down',i===linkDraft.length-1,()=>move(1));control('Remove','Remove',false,()=>{linkDraft.splice(i,1);buildLinks();saveLinks();$('add-quick-link').focus();});
+      row.append(field('Link '+(i+1)+' name','label',item.label),field('Link '+(i+1)+' URL','url',item.url),controls);rows.append(row);
+    });
+    $('add-quick-link').disabled=linkDraft.length>=20;
+    if(!linkDraft.length){const p=document.createElement('p');p.textContent='No links will appear on the student dashboard.';rows.append(p);}
+  }
+  function loadLinks(){
+    linkDraft=C.quickLinks(bundle);
+    let saved=false;
+    try{const raw=localStorage.getItem(linkStoreKey);if(raw!==null){const value=JSON.parse(raw);if(Array.isArray(value)&&value.length<=20&&value.every(item=>item&&typeof item.label==='string'&&typeof item.url==='string')){linkDraft=value.map(({label,url})=>({label,url}));saved=true;}}}catch{}
+    buildLinks();if(saved)saveLinks();else $('quick-links-state').textContent='Published Quick Links loaded.';
+  }
+  $('add-quick-link').onclick=()=>{if(linkDraft.length>=20)return;linkDraft.push({label:'',url:''});buildLinks();saveLinks();$('quick-link-'+(linkDraft.length-1)+'-label').focus();};
+  $('reset-quick-links').onclick=()=>{if(!confirm('Discard local Quick Links changes and restore the published list?'))return;linkDraft=C.quickLinks(bundle);try{localStorage.removeItem(linkStoreKey);}catch{}buildLinks();$('quick-links-state').classList.remove('error');$('quick-links-state').textContent='Published Quick Links restored.';};
+  document.querySelector('.quick-manager-jump').addEventListener('click',()=>{$('quick-links-details').open=true;});
   function buildForm(){
     const form=$('lesson-form');form.replaceChildren();
     for(const [index,section] of P.sections.entries()){
@@ -169,8 +198,8 @@ if(typeof document!=='undefined'){
     }catch(err){status('CSV not imported: '+err.message,true);}
   };
   $('apply-import').onclick=()=>{if(!pending)return;const n=Object.keys(pending).length;Object.assign(drafts,pending);pending=null;persist();$('csv-preview').hidden=true;$('apply-import').hidden=true;$('csv-input').value='';selectDate(activeDate);status(n+' lesson drafts imported. Nothing was published.');};
-  $('export-json').onclick=()=>{try{const out=P.publish(bundle,drafts,today);download('classroom-content.json',JSON.stringify(out,null,2)+'\n','application/json');status('Validated JSON downloaded. Publish it through the authenticated GitHub content folder.');}catch(error){status('Export stopped: '+error.message,true);}};
+  $('export-json').onclick=()=>{try{const out=P.publish(bundle,drafts,today,linkDraft);download('classroom-content.json',JSON.stringify(out,null,2)+'\n','application/json');status('Validated JSON downloaded. Publish it through the authenticated GitHub content folder.');}catch(error){status('Export stopped: '+error.message,true);}};
   (async()=>{try{const response=await fetch('data/classroom-content.json',{cache:'no-cache'});if(!response.ok)throw Error('Unable to load lesson file');bundle=C.validate(await response.json());try{const saved=JSON.parse(localStorage.getItem(storeKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))drafts=saved;}catch{}
-    $('editor-controls').hidden=false;const requested=new URLSearchParams(location.search).get('date');selectDate(C.iso(requested)?requested:today);
+    loadLinks();$('editor-controls').hidden=false;const requested=new URLSearchParams(location.search).get('date');selectDate(C.iso(requested)?requested:today);
   }catch(error){status(error.message,true);$('lesson-title').textContent='Lesson content unavailable';}})();
 }

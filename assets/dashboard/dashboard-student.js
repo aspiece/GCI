@@ -279,9 +279,16 @@ if(typeof document!=='undefined'){
     document.querySelectorAll('[data-course]').forEach(el=>el.addEventListener('toggle',()=>openCourses.set(el.dataset.course,el.open)));
   }
   function updateRightColumn(){
-    const hidden=document.querySelector('.deadlines').hidden&&$('reminders').hidden&&$('school-notices').hidden;
+    const hidden=document.querySelector('.deadlines').hidden&&$('reminders').hidden&&$('school-notices').hidden&&$('quick-links').hidden;
     document.querySelector('.right-column').hidden=hidden;
     document.querySelector('.layout').classList.toggle('no-session',hidden);
+  }
+  function renderQuickLinks(){
+    const panel=$('quick-links'),nav=$('quick-links-nav');let links;
+    try{links=GCIContent.quickLinks(data||{});}catch{links=GCIContent.quickLinks({});}
+    nav.replaceChildren();
+    for(const item of links){const a=document.createElement('a');a.href=item.url;a.textContent=item.label+' ↗';a.target='_blank';a.rel='noopener noreferrer';nav.append(a);}
+    panel.hidden=!links.length;updateRightColumn();
   }
   function renderReminders(){
     const el=$('reminders'),items=Array.isArray(data?.reminders)?data.reminders:[];
@@ -380,7 +387,7 @@ if(typeof document!=='undefined'){
   }
   function apply(next){
     data=GCI.validate(next);$('app-title').textContent=data.title||'Classroom Dashboard';$('content-date').textContent=shortDate(data.date);
-    renderContent();renderCourses();renderReminders();renderSchoolNotices();tick();
+    renderContent();renderCourses();renderQuickLinks();renderReminders();renderSchoolNotices();tick();
   }
   // Show a recent validated snapshot immediately while the live feed refreshes.
   const snapshotKey='gci.dashboard.snapshot.v1';

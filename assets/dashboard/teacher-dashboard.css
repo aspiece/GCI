@@ -27,3 +27,5 @@
 .teacher-planner .rich-visual p{color:inherit;font:inherit;margin:.45em 0}
 .teacher-planner .rich-visual p:first-child{margin-top:0}.teacher-planner .rich-visual p:last-child{margin-bottom:0}
 @media(max-width:780px){.teacher-planner .rich-editor button{min-height:44px}.rich-tools{gap:.3rem}}
+
+.quick-manager-jump{margin-bottom:1rem;width:100%}.quick-link-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;align-items:end;gap:.65rem;padding:.8rem 0;border-bottom:1px solid #cbd5e1}.quick-link-controls{display:flex;gap:.3rem;flex-wrap:wrap}.teacher-planner button:disabled{opacity:.45;cursor:not-allowed}.quick-link-row:last-child{margin-bottom:1rem}@media(max-width:1050px){.quick-link-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.quick-link-controls{grid-column:1/-1}}@media(max-width:600px){.quick-link-row{grid-template-columns:1fr}}
