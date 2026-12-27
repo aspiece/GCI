@@ -31,7 +31,7 @@ const GCIRichEditor=(()=>{
       if(['p','div','li','h1','h2','h3','h4','h5','h6'].includes(tag))return (structured?'':'\n')+content.replace(/\n$/,'')+(structured?'\n':'\n\n');
       return content;
     }
-    return children(root).replace(/\n{3,}/g,'\n\n').replace(/^\n+|\n+$/g,'');
+    return children(root).replace(/^\n+|\n+$/g,'');
   }
   function mount(box,source,field){
     const structured=field.kind!=='area',single=field.kind==='text',wrap=document.createElement('div');wrap.className='rich-editor';
@@ -79,6 +79,7 @@ const GCIRichEditor=(()=>{
       button(toolbar,'• List','Bulleted list',()=>command('insertUnorderedList'));
       button(toolbar,'1. List','Numbered list',()=>command('insertOrderedList'));
       button(toolbar,'Quote','Block quote',()=>command('formatBlock','blockquote'));
+      button(toolbar,'Code block','Code block',()=>command('formatBlock','pre'));
     }
     button(toolbar,'Link','Add HTTPS link',()=>{
       const href=window.prompt('Enter an HTTPS link:','https://');
