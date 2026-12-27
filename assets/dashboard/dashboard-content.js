@@ -16,13 +16,25 @@ const GCIContent = (() => {
   const qotd=x=>x===null||(keys(x,['mode','title','question','code','choices','answer','explanation','discussion','sourceUrl'])&&strings(x,['mode','title','question','code','answer','explanation','discussion','sourceUrl'])&&['debug','codehs'].includes(x.mode)&&strArray(x.choices)&&https(x.sourceUrl));
   const exit=x=>x===null||(keys(x,['title','prompt','instructions','responseUrl'])&&strings(x,['title','prompt','instructions','responseUrl'])&&https(x.responseUrl));
   const defaultQuickLinks=()=>[{label:'Python Concepts (PDF)',url:'https://geneseelearninglab.com/cheatsheets/Python_Concepts_Classroom_Reference.pdf'}];
+  function normalizedHttpsUrl(value){
+    const raw=String(value).trim();
+    if(typeof URL!=='undefined'){
+      const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password)throw Error('Invalid URL');return u.href;
+    }
+    // Apps Script V8 does not expose the Web URL API. Accept canonical HTTPS
+    // addresses, with an ASCII DNS/IP host, optional port, path/query/fragment.
+    const m=raw.match(/^https:\/\/([a-z0-9](?:[a-z0-9.-]*[a-z0-9])?|\[[0-9a-f:.]+\])(?::(\d{1,5}))?([/?#][^\s\\\x00-\x1f\x7f]*)?$/i);
+    if(!m||m[2]&&Number(m[2])>65535)throw Error('Invalid URL');
+    const port=m[2]&&Number(m[2])!==443?':'+m[2]:'',suffix=m[3]||'/';
+    return 'https://'+m[1].toLowerCase()+port+(suffix[0]==='/'?suffix:'/'+suffix);
+  }
   function validateQuickLinks(items){
     if(!Array.isArray(items)||items.length>20)throw Error('Quick Links must contain 0–20 links.');
     const seen=new Set();return items.map((item,i)=>{
       if(!keys(item,['label','url'])||!strings(item,['label','url'])||!item.label.trim()||item.label.trim().length>100||item.url.length>2048)throw Error('Quick Link '+(i+1)+' needs a label and a valid HTTPS URL.');
-      let u;try{u=new URL(item.url.trim());}catch{throw Error('Quick Link '+(i+1)+' needs an HTTPS URL.');}
-      if(u.protocol!=='https:'||u.username||u.password||seen.has(u.href))throw Error('Quick Link '+(i+1)+' must use a unique HTTPS URL without credentials.');
-      seen.add(u.href);return {label:item.label.trim(),url:u.href};
+      let href;try{href=normalizedHttpsUrl(item.url);}catch{throw Error('Quick Link '+(i+1)+' needs an HTTPS URL without credentials.');}
+      if(seen.has(href))throw Error('Quick Link '+(i+1)+' must use a unique HTTPS URL.');
+      seen.add(href);return {label:item.label.trim(),url:href};
     });
   }
   const quickLinks=bundle=>own(bundle||{},'quickLinks')?validateQuickLinks(bundle.quickLinks):defaultQuickLinks();
