@@ -34,6 +34,13 @@ function getLessonContent(){
   requirePublisher_();
   return readContent_();
 }
+function equalJson_(a,b){
+  if(a===b)return true;
+  if(a===null||b===null||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+  if(Array.isArray(a))return a.length===b.length&&a.every((v,i)=>equalJson_(v,b[i]));
+  const ka=Object.keys(a).sort(),kb=Object.keys(b).sort();
+  return ka.length===kb.length&&ka.every((k,i)=>k===kb[i]&&equalJson_(a[k],b[k]));
+}
 function publishLessonContent(request){
   requirePublisher_();
   if(!request||typeof request!=='object'||typeof request.expectedSha!=='string'||!/^[a-f0-9]{40}$/.test(request.expectedSha)||!request.bundle)throw Error('Invalid save request.');
@@ -47,16 +54,22 @@ function publishLessonContent(request){
     if(JSON.stringify(candidate).length>700000)throw Error('The classroom file is too large.');
     GCIContent.validate(candidate);
     for(const k of ['schemaVersion','title','timezone','sessions','phases','brainAlternates']){
-      if(JSON.stringify(candidate[k])!==JSON.stringify(current.bundle[k]))throw Error('Only lesson days and Quick Links may be updated here.');
+      if(!equalJson_(candidate[k],current.bundle[k]))throw Error('Only lesson days and Quick Links may be updated here.');
     }
     for(const date of Object.keys(current.bundle.days))if(!Object.prototype.hasOwnProperty.call(candidate.days,date))throw Error('Existing lesson dates may not be deleted.');
     candidate.quickLinks=GCIContent.quickLinks(candidate);
-    if(Object.prototype.hasOwnProperty.call(current.bundle,'quickLinks')&&JSON.stringify(candidate.days)===JSON.stringify(current.bundle.days)&&JSON.stringify(candidate.quickLinks)===JSON.stringify(GCIContent.quickLinks(current.bundle)))return {sha:current.sha,bundle:current.bundle,unchanged:true};
-    const bytes=Utilities.newBlob(JSON.stringify(candidate,null,2)+'\n','application/json').getBytes();
+    if(Object.prototype.hasOwnProperty.call(current.bundle,'quickLinks')&&equalJson_(candidate.days,current.bundle.days)&&equalJson_(candidate.quickLinks,GCIContent.quickLinks(current.bundle)))return {sha:current.sha,bundle:current.bundle,unchanged:true};
+    // Google script.run may reorder object keys in its transport. Preserve the
+    // existing file shape and untouched records; only merge actual changed days.
+    const merged={...current.bundle,updatedAt:candidate.updatedAt,days:{...current.bundle.days},quickLinks:candidate.quickLinks};
+    for(const [day,value] of Object.entries(candidate.days))if(!equalJson_(value,current.bundle.days[day]))merged.days[day]=value;
+    merged.days=Object.fromEntries(Object.entries(merged.days).sort(([a],[b])=>a.localeCompare(b)));
+    GCIContent.validate(merged);
+    const bytes=Utilities.newBlob(JSON.stringify(merged,null,2)+'\n','application/json').getBytes();
     if(bytes.length>950000)throw Error('Classroom content exceeds the safe file size.');
     const result=github_('put',{message:'Update classroom lesson plans and student quick links',content:Utilities.base64Encode(bytes),sha:current.sha,branch:'main'});
     if(!result.content?.sha||!result.commit?.sha)throw Error('GitHub did not confirm the save. Reload to check the current revision.');
-    return {sha:result.content.sha,bundle:candidate,commit:result.commit.sha,unchanged:false};
+    return {sha:result.content.sha,bundle:merged,commit:result.commit.sha,unchanged:false};
   }finally{lock.releaseLock();}
 }
 function doGet(e){

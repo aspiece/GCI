@@ -96,6 +96,14 @@ if(typeof document!=='undefined'){
   let bundle,drafts={},activeDate=today,editor=null,pending=null,monthDate,linkDraft;
   const storeKey='gci.teacher.lesson-drafts.v1',linkStoreKey='gci.teacher.quick-links.v1';
   const publishContext=window.GCI_PUBLISH_CONTEXT,live=Boolean(publishContext&&typeof google!=='undefined'&&google.script?.run);let publishedSha='',saving=false;
+  const secureUrl='https://script.google.com/a/macros/geneseeisd.org/s/AKfycbwXttUCanTkuMDzvmPM20b273ZI_OPzgGVftY7en-do91N2KDEwYnwL7h4Vo8JdK70Q/exec';
+  function secureDateUrl(date){return new URL('?date='+encodeURIComponent(date),secureUrl).href;}
+  if(!live){
+    const params=new URLSearchParams(location.search),requested=params.get('date'),link=$('open-publisher');link.hidden=false;link.href=secureDateUrl(C.iso(requested)?requested:today);
+    // Preserve any existing browser-only draft; do not strand it on another origin.
+    let localDraft=true;try{localDraft=Object.keys(JSON.parse(localStorage.getItem(storeKey)||'{}')).length>0||localStorage.getItem(linkStoreKey)!==null;}catch{}
+    if(/^(www\\.)?geneseelearninglab\\.com$/i.test(location.hostname)&&params.get('offline')!=='1'&&!localDraft){location.replace(link.href);}
+  }
   const server=(name,arg)=>new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[name](...(arg===undefined?[]:[arg])));
   const dateUrl=date=>live?new URL('?date='+encodeURIComponent(date),publishContext.webAppUrl).href:new URL('?date='+encodeURIComponent(date),location.href).href;
   const status=(message,error=false)=>{$('planner-status').textContent=message;$('planner-status').classList.toggle('error',error);};
@@ -176,6 +184,7 @@ if(typeof document!=='undefined'){
     $('lesson-subtitle').textContent=bundle.days[date]?'Existing lesson date':'Unplanned date · create a new lesson draft';
     $('is-instructional').checked=editor.instructionalDay;
     $('student-link').href='Classroom_Dashboard.html?date='+encodeURIComponent(date);
+    if(!live)$('open-publisher').href=secureDateUrl(date);
     dateList();buildForm();
     status(drafts[date]?'Local draft loaded. Not published.':'Published JSON loaded. Edit to save a local draft.');
   }
@@ -205,12 +214,13 @@ if(typeof document!=='undefined'){
   $('save-live').onclick=async()=>{
     if(!live||saving)return;
     let candidate;try{candidate=P.publish(bundle,drafts,today,linkDraft);}catch(error){status('Save stopped: '+error.message,true);return;}
-    saving=true;$('save-live').disabled=true;$('editor-controls').inert=true;$('lesson-date').disabled=true;document.querySelector('.planner-sidebar').inert=true;status('Saving and publishing to the student dashboard…');
+    saving=true;$('save-live').disabled=true;$('save-live-bottom').disabled=true;$('editor-controls').inert=true;$('lesson-date').disabled=true;document.querySelector('.planner-sidebar').inert=true;status('Saving and publishing to the student dashboard…');
     try{const result=await server('publishLessonContent',{expectedSha:publishedSha,bundle:candidate});bundle=C.validate(result.bundle);publishedSha=result.sha;drafts={};persist();try{localStorage.removeItem(linkStoreKey);}catch{}loadLinks();selectDate(activeDate);status(result.unchanged?'No changes to publish.':'Saved and committed to GitHub. Student dashboard refreshes when the new version is deployed.');}
     catch(error){status('Save did not complete: '+(error?.message||'Please reload and try again.')+' Local drafts kept.',true);}
-    finally{saving=false;$('save-live').disabled=false;$('editor-controls').inert=false;$('lesson-date').disabled=false;document.querySelector('.planner-sidebar').inert=false;}
+    finally{saving=false;$('save-live').disabled=false;$('save-live-bottom').disabled=false;$('editor-controls').inert=false;$('lesson-date').disabled=false;document.querySelector('.planner-sidebar').inert=false;}
   };
-  (async()=>{try{if(live){const result=await server('getLessonContent');bundle=C.validate(result.bundle);publishedSha=result.sha;$('save-live').hidden=false;$('offline-note').hidden=true;$('live-note').hidden=false;}else{const response=await fetch('data/classroom-content.json',{cache:'no-cache'});if(!response.ok)throw Error('Unable to load lesson file');bundle=C.validate(await response.json());}try{const saved=JSON.parse(localStorage.getItem(storeKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))drafts=saved;}catch{}
+  $('save-live-bottom').onclick=()=>$('save-live').click();
+  (async()=>{try{if(live){const result=await server('getLessonContent');bundle=C.validate(result.bundle);publishedSha=result.sha;$('save-live').hidden=false;$('save-live-bottom').hidden=false;$('offline-note').hidden=true;$('live-note').hidden=false;$('publish-title').textContent='Save and backup';$('publish-help').textContent='Publish all lesson and Quick Links drafts or download a backup of the content file.';$('export-json').textContent='Download backup JSON';$('github-upload-link').hidden=true;}else{const response=await fetch('data/classroom-content.json',{cache:'no-cache'});if(!response.ok)throw Error('Unable to load lesson file');bundle=C.validate(await response.json());}try{const saved=JSON.parse(localStorage.getItem(storeKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))drafts=saved;}catch{}
     loadLinks();$('editor-controls').hidden=false;const requested=live?publishContext.date:new URLSearchParams(location.search).get('date');selectDate(C.iso(requested)?requested:today);
   }catch(error){status(error.message,true);$('lesson-title').textContent='Lesson content unavailable';}})();
 }
