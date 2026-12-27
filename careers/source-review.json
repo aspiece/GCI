@@ -4507,7 +4507,7 @@
     "jobCommit": "5ea0a912f2a8fdd0cdcee2919b19e1da8f5e6ab3",
     "jobBlobSha": "5811ed7542626664faf3655cb590d6ec7efced25",
     "publication": "github_readback_matches_commit",
-    "publicDeployment": "not_checked",
+    "publicDeployment": "live_page_spot_check_matches_key_changes_and_count; full_digest_not_checked",
     "sourceNames": [
       "Other municipalities",
       "INC Systems",
@@ -4557,6 +4557,23 @@
         "CONVERGIX: Michigan apprenticeship program exists and corporate HQ Auburn Hills; local apprenticeship site not established, no vacancy published.",
         "Stellantis Tech Test & Analysis: direct posting inaccessible."
       ]
+    },
+    "publicSpotCheck": {
+      "date": "2026-12-27",
+      "publicUpdated": "December 27, 2026 at 10:50 AM EST",
+      "visibleCount": 114,
+      "addedIds": [
+        "job-mclaren-26013160",
+        "job-lear-50766"
+      ],
+      "removedIds": [
+        "job-umflint-287055"
+      ],
+      "confirmedCBREIds": [
+        "job-cbre-298209",
+        "job-cbre-298210"
+      ],
+      "note": "Browser live site: count 114; both new employer-specific application links visible; search for removed UM-Flint title returned zero; both remaining CBRE listings visible. Full digest not performed."
     }
   },
   "previousManualRecovery": {
