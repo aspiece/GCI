@@ -44,6 +44,33 @@ function doGet(e){
 /** School-only lesson bundle. The read credential is never returned to the browser. */
 function getPrivateLessonContent(){
   requireSchool_();
+  const cache=CacheService.getScriptCache();
+  const saved=readLessonCache_(cache);
+  if(saved!==null)return saved;
+  const lock=LockService.getScriptLock();
+  if(!lock.tryLock(10000))throw Error('Private lessons are loading. Try again shortly.');
+  try{
+    const again=readLessonCache_(cache);
+    if(again!==null)return again;
+    const value=fetchPrivateLessonContent_();
+    // Apps Script cache entries are limited to 100KB. Use small chunks;
+    // publish the pointer last so concurrent readers never see a partial bundle.
+    const prefix='private-lesson-v1:'+Utilities.getUuid(),parts={};
+    for(let i=0,offset=0;offset<value.length;i++,offset+=16000)parts[prefix+':'+i]=value.slice(offset,offset+16000);
+    try{cache.putAll(parts,60);cache.put('private-lesson-v1:manifest',JSON.stringify({prefix,count:Object.keys(parts).length}),40);}catch{/* Cache failure must not prevent a valid read. */}
+    return value;
+  }finally{lock.releaseLock();}
+}
+function readLessonCache_(cache){
+  try{
+    const m=JSON.parse(cache.get('private-lesson-v1:manifest')||'null');
+    if(!m||!/^private-lesson-v1:[a-f0-9-]+$/i.test(m.prefix)||!Number.isInteger(m.count)||m.count<1||m.count>80)return null;
+    const keys=Array.from({length:m.count},(_,i)=>m.prefix+':'+i),parts=cache.getAll(keys);
+    if(keys.some(k=>typeof parts[k]!=='string'))return null;
+    return keys.map(k=>parts[k]).join('');
+  }catch{return null;}
+}
+function fetchPrivateLessonContent_(){
   const token=PropertiesService.getScriptProperties().getProperty('GCI_LESSON_READ_TOKEN');
   if(!token)throw Error('Private lesson source is not configured.');
   const url='https://api.github.com/repos/aspiece/gci-classroom-content/contents/data/classroom-content.json?ref=main';
