@@ -1,8 +1,8 @@
 /* Private school-only publisher. Deploy as owner with access "Only myself".
- * Script property GCI_PUBLISH_TOKEN contains a repo-scoped fine-grained PAT.
+ * Script property GCI_PRIVATE_PUBLISH_TOKEN contains a repo-scoped fine-grained PAT.
  * All privileged helpers are private (trailing underscore). */
 const PUBLISH_OWNER_='aspiece@geneseeisd.org';
-const PUBLISH_API_='https://api.github.com/repos/aspiece/GCI/contents/data/classroom-content.json';
+const PUBLISH_API_='https://api.github.com/repos/aspiece/gci-classroom-content/contents/data/classroom-content.json';
 const SITE_='https://geneseelearninglab.com/';
 function requirePublisher_(){
   const email=String(Session.getActiveUser().getEmail()||'').trim().toLowerCase();
@@ -10,7 +10,7 @@ function requirePublisher_(){
   return email;
 }
 function token_(){
-  const value=PropertiesService.getScriptProperties().getProperty('GCI_PUBLISH_TOKEN');
+  const value=PropertiesService.getScriptProperties().getProperty('GCI_PRIVATE_PUBLISH_TOKEN');
   if(!value)throw Error('The restricted publishing credential has not been configured.');
   return value;
 }

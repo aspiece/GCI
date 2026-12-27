@@ -5,7 +5,7 @@ function clone(v){return JSON.parse(JSON.stringify(v));}
 function fixture(email='aspiece@geneseeisd.org'){
  let reads=0,writes=[],released=0,stored=clone(bundle),currentSha=sha;delete stored.quickLinks;
  const ctx=vm.createContext({Session:{getActiveUser:()=>({getEmail:()=>email})},PropertiesService:{getScriptProperties:()=>({getProperty:()=>{reads++;return 'synthetic-credential';}})},Utilities:{formatDate:()=> '2026-12-26',base64Decode:s=>Buffer.from(s,'base64'),base64Encode:s=>Buffer.from(s).toString('base64'),newBlob:s=>({getDataAsString:()=>Buffer.from(s).toString('utf8'),getBytes:()=>Buffer.from(s)})},LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock:()=>released++})},UrlFetchApp:{fetch:(url,opts)=>{
-   assert.ok(url.startsWith('https://api.github.com/repos/aspiece/GCI/contents/data/classroom-content.json'));assert.equal(opts.headers.Authorization,'Bearer synthetic-credential');
+   assert.ok(url.startsWith('https://api.github.com/repos/aspiece/gci-classroom-content/contents/data/classroom-content.json'));assert.equal(opts.headers.Authorization,'Bearer synthetic-credential');
    if(opts.method==='get')return {getResponseCode:()=>200,getContentText:()=>JSON.stringify({type:'file',path:'data/classroom-content.json',sha:currentSha,encoding:'base64',content:Buffer.from(JSON.stringify(stored)).toString('base64')})};
    const body=JSON.parse(opts.payload);writes.push(body);assert.equal(body.branch,'main');assert.equal(body.sha,currentSha);stored=JSON.parse(Buffer.from(body.content,'base64').toString());currentSha=nextSha;return {getResponseCode:()=>200,getContentText:()=>JSON.stringify({content:{sha:nextSha},commit:{sha:'c'.repeat(40)}})};
  }}});

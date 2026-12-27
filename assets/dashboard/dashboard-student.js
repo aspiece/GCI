@@ -431,7 +431,8 @@ if(typeof document!=='undefined'){
     }catch{}
   }
   let courseGeneration=0,staticBundle=null,calendarRows=null,lastLiveCalendarRows=null,staticState=null;
-  const useSheet=new URLSearchParams(location.search).get('source')==='sheet';
+  const privateLessons=Boolean(schoolContext?.privateLessons);
+  const useSheet=!privateLessons&&new URLSearchParams(location.search).get('source')==='sheet';
   const contentUrl='data/classroom-content.json';
   const calendarSnapshot='data/school-calendar.csv';
   const calendarLive='https://docs.google.com/spreadsheets/d/e/2PACX-1vTy-L_LG8bcMsu2w8HkdMXATdm2EASK-VR_O2XglJCmvzBxSSQ-B3-R_7jfba9DLctPy2Ul6bbLZvvI/pub?gid=371846928&single=true&output=csv';
@@ -439,7 +440,7 @@ if(typeof document!=='undefined'){
     if(!staticState)return;
     const {content,courses,calendar}=staticState;
     const error=courses==='unavailable'||calendar==='unavailable'||content==='saved';
-    status('Lesson content '+(content==='saved'?'saved copy':'ready (JSON)')+' · Classroom '+courses+' · Calendar '+calendar,error?'error':'');
+    status('Lesson content '+(content==='saved'?'saved copy':privateLessons?'ready (private)':'ready (JSON)')+' · Classroom '+courses+' · Calendar '+calendar,error?'error':'');
   }
   async function fetchText(url,ms=5000){
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);
@@ -447,6 +448,15 @@ if(typeof document!=='undefined'){
       if(!response.ok)throw Error('Request failed');
       return await response.text();
     }finally{clearTimeout(timer);}
+  }
+  function readLessonText(){
+    if(!privateLessons)return fetchText(contentUrl);
+    return new Promise((resolve,reject)=>{
+      const run=schoolRun();
+      if(!run){reject(Error('School lesson connection unavailable'));return;}
+      const timeout=setTimeout(()=>reject(Error('Lesson connection timed out')),20000);
+      run.withSuccessHandler(value=>{clearTimeout(timeout);resolve(value);}).withFailureHandler(()=>{clearTimeout(timeout);reject(Error('Private lessons unavailable'));}).getPrivateLessonContent();
+    });
   }
   function courseStatus(message,token,failure=false){
     if(token!==courseGeneration)return;
@@ -502,7 +512,7 @@ if(typeof document!=='undefined'){
     const token=++generation; ++courseGeneration;
     const requested=selectedDate;
     const results=await Promise.allSettled([
-      fetchText(contentUrl).then(text=>GCIContent.validate(JSON.parse(text))),
+      readLessonText().then(text=>GCIContent.validate(JSON.parse(text))),
       fetchText(calendarSnapshot).then(GCIContent.parseCalendar)
     ]);
     if(token!==generation)return;
@@ -510,7 +520,9 @@ if(typeof document!=='undefined'){
     if(results[1].status==='fulfilled')calendarRows=results[1].value;
     if(!staticBundle){
       inflight=false;$('refresh').disabled=false;setDateBusy(false);
-      staticState=null;refreshSheet();return;
+      staticState=null;
+      if(privateLessons){status('Private lessons unavailable · Refresh to try again.','error');renderCourses();return;}
+      refreshSheet();return;
     }
     const today=GCI.localParts(new Date(),staticBundle.timezone).date,date=requested||today;
     const savedRows=lastLiveCalendarRows||calendarRows;
@@ -525,7 +537,7 @@ if(typeof document!=='undefined'){
   async function checkPublishedContent(){
     if(contentCheck||inflight||preview||useSheet||!staticBundle||!data?.staticContent||document.hidden)return;
     contentCheck=true;const token=generation,date=data.date;
-    try{const raw=await fetchText(contentUrl);if(token!==generation||inflight||data?.date!==date||!data.staticContent||raw===lastContentRaw)return;
+    try{const raw=await readLessonText();if(token!==generation||inflight||data?.date!==date||!data.staticContent||raw===lastContentRaw)return;
       const next=GCIContent.validate(JSON.parse(raw));lastContentRaw=raw;
       if(JSON.stringify(next)===JSON.stringify(staticBundle))return;
       staticBundle=next;const current=GCIContent.payload(next,date,data.today||date,data.schoolCalendar);current.courses=data.courses;apply(current);staticState.content='ready';reportStatic();
@@ -534,6 +546,7 @@ if(typeof document!=='undefined'){
   function refresh(){
     if(inflight)return;
     if(preview){apply(GCI.sample(new Date(),selectedDate));status('PREVIEW · Sample activities and fictional assignments. Not connected to live data.','preview');return;}
+    if(typeof GCIContent==='undefined'&&privateLessons){status('Private lesson interface could not load · Refresh to try again.','error');return;}
     if(useSheet||typeof GCIContent==='undefined'){staticState=null;refreshSheet();return;}
     refreshStatic();
   }

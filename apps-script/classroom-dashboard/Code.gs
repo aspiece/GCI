@@ -37,10 +37,23 @@ function doGet(e){
   const initial=dashboardValidDate_(params.date)||'';
   const template=UrlFetchApp.fetch(DASHBOARD_TEMPLATE_,{muteHttpExceptions:true});
   if(template.getResponseCode()!==200||!template.getContentText().includes('id="classroom-assignments"'))throw Error('Classroom dashboard is temporarily unavailable. Try again shortly.');
-  const context=JSON.stringify({date:initial,webAppUrl:ScriptApp.getService().getUrl()}).replace(/</g,'\\u003c');
+  const context=JSON.stringify({date:initial,privateLessons:true,webAppUrl:ScriptApp.getService().getUrl()}).replace(/</g,'\\u003c');
   const html=template.getContentText().replace('<head>','<head><base href="'+DASHBOARD_SITE_+'" target="_self"><script>window.GCI_SCHOOL_CONTEXT='+context+';</script>');
   return HtmlService.createHtmlOutput(html).setTitle('Classroom Dashboard | GCI').addMetaTag('viewport','width=device-width, initial-scale=1');
 }
+/** School-only lesson bundle. The read credential is never returned to the browser. */
+function getPrivateLessonContent(){
+  requireSchool_();
+  const token=PropertiesService.getScriptProperties().getProperty('GCI_LESSON_READ_TOKEN');
+  if(!token)throw Error('Private lesson source is not configured.');
+  const url='https://api.github.com/repos/aspiece/gci-classroom-content/contents/data/classroom-content.json?ref=main';
+  let response;try{response=UrlFetchApp.fetch(url,{method:'get',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github.raw+json','X-GitHub-Api-Version':'2022-11-28'},followRedirects:false,muteHttpExceptions:true});}catch{throw Error('Private lessons could not be reached.');}
+  if(response.getResponseCode()!==200)throw Error('Private lessons are temporarily unavailable.');
+  const raw=response.getContentText();
+  if(raw.length>950000)throw Error('Private lesson file exceeds the safe size.');
+  try{return JSON.stringify(GCIContent.validate(JSON.parse(raw)));}catch{throw Error('Private lesson content is invalid.');}
+}
+
 /** Only the authenticated school dashboard may request these allowlisted summaries. */
 function getDashboardData(mode,date,requestId){
   requireSchool_();

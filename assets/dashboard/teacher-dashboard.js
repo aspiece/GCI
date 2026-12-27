@@ -216,7 +216,7 @@ if(typeof document!=='undefined'){
     if(!live||saving)return;
     let candidate;try{candidate=P.publish(bundle,drafts,today,linkDraft);}catch(error){status('Save stopped: '+error.message,true);return;}
     saving=true;$('save-live').disabled=true;$('save-live-bottom').disabled=true;$('editor-controls').inert=true;$('lesson-date').disabled=true;document.querySelector('.planner-sidebar').inert=true;status('Saving and publishing to the student dashboard…');
-    try{const result=await server('publishLessonContent',{expectedSha:publishedSha,bundle:candidate});bundle=C.validate(result.bundle);publishedSha=result.sha;drafts={};persist();try{localStorage.removeItem(linkStoreKey);}catch{}loadLinks();selectDate(activeDate);status(result.unchanged?'No changes to publish.':'Saved and committed to GitHub. Student dashboard refreshes when the new version is deployed.');}
+    try{const result=await server('publishLessonContent',{expectedSha:publishedSha,bundle:candidate});bundle=C.validate(result.bundle);publishedSha=result.sha;drafts={};persist();try{localStorage.removeItem(linkStoreKey);}catch{}loadLinks();selectDate(activeDate);status(result.unchanged?'No changes to publish.':'Saved and committed to GitHub. Student dashboard refreshes automatically.');}
     catch(error){status('Save did not complete: '+(error?.message||'Please reload and try again.')+' Local drafts kept.',true);}
     finally{saving=false;$('save-live').disabled=false;$('save-live-bottom').disabled=false;$('editor-controls').inert=false;$('lesson-date').disabled=false;document.querySelector('.planner-sidebar').inert=false;}
   };
