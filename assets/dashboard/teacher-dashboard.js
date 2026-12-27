@@ -87,7 +87,8 @@ const GCIPlanner=(()=>{
     return C.validate(out);
   }
   function csvTemplate(){return ['date','instructional_day',...allFields.map(x=>x.key)].join(',')+'\n';}
-  return {sections,forEdit,normalize,get,set,valueFor,display,csvDrafts,publish,csvTemplate};
+  const shouldLaunchPublisher=(hostname,offline,hasDraft)=>['geneseelearninglab.com','www.geneseelearninglab.com'].includes(String(hostname).toLowerCase())&&offline!=='1'&&!hasDraft;
+  return {sections,forEdit,normalize,get,set,valueFor,display,csvDrafts,publish,csvTemplate,shouldLaunchPublisher};
 })();
 if(typeof module!=='undefined')module.exports=GCIPlanner;
 if(typeof document!=='undefined'){
@@ -102,7 +103,7 @@ if(typeof document!=='undefined'){
     const params=new URLSearchParams(location.search),requested=params.get('date'),link=$('open-publisher');link.hidden=false;link.href=secureDateUrl(C.iso(requested)?requested:today);
     // Preserve any existing browser-only draft; do not strand it on another origin.
     let localDraft=true;try{localDraft=Object.keys(JSON.parse(localStorage.getItem(storeKey)||'{}')).length>0||localStorage.getItem(linkStoreKey)!==null;}catch{}
-    if(/^(www\\.)?geneseelearninglab\\.com$/i.test(location.hostname)&&params.get('offline')!=='1'&&!localDraft){location.replace(link.href);}
+    if(P.shouldLaunchPublisher(location.hostname,params.get('offline'),localDraft)){location.replace(link.href);}
   }
   const server=(name,arg)=>new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[name](...(arg===undefined?[]:[arg])));
   const dateUrl=date=>live?new URL('?date='+encodeURIComponent(date),publishContext.webAppUrl).href:new URL('?date='+encodeURIComponent(date),location.href).href;
