@@ -1,4 +1,4 @@
-const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),bundle=require('../data/classroom-content.json');
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),bundle=require('./fixtures/classroom-content.json');
 const validation=fs.readFileSync('apps-script/classroom-publisher/Validation.gs','utf8'),code=fs.readFileSync('apps-script/classroom-publisher/Code.gs','utf8');
 const sha='a'.repeat(40),nextSha='b'.repeat(40);
 function clone(v){return JSON.parse(JSON.stringify(v));}

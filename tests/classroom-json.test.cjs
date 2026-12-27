@@ -1,12 +1,12 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
-const C=require('../assets/dashboard/dashboard-content.js'),GCI=require('../assets/dashboard/dashboard-student.js'),bundle=require('../data/classroom-content.json');
+const C=require('../assets/dashboard/dashboard-content.js'),GCI=require('../assets/dashboard/dashboard-student.js'),bundle=require('./fixtures/classroom-content.json');
 test('all migrated dates validate and can load without Google',()=>{
  C.validate(bundle); assert.ok(Object.keys(bundle.days).length>=209);
  assert.ok(Object.values(bundle.days).some(d=>d.instructionalDay));
  for(const date of Object.keys(bundle.days)){const p=GCI.validate(C.payload(bundle,date,'2026-12-26'));assert.equal(p.date,date);assert.equal(p.courses.length,5);assert.ok(p.courses.every(c=>c.assignments.length===0&&c.status==='loading'));}
 });
 test('preserves December 11 question, date navigation and schedule',()=>{
- const p=C.payload(bundle,'2026-12-11','2026-12-26');assert.equal(p.qotd.title,'Cumulative Data Review');assert.equal(p.todayInstructionalDay,false);assert.equal(p.instructionalDay,true);
+ const p=C.payload(bundle,'2026-12-11','2026-12-26');assert.equal(p.qotd.title,'Synthetic data review');assert.equal(p.todayInstructionalDay,false);assert.equal(p.instructionalDay,true);
  assert.deepEqual(p.phases.map(x=>x.minutes),[15,40,10,30,10]);assert.equal(GCI.scheduled(new Date('2026-12-26T12:00:00Z'),p),null);
  assert.equal(C.payload(bundle,'2026-12-26','2026-12-26').instructionalDay,false);
 });

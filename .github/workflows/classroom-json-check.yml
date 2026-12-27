@@ -11,6 +11,7 @@ on:
       - assets/dashboard/teacher-rich-editor.js
       - assets/dashboard/dashboard-markdown.*
       - data/classroom-content.json
+      - tests/fixtures/classroom-content.json
       - apps-script/classroom-dashboard/**
       - assets/dashboard/student-template.txt
       - tests/classroom-school-auth.test.cjs

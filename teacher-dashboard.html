@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="assets/dashboard/dashboard-markdown.css?v=1">
 <script src="assets/dashboard/dashboard-markdown.js?v=1" defer></script>
 <script src="assets/dashboard/teacher-rich-editor.js?v=1" defer></script>
-<script src="assets/dashboard/teacher-dashboard.js?v=6" defer></script>
+<script src="assets/dashboard/teacher-dashboard.js?v=7" defer></script>
 </head>
 <body class="teacher-planner">
 <a class="skip-link" href="#lesson">Skip to lesson editor</a>
@@ -25,10 +25,10 @@
 </aside>
 <section class="planner-main" id="lesson" aria-labelledby="lesson-title">
   <div class="lesson-heading"><div><p class="planner-kicker">DAILY LESSON PLAN</p><h1 id="lesson-title">Loading lessons…</h1><p id="lesson-subtitle">Choose a date to begin.</p></div>
-  <div class="planner-actions"><a id="student-link" class="planner-button secondary" href="Classroom_Dashboard.html" target="_blank" rel="noopener noreferrer">View published day</a><button type="button" id="copy-link">Copy edit link</button><button type="button" id="save-live" hidden>Save &amp; publish</button><a id="open-publisher" class="planner-button" href="https://script.google.com/a/macros/geneseeisd.org/s/AKfycbwXttUCanTkuMDzvmPM20b273ZI_OPzgGVftY7en-do91N2KDEwYnwL7h4Vo8JdK70Q/exec" hidden>Open secure teacher dashboard</a></div></div>
+  <div class="planner-actions"><a id="student-link" class="planner-button secondary" href="Classroom_Dashboard.html" target="_blank" rel="noopener noreferrer">View published day</a><button type="button" id="copy-link">Copy edit link</button><button type="button" id="recover-local-drafts" hidden>Download local drafts</button><button type="button" id="save-live" hidden>Save &amp; publish</button><a id="open-publisher" class="planner-button" href="https://script.google.com/a/macros/geneseeisd.org/s/AKfycbwXttUCanTkuMDzvmPM20b273ZI_OPzgGVftY7en-do91N2KDEwYnwL7h4Vo8JdK70Q/exec" hidden>Open secure teacher dashboard</a></div></div>
   <div id="planner-status" class="planner-status" role="status" aria-live="polite">Loading the classroom JSON.</div>
   <div class="planner-note" id="offline-note"><strong>Drafts are saved on this device.</strong> They do not change the live student dashboard. Export the validated JSON and publish through your authenticated GitHub account or ask Jeff to publish it. Do not enter student records or private assessment answers.</div>
-  <div class="planner-note" id="live-note" hidden><strong>Signed-in publisher.</strong> Save &amp; publish sends all current lesson and Quick Links drafts to the student dashboard. Published content is public. Do not include private student records or future assessment answers. GitHub Pages may take a minute or two to refresh.</div>
+  <div class="planner-note" id="live-note" hidden><strong>Signed-in publisher.</strong> Save &amp; publish sends all current lesson and Quick Links drafts to the student dashboard. Published content is available to signed-in school accounts. Do not include private student records or future assessment answers. Students receive updates automatically.</div>
   <div id="editor-controls" hidden>
     <section id="quick-links-manager" class="planner-panel" aria-labelledby="quick-links-heading">
       <details id="quick-links-details"><summary id="quick-links-heading">Quick Links (all lesson dates)</summary><p>Manage the links students see in the dashboard sidebar. Use public HTTPS links only. These links are shared across all dates; changes are local until you publish the JSON.</p><div id="quick-links-state" class="planner-status" role="status" aria-live="polite"></div><div id="quick-links-list"></div><div class="planner-actions"><button type="button" id="add-quick-link">Add link</button><button type="button" id="reset-quick-links" class="secondary">Restore published links</button></div></details>
@@ -43,8 +43,8 @@
        <button type="button" id="apply-import" hidden>Apply import to drafts</button>
     </section>
     <section class="planner-panel" aria-labelledby="publish-title">
-      <h2 id="publish-title">Publish a revision</h2><p id="publish-help">Download the entire updated lesson and Quick Links file, then replace <code>data/classroom-content.json</code> through GitHub. The school Sheet stays unchanged as a backup.</p>
-      <div class="planner-actions"><button type="button" id="save-live-bottom" hidden>Save &amp; publish</button><button type="button" id="export-json">Download JSON for publishing</button><a id="github-upload-link" class="planner-button secondary" href="https://github.com/aspiece/GCI/tree/main/data" target="_blank" rel="noopener noreferrer">Open GitHub content folder</a></div>
+      <h2 id="publish-title">Publish a revision</h2><p id="publish-help">Download the entire updated lesson and Quick Links file, then replace <code>data/classroom-content.json</code> in the private classroom repository. The school Sheet stays unchanged as a backup.</p>
+      <div class="planner-actions"><button type="button" id="save-live-bottom" hidden>Save &amp; publish</button><button type="button" id="export-json">Download JSON for publishing</button><a id="github-upload-link" class="planner-button secondary" href="https://github.com/aspiece/gci-classroom-content/tree/main/data" target="_blank" rel="noopener noreferrer">Open GitHub content folder</a></div>
     </section>
   </div>
 </section>

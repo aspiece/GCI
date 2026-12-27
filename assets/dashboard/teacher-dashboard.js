@@ -104,6 +104,10 @@ if(typeof document!=='undefined'){
     // Preserve any existing browser-only draft; do not strand it on another origin.
     let localDraft=true;try{localDraft=Object.keys(JSON.parse(localStorage.getItem(storeKey)||'{}')).length>0||localStorage.getItem(linkStoreKey)!==null;}catch{}
     if(P.shouldLaunchPublisher(location.hostname,params.get('offline'),localDraft)){location.replace(link.href);}
+    if(['geneseelearninglab.com','www.geneseelearninglab.com'].includes(location.hostname.toLowerCase())){
+      const recover=$('recover-local-drafts');if(localDraft&&recover){recover.hidden=false;recover.onclick=()=>{try{const data={days:JSON.parse(localStorage.getItem(storeKey)||'{}'),quickLinks:JSON.parse(localStorage.getItem(linkStoreKey)||'null')};download('classroom-local-drafts.json',JSON.stringify(data,null,2),'application/json');}catch{$('planner-status').textContent='Could not export this browser’s drafts.';}};}
+      $('planner-status').textContent='Sign in with your school Google account to load and edit private lessons.';$('lesson-title').textContent='Teacher sign-in required';return;
+    }
   }
   const server=(name,arg)=>new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[name](...(arg===undefined?[]:[arg])));
   const dateUrl=date=>live?new URL('?date='+encodeURIComponent(date),publishContext.webAppUrl).href:new URL('?date='+encodeURIComponent(date),location.href).href;
