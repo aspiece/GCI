@@ -407,7 +407,7 @@ if(typeof document!=='undefined'){
       store.set(snapshotKey,JSON.stringify({feed:feedUrl,date:today,savedAt:Date.now(),payload:snapshot}));
     }catch{}
   }
-  let courseGeneration=0,staticBundle=null,calendarRows=null,staticState=null;
+  let courseGeneration=0,staticBundle=null,calendarRows=null,lastLiveCalendarRows=null,staticState=null;
   const useSheet=new URLSearchParams(location.search).get('source')==='sheet';
   const contentUrl='data/classroom-content.json';
   const calendarSnapshot='data/school-calendar.csv';
@@ -445,8 +445,8 @@ if(typeof document!=='undefined'){
       }
       data.courses=payload.courses;
       renderCourses();if(!data.staticContent)saveSnapshot(data);
-      const errors=payload.courses.some(c=>c.status==='error');
-      courseStatus(errors?'partial':'updated',token);
+      const available=payload.courses.filter(c=>c.status==='ready').length;
+      courseStatus(available===payload.courses.length&&available>0?'updated':available>0?'partial':'unavailable',token);
     };
     script.onerror=()=>{if(finish())courseStatus('unavailable',token,true);};
     script.src=`${feedUrl}?callback=gciDashboardCoursesFeed&mode=courses&requestId=${token}&date=${encodeURIComponent(date)}&t=${Date.now()}`;
@@ -456,6 +456,7 @@ if(typeof document!=='undefined'){
     try{
       const rows=GCIContent.parseCalendar(await fetchText(calendarLive,8000));
       if(token!==generation||!data?.staticContent||data.date!==date||data.today!==today)return;
+      lastLiveCalendarRows=rows;
       const calendar=GCIContent.schoolCalendar(rows,date,today,'ready');
       const next=GCIContent.payload(staticBundle,date,today,calendar);
       const changed=next.instructionalDay!==data.instructionalDay||next.todayInstructionalDay!==data.todayInstructionalDay;
@@ -485,8 +486,9 @@ if(typeof document!=='undefined'){
       staticState=null;refreshSheet();return;
     }
     const today=GCI.localParts(new Date(),staticBundle.timezone).date,date=requested||today;
-    const calendar=calendarRows?GCIContent.schoolCalendar(calendarRows,date,today,'snapshot'):{date,status:'error',events:[],closed:false,todayClosed:false};
-    staticState={content:results[0].status==='fulfilled'?'ready':'saved',courses:'loading',calendar:calendarRows?'saved copy':'unavailable'};
+    const savedRows=lastLiveCalendarRows||calendarRows;
+    const calendar=savedRows?GCIContent.schoolCalendar(savedRows,date,today,'snapshot'):{date,status:'error',events:[],closed:false,todayClosed:false};
+    staticState={content:results[0].status==='fulfilled'?'ready':'saved',courses:'loading',calendar:savedRows?'saved copy':'unavailable'};
     // Only static public records are used for lesson content; live data loads independently.
     apply(GCIContent.payload(staticBundle,date,today,calendar));
     inflight=false;$('refresh').disabled=false;setDateBusy(false);reportStatic();
