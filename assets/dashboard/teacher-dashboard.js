@@ -91,7 +91,7 @@ const GCIPlanner=(()=>{
   return {sections,forEdit,normalize,get,set,valueFor,display,csvDrafts,publish,csvTemplate,shouldLaunchPublisher};
 })();
 if(typeof module!=='undefined')module.exports=GCIPlanner;
-if(typeof document!=='undefined'){
+if(typeof document!=='undefined')(()=>{
   const $=id=>document.getElementById(id),P=GCIPlanner,C=GCIContent;
   const today=(()=>{const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Detroit',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return parts.year+'-'+parts.month+'-'+parts.day;})();
   let bundle,drafts={},activeDate=today,editor=null,pending=null,monthDate,linkDraft;
@@ -228,4 +228,4 @@ if(typeof document!=='undefined'){
   (async()=>{try{if(live){const result=await server('getLessonContent');bundle=C.validate(result.bundle);publishedSha=result.sha;$('save-live').hidden=false;$('save-live-bottom').hidden=false;$('offline-note').hidden=true;$('live-note').hidden=false;$('publish-title').textContent='Save and backup';$('publish-help').textContent='Publish all lesson and Quick Links drafts or download a backup of the content file.';$('export-json').textContent='Download backup JSON';$('github-upload-link').hidden=true;}else{const response=await fetch('data/classroom-content.json',{cache:'no-cache'});if(!response.ok)throw Error('Unable to load lesson file');bundle=C.validate(await response.json());}try{const saved=JSON.parse(localStorage.getItem(storeKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))drafts=saved;}catch{}
     loadLinks();$('editor-controls').hidden=false;const requested=live?publishContext.date:new URLSearchParams(location.search).get('date');selectDate(C.iso(requested)?requested:today);
   }catch(error){status(error.message,true);$('lesson-title').textContent='Lesson content unavailable';}})();
-}
+})();
