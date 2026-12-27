@@ -1,62 +1,39 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <title>Classroom Dashboard · GCI</title>
-  <link rel="stylesheet" href="assets/dashboard/dashboard.css?v=20261227-lesson-browser">
-  <link rel="stylesheet" href="assets/dashboard/dashboard-markdown.css?v=2">
-  <script src="assets/dashboard/dashboard-markdown.js?v=1" defer></script>
-  <script src="assets/dashboard/dashboard-content.js?v=20261227-lesson-browser" defer></script>
-  <script src="assets/dashboard/dashboard-student.js?v=20261227-lesson-browser" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Sign in with your school Google account to access the GCI classroom dashboard.">
+<link rel="canonical" href="https://geneseelearninglab.com/Classroom_Dashboard.html">
+<title>Sign in · GCI Classroom Dashboard</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101a29;color:#eff5ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
+main{width:min(100%,480px);padding:clamp(24px,5vw,42px);border:1px solid #40526c;border-radius:20px;background:#17263a;box-shadow:0 16px 40px #0004}
+.brand{display:inline-block;background:#d4e9ff;color:#18354f;font-weight:800;border-radius:8px;padding:8px 12px;letter-spacing:.08em}
+h1{font-size:clamp(1.6rem,6vw,2.1rem);margin:20px 0 10px;line-height:1.2}
+p{line-height:1.65;color:#d6e3f4;margin:0 0 20px}
+a{color:#c9e4ff}a:focus-visible{outline:3px solid #ffe19a;outline-offset:5px}
+.button{display:flex;align-items:center;justify-content:center;background:#d4e9ff;color:#102941;text-decoration:none;font-weight:750;min-height:50px;padding:12px 16px;border-radius:12px;text-align:center;margin:24px 0 14px}
+.small{font-size:.9rem;margin-bottom:0}.domains{list-style:none;padding:0;margin:0;color:#f1f6fd;line-height:1.7;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand"><span class="brand-mark">GCI</span><strong id="app-title">Classroom Dashboard</strong></div>
-    <div class="header-right"><div id="date-label" class="full-date" aria-live="polite"></div><div class="header-actions"><nav class="date-navigation" aria-label="Browse activity dates"><button id="date-previous" aria-label="Previous day">‹</button><input id="date-picker" type="date" min="1900-01-01" max="2100-12-31" aria-label="Choose activity date"><button id="date-next" aria-label="Next day">›</button><button id="date-today">Today</button></nav><span id="clock" title="Current classroom time"></span><button id="timer-open" aria-haspopup="dialog" aria-controls="countdown-dialog" aria-expanded="false">Timer</button><button id="fullscreen" title="Toggle full screen">Full screen</button><a class="assignment-jump" href="#classroom-assignments">Assignments</a><a id="teacher-dashboard-link" href="teacher-dashboard.html" target="_blank" rel="noopener noreferrer" title="Open the school-sign-in teacher dashboard">Teacher Dashboard</a></div></div>
-  </header>
-  <section class="phase-strip" aria-label="Class progress">
-    <div class="session-label" id="session-label">Outside class</div>
-    <ol id="phases"></ol>
-    <div class="phase-time"><span id="phase-remaining">—</span><small id="phase-mode">Scheduled transitions</small></div>
-  </section>
-  <div id="connection" role="status" class="connection">Connecting to class content…</div>
-  <main class="layout">
-    <section class="activity">
-      <div class="lesson-browser" id="lesson-browser" hidden><label for="published-lesson-date">Browse published lessons</label><select id="published-lesson-date" aria-label="Browse published lessons"></select></div>
-      <nav class="tabs" role="tablist" aria-label="Activity content">
-        <button role="tab" id="tab-starter" aria-controls="activity-panel" aria-selected="true" tabindex="0" data-tab="starter">Daily Starter</button>
-        <button role="tab" id="tab-focus" aria-controls="activity-panel" aria-selected="false" tabindex="-1" data-tab="focus">Focus</button>
-        <button role="tab" id="tab-brain" aria-controls="activity-panel" aria-selected="false" tabindex="-1" data-tab="brain">Brain Break</button>
-        <button role="tab" id="tab-exit" aria-controls="activity-panel" aria-selected="false" tabindex="-1" data-tab="exit">Exit Ticket</button>
-      </nav>
-      <section id="learning-target" class="learning-target" aria-labelledby="target-course target-label" hidden><div class="target-heading"><span id="target-course" class="target-course">Intro</span><h2 id="target-label">Learning target</h2></div><div id="target-text" class="lesson-markdown"></div></section>
-      <article id="activity-panel" class="activity-card" role="tabpanel" aria-labelledby="tab-starter" tabindex="0"></article>
-      <footer class="activity-footer"><span>Think · Share · Build</span><button id="deeper" hidden>Go deeper</button><span id="content-date"></span></footer>
-    </section>
-    <aside class="right-column" aria-label="Quick links, assignments, announcements, and school notices">
-    <section id="quick-links" class="student-quick-links" aria-labelledby="quick-links-title" hidden><h2 id="quick-links-title">Quick Links</h2><nav id="quick-links-nav" aria-label="Quick Links"></nav></section>
-    <section id="reminders" class="reminders" aria-labelledby="reminders-title" hidden></section>
-    <section id="classroom-assignments" class="deadlines" aria-labelledby="due-title" tabindex="-1">
-      <div class="aside-heading"><div><div class="eyebrow">PLAN AHEAD</div><h2 id="due-title">Classroom Assignments</h2><div id="week-label" class="muted"></div><div id="course-scope" class="muted"></div></div><button id="refresh" aria-label="Refresh content">↻</button></div>
-      <div class="assignment-session-control"><label for="assignment-session">Your session</label><select id="assignment-session"><option value="all">All sessions</option><option value="1st Session">1st Session</option><option value="2nd Session">2nd Session</option><option value="3rd Session">3rd Session</option></select></div><div id="courses"></div><p class="aside-note">Published whole-class assignments with due dates. <a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">Open Google Classroom ↗</a> for your full assignment list.</p>
-    </section>
-    <section id="school-notices" class="school-notices" aria-label="School calendar notices" hidden></section>
-    </aside>
-  </main>
-  <div id="presentation-controls" class="presentation-controls" hidden><span id="presentation-phase-cue" class="presentation-phase-cue" aria-live="off"></span><button id="presentation-timer" type="button">Timer</button><button id="presentation-exit" type="button">Exit full screen</button></div>
-  <div id="announcement" class="announcement" role="status" aria-live="polite" aria-atomic="true" hidden><div><span id="announcement-icon" aria-hidden="true"></span><p id="announcement-session"></p><h2 id="announcement-title"></h2><p id="announcement-message"></p><button id="dismiss-announcement">Continue</button></div></div>
-  <dialog id="countdown-dialog" class="countdown-dialog" aria-labelledby="countdown-title" aria-modal="false">
-    <div class="dialog-header"><button id="timer-drag-handle" class="timer-drag-handle" aria-describedby="timer-move-help"><span aria-hidden="true">⠿</span> <span id="countdown-title">Classroom timer</span></button><div class="countdown-window-actions"><button id="timer-center">Center</button><button id="timer-close" aria-label="Close timer">Close</button></div></div>
-    <p id="timer-move-help" class="muted timer-move-help">Drag the title to move. When focused, use arrow keys to move or Home to center.</p>
-    <p id="timer-phase-notice" class="timer-phase-notice" role="status" hidden></p>
-    <div id="timer-value" class="countdown-value" role="timer" aria-live="off">05:00</div>
-    <p id="timer-status" class="countdown-status" role="status">Ready</p>
-    <div class="countdown-setup"><label for="timer-minutes">Minutes</label><input id="timer-minutes" type="number" min="1" max="180" step="1" value="5" inputmode="numeric"><div class="timer-presets" aria-label="Timer presets"><button data-minutes="1">1 min</button><button data-minutes="3">3 min</button><button data-minutes="5">5 min</button><button data-minutes="10">10 min</button></div></div>
-    <div class="countdown-actions"><button id="timer-toggle">Start</button><button id="timer-reset">Reset</button></div>
-    <div class="countdown-add-time" aria-label="Add time"><button data-add-seconds="30">+30 sec</button><button data-add-seconds="60">+1 min</button></div>
-    <p class="muted countdown-hint">Closing this window keeps the timer running. It will pop up when time is up.</p>
-  </dialog>
+<main aria-labelledby="title">
+<span class="brand">GCI</span>
+<h1 id="title">Classroom Dashboard</h1>
+<p>Sign in with your school Google account to view lessons, choose your session, and see your Classroom assignments.</p>
+<ul class="domains" aria-label="Accepted school email domains"><li>Staff: @geneseeisd.org</li><li>Students: @students.geneseeisd.org</li></ul>
+<a class="button" id="school-signin" href="https://script.google.com/a/macros/geneseeisd.org/s/AKfycbw4Rj6Xqlz61dI8N8jg9v8ehWSgkbLsCLF1ZSUZHk1RzSGf_s5ZDutLj4KfqQYLzQ/exec">Continue with school Google account</a>
+<p class="small">Already signed in? Continue to open the dashboard. If Google shows a personal account, switch to your school account.</p>
+<p class="small" style="margin-top:20px"><a href="https://geneseelearninglab.com/">Back to Genesee Learning Lab</a></p>
+</main>
+<script>
+const date=new URLSearchParams(location.search).get('date');
+if(date&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&!isNaN(Date.parse(date+'T12:00:00Z'))&&new Date(date+'T12:00:00Z').toISOString().slice(0,10)===date){
+ const link=document.getElementById('school-signin'),url=new URL(link.href);url.searchParams.set('date',date);link.href=url.href;
+}
+</script>
 </body>
 </html>
