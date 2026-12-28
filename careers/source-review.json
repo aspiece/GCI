@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "scope": "Detroit Monday rotation. See maintenance-checkpoint.json for source evidence. Prior audits are historical.",
   "sources": [
     {
@@ -1553,14 +1553,13 @@
     },
     {
       "name": "United Smart Tech (uBreakiFix by Asurion)",
-      "officialUrl": "https://unitedsmarttech-1.betterteam.com/",
-      "lastAttemptedDate": "2026-12-19",
-      "lastSuccessfulReviewDate": "2026-12-13",
-      "outcome": "partial",
-      "notes": "Flint and Swartz Creek vacancy pages show application option.\n2026-12-01: Flint and Swartz Creek individual details and Apply visible; inventory not complete.\n2026-12-02: Targeted quality audit job-9md3f2: Exact stored individual URL inaccessible; retain prior successful dates, mark listing recheck_pending; no closure inferred. Full inventory not reviewed.\n2026-12-02: Exact Betterteam -17 detail inaccessible; current employer inventory lists Flint and Burton but not Swartz Creek; older Indeed employer list includes Swartz Creek. Conflicting evidence, no explicit closure; retain pending.\n2026-12-13: roster page screening. Michigan sites checked. Flint and Burton already listed. Follow-up searches on Indeed, LinkedIn and web recorded in careers-skill-reset at skills/genesee-careers-maintenance/test-20261213/discovery-replay-72.json. \n2026-12-19 Betterteam openings and individual postings confirm Flint retail and Burton mobile repair. No additional local match identified.",
-      "lastAttemptedAt": "2026-12-19T15:47:56.000Z",
-      "inventoryScope": "partial",
-      "lastCompleteInventoryReviewDate": "2026-12-13",
+      "officialUrl": "https://www.unitedsmarttech.com/explore-careers/",
+      "lastAttemptedDate": "2026-12-28",
+      "lastSuccessfulReviewDate": "2026-12-28",
+      "outcome": "qualifying openings",
+      "notes": "Flint and Swartz Creek vacancy pages show application option.\n2026-12-01: Flint and Swartz Creek individual details and Apply visible; inventory not complete.\n2026-12-02: Targeted quality audit job-9md3f2: Exact stored individual URL inaccessible; retain prior successful dates, mark listing recheck_pending; no closure inferred. Full inventory not reviewed.\n2026-12-02: Exact Betterteam -17 detail inaccessible; current employer inventory lists Flint and Burton but not Swartz Creek; older Indeed employer list includes Swartz Creek. Conflicting evidence, no explicit closure; retain pending.\n2026-12-13: roster page screening. Michigan sites checked. Flint and Burton already listed. Follow-up searches on Indeed, LinkedIn and web recorded in careers-skill-reset at skills/genesee-careers-maintenance/test-20261213/discovery-replay-72.json. \n2026-12-19 Betterteam openings and individual postings confirm Flint retail and Burton mobile repair. No additional local match identified.\n2026-12-28: Current employer-linked BambooHR and employer-branded Betterteam inventories reviewed for local roles. Flint retail technician 229 (same existing listing) verified and moved to official employer portal at $15–$16/hr + bonuses. Burton field repair Betterteam 19 visible in current inventory and exact detail, not on BambooHR; retain route, monitor discrepancy. Separate Flint field repair Betterteam 28 inaccessible and absent from both current inventories: do not publish. Flint assistant manager BambooHR 239 requires supervisory and sales performance management; outside individual-contributor technical scope. Other locations outside scope. No new eligible role found; refreshed two existing records.",
+      "inventoryScope": "complete",
+      "lastCompleteInventoryReviewDate": "2026-12-28",
       "portalDiscoveryNeeded": false,
       "nextReviewPriority": "complete inventory"
     },
@@ -4699,5 +4698,22 @@
       "metadataCommit": "fe05ab47d5ff4320a078fa91cc0ccaa53a663a1f",
       "healthTriggerCommit": "f652b640baae06ea672b743609334a48f6f0e6d5"
     }
+  },
+  "latestOwnerDirectedReview": {
+    "date": "2026-12-28",
+    "scope": "United Smart Tech only; independent owner-directed publication, not full scheduled maintenance",
+    "reviewedIds": [
+      "job-8jlboo",
+      "job-ust-mobile-repair-burton-19"
+    ],
+    "addedIds": [],
+    "removedIds": [],
+    "sourceNames": [
+      "United Smart Tech (uBreakiFix by Asurion)"
+    ],
+    "jobCommit": "a683716891097aae03145c3c9208d21fbb350852",
+    "jobBlobSha": "b7050423119a861e4407aa3aad828b591a19ffd0",
+    "publicDeployment": "not_checked",
+    "notes": "Official current Flint link and pay correction; both existing roles confirmed, no duplicate addition. Other scheduled maintenance unfinished."
   }
 }
