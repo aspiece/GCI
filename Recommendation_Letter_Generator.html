@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Recommendation Letter Generator — Genesee Learning Lab</title>
-  <script src="https://unpkg.com/docx@8.5.0/build/index.js" defer></script>
+  <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js" defer></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
   <style>
@@ -302,7 +302,23 @@
       .form-row { grid-template-columns: 1fr; }
       .letter-box { padding: 20px 18px; }
     }
-  </style>
+
+/* Match GLL visual system while preserving the selectable themes and export. */
+[data-theme="light"]{--bg:var(--color-bg);--card:var(--color-surface);--muted:var(--color-text-muted);--text:var(--color-text);--primary:var(--color-primary);--primary-weak:var(--color-primary-dark);--border:var(--color-border);--shadow:var(--shadow-sm)}
+[data-theme="light"] body{background:var(--bg)}
+.wrap{max-width:960px;margin:var(--space-6) auto;padding:0 var(--space-4) var(--space-12)}
+.wrap .title h1{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.25;margin-bottom:.4rem}
+.wrap .title p{font-size:var(--font-size-base);max-width:60ch}
+.wrap .card{background:var(--card);border-radius:var(--radius-lg);padding:clamp(1rem,3vw,1.5rem)}
+.wrap .card-title{font-size:var(--font-size-xl);text-transform:none;letter-spacing:0}
+.wrap input[type=text],.wrap select,.wrap textarea{font-size:1rem;min-height:44px}
+.wrap .trait-item,.wrap button{border-radius:var(--radius-md)}
+.wrap .trait-item:focus-within{outline:3px solid var(--primary);outline-offset:2px}
+[data-theme="high-contrast"] button.primary{color:#000;background:#0ff}
+@media(max-width:540px){.wrap .controls,.wrap .btn-row{width:100%;justify-content:flex-start}.wrap .btn-row button{flex:1 1 100%}}
+@media print{.site-nav,.site-footer,.skip-link{display:none!important}.wrap .card{border:0;box-shadow:none;padding:0}}
+
+</style>
 </head>
 
 <body>
@@ -330,16 +346,16 @@
       <header class="no-print">
         <div class="title">
           <h1>Recommendation Letter Generator</h1>
-          <p>Generate a personalized, unique letter based on student information.</p>
+          <p>Draft a personalized recommendation letter, review it for accuracy, and export when it is ready.</p>
         </div>
         <div class="controls">
-          <button id="themeBtn" aria-label="Switch color theme">🎨 Theme</button>
+          <button id="themeBtn" aria-label="Switch color theme">🌙 Theme</button>
         </div>
       </header>
 
       <!-- FORM -->
       <section class="card no-print" aria-labelledby="form-heading">
-        <h2 class="card-title" id="form-heading">Student Information</h2>
+        <h2 class="card-title" id="form-heading">Student Information</h2><p class="notice">Use only information you are authorized to include. Review every generated claim before sending a letter.</p>
 
         <div class="form-row">
           <div class="form-group">
@@ -486,7 +502,7 @@
   <script>
     // ─── Theme toggle ───────────────────────────────────────────────────────────
     const THEMES = ['', 'light', 'high-contrast'];
-    let themeIdx = 0;
+    let themeIdx = 1;
     document.getElementById('themeBtn').addEventListener('click', () => {
       themeIdx = (themeIdx + 1) % THEMES.length;
       const t = THEMES[themeIdx];

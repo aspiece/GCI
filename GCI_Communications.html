@@ -139,13 +139,30 @@
     .timer-controls button:hover {
       background-color: #2980b9;
     }
-  </style>
+
+/* GLL classroom presentation layout */
+body{font-family:var(--font-family);background:var(--color-bg);color:var(--color-text);font-size:clamp(1rem,2vw,1.35rem)}
+.comms-main{max-width:var(--max-width-site);margin:0 auto;padding:var(--space-6) var(--space-4)}
+.comms-heading h1{font-size:clamp(1.6rem,3vw,2.25rem);line-height:1.2;margin:0}
+.comms-heading p{color:var(--color-text-muted);font-size:var(--font-size-base)}
+.comms-main section{min-height:0;padding:clamp(1rem,4vw,2.5rem);margin:var(--space-4) auto;max-width:100%;border:1px solid var(--color-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow-wrap:anywhere}
+.comms-main .activity{background:var(--color-surface)}.comms-main .reflect{background:var(--color-surface-alt)}
+.comms-main h2{font-size:clamp(1.4rem,4vw,2rem);color:var(--color-text);line-height:1.2}
+.emoji-grid,.icon-row{flex-wrap:wrap;gap:clamp(.8rem,3vw,2rem)}
+.comms-main .nav-buttons{position:static;gap:var(--space-3);margin:var(--space-4) 0;justify-content:space-between;flex-wrap:wrap}
+.comms-main button{min-height:44px;border-radius:var(--radius-md);background:var(--color-primary);color:white;font-weight:700;padding:.65rem 1rem}
+.comms-main button:focus-visible,.comms-main select:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px}
+.comms-main select{font:inherit;max-width:100%;min-height:44px;border:1px solid var(--color-border);border-radius:var(--radius-md);padding:.5rem}
+.comms-main .timer{font-variant-numeric:tabular-nums;color:var(--color-primary-dark)}
+@media(max-width:540px){.timer-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}.comms-main .nav-buttons button{flex:1 1 40%}.emoji-item span{font-size:.875rem}}
+
+</style>
   <script>
     let currentSlide = 0;
     let timers = {};
 
     function showSlide(index) {
-      const slides = document.querySelectorAll('section');
+      const slides = document.querySelectorAll('.comms-main section');
       if (slides.length === 0) return;
       if (index < 0) index = slides.length - 1;
       if (index >= slides.length) index = 0;
@@ -154,6 +171,8 @@
         if (i === index) slide.classList.add('active');
       });
       currentSlide = index;
+      document.getElementById('slide-select').value=String(index);
+      document.getElementById('slide-progress').textContent=`Activity ${index+1} of ${slides.length}`;
     }
 
     function nextSlide() { showSlide(currentSlide + 1); }
@@ -181,7 +200,12 @@
       display.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
     }
 
-    window.onload = () => showSlide(0);
+    window.onload = () => {
+      const chooser=document.getElementById('slide-select');
+      document.querySelectorAll('.comms-main section').forEach((slide,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=slide.querySelector('h2').textContent;chooser.append(option)});
+      chooser.addEventListener('change',()=>showSlide(Number(chooser.value)));
+      showSlide(0);
+    };
   </script>
 </head>
 
@@ -205,8 +229,9 @@
     </div>
   </nav>
 
-  <!-- Tuesday Activity -->
-  <section class="activity" id="main-content" tabindex="-1">
+  <main id="main-content" class="comms-main" tabindex="-1"><header class="comms-heading"><h1>Communication Brain Breaks</h1><p>Choose an activity or reflection, then use the classroom timer.</p><label for="slide-select">Choose activity or reflection:</label> <select id="slide-select"></select><p id="slide-progress" role="status"></p></header>
+<!-- Tuesday Activity -->
+  <section class="activity" tabindex="-1">
     <h2>🎭 Tuesday – Emoji Emotions</h2>
     <p>Work with a partner. Take turns expressing each emotion using your voice and body language.</p>
     <div class="emoji-grid">
@@ -363,6 +388,7 @@
     <button onclick="nextSlide()">Next ➡️</button>
   </div>
 
+  </main>
   <!-- FOOTER -->
   <footer class="site-footer" aria-labelledby="gci-comms-footer-heading">
     <div class="footer-inner">

@@ -764,7 +764,24 @@
             color: var(--muted);
             text-decoration: underline dotted;
         }
-    </style>
+
+/* GLL classroom tool alignment; keep practice and theme logic unchanged. */
+body:not(.theme-dark):not(.theme-high-contrast){--bg:var(--color-bg);--card:var(--color-surface);--accent:var(--color-primary);--text:var(--color-text);--muted:var(--color-text-muted);--header-text:var(--color-text);--secondary-bg:var(--color-surface-alt);background:var(--bg)}
+body.theme-dark{--header-text:#f8fafc;background:var(--bg)}
+body.theme-high-contrast{--header-text:#fff;background:var(--bg)}
+.wrap{max-width:var(--max-width-site);padding:var(--space-4);margin:var(--space-4) auto}
+.wrap>header{display:block;border-bottom:1px solid var(--color-border);padding:0 0 var(--space-4)}
+.wrap>header h1{font-size:clamp(1.55rem,3vw,2.25rem);line-height:1.2;margin:0 0 .5rem}
+.wrap .card{border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);border:1px solid var(--color-border);padding:clamp(1rem,2vw,1.5rem)}
+.theme-dark .wrap .card{border-color:#334155}.theme-high-contrast .wrap .card{border-color:white}
+.wrap .controls{gap:var(--space-3);align-items:center}
+.wrap label{font-size:var(--font-size-sm);flex-wrap:wrap}
+.wrap button:not(.trophy):not(.lock-trigger),.wrap select,.wrap input[type=number]{min-height:44px}
+.wrap button:focus-visible,.wrap input:focus-visible,.wrap select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap .problem{font-size:clamp(1.25rem,4vw,2rem);overflow-wrap:anywhere}
+@media(max-width:540px){.wrap .controls>label{flex:1 1 100%;justify-content:space-between}.wrap #answer{max-width:100%}.wrap .main{min-width:0}.wrap .card{padding:1rem}.wrap #exercise>div:first-child>div:first-child{min-width:0!important}}
+
+</style>
 </head>
 
 <body>
@@ -796,7 +813,7 @@
     <div class="wrap">
         <header>
             <h1 id="page-title">Order of Operations Practice</h1>
-            <div style="color:var(--muted);font-size:13px">Mnemonic: PEMDAS (Parentheses, Exponents, MD, AS)</div>
+            <div style="color:var(--muted);font-size:var(--font-size-base)">Choose your badge and start a practice set. PEMDAS: parentheses, exponents, multiplication/division, then addition/subtraction.</div>
         </header>
 
         <div class="cols">

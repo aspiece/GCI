@@ -152,5 +152,200 @@
       "recording": "9975.mp4"
     },
     "durationNote": "Estimated classroom duration; not specified in source."
+  },
+  {
+    "id": "agile-story-mad-libs",
+    "title": "Story Mad Libs (Solo)",
+    "minutes": 5,
+    "categories": [
+      "Agile",
+      "User Stories"
+    ],
+    "prep": "Write 2 stories using the template.",
+    "steps": [
+      "“As a student, I want one action so that one benefit.”",
+      "Add 1 acceptance check for each (Given/When/Then or a simple pass/fail).",
+      "Circle the story you could complete today."
+    ],
+    "variation": "Solo activity. Original Mon primary; record your result to show in class.",
+    "source": {
+      "name": "Genesee Learning Lab Agile Brain Breaks (original)",
+      "url": "../AgileReview.html"
+    }
+  },
+  {
+    "id": "agile-one-sentence-stand-up",
+    "title": "One-Sentence Stand-up (Me)",
+    "minutes": 4,
+    "categories": [
+      "Agile",
+      "Scrum"
+    ],
+    "prep": "Paper, whiteboard or digital notes.",
+    "steps": [
+      "Write: Done (1 sentence), Next (1 sentence), Blocked (1 sentence).",
+      "If blocked, write one person/resource that could help."
+    ],
+    "variation": "Solo activity. Original Mon alternate; record your result to show in class.",
+    "source": {
+      "name": "Genesee Learning Lab Agile Brain Breaks (original)",
+      "url": "../AgileReview.html"
+    }
+  },
+  {
+    "id": "agile-emoji-estimation",
+    "title": "Emoji Estimation (Solo)",
+    "minutes": 5,
+    "categories": [
+      "Agile",
+      "Estimation, Risk"
+    ],
+    "prep": "Pick 3 tasks you could do this week.",
+    "steps": [
+      "Label each: 🟢 S (small), 🟡 M (medium), 🔴 L (large).",
+      "Put a ⭐ next to the riskiest or most unclear one.",
+      "Write 1 question you need to answer to reduce that risk."
+    ],
+    "variation": "Solo activity. Original Tue primary; record your result to show in class.",
+    "source": {
+      "name": "Genesee Learning Lab Agile Brain Breaks (original)",
+      "url": "../AgileReview.html"
+    }
+  },
+  {
+    "id": "agile-quick-slice",
+    "title": "Quick Slice",
+    "minutes": 5,
+    "categories": [
+      "Agile",
+      "Story Slicing"
+    ],
+    "prep": "Paper, whiteboard or digital notes.",
+    "steps": [
+      "Take one “L” task and split it into 2–3 “S” tasks.",
+      "Circle the smallest slice that still gives real value."
+    ],
+    "variation": "Solo activity. Original Tue alternate; record your result to show in class.",
+    "source": {
+      "name": "Genesee Learning Lab Agile Brain Breaks (original)",
+      "url": "../AgileReview.html"
+    }
+  },
+  {
+    "id": "agile-mini-kanban",
+    "title": "Mini-Kanban (Solo)",
+    "minutes": 5,
+    "categories": [
+      "Agile",
+      "Flow, WIP"
+    ],
+    "prep": "Draw three columns on paper or notes.",
+    "steps": [
+      "Add 3 cards (one task each) to To‑Do.",
+      "Set WIP=1 for “Doing”. Move exactly one card to Doing.",
+      "Work 3 minutes and move it to Done. If blocked, write the blocker and 1 action to unblock."
+    ],
+    "variation": "Solo activity. Original Wed primary; record your result to show in class.",
+    "source": {
+      "name": "Genesee Learning Lab Agile Brain Breaks (original)",
+      "url": "../AgileReview.html"
+    }
+  },
+  {
+    "id": "agile-bottleneck-spotter",
+    "title": "Bottleneck Spotter",
+    "minutes": 4,
+    "categories": [
+      "Agile",
+      "Flow"
+    ],
+    "prep": "Paper, whiteboard or digital notes.",
+    "steps": [
+      "List your current steps (e.g., research → draft → review → submit).",
+      "Star the slowest step and write 1 idea to speed it up."
+    ],
+    "variation": "Solo activity. Original Wed alternate; record your result to show in class.",
+    "source": {
+      "name": "Genesee Learning Lab Agile Brain Breaks (original)",
+      "url": "../AgileReview.html"
+    }
+  },
+  {
+    "id": "agile-dod-3-check",
+    "title": "DoD 3-Check (Solo)",
+    "minutes": 5,
+    "categories": [
+      "Agile",
+      "Quality (DoD)"
+    ],
+    "prep": "Pick one task and write 3 checkboxes.",
+    "steps": [
+      "Example: ✅ works, ✅ reviewed, ✅ share/demo.",
+      "Do the task now; tick each box as you complete it.",
+      "If a box is hard, rewrite it to be clearer/smaller."
+    ],
+    "variation": "Solo activity. Original Thu primary; record your result to show in class.",
+    "source": {
+      "name": "Genesee Learning Lab Agile Brain Breaks (original)",
+      "url": "../AgileReview.html"
+    }
+  },
+  {
+    "id": "agile-bug-hunt",
+    "title": "Bug Hunt (Solo)",
+    "minutes": 5,
+    "categories": [
+      "Agile",
+      "Continuous Improvement"
+    ],
+    "prep": "Paper, whiteboard or digital notes.",
+    "steps": [
+      "Find a tiny “bug” in your routine (e.g., messy folder, slow login).",
+      "Write a 1‑line fix story and do the smallest fix now."
+    ],
+    "variation": "Solo activity. Original Thu alternate; record your result to show in class.",
+    "source": {
+      "name": "Genesee Learning Lab Agile Brain Breaks (original)",
+      "url": "../AgileReview.html"
+    }
+  },
+  {
+    "id": "agile-retro-mini",
+    "title": "Retro Mini (Solo)",
+    "minutes": 5,
+    "categories": [
+      "Agile",
+      "Retrospective"
+    ],
+    "prep": "Keep / Change / Start.",
+    "steps": [
+      "Write one thing to Keep (worked well).",
+      "Write one thing to Change (didn’t help).",
+      "Write one thing to Start (new idea). Pick ONE to try next week and define “done” in 1 line."
+    ],
+    "variation": "Solo activity. Original Fri primary; record your result to show in class.",
+    "source": {
+      "name": "Genesee Learning Lab Agile Brain Breaks (original)",
+      "url": "../AgileReview.html"
+    }
+  },
+  {
+    "id": "agile-moscow-me",
+    "title": "MoSCoW Me",
+    "minutes": 4,
+    "categories": [
+      "Agile",
+      "Prioritization"
+    ],
+    "prep": "Paper, whiteboard or digital notes.",
+    "steps": [
+      "List your tasks and sort into Must / Should / Could / Won’t.",
+      "Start the top Must next Monday."
+    ],
+    "variation": "Solo activity. Original Fri alternate; record your result to show in class.",
+    "source": {
+      "name": "Genesee Learning Lab Agile Brain Breaks (original)",
+      "url": "../AgileReview.html"
+    }
   }
 ]
