@@ -30,7 +30,10 @@
   const runBtn = document.getElementById('runPy');
   const clearBtn = document.getElementById('clearOut');
 
-  const DEFAULT_EDITOR_TEXT = `print("${config.psetLabel} practice runner")\n\n# Load starter code, worked example, or note example from a problem tab.`;
+  const DEFAULT_EDITOR_TEXT = config.practiceMode
+    ? `# Scratch editor: choose a practice example from the problem tab.\nprint("Ready to practice tests.")`
+    : `print("${config.psetLabel} practice runner")\n\n# Load starter code, worked example, or note example from a problem tab.`;
+  let lastLoadedPracticeCode = DEFAULT_EDITOR_TEXT;
 
   let pyodide = null;
   let pyEditor = null;
@@ -153,27 +156,7 @@
       noteExample: 'import requests\nresponse = requests.get("https://example.com")\nprint(response.status_code)'
     },
 
-    // PSET 5
-    'Testing my twttr': {
-      skill: 'Write test functions that assert expected outputs.',
-      lecturePattern: 'from twttr import shorten\n\ndef test_lowercase():\n    assert shorten("twitter") == "twttr"',
-      noteExample: 'def square(n):\n    return n * n\n\ndef test_square():\n    assert square(2) == 4'
-    },
-    'Back to the Bank': {
-      skill: 'Test branches for multiple input categories.',
-      lecturePattern: 'from bank import value\n\ndef test_hello():\n    assert value("hello") == 0',
-      noteExample: 'def is_even(n):\n    return n % 2 == 0\n\ndef test_is_even():\n    assert is_even(4) == True'
-    },
-    'Re-requesting a Vanity Plate': {
-      skill: 'Test validation logic with valid/invalid cases.',
-      lecturePattern: 'from plates import is_valid\n\ndef test_valid():\n    assert is_valid("CS50") == True',
-      noteExample: 'def test_invalid():\n    assert function("bad") == False'
-    },
-    'Refueling': {
-      skill: 'Test numeric parsing and edge output behavior.',
-      lecturePattern: 'from fuel import convert, gauge\n\ndef test_convert():\n    assert convert("1/2") == 50',
-      noteExample: 'def test_gauge():\n    assert gauge(99) == "F"'
-    },
+    // PSET 5: original solution-free practice is supplied by that page's configuration.
 
     // PSET 6
     'Lines of Code': {
@@ -404,6 +387,47 @@
     }
   }
 
+  // Practice mode is opt-in. Other problem set pages retain their existing interface.
+  function buildPractice(problem, index) {
+    return `
+      <p class="subtle">First read the official problem. These are unrelated practice programs, not assignment answers.</p>
+      <p><a href="${problem.url}" target="_blank" rel="noopener noreferrer">Open official CS50 problem</a></p>
+      <h4>Practice before coding</h4>
+      ${problem.examples.map((example, exampleIndex) => `
+        <details class="hint practice-example">
+          <summary>Example ${exampleIndex + 1}: ${safeHtml(example.label)}</summary>
+          <p><strong>Predict:</strong> ${safeHtml(example.predict)}</p>
+          <pre><code>${safeHtml(example.code)}</code></pre>
+          <p><button type="button" class="load-practice" data-index="${index}" data-example-index="${exampleIndex}">Load ${safeHtml(example.label)}</button></p>
+          <p><strong>Run:</strong> Select Run Code in the scratch editor.</p>
+          <details><summary>Check your run</summary><p>Expected output: <code>${safeHtml(example.expected)}</code></p><p>If an assertion fails, Python reports an error. That is useful evidence, not a score.</p></details>
+          <p><strong>Trace:</strong> ${safeHtml(example.trace)}</p>
+          <p><strong>Test:</strong> ${safeHtml(example.change)} Run again.</p>
+          <p><strong>Reflect:</strong> Which behavior did a new test check? How could you apply that test pattern to a different function?</p>
+        </details>
+      `).join('')}
+      <h4>Need a hint for your assignment?</h4>
+      ${problem.hints.map((hint, hintIndex) => `<details><summary>Hint ${hintIndex + 1}: ${['Plan','Choose cases','Test strategy'][hintIndex]}</summary><p>${safeHtml(hint)}</p></details>`).join('')}
+      <p class="subtle">In your actual assignment folder, follow the official specification and use pytest as directed. The examples above call tests directly so they can run in the browser without pytest.</p>
+      <button type="button" class="ghost load-starter" data-index="${index}">Load blank scratch starter</button>
+    `;
+  }
+
+  function loadPracticeCode(next, label) {
+    // Keep a student's scratch edits on tab changes and accidental example loads.
+    if (getEditorCode() !== lastLoadedPracticeCode &&
+        !window.confirm('Replace your current scratch code? Cancel to keep it and copy any changes first.')) {
+      return;
+    }
+    setCode(next);
+    lastLoadedPracticeCode = next;
+    if (outputEl) outputEl.textContent = '';
+    setLoadedInfo(label);
+    scrollToRunner();
+    if (pyEditor) pyEditor.focus();
+    else codeEl.focus();
+  }
+
   function renderProblems() {
     tabs.innerHTML = '';
     panels.innerHTML = '';
@@ -430,25 +454,33 @@
       panel.setAttribute('aria-labelledby', `tab-${key}`);
       if (index !== 0) panel.hidden = true;
 
-      panel.innerHTML = `
-        <h3 style="margin:0 0 8px">${safeHtml(problem.title)}</h3>
-        <p><strong>Focus skill:</strong> ${safeHtml(problem.skill || PROBLEM_ALIGNMENT[problem.title]?.skill || 'Use loops, conditions, and string/list/dict tools from this week.')}</p>
-        <div class="hint">
-          <strong>Lecture pattern</strong>
-          ${buildSnippetBlock(problemLecturePattern(problem), 'Lecture pattern')}
-          <p><strong>Example from the notes</strong></p>
-          ${buildSnippetBlock(problemNoteExample(problem), 'Example from the notes')}
-          <div class="row" style="margin-top:8px">
-            <button type="button" class="ghost mini-load load-note" data-index="${index}">Load note example</button>
+      if (config.practiceMode) {
+        panel.innerHTML = `
+          <h3 style="margin:0 0 8px">${safeHtml(problem.title)}</h3>
+          <p><strong>Focus skill:</strong> ${safeHtml(problem.skill)}</p>
+          ${buildPractice(problem, index)}
+        `;
+      } else {
+        panel.innerHTML = `
+          <h3 style="margin:0 0 8px">${safeHtml(problem.title)}</h3>
+          <p><strong>Focus skill:</strong> ${safeHtml(problem.skill || PROBLEM_ALIGNMENT[problem.title]?.skill || 'Use loops, conditions, and string/list/dict tools from this week.')}</p>
+          <div class="hint">
+            <strong>Lecture pattern</strong>
+            ${buildSnippetBlock(problemLecturePattern(problem), 'Lecture pattern')}
+            <p><strong>Example from the notes</strong></p>
+            ${buildSnippetBlock(problemNoteExample(problem), 'Example from the notes')}
+            <div class="row" style="margin-top:8px">
+              <button type="button" class="ghost mini-load load-note" data-index="${index}">Load note example</button>
+            </div>
           </div>
-        </div>
-        <p class="subtle" style="margin:0 0 8px">Use the official prompt first, then use starter/worked code here for guided practice.</p>
-        <p><a href="${problem.url}" target="_blank" rel="noopener noreferrer">Open official CS50 problem</a></p>
-        <div class="row" style="margin-top:8px">
-          <button type="button" class="load-starter" data-index="${index}">Load starter code</button>
-          <button type="button" class="ghost load-worked" data-index="${index}">Load worked example</button>
-        </div>
-      `;
+          <p class="subtle" style="margin:0 0 8px">Use the official prompt first, then use starter/worked code here for guided practice.</p>
+          <p><a href="${problem.url}" target="_blank" rel="noopener noreferrer">Open official CS50 problem</a></p>
+          <div class="row" style="margin-top:8px">
+            <button type="button" class="load-starter" data-index="${index}">Load starter code</button>
+            <button type="button" class="ghost load-worked" data-index="${index}">Load worked example</button>
+          </div>
+        `;
+      }
       panels.appendChild(panel);
     });
 
@@ -467,9 +499,21 @@
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.index);
         const problem = config.problems[idx];
+        if (config.practiceMode) {
+          loadPracticeCode(problemStarter(problem), `Loaded blank scratch starter for ${problem.title}.`);
+          return;
+        }
         setCode(problemStarter(problem));
         setLoadedInfo(`Loaded starter code for ${problem.title}.`);
         scrollToRunner();
+      });
+    });
+
+    panels.querySelectorAll('.load-practice').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const problem = config.problems[Number(btn.dataset.index)];
+        const example = problem.examples[Number(btn.dataset.exampleIndex)];
+        loadPracticeCode(example.code, `Loaded practice example: ${example.label}.`);
       });
     });
 
@@ -554,7 +598,7 @@
       panel.hidden = !active;
     });
 
-    if (clearEditor) {
+    if (clearEditor && !config.practiceMode) {
       setCode(DEFAULT_EDITOR_TEXT);
       if (outputEl) outputEl.textContent = '';
       setLoadedInfo('Loaded code info: none yet.');
