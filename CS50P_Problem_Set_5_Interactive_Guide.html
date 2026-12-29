@@ -6,10 +6,23 @@
   <title>CS50P Problem Set 5 Student Support</title>
   <meta name="description" content="Interactive support page for CS50P Problem Set 5." />
   <link rel="icon" href="data:," />
+  <link rel="canonical" href="https://geneseelearninglab.com/CS50P_Problem_Set_5_Interactive_Guide.html" />
   <link rel="stylesheet" href="assets/cs50p_pset_shared.css" />
+  <style>
+    .practice-skip { position:absolute; left:1rem; top:-6rem; padding:.6rem; background:#fff; z-index:10; }
+    .practice-skip:focus { top:1rem; }
+    .practice-mode details { margin:.65rem 0; border:1px solid var(--border); border-radius:10px; padding:.55rem .75rem; }
+    .practice-mode summary { cursor:pointer; font-weight:700; min-height:44px; display:list-item; padding:.55rem .1rem; }
+    .practice-mode summary:focus-visible { outline:3px solid #111827; outline-offset:3px; }
+    .practice-mode button { min-height:44px; }
+    .practice-mode .problem-tab { min-height:44px; }
+    .practice-mode pre { max-width:100%; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .practice-mode .ghost:hover, .practice-mode .ghost:focus-visible { background:#e0e7ff; }
+  </style>
 </head>
-<body>
-  <main class="wrap">
+<body class="practice-mode">
+  <a class="practice-skip" href="#main-content">Skip to practice content</a>
+  <main class="wrap" id="main-content">
     <div class="topbar">
       <a class="home-link" href="CS50P_Problem_Sets_Home.html">← Back to CS50P Problem Sets Home</a>
       <span class="chip">CS50P</span>
@@ -17,29 +30,138 @@
     </div>
 
     <h1 id="pageTitle">Problem Set 5 Student Support</h1>
-    <p class="lead" id="pageLead">Use official specs first, then practice patterns in the runner.</p>
+    <p class="lead" id="pageLead">Practice how to test your own functions before tackling the official assignments.</p>
 
     <div class="grid">
-      <section class="card"><h2>How to Use This Page</h2><ol><li>Choose a problem tab.</li><li>Open the official CS50 problem.</li><li>Load starter code or worked example.</li><li>Run and test code in the editor.</li></ol></section>
+      <section class="card"><h2>How to Use This Page</h2><ol><li>Choose a problem tab and read the official prompt.</li><li>Open a practice example with a different task.</li><li>Predict, load and run it, then trace and add your own test.</li><li>Reflect on the test pattern; return to your actual assignment workspace.</li></ol></section>
       <section class="card"><h2>Official Links</h2><ul><li><a id="officialPsetLink" href="https://cs50.harvard.edu/python/psets/5/" target="_blank" rel="noopener noreferrer">Problem Set 5 Official Page</a></li><li><a href="https://cs50.harvard.edu/python/notes/5/" target="_blank" rel="noopener noreferrer">Week 5 Notes</a></li><li><a href="https://cs50.harvard.edu/python/shorts/" target="_blank" rel="noopener noreferrer">CS50P Shorts</a></li></ul></section>
-      <section class="card"><h2>Problems</h2><div class="problem-tabs" id="problemTabs" role="tablist" aria-label="Problem tabs"></div><div id="problemPanels"></div></section>
-      <section class="card runner" id="runner"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Try Code Here</h2><span class="status" id="pyStatus" role="status" aria-live="polite">Loading Python…</span></div><div class="callout" id="loadedInfo" role="status" aria-live="polite">Loaded code info: none yet.</div><p class="subtle">Press <strong>Ctrl+Enter</strong> to run. If your program uses <code>input()</code>, a pop-up appears.</p><textarea id="pyCode" spellcheck="false" aria-label="Python code editor"></textarea><div class="row" style="margin-top:10px"><button id="runPy" type="button">Run Code</button><button id="clearOut" class="ghost" type="button">Clear Output</button></div><pre id="pyOut" class="output" aria-label="Python output" tabindex="0"></pre></section>
+      <section class="card"><h2>Problems</h2><div class="problem-tabs" id="problemTabs" role="tablist" aria-label="Problem tabs"></div><div id="problemPanels"></div><noscript><p>The interactive examples need JavaScript. Use the official notes or <a href="https://ide.geneseelearninglab.com/" target="_blank" rel="noopener noreferrer">Python Lab</a> for practice.</p></noscript></section>
+      <section class="card runner" id="runner"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Try Code Here</h2><span class="status" id="pyStatus" role="status" aria-live="polite">Loading Python…</span></div><div class="callout" id="loadedInfo" role="status" aria-live="polite">Loaded code info: none yet.</div><p class="subtle">Press <strong>Ctrl+Enter</strong> (or Command+Enter) to run. This is a scratch editor, separate from your assignment files. Examples run without extra packages. If Python fails to load, copy the example code to <a href="https://ide.geneseelearninglab.com/" target="_blank" rel="noopener noreferrer">Python Lab</a> and run there.</p><textarea id="pyCode" spellcheck="false" aria-label="Python code editor"></textarea><div class="row" style="margin-top:10px"><button id="runPy" type="button">Run Code</button><button id="clearOut" class="ghost" type="button">Clear Output</button></div><pre id="pyOut" class="output" aria-label="Python output" tabindex="0"></pre></section>
     </div>
   </main>
 
   <script>
     window.CS50P_PAGE_CONFIG = {
-      psetLabel: 'Problem Set 5',
-      officialPsetUrl: 'https://cs50.harvard.edu/python/psets/5/',
-      lead: 'Problem Set 5 emphasizes testable program structure and validation behaviors.',
-      problems: [
-        { title: 'Testing my twttr', url: 'https://cs50.harvard.edu/python/psets/5/test_twttr/' },
-        { title: 'Back to the Bank', url: 'https://cs50.harvard.edu/python/psets/5/test_bank/' },
-        { title: 'Re-requesting a Vanity Plate', url: 'https://cs50.harvard.edu/python/psets/5/test_plates/' },
-        { title: 'Refueling', url: 'https://cs50.harvard.edu/python/psets/5/test_fuel/' }
+      "psetLabel": "Problem Set 5",
+      "officialPsetUrl": "https://cs50.harvard.edu/python/psets/5/",
+      "lead": "Practice how to test your own functions before tackling the official assignments.",
+      "practiceMode": true,
+      "problems": [
+        {
+          "title": "Testing my twttr",
+          "skill": "Assert exact returned values, including unusual inputs.",
+          "hints": [
+            "Name the one behavior you need to check. What should the function return rather than print?",
+            "Choose a normal input, a boundary input, and one with unexpected characters. Write expected results before running.",
+            "Use an independent test function with an equality assertion. Exercise each case separately so a failure points to one behavior."
+          ],
+          "examples": [
+            {
+              "label": "Label length",
+              "predict": "What will the length be for an empty label and a label containing a space?",
+              "trace": "Trace the value returned by len() in each assertion.",
+              "change": "Add a test for a label containing a digit. Predict its length first.",
+              "code": "def label_length(label):\n    # Spaces count as characters.\n    return len(label)\n\ndef test_label_length():\n    assert label_length(\"Art\") == 3\n    assert label_length(\"\") == 0\n    assert label_length(\"A B\") == 3\n\n# Call the test yourself in this browser.\ntest_label_length()\nprint(\"Label length checks passed.\")",
+              "expected": "Label length checks passed."
+            },
+            {
+              "label": "Join two tags",
+              "predict": "What happens when either input is empty?",
+              "trace": "Read where the colon is added, then compare each exact string.",
+              "change": "Add a case where a tag contains punctuation.",
+              "code": "def join_tags(left, right):\n    # Preserve both original tags.\n    return f\"{left}:{right}\"\n\ndef test_join_tags():\n    assert join_tags(\"red\", \"blue\") == \"red:blue\"\n    assert join_tags(\"\", \"blue\") == \":blue\"\n    assert join_tags(\"R!\", \"b\") == \"R!:b\"\n\ntest_join_tags()\nprint(\"Tag checks passed.\")",
+              "expected": "Tag checks passed."
+            }
+          ],
+          "url": "https://cs50.harvard.edu/python/psets/5/test_twttr/"
+        },
+        {
+          "title": "Back to the Bank",
+          "skill": "Design tests that exercise distinct decision paths.",
+          "hints": [
+            "List the behavior categories from the specification without writing code yet.",
+            "For each category, invent a representative input. Decide the expected returned value and any boundary.",
+            "Keep separate test functions for distinct behaviors so you can see which path fails."
+          ],
+          "examples": [
+            {
+              "label": "Workshop duration",
+              "predict": "Which branch runs for 5 participants? What about 6?",
+              "trace": "Trace both conditions for 5, 6, 10 and 11.",
+              "change": "Add a check just below or just above a boundary.",
+              "code": "def workshop_minutes(people):\n    if people <= 5:\n        return 20\n    if people <= 10:\n        return 35\n    return 50\n\ndef test_small_group():\n    assert workshop_minutes(5) == 20\n\ndef test_medium_group():\n    assert workshop_minutes(6) == 35\n    assert workshop_minutes(10) == 35\n\ndef test_large_group():\n    assert workshop_minutes(11) == 50\n\ntest_small_group()\ntest_medium_group()\ntest_large_group()\nprint(\"Workshop checks passed.\")",
+              "expected": "Workshop checks passed."
+            },
+            {
+              "label": "Reading goal",
+              "predict": "Which label is returned when the pages equal the target?",
+              "trace": "Follow the comparisons in order; only one return runs.",
+              "change": "Write another test for a target of 1 page.",
+              "code": "def reading_status(pages, target):\n    if pages < target:\n        return \"keep going\"\n    if pages == target:\n        return \"met\"\n    return \"exceeded\"\n\ndef test_reading_status():\n    assert reading_status(4, 5) == \"keep going\"\n    assert reading_status(5, 5) == \"met\"\n    assert reading_status(6, 5) == \"exceeded\"\n\ntest_reading_status()\nprint(\"Reading checks passed.\")",
+              "expected": "Reading checks passed."
+            }
+          ],
+          "url": "https://cs50.harvard.edu/python/psets/5/test_bank/"
+        },
+        {
+          "title": "Re-requesting a Vanity Plate",
+          "skill": "Test valid and invalid values, including boundary cases.",
+          "hints": [
+            "Turn the specification into a list of requirements. Label which inputs should be accepted and rejected.",
+            "Choose a valid case, then change only one feature at a time to make a case invalid.",
+            "Use boundary and neighboring values. Compare results to expected booleans without assuming every rule behaves the same."
+          ],
+          "examples": [
+            {
+              "label": "Quiz point range",
+              "predict": "Are both endpoints allowed? What about the number just outside each end?",
+              "trace": "Trace the comparison for each value and decide True or False.",
+              "change": "Add a check for a point value strictly inside the range.",
+              "code": "def valid_points(points):\n    # Both endpoints are permitted.\n    return 0 <= points <= 20\n\ndef test_valid_points():\n    assert valid_points(0) is True\n    assert valid_points(20) is True\n\ndef test_invalid_points():\n    assert valid_points(-1) is False\n    assert valid_points(21) is False\n\ntest_valid_points()\ntest_invalid_points()\nprint(\"Point range checks passed.\")",
+              "expected": "Point range checks passed."
+            },
+            {
+              "label": "Seat reservation",
+              "predict": "Why is a request for all remaining seats allowed, but no seats is not?",
+              "trace": "For each case, trace the lower and upper comparisons.",
+              "change": "Test whether a group can reserve a seat when there are zero open seats.",
+              "code": "def can_reserve(requested, available):\n    # A reservation needs at least one available seat.\n    return 1 <= requested <= available\n\ndef test_reservation():\n    assert can_reserve(3, 3) is True\n    assert can_reserve(2, 3) is True\n    assert can_reserve(0, 3) is False\n    assert can_reserve(4, 3) is False\n\ntest_reservation()\nprint(\"Reservation checks passed.\")",
+              "expected": "Reservation checks passed."
+            }
+          ],
+          "url": "https://cs50.harvard.edu/python/psets/5/test_plates/"
+        },
+        {
+          "title": "Refueling",
+          "skill": "Check numeric conversions, exceptions and output boundaries.",
+          "hints": [
+            "Separate successful conversion, invalid input handling, and returned output into distinct behaviors.",
+            "Choose inputs on either side of a threshold. Choose invalid inputs that should trigger the documented exception.",
+            "Assert successful return values; when an exception is expected, use a focused exception test. An exception from another operation is not proof the right behavior passed."
+          ],
+          "examples": [
+            {
+              "label": "Read a page number",
+              "predict": "Which input returns a number? Which inputs raise ValueError?",
+              "trace": "Trace int() first; which inputs reach the range check?",
+              "change": "Add a test for another invalid page number, then a successful conversion.",
+              "code": "def read_page(text):\n    page = int(text)\n    if page < 1:\n        raise ValueError(\"Page must be positive\")\n    return page\n\ndef test_read_page():\n    assert read_page(\"7\") == 7\n    for bad in (\"zero\", \"0\", \"-3\"):\n        try:\n            read_page(bad)\n        except ValueError:\n            pass\n        else:\n            raise AssertionError(\"Expected ValueError\")\n\ntest_read_page()\nprint(\"Page number checks passed.\")",
+              "expected": "Page number checks passed."
+            },
+            {
+              "label": "Reading session status",
+              "predict": "Which labels will 14, 15, 29 and 30 minutes return?",
+              "trace": "Trace the conditions in order, especially at the exact thresholds.",
+              "change": "Add one test for another value at the beginning or end of a range.",
+              "code": "def session_status(minutes):\n    if minutes < 15:\n        return \"short\"\n    if minutes < 30:\n        return \"standard\"\n    return \"extended\"\n\ndef test_session_status():\n    assert session_status(14) == \"short\"\n    assert session_status(15) == \"standard\"\n    assert session_status(29) == \"standard\"\n    assert session_status(30) == \"extended\"\n\ntest_session_status()\nprint(\"Reading session checks passed.\")",
+              "expected": "Reading session checks passed."
+            }
+          ],
+          "url": "https://cs50.harvard.edu/python/psets/5/test_fuel/"
+        }
       ]
     };
   </script>
-  <script src="assets/cs50p_pset_shared.js"></script>
+  <script src="assets/cs50p_pset_shared.js?v=20261229-pset5-practice1"></script>
 </body>
 </html>
