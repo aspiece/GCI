@@ -285,7 +285,25 @@ test('Apprenticeship resources are separate from live vacancies',{timeout:30000}
 
 test('Mobile Careers navigation separates section links from actions',{timeout:30000},()=>withPage(async page=>{
   const nav=page.getByRole('navigation',{name:'On this page'});
-  assert.deepEqual(await nav.getByRole('link').allTextContents(),['Explore jobs','Apprenticeships','Career prep']);
+  assert.deepEqual(await nav.getByRole('link').allTextContents(),['Explore jobs','Apprenticeships','Career prep','Find and apply to a job']);
+  const guideLink=nav.getByRole('link',{name:'Find and apply to a job',exact:true});
+  const toolkitGuideLink=page.getByRole('region',{name:'Career Preparation Toolkit'}).getByRole('link',{name:'Find and apply to a job',exact:true});
+  for(const link of [guideLink,toolkitGuideLink]){
+    assert.equal(await link.getAttribute('href'),'#find-apply-guide');
+    await link.focus();
+    await page.keyboard.press('Enter');
+    assert.match(page.url(),/#find-apply-guide$/);
+    // Wait for the smooth anchor scroll to settle inside the visible viewport.
+    await page.waitForFunction(()=>{
+      const guide=document.getElementById('find-apply-guide');
+      if(!guide||document.activeElement!==guide)return false;
+      const rect=guide.getBoundingClientRect();
+      const navBottom=document.querySelector('.site-nav')?.getBoundingClientRect().bottom||0;
+      return rect.top>=Math.max(0,navBottom)&&rect.bottom<=window.innerHeight;
+    });
+    assert.equal(await activeId(page),'find-apply-guide');
+  }
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
   assert.equal(await nav.getByRole('button').count(),0);
   assert.ok(await page.locator('.careers-install-actions').getByRole('button',{name:'Install app'}).isVisible());
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
