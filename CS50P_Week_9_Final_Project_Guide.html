@@ -51,34 +51,40 @@
     </div>
 
     <h1>CS50P Week 9 – Final Project Guide</h1>
-    <p class="lead">Use this page to plan, organize, and submit your CS50P final project. Start with the official CS50 requirements, then use your classroom team documents.</p>
+    <p class="lead">Plan, build, test and submit your CS50P final project. Follow Harvard’s requirements for the course credential and use the classroom resources for our local project milestones.</p>
 
     <div class="grid">
       <section class="card" aria-labelledby="official-title">
         <h2 id="official-title">Official CS50 Final Project</h2>
         <ul>
-          <li><a href="https://cs50.harvard.edu/python/2022/project/" target="_blank" rel="noopener noreferrer">CS50P Final Project Spec (Official)</a></li>
-          <li><a href="https://cs50.harvard.edu/python/2022/weeks/9/" target="_blank" rel="noopener noreferrer">Week 9 (Et Cetera)</a></li>
+          <li><a href="https://cs50.harvard.edu/python/project/" target="_blank" rel="noopener noreferrer">CS50P Final Project Spec (Official)</a></li>
+          <li><a href="https://cs50.harvard.edu/python/weeks/9/" target="_blank" rel="noopener noreferrer">Week 9 (Et Cetera)</a></li>
         </ul>
         <div class="callout">
-          Always check the official CS50 page first. The final project requirements and submission rules are graded from that spec.
+          The official specification controls CS50 credit, allowed collaboration, submission and the Harvard deadline. Our classroom team documents and timeline support your work; they do not replace Harvard’s requirements.
         </div>
       </section>
 
       <section class="card" aria-labelledby="requirements-title">
-        <h2 id="requirements-title">Key Requirements (Quick Check)</h2>
+        <h2 id="requirements-title">Harvard CS50P Requirements (Quick Check)</h2>
         <ul class="checklist">
-          <li>Your project must be written in Python.</li>
-          <li>Include <strong>project.py</strong> with <strong>main()</strong> and at least 3 additional functions.</li>
-          <li>Include <strong>test_project.py</strong> with tests for at least 3 custom functions.</li>
-          <li>Include <strong>README.md</strong> with title, video URL, and detailed project description.</li>
-          <li>Add <strong>requirements.txt</strong> if your project uses external packages.</li>
-          <li>Submit all steps required by CS50 (video + code submission + gradebook check).</li>
+          <li>Build a Python program requiring more effort than any single course problem set. Work alone or with up to two classmates; a team project should require proportionally more effort.</li>
+          <li>In your top-level folder, create <strong>project.py</strong> with <strong>main()</strong> and at least three additional custom functions defined outside other functions and classes.</li>
+          <li>Create top-level <strong>test_project.py</strong>. Test at least three of those functions with <strong>pytest</strong>; name each test <code>test_</code> plus its corresponding function name.</li>
+          <li>If needed, put each pip-installable dependency on a separate line in top-level <strong>requirements.txt</strong>.</li>
+          <li>Write a detailed, multi-paragraph <strong>README.md</strong> with project title, demo link, functionality, file descriptions and design decisions. Harvard suggests about 500 words.</li>
         </ul>
+        <h3>Submit in this order</h3>
+        <ol class="resource-list">
+          <li>Make a demonstration video no longer than three minutes. Show the required title, name, GitHub and edX usernames, city and country, and recording date at the start. Upload it unlisted (not private) or public, then complete Harvard’s linked form. Before sharing personal details, confirm your school’s approved route with your instructor.</li>
+          <li>From your project folder, submit the code and README using <code>submit50 cs50/problems/2022/python/project</code>.</li>
+          <li>Open the <a href="https://cs50.me/cs50p" target="_blank" rel="noopener noreferrer">CS50P gradebook</a> after processing to verify completion.</li>
+        </ol>
+        <p class="mini">Use the <a href="https://cs50.harvard.edu/python/honesty/" target="_blank" rel="noopener noreferrer">CS50P academic honesty policy</a> and official project directions. Check the current deadline rather than assuming the classroom timeline is Harvard’s deadline.</p>
       </section>
 
       <section class="card" aria-labelledby="team-title">
-        <h2 id="team-title">Classroom Team Workflow Resources</h2>
+        <h2 id="team-title">Classroom Team Workflow (Local Milestones)</h2>
         <ol class="resource-list">
           <li>
             Review the CS50 Final Project overview attached by your teacher.
@@ -86,12 +92,12 @@
           <li>
             One team member opens a copy of the Project Proposal document:<br />
             <a href="https://docs.google.com/document/d/1V45QvYpVyzy6QloFa1PxwYhyPWZkpX4y27wYjgz-VvA/copy" target="_blank" rel="noopener noreferrer">Project Proposal (Make a Copy)</a><br />
-            <span class="mini">Share with edit permissions to all team members and aspiece@geneseeisd.og</span>
+            <span class="mini">Share with edit access to your approved team members and both instructors: Andrew Spiece (<a href="mailto:aspiece@geneseeisd.org">aspiece@geneseeisd.org</a>) and Dominic Cascarelli (<a href="mailto:dcascarelli@geneseeisd.org">dcascarelli@geneseeisd.org</a>). Keep the document restricted; do not use public link access.</span>
           </li>
           <li>
             One team member opens a copy of the Team Workspace document:<br />
             <a href="https://docs.google.com/document/d/1XlghA9cBuvD5YoiFPAGr6pk7bPYl-QFWRS9axnbHaA0/copy" target="_blank" rel="noopener noreferrer">Team Workspace (Make a Copy)</a><br />
-            <span class="mini">Share with edit permissions to all team members and aspiece@geneseeisd.og</span>
+            <span class="mini">Share with edit access to your approved team members and both instructors: Andrew Spiece (<a href="mailto:aspiece@geneseeisd.org">aspiece@geneseeisd.org</a>) and Dominic Cascarelli (<a href="mailto:dcascarelli@geneseeisd.org">dcascarelli@geneseeisd.org</a>). Keep the document restricted; do not use public link access.</span>
           </li>
           <li>
             Use the project overview guide during planning and development:<br />
@@ -101,12 +107,12 @@
       </section>
 
       <section class="card" aria-labelledby="timeline-title">
-        <h2 id="timeline-title">Suggested Team Timeline</h2>
+        <h2 id="timeline-title">Suggested Classroom Timeline</h2>
         <ol class="resource-list">
-          <li><strong>Day 1:</strong> Pick idea + complete proposal draft.</li>
-          <li><strong>Day 2:</strong> Build MVP features and test basic flow.</li>
-          <li><strong>Day 3:</strong> Write/expand tests and refactor code structure.</li>
-          <li><strong>Day 4:</strong> Finalize README, record video demo, and submit.</li>
+          <li><strong>Day 1:</strong> Choose a realistic project, agree on roles and milestones, and complete the classroom proposal.</li>
+          <li><strong>Day 2:</strong> Build the smallest useful version and test its normal flow.</li>
+          <li><strong>Day 3:</strong> Write and run pytest checks for at least three required functions. Improve structure and test edge cases.</li>
+          <li><strong>Day 4:</strong> Finish the README and demo. Review the classroom materials with your instructor, then follow Harvard’s three submission steps when you are ready.</li>
         </ol>
         <div class="callout">Tip: Ship a smaller project that is complete, tested, and documented instead of a bigger project that is unfinished.</div>
       </section>
