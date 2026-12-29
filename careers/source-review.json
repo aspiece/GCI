@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "scope": "Detroit Monday rotation. See maintenance-checkpoint.json for source evidence. Prior audits are historical.",
   "sources": [
     {
@@ -313,15 +313,15 @@
     {
       "name": "Automotive suppliers",
       "officialUrl": null,
-      "lastAttemptedDate": "2026-12-14",
+      "lastAttemptedDate": "2026-12-29",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "Auburn Hills search: Stellantis 2022703 Indeed explicitly expired; LER TechForce 17814 shows Apply but duties mainly automotive maintenance, not established as CS/IT pathway.\n2026-12-08: Targeted employer search; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Supplier group only. GM opportunities duplicate prior coverage. Individual suppliers still require separate reviews.",
+      "notes": "Auburn Hills search: Stellantis 2022703 Indeed explicitly expired; LER TechForce 17814 shows Apply but duties mainly automotive maintenance, not established as CS/IT pathway.\n2026-12-08: Targeted employer search; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Supplier group only. GM opportunities duplicate prior coverage. Individual suppliers still require separate reviews.\n2026-12-29: Sector search found Oakley Flint Maintenance Technician; exact Indeed e5f08dc34a6569c1 showed Apply and qualifications, official site corroborated worksite. Published job-oakley-e5f08dc34a6569c1 at 71e3e63acee58493562d3259f005a79c831c9821. Other sector leads not exact verified current postings; not a complete inventory.",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": true,
       "nextReviewPriority": "continue inventory review",
-      "lastAttemptedAt": "2026-12-15T01:15:33+00:00"
+      "lastAttemptedAt": "2026-12-29T15:10:59.542Z"
     },
     {
       "name": "General Inspection",
@@ -451,16 +451,16 @@
     },
     {
       "name": "Best Buy",
-      "officialUrl": "https://jobs.bestbuy.com/bby?id=job_details&req_id=1048435BR",
-      "lastAttemptedDate": "2026-12-14",
+      "officialUrl": "https://jobs.bestbuy.com/bby",
+      "lastAttemptedDate": "2026-12-29",
       "lastSuccessfulReviewDate": "2026-12-02",
       "outcome": "partial",
-      "notes": "Official page returned minimal content, no Flint vacancy verified.\nGeek Squad Agent 1056765BR published; Flint vacancies remain to be reviewed.\nFlint Geek Squad leads found in older index; current individual postings not confirmed.\n2026-12-08: Exact Auburn Hills BrassRing route showed a generic application shell. A different Advanced Repair Technician Indeed vacancy was explicitly expired.\n2026-12-14 Stored Best Buy entry opens a generic search. Auburn Hills application explicitly expired or filled. Seasonal search results did not verify an alternative.",
+      "notes": "Official page returned minimal content, no Flint vacancy verified.\nGeek Squad Agent 1056765BR published; Flint vacancies remain to be reviewed.\nFlint Geek Squad leads found in older index; current individual postings not confirmed.\n2026-12-08: Exact Auburn Hills BrassRing route showed a generic application shell. A different Advanced Repair Technician Indeed vacancy was explicitly expired.\n2026-12-14 Stored Best Buy entry opens a generic search. Auburn Hills application explicitly expired or filled. Seasonal search results did not verify an alternative.\n2026-12-29: Stored individual URL redirects to generic BrassRing template with ambiguous session/expired messages; alternate official Geek Squad search page yielded no specific local qualifying vacancy. No full inventory or current exact Flint opportunity established.",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
-      "portalDiscoveryNeeded": false,
+      "portalDiscoveryNeeded": true,
       "nextReviewPriority": "continue inventory review",
-      "lastAttemptedAt": "2026-12-15T01:15:33+00:00"
+      "lastAttemptedAt": "2026-12-29T15:10:59.542Z"
     },
     {
       "name": "GST Michigan Works",
@@ -1890,12 +1890,12 @@
       "lastCompleteInventoryReviewDate": null,
       "lastSuccessfulReviewDate": "2026-12-08",
       "portalDiscoveryNeeded": false,
-      "lastAttemptedDate": "2026-12-14",
-      "lastAttemptedAt": "2026-12-15T01:15:33+00:00",
+      "lastAttemptedDate": "2026-12-29",
+      "lastAttemptedAt": "2026-12-29T15:10:59.542Z",
       "outcome": "partial",
       "inventoryScope": "partial",
       "nextReviewPriority": "continue inventory review",
-      "notes": "Lapeer paint robotics programmer lead: Indeed company profile links jk=064c64c6c27c1a9c, individual route inaccessible and newer company jobs view does not show role. No publication; check employer portal.\nOfficial https://albar.com/contact-us-albar confirms Lapeer employer; Indeed production/maintenance leads need individual technical relevance and current application verification.\n2026-12-02: Employer-specific Indeed results include maintenance technician and parts inspector; official careers portal not established. No specific qualifying new vacancy confirmed.\n2026-12-02: Employer-specific Indeed inventory and maintenance, robotics and paint process engineering leads identified. No corroborated official hiring portal; no individual current application verified in this pass.\n2026-12-02: Indeed company inventory older snapshot lists Paint Robotics Programmer / Automation Technician; link leads to company jobs page with jk=064c64c6c27c1a9c rather than verified individual application. Further exact posting verification needed; possible overlap with staffing-agency lead.\n2026-12-08: Official recruiting page provides a general application without a named vacancy.\n2026-12-14 Albar application page is generic. No individual current application verified."
+      "notes": "Lapeer paint robotics programmer lead: Indeed company profile links jk=064c64c6c27c1a9c, individual route inaccessible and newer company jobs view does not show role. No publication; check employer portal.\nOfficial https://albar.com/contact-us-albar confirms Lapeer employer; Indeed production/maintenance leads need individual technical relevance and current application verification.\n2026-12-02: Employer-specific Indeed results include maintenance technician and parts inspector; official careers portal not established. No specific qualifying new vacancy confirmed.\n2026-12-02: Employer-specific Indeed inventory and maintenance, robotics and paint process engineering leads identified. No corroborated official hiring portal; no individual current application verified in this pass.\n2026-12-02: Indeed company inventory older snapshot lists Paint Robotics Programmer / Automation Technician; link leads to company jobs page with jk=064c64c6c27c1a9c rather than verified individual application. Further exact posting verification needed; possible overlap with staffing-agency lead.\n2026-12-08: Official recruiting page provides a general application without a named vacancy.\n2026-12-14 Albar application page is generic. No individual current application verified.\n2026-12-29: Official Lapeer recruiting page retrieved; generic application only, no listed individual vacancy. Alternate targeted official-domain search produced no named current eligible opening. Full hiring inventory unresolved."
     },
     {
       "name": "ES MFG",
@@ -2337,14 +2337,14 @@
       "name": "XA Systems",
       "officialUrl": null,
       "lastCompleteInventoryReviewDate": null,
-      "notes": "2026-12-02: Troy Desktop Support Technician entry-level search listing requires 17-week unpaid pre-employment training. Does not establish qualifying paid technical training pathway; no individual application verified.\n2026-12-13: named web search Michigan Flint entry level IT technician automation apprenticeship careers jobs. Limited page/search review. Further inventory review needed. Follow-up searches on Indeed, LinkedIn and web recorded in careers-skill-reset at skills/genesee-careers-maintenance/test-20261213/discovery-replay-126.json. Recheck incomplete inventory.",
+      "notes": "2026-12-02: Troy Desktop Support Technician entry-level search listing requires 17-week unpaid pre-employment training. Does not establish qualifying paid technical training pathway; no individual application verified.\n2026-12-13: named web search Michigan Flint entry level IT technician automation apprenticeship careers jobs. Limited page/search review. Further inventory review needed. Follow-up searches on Indeed, LinkedIn and web recorded in careers-skill-reset at skills/genesee-careers-maintenance/test-20261213/discovery-replay-126.json. Recheck incomplete inventory.\n2026-12-29: Named and alternate targeted search retrieved Troy entry-level role requiring 17 weeks unpaid pre-employment training, not qualifying paid extended-travel opportunity. No current individual application or official inventory established.",
       "lastSuccessfulReviewDate": null,
-      "lastAttemptedDate": "2026-12-13",
-      "lastAttemptedAt": "2026-12-03T04:14:12.871Z",
+      "lastAttemptedDate": "2026-12-29",
+      "lastAttemptedAt": "2026-12-29T15:10:59.542Z",
       "outcome": "partial",
       "inventoryScope": "partial",
       "portalDiscoveryNeeded": true,
-      "nextReviewPriority": "discover portal"
+      "nextReviewPriority": "continue inventory review"
     },
     {
       "name": "Guardian Glass",
@@ -2440,15 +2440,15 @@
     {
       "name": "Advanced Safety & Energy",
       "officialUrl": null,
-      "notes": "2026-12-02: Official company site https://www.asesafety.com/ corroborates Flint employer; exact Indeed 67d37c966e00aba2 and Apply visible; training, high school minimum and preferred PLC experience. Original February 3 posting date; recent regional search results still include it. Published skills-required. Dedicated employer recruiting portal not established.\n2026-12-08: Targeted employer search; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Flint machine safety technician 4458964738 redirects to unrelated LinkedIn results. No current application established.",
+      "notes": "2026-12-02: Official company site https://www.asesafety.com/ corroborates Flint employer; exact Indeed 67d37c966e00aba2 and Apply visible; training, high school minimum and preferred PLC experience. Original February 3 posting date; recent regional search results still include it. Published skills-required. Dedicated employer recruiting portal not established.\n2026-12-08: Targeted employer search; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Flint machine safety technician 4458964738 redirects to unrelated LinkedIn results. No current application established.\n2026-12-29: Targeted search and alternate confirmed old Flint machine safety lead; exact LinkedIn inaccessible and exact Indeed 67d37c966e00aba2 explicitly expired. No new verified current application; dedicated hiring inventory unresolved.",
       "lastCompleteInventoryReviewDate": null,
       "lastSuccessfulReviewDate": "2026-12-02",
-      "lastAttemptedDate": "2026-12-14",
-      "lastAttemptedAt": "2026-12-15T01:15:33+00:00",
-      "outcome": "blocked",
-      "inventoryScope": "blocked",
+      "lastAttemptedDate": "2026-12-29",
+      "lastAttemptedAt": "2026-12-29T15:10:59.542Z",
+      "outcome": "partial",
+      "inventoryScope": "partial",
       "portalDiscoveryNeeded": true,
-      "nextReviewPriority": "retry blocked inventory"
+      "nextReviewPriority": "continue inventory review"
     },
     {
       "name": "Bristol Steel & Conveyor Corp.",
@@ -2929,6 +2929,19 @@
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": true,
       "nextReviewPriority": "discover portal"
+    },
+    {
+      "name": "Oakley Industries Sub Assembly Division, Inc.",
+      "officialUrl": "https://www.oakleysubassembly.com/",
+      "lastAttemptedDate": null,
+      "lastAttemptedAt": null,
+      "lastSuccessfulReviewDate": null,
+      "lastCompleteInventoryReviewDate": null,
+      "outcome": "partial",
+      "inventoryScope": "partial",
+      "portalDiscoveryNeeded": true,
+      "nextReviewPriority": "discover portal",
+      "notes": "2026-12-29: Official site confirms 4333 Matthew Drive, Flint production site; employer-specific vacancy job-oakley-e5f08dc34a6569c1 published after exact Indeed evidence. Dedicated hiring portal not established; new source discovery, not counted as an independent source rotation attempt."
     }
   ],
   "baselineReview": {
@@ -4449,6 +4462,74 @@
     }
   ],
   "latestManualRecovery": {
+    "date": "2026-12-29",
+    "status": "vacancy_target_saved_source_rotation_partial",
+    "startingVacancies": 118,
+    "currentVacancies": 119,
+    "reviewedIds": [
+      "job-gisd-rr-220858",
+      "job-6wovsb",
+      "job-eqp8lb",
+      "job-1hbv9h",
+      "job-bae7xb",
+      "job-zyxi02",
+      "job-39uxlq",
+      "job-8byo80",
+      "job-bluebird-81b80f8b8273677b",
+      "job-oxford-19116",
+      "job-rowe-4467959716",
+      "job-wadetrim-3027",
+      "job-hart-4514955",
+      "job-amigo-1091",
+      "job-baker-1917940",
+      "job-umflint-286914",
+      "job-i4dm-02-67e"
+    ],
+    "reverifiedIds": [
+      "job-umflint-286914"
+    ],
+    "recheckPendingIds": [
+      "job-gisd-rr-220858",
+      "job-6wovsb",
+      "job-eqp8lb",
+      "job-1hbv9h",
+      "job-bae7xb",
+      "job-zyxi02",
+      "job-39uxlq",
+      "job-8byo80",
+      "job-bluebird-81b80f8b8273677b",
+      "job-oxford-19116",
+      "job-rowe-4467959716",
+      "job-wadetrim-3027",
+      "job-hart-4514955",
+      "job-amigo-1091",
+      "job-baker-1917940",
+      "job-i4dm-02-67e"
+    ],
+    "addedIds": [
+      "job-oakley-e5f08dc34a6569c1"
+    ],
+    "removedIds": [],
+    "jobCommit": "71e3e63acee58493562d3259f005a79c831c9821",
+    "sourceNames": [
+      "XA Systems",
+      "Advanced Safety & Energy",
+      "Albar Industries",
+      "Automotive suppliers",
+      "Best Buy"
+    ],
+    "sourceAttempts": 5,
+    "sourceTarget": 33,
+    "completeInventories": 0,
+    "remainingSourceAttempts": 28,
+    "newSourceNames": [
+      "Oakley Industries Sub Assembly Division, Inc."
+    ],
+    "scheduledRunFinding": "10 AM run ended in approximately 17 seconds, no actual attempt or commit; scheduler root cause unknown. Manual exact URL startup and commit/readback path tested. Revised existing automation starts with chained tested code; scheduled proof still pending.",
+    "publication": "github_readback_matches_commit",
+    "sourceNotes": "Five independently attempted named/category sources; all partial, no completeness inferred. Noon recovery should continue from saved source rows, not repeat today's vacancy attempts."
+  },
+  "previousManualRecovery": {
     "date": "2026-12-27",
     "status": "daily_priority_batch_and_source_attempts_saved",
     "startingVacancies": 113,
@@ -4581,130 +4662,6 @@
         "job-cbre-298210"
       ],
       "note": "Browser live site: count 114; both new employer-specific application links visible; search for removed UM-Flint title returned zero; both remaining CBRE listings visible. Full digest not performed."
-    }
-  },
-  "previousManualRecovery": {
-    "date": "2026-12-26",
-    "status": "daily_priority_batch_and_source_attempts_saved",
-    "startingVacancies": 113,
-    "currentVacancies": 113,
-    "reviewedIds": [
-      "job-1vg1kro",
-      "job-1cycdrk",
-      "job-8jlboo",
-      "job-ahs-25fd1bf4cacd3906",
-      "job-avancez-4f5181d3ca0cea75",
-      "job-barron-industries-fc44745159e5355c",
-      "job-bctechpro-16873114",
-      "job-genesee-county-4236032",
-      "job-bristol-674462ed7115c07f",
-      "job-bw-r2025-3905",
-      "job-bw-r2026-3599",
-      "job-bw-r2026-3714",
-      "job-bw-r2026-4024",
-      "job-bw-r2026-4129",
-      "job-bw-r2026-4211",
-      "job-bw-r2026-4316",
-      "job-element-innovation-9e6827745b3a8204"
-    ],
-    "reverifiedIds": [
-      "job-1vg1kro",
-      "job-1cycdrk",
-      "job-8jlboo",
-      "job-ahs-25fd1bf4cacd3906",
-      "job-avancez-4f5181d3ca0cea75",
-      "job-barron-industries-fc44745159e5355c",
-      "job-bctechpro-16873114",
-      "job-bristol-674462ed7115c07f",
-      "job-bw-r2025-3905",
-      "job-bw-r2026-3599",
-      "job-bw-r2026-3714",
-      "job-bw-r2026-4024",
-      "job-bw-r2026-4129",
-      "job-bw-r2026-4211",
-      "job-bw-r2026-4316"
-    ],
-    "recheckPendingIds": [
-      "job-genesee-county-4236032"
-    ],
-    "addedIds": [
-      "job-express-14487481"
-    ],
-    "removedIds": [
-      "job-element-innovation-9e6827745b3a8204"
-    ],
-    "removalEvidence": [
-      {
-        "id": "job-element-innovation-9e6827745b3a8204",
-        "reason": "Exact Indeed posting explicitly expired; targeted employer-role search found only older/general Indeed results, no verified replacement individual posting. Removed invalid listing; employer vacancy status beyond original route not established."
-      }
-    ],
-    "incrementalCommits": [
-      "589589d79e82c683219250451b4ae99dcfe811b9",
-      "78ca5024c2ec0737b346bccf82752f9da2903f21",
-      "b5ff1c7381f1e5cba73e4eb545d5d4153a8ec38d"
-    ],
-    "jobCommit": "b5ff1c7381f1e5cba73e4eb545d5d4153a8ec38d",
-    "publication": "github_readback_matches",
-    "publicDeployment": "live_page_spot_check_matches_key_changes_and_count; full_digest_not_checked",
-    "sourceNames": [
-      "Davison Community Schools",
-      "Disc Replay",
-      "Dort Financial Credit Union",
-      "Dryden Community Schools",
-      "DTE",
-      "EchoStar",
-      "ELGA Credit Union",
-      "Epic Machine",
-      "Epic Technology Solutions",
-      "ES MFG",
-      "Essintial Enterprise Solutions LLC",
-      "Express Employment Professionals – Flint",
-      "Federal apprenticeship finder",
-      "Fenton Area Public Schools",
-      "Fessler & Bowman",
-      "Flint & Genesee Area Human Resources Collaborative",
-      "Flint & Genesee Chamber IT directory",
-      "Flint Community Schools",
-      "Flint Firebirds",
-      "Flint/Saginaw Electrical JATC",
-      "Genesee County public school academies",
-      "Genesee Group",
-      "Genesee Health System",
-      "Genesee School District",
-      "GISD official hiring hub",
-      "Goodrich Area Schools",
-      "Grand Blanc Community Schools",
-      "Grid4 Communications",
-      "Handshake",
-      "Hardy Industries",
-      "Hartland and Byron municipal employers",
-      "Hartland and Byron private employers",
-      "Hartland Consolidated Schools"
-    ],
-    "sourceAttempts": 33,
-    "completeInventories": 0,
-    "sourceNotes": "33 actual source attempts, all partial or inaccessible, not complete inventories. Express individual follow-up yielded one verified eligible addition; ES MFG process technician location conflict remains unverified. No exhaustive inventory claim.",
-    "scheduledRunFinding": "10 AM invocation completed after reporting 2/17 vacancy and 1/33 source checks, without persisting any outcomes. Direct manual publication worked.",
-    "jobBlobSha": "7e77c8f90435734334f90a714cd2128816526163",
-    "publicSpotCheck": {
-      "date": "2026-12-26",
-      "publicUpdated": "December 26, 2026 at 10:16 AM EST",
-      "visibleCount": 113,
-      "newId": "job-express-14487481",
-      "correctedGmUrl": "https://search-careers.gm.com/en/jobs/jr-202620600/software-engineer/",
-      "removedId": "job-element-innovation-9e6827745b3a8204",
-      "confirmedCBREIds": [
-        "job-cbre-298209",
-        "job-cbre-298210"
-      ],
-      "note": "Live page showed removal and corrected GM link in 10:09 AM build; refreshed 10:16 AM build showed matching 113 total and exact new Express job link, plus both CBRE jobs. Independent full digest is scheduled separately."
-    },
-    "qualityCheck": {
-      "runId": 51967028060,
-      "conclusion": "success",
-      "metadataCommit": "fe05ab47d5ff4320a078fa91cc0ccaa53a663a1f",
-      "healthTriggerCommit": "f652b640baae06ea672b743609334a48f6f0e6d5"
     }
   },
   "latestOwnerDirectedReview": {
