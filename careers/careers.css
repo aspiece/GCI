@@ -203,3 +203,13 @@ html{scroll-padding-top:1rem}}
 .careers-install-actions:not(:has(button:not([hidden]))){display:none}
 .careers-digest-link,.careers-community-link a{display:inline-flex;align-items:center;min-height:44px}
 .careers-community-link{margin:.8rem 0 0}
+
+/* Evergreen student quick-start guide: readable sequential steps, no new shared styles. */
+#find-apply-guide{scroll-margin-top:6rem}
+.career-quickstart-steps{display:grid;gap:.85rem;max-width:80ch}
+.career-quickstart-steps .resource-body{font-size:1rem;line-height:1.6}
+.career-quickstart-steps h4{margin:.45rem 0;font-size:1.12rem}
+.career-quickstart-steps h5{margin:.8rem 0 .3rem;font-size:1rem}
+.career-quickstart-steps ul,.career-quickstart-steps ol{padding-inline-start:1.4rem}
+.career-quickstart-steps li{margin:.45rem 0}
+.career-toolkit[aria-labelledby="find-apply-guide"] .btn{min-height:44px;white-space:normal;margin:.25rem .2rem .25rem 0}
