@@ -4483,7 +4483,8 @@
       "job-amigo-1091",
       "job-baker-1917940",
       "job-umflint-286914",
-      "job-i4dm-02-67e"
+      "job-i4dm-02-67e",
+      "job-indeed-06d5d15666d149d2"
     ],
     "reverifiedIds": [
       "job-umflint-286914"
@@ -4504,14 +4505,15 @@
       "job-hart-4514955",
       "job-amigo-1091",
       "job-baker-1917940",
-      "job-i4dm-02-67e"
+      "job-i4dm-02-67e",
+      "job-indeed-06d5d15666d149d2"
     ],
     "addedIds": [
       "job-oakley-e5f08dc34a6569c1",
       "job-kettering-sp00503"
     ],
     "removedIds": [],
-    "jobCommit": "5857b566240dd7d774ce9ed5e641bfd0605dad1e",
+    "jobCommit": "a9666377642bbdb5ad497b148e93ff57931ebec9",
     "sourceNames": [
       "XA Systems",
       "Advanced Safety & Energy",
@@ -4554,7 +4556,7 @@
     "newSourceNames": [
       "Oakley Industries Sub Assembly Division, Inc."
     ],
-    "scheduledRunFinding": "Noon run reported GitHub connector unavailable; no writes. Current interactive session successfully read and committed to main. The scheduler-specific connector availability issue remains unverified.",
+    "scheduledRunFinding": "Noon automation reported GitHub connector unavailable, performed public search, made no writes. Interactive GitHub confirmed readable/writable and app permission already allows all actions; no permission setting changed. This points to scheduled tool availability, but exact cause and repair are not verified. Next scheduled acceptance requires actual repository read and durable write.",
     "publication": "github_readback_matches_commit",
     "sourceNotes": "Review outcomes classify complete, partial or blocked based on actual inventory evidence; no completeness assumed."
   },
