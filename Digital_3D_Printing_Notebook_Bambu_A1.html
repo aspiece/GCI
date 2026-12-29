@@ -176,6 +176,42 @@
                 display: none;
             }
         }
+        /* Local draft controls and print-readable response values. */
+        .notebook-draft[hidden] { display: none; }
+        .notebook-draft { scroll-margin-top: 4rem; }
+        .notebook-draft p { max-width: 75ch; }
+        .notebook-draft-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 12px 0; }
+        .notebook-draft-actions button { border: 2px solid #1d4ed8; background: #1d4ed8; color: white; border-radius: 8px; font: inherit; font-weight: 700; padding: 10px 14px; min-height: 44px; cursor: pointer; }
+        .notebook-draft-actions .notebook-secondary { background: white; color: #1d4ed8; }
+        .notebook-draft-actions .notebook-restore-label { display: flex; flex-direction: column; gap: 4px; flex: 1 1 240px; min-width: 0; font-weight: 700; }
+        .notebook-restore-label input { font: inherit; max-width: 100%; width: 100%; min-height: 44px; padding: 6px; border: 1px solid #64748b; border-radius: 6px; }
+        main input[type="text"], main textarea { border-color: #64748b; }
+        .notebook-draft :focus-visible, main input:focus-visible, main textarea:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+        #notebook-draft-status { min-height: 1.5em; font-weight: 700; }
+        #notebook-progress { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 146px), 1fr)); gap: 10px; }
+        #notebook-progress li { border: 1px solid #64748b; border-radius: 8px; padding: 10px; min-width: 0; display: grid; gap: 4px; }
+        #notebook-progress li a { min-height: 44px; display: inline-flex; align-items: center; color: #1d4ed8; font-weight: 700; text-decoration: underline; }
+        #notebook-progress li span { font-size: .9rem; }
+        #notebook-progress progress { width: 100%; accent-color: #1d4ed8; }
+        .notebook-print-value { display: none; }
+        @media (max-width: 540px) {
+            .notebook-draft-actions { align-items: stretch; }
+            .notebook-draft-actions button { flex: 1 1 100%; }
+            main table { table-layout: fixed; }
+            main th, main td { overflow-wrap: anywhere; }
+            main td input { min-width: 0; }
+        }
+        @media print {
+            .notebook-draft { display: none !important; }
+            .notebook-print-ready main > section[aria-labelledby^="day"] { break-inside: auto; }
+            .notebook-print-ready main input[type="text"],
+            .notebook-print-ready main input[type="checkbox"],
+            .notebook-print-ready main textarea { display: none !important; }
+            .notebook-print-ready .notebook-print-value { display: block; white-space: pre-wrap; overflow-wrap: anywhere; border-bottom: 1px solid #64748b; min-height: 1.2em; color: #111827; padding: 3px; }
+            .notebook-print-ready .checklist .notebook-print-value { display: inline-block; border: none; }
+            .notebook-print-ready main section h2, .notebook-print-ready main section h3 { break-after: avoid; }
+        }
+
     </style>
 </head>
 
@@ -205,6 +241,24 @@
         <p class="meta">Use this notebook to record your progress, observations, and reflections throughout the 3D
             printing process. Each day includes guided activities, worksheets, and reflection prompts to support your
             learning.</p>
+
+        <section class="section notebook-draft" id="notebook-draft-controls" aria-labelledby="notebook-draft-title" hidden>
+            <h2 id="notebook-draft-title">Keep your work</h2>
+            <p>Work stays in this open page until you download a draft. Nothing is uploaded or automatically saved by these controls. Download before closing or refreshing, and keep your file in your approved school storage. On a shared device, take your saved file with you and remove unneeded copies according to school rules. Do not enter private student information.</p>
+            <div class="notebook-draft-actions">
+                <button type="button" id="notebook-export">Download draft (.json)</button>
+                <label class="notebook-restore-label" for="notebook-restore-file">Restore a saved draft
+                    <input type="file" id="notebook-restore-file" accept=".json,application/json" aria-describedby="notebook-restore-help" />
+                </label>
+                <button type="button" id="notebook-print">Print notes</button>
+                <button type="button" id="notebook-clear" class="notebook-secondary">Clear all responses</button>
+            </div>
+            <p id="notebook-restore-help">Choose the JSON draft from this notebook (up to 1 MB). Restoring replaces current responses only after confirmation if you have work here. Downloads are not submissions.</p>
+            <p id="notebook-draft-status" role="status" aria-live="polite">Ready. No draft is automatically saved.</p>
+            <h3 id="notebook-progress-title">Progress by day</h3>
+            <p>Recorded answers and checked boxes are a personal progress guide, not a safety sign-off, grade or submission.</p>
+            <ul id="notebook-progress" aria-labelledby="notebook-progress-title"></ul>
+        </section>
 
         <section class="section" aria-labelledby="day1-title">
             <h2 id="day1-title">Day 1 – Printer Anatomy &amp; Reflection</h2>
@@ -536,6 +590,130 @@
     }());
   </script>
 
+  <script>
+(() => {
+  'use strict';
+  const MAX_FILE = 1024 * 1024;
+  const TEXT_LIMIT = 1024, NOTE_LIMIT = 8000;
+  const FORMAT = 'gci-3d-printing-notebook', VERSION = 1;
+  const panel = document.getElementById('notebook-draft-controls');
+  const days = Array.from(document.querySelectorAll('main > section[aria-labelledby^="day"]'));
+  const fields = new Map();
+  const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  days.forEach((day, index) => {
+    day.querySelectorAll('input[type="text"], input[type="checkbox"], textarea').forEach(el => {
+      const key = 'day' + (index + 1) + '-' + slug(el.id || el.getAttribute('aria-label') || '');
+      if (!key || fields.has(key)) throw new Error('Notebook field identity unavailable.');
+      const kind = el.type === 'checkbox' ? 'boolean' : 'string';
+      const limit = el.tagName === 'TEXTAREA' ? NOTE_LIMIT : TEXT_LIMIT;
+      if (kind === 'string') el.maxLength = limit;
+      fields.set(key, {el, day, kind, limit});
+    });
+  });
+  if (fields.size !== 56 || days.length !== 5) return;
+  const status = document.getElementById('notebook-draft-status');
+  const fileInput = document.getElementById('notebook-restore-file');
+  const exportButton = document.getElementById('notebook-export');
+  const clearButton = document.getElementById('notebook-clear');
+  const printButton = document.getElementById('notebook-print');
+  const progressArea = document.getElementById('notebook-progress');
+  const say = text => { status.textContent = text; };
+  const read = () => Object.fromEntries(Array.from(fields, ([key, f]) => [key, f.kind === 'boolean' ? f.el.checked : f.el.value]));
+  const hasResponses = () => Object.values(read()).some(value => typeof value === 'boolean' ? value : value.length > 0);
+  const describe = (value, f, key) => {
+    if (typeof value !== f.kind) throw new Error('Incorrect response type for ' + key + '.');
+    if (f.kind === 'string' && value.length > f.limit) throw new Error('A response exceeds the allowed length.');
+  };
+  const validate = data => {
+    if (!data || Array.isArray(data) || typeof data !== 'object') throw new Error('Invalid notebook file.');
+    const expected = ['format','version','responses'];
+    if (Object.keys(data).length !== expected.length || expected.some(key => !Object.hasOwn(data,key))) throw new Error('Invalid notebook file structure.');
+    if (data.format !== FORMAT || data.version !== VERSION) throw new Error('This notebook file type or version is not supported.');
+    const values = data.responses;
+    if (!values || Array.isArray(values) || typeof values !== 'object' || Object.keys(values).length !== fields.size) throw new Error('Notebook response fields do not match this version.');
+    for (const [key, field] of fields) {
+      if (!Object.hasOwn(values,key)) throw new Error('Notebook response fields do not match this version.');
+      describe(values[key], field, key);
+    }
+    return values;
+  };
+  const write = values => {
+    fields.forEach((f, key) => {
+      if (f.kind === 'boolean') f.el.checked = values[key]; else f.el.value = values[key];
+    });
+    render();
+  };
+  const dayProgress = new Map();
+  days.forEach((day,index) => {
+    const entry = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = '#' + day.getAttribute('aria-labelledby');
+    link.textContent = 'Day ' + (index+1);
+    const count = document.createElement('span');
+    const meter = document.createElement('progress');
+    meter.setAttribute('aria-label', 'Day ' + (index+1) + ' recorded responses');
+    entry.append(link,count,meter); progressArea.append(entry);
+    dayProgress.set(day,{count,meter});
+  });
+  const render = () => days.forEach(day => {
+    const entries = [...fields.values()].filter(f => f.day === day);
+    const done = entries.filter(f => f.kind === 'boolean' ? f.el.checked : f.el.value.trim().length > 0).length;
+    const {count,meter} = dayProgress.get(day);
+    count.textContent = done + ' / ' + entries.length + ' recorded';
+    meter.max = entries.length; meter.value = done;
+  });
+  const preparePrint = () => {
+    document.querySelectorAll('.notebook-print-value').forEach(el => el.remove());
+    fields.forEach(f => {
+      const note = document.createElement('span');
+      note.className = 'notebook-print-value';
+      note.textContent = f.kind === 'boolean' ? (f.el.checked ? '☑' : '☐') : (f.el.value || '—');
+      f.el.after(note);
+    });
+    document.documentElement.classList.add('notebook-print-ready');
+  };
+  window.addEventListener('beforeprint',preparePrint);
+  window.addEventListener('afterprint',() => {
+    document.querySelectorAll('.notebook-print-value').forEach(el=>el.remove());
+    document.documentElement.classList.remove('notebook-print-ready');
+  });
+  printButton.addEventListener('click',()=>{ preparePrint(); window.print(); });
+  fields.forEach(f => f.el.addEventListener('input',()=>{render();say('Changes are in this page only. Download a new draft to keep them.');}));
+  exportButton.addEventListener('click', () => {
+    try {
+      const data={format:FORMAT,version:VERSION,responses:read()};
+      validate(data);
+      const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+      if(blob.size > MAX_FILE) throw new Error('This notebook is too large to export.');
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url;a.download='3d-printing-notebook-draft.json';document.body.append(a);
+      a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      say('Download requested. Check Downloads and keep the JSON file somewhere you can access next time.');
+    } catch (error) { say('Could not download a draft. Your current work is unchanged. ' + error.message); }
+  });
+  fileInput.addEventListener('change', async () => {
+    const file=fileInput.files && fileInput.files[0];
+    if(!file) return;
+    fileInput.disabled=true;
+    try {
+      if(file.size>MAX_FILE) throw new Error('Choose a JSON file no larger than 1 MB.');
+      let data; try { data=JSON.parse(await file.text()); } catch { throw new Error('This file is not readable JSON.'); }
+      const values=validate(data);
+      if(hasResponses() && !window.confirm('Replace all current notebook responses with this draft? Download your current draft first if you need it.')) { say('Restore canceled. Your current work is unchanged.'); return; }
+      write(values); say('Draft restored to this page. It is not uploaded or automatically saved.');
+    } catch(error) { say('Restore failed. Your current work is unchanged. '+error.message); }
+    finally { fileInput.value='';fileInput.disabled=false; }
+  });
+  clearButton.addEventListener('click',()=>{
+    if(!hasResponses()) { say('The notebook is already blank.'); return; }
+    if(!window.confirm('Clear every notebook response on this page? Download a draft first if you need it.')) { say('Clear canceled. Your current work is unchanged.'); return; }
+    write(Object.fromEntries([...fields].map(([key,f])=>[key,f.kind==='boolean'?false:''])));
+    say('Notebook cleared. Previously downloaded files have not been changed.');
+  });
+  render(); panel.hidden=false;
+})();
+  </script>
 </body>
 
 </html>
