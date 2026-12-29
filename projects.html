@@ -59,6 +59,20 @@
     .feedback-invite a{background:#24495e;border-radius:2px;padding:11px 15px}
     .feedback-invite a:hover,.feedback-invite a:focus-visible{background:#193646}
     @media(max-width:850px){.project-grid{grid-template-columns:1fr}}
+    /* Local project discovery: retain the existing category cards and link styling. */
+    .project-finder{margin:0 0 var(--space-5);padding:var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface)}
+    .project-finder h2{font-size:1.15rem;margin:0 0 var(--space-3)}
+    .project-finder-controls{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)) auto;gap:12px;align-items:end}
+    .project-finder label{display:grid;gap:4px;font-weight:700;font-size:var(--font-size-sm);min-width:0}
+    .project-finder input,.project-finder select{width:100%;min-width:0;min-height:44px;font:inherit;color:var(--color-text);background:var(--color-surface);border:1px solid #64748b;border-radius:var(--radius-md);padding:8px}
+    .project-finder button{min-height:44px;padding:8px 14px;font:inherit;font-weight:700;border:1px solid var(--color-primary);border-radius:var(--radius-md);background:var(--color-surface);color:var(--color-primary);cursor:pointer}
+    .project-finder :focus-visible{outline:3px solid var(--color-primary);outline-offset:3px}
+    .project-finder p{margin:var(--space-2) 0 0}
+    .project-finder-status{font-weight:700}
+    .project-finder[hidden],.project-grid .project-card[hidden],.project-grid .project-list li[hidden],.project-finder-empty[hidden]{display:none!important}
+    .project-finder-empty{padding:var(--space-3);border:1px solid var(--color-border);border-radius:var(--radius-md)}
+    @media(max-width:760px){.project-finder-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.project-finder-search{grid-column:1/-1}}
+    @media(max-width:440px){.project-finder-controls{grid-template-columns:minmax(0,1fr)}}
   </style>
 
   <script type="application/ld+json">
@@ -122,6 +136,31 @@
           <a href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml" target="_blank" rel="noopener noreferrer">Share feedback</a>
         </aside>
 
+        <section id="project-finder" class="project-finder" aria-labelledby="project-finder-title" hidden>
+          <h2 id="project-finder-title">Find a tool or activity</h2>
+          <form role="search" aria-label="Find projects" id="project-finder-form">
+            <div class="project-finder-controls">
+              <label class="project-finder-search" for="project-keyword">Keyword
+                <input id="project-keyword" type="search" maxlength="120" placeholder="Try Python Lab, Print Lab or math practice" aria-controls="project-results" />
+              </label>
+              <label for="project-audience">For whom
+                <select id="project-audience" aria-controls="project-results">
+                  <option value="all">Everyone</option><option value="students">Students</option><option value="teachers">Teachers</option><option value="community">School community / general</option>
+                </select>
+              </label>
+              <label for="project-type">Resource type
+                <select id="project-type" aria-controls="project-results">
+                  <option value="all">All types</option><option>Classroom App</option><option>Curriculum</option><option>Learning Module</option><option>Student Reference</option><option>Interactive Activity</option><option>Project Showcase</option><option>Browser Game</option><option>School data</option>
+                </select>
+              </label>
+              <button id="project-clear" type="button">Clear filters</button>
+            </div>
+          </form>
+          <p>Audience filters describe likely uses, not login permissions. Category links below reset filters and jump to the original section.</p>
+          <p id="project-finder-status" class="project-finder-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <p id="project-finder-empty" class="project-finder-empty" hidden>No projects match. Try a different keyword or clear the filters.</p>
+        </section>
+
         <nav class="category-jump" aria-label="Jump to a project category">
           <span>Browse by category</span>
           <a href="#teacher-tools">Classroom & Teacher Tools</a>
@@ -134,31 +173,31 @@
           <a href="#career">Career & Productivity Skills</a>
         </nav>
 
-        <div class="project-grid">
+        <div class="project-grid" id="project-results">
           <section class="project-card" id="teacher-tools" aria-labelledby="teacher-tools-title">
             <h2 class="category-title" id="teacher-tools-title">Classroom & Teacher Tools</h2>
             <p class="category-desc">Helpful tools for planning, organizing, and running your classroom.</p>
             <ul class="project-list">
-              <li>
+              <li data-project-audience="teachers community" data-project-type="School data">
                 <a href="gci-school-data-explorer.html">School Data Explorer</a>
                 <span class="item-desc">Compare grade 11 SAT Reading and Writing and Math benchmark rates across Genesee-area high schools and programs.</span>
               </li>
-              <li>
+              <li data-project-audience="teachers">
                 <a href="group-generator/">Classroom Group Generator</a>
                 <span class="item-desc">Randomly create balanced classroom teams, reshuffle, save class lists on your device, and display groups on a projector.<span class="project-kind">Classroom App</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Classroom%20Group%20Generator" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Classroom Group Generator">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="students teachers community" data-project-keywords="school closures school calendar">
                 <a href="No_School_Viewer.html">No School Viewer</a>
                 <span class="item-desc">Check and view no-school days from the calendar data.<span class="project-kind">Classroom App</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20No%20School%20Viewer" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on No School Viewer">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="teachers">
                 <a href="Intro_CS_and_Hardware_Pacing_Guide.html">Hardware/CS Pacing Guide</a>
                 <span class="item-desc">Open the current Intro to Computer Hardware and Intro to Computer Science pacing webpage with calendar notes and milestones.<span class="project-kind">Curriculum</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Hardware%2FCS%20Pacing%20Guide" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Hardware/CS Pacing Guide">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="teachers">
                 <a href="Recommendation_Letter_Generator.html">Recommendation Letter Generator</a>
                 <span class="item-desc">Generate a personalized, unique recommendation letter based on student name, class, traits, and purpose.<span class="project-kind">Classroom App</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Recommendation%20Letter%20Generator" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Recommendation Letter Generator">Send feedback</a>
@@ -170,32 +209,32 @@
             <h2 class="category-title" id="programming-tools-title">Programming &amp; Coding Tools</h2>
             <p class="category-desc">Write, run, debug, and test code in the browser.</p>
             <ul class="project-list">
-              <li>
+              <li data-project-audience="students">
                 <a href="cheatsheets/">Cheat Sheets</a>
                 <span class="item-desc">Browse seven Python visual references, enlarge or download each sheet, and read accessible Python 3 examples and clarification notes.<span class="project-kind">Student Reference</span></span>
               </li>
-              <li>
+              <li data-project-audience="students">
                 <a href="https://github.com/aspiece/cs50-learning-companion" target="_blank" rel="noopener noreferrer">CS50 Learning Companion</a>
                 <span class="item-desc">VS Code extension with guided, solution-free CS50P starter assignments, hints, testing, and debugging support.<span class="project-kind">Classroom App</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20CS50%20Learning%20Companion" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on CS50 Learning Companion">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="teachers">
                 <a href="https://aspiece.github.io/QTIBuilder/" target="_blank" rel="noopener noreferrer">Canvas QTI Builder</a>
                 <span class="item-desc">Create Canvas quiz imports from pasted questions and CSV or XLSX files, with browser-based processing.<span class="project-kind">Classroom App</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Canvas%20QTI%20Builder" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Canvas QTI Builder">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="students" data-project-keywords="python practice">
                 <a href="ProgReview.html">Programming Review — Python Basics</a>
                 <span class="item-desc">Interactive review of Python programming foundations.<span class="project-kind">Classroom App</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Programming%20Review%20%E2%80%94%20Python%20Basics" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Programming Review — Python Basics">Send feedback</a>
               </li>
 
-              <li>
+              <li data-project-audience="students">
                 <a href="https://aspiece.github.io/Agile-Methodology-Module/" target="_blank" rel="noopener noreferrer">Agile Methodology Module</a>
                 <span class="item-desc">Eight-lesson student course on Agile and Scrum, including backlogs, sprint planning, teamwork, feedback, and iterative product development.<span class="project-kind">Learning Module</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Agile%20Methodology%20Module" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Agile Methodology Module">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="students" data-project-keywords="python editor coding practice">
                 <a href="https://ide.geneseelearninglab.com/" target="_blank" rel="noopener noreferrer">Python Lab</a>
                 <span class="item-desc">Browser-based Python editor with a debugger, tests, project files, and classroom coding templates.<span class="project-kind">Classroom App</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Python%20Lab" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Python Lab">Send feedback</a>
@@ -207,16 +246,16 @@
             <h2 class="category-title" id="learning-modules-title">Learning Modules &amp; Curriculum</h2>
             <p class="category-desc">Student-friendly curriculum and lessons that support independent learning.</p>
             <ul class="project-list">
-              <li>
+              <li data-project-audience="students">
                 <a href="operation-save-christmas.html">Operation: Save Christmas</a>
                 <span class="item-desc">A team cybersecurity activity with ten fictional North Pole incidents. Students discuss evidence, record their reasoning, and agree on a response plan.<span class="project-kind">Interactive Activity</span></span>
               </li>
-              <li>
+              <li data-project-audience="students teachers">
                 <a href="https://aspiece.github.io/2nd-semester-introduction-to-computer-science/" target="_blank" rel="noopener noreferrer">Second-Semester Python Curriculum</a>
                 <span class="item-desc">Adapted TEALS second-semester curriculum with student lesson views, coding practice, and teaching resources.<span class="project-kind">Curriculum</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Second-Semester%20Python%20Curriculum" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Second-Semester Python Curriculum">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="students">
                 <a href="CS50P_Problem_Sets_Home.html">CS50P Problem Set Guides</a>
                 <span class="item-desc">Student-facing guide hub for CS50P problem sets and final-project support.<span class="project-kind">Curriculum</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20CS50P%20Problem%20Set%20Guides" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on CS50P Problem Set Guides">Send feedback</a>
@@ -228,23 +267,23 @@
             <h2 class="category-title" id="design-tools-title">Design &amp; Print Tools</h2>
             <p class="category-desc">Design, customize, and prepare printable buttons and graphics.</p>
             <ul class="project-list">
-              <li>
+              <li data-project-audience="students teachers community" data-project-keywords="print lab">
                 <a href="https://print.geneseelearninglab.com/" target="_blank" rel="noopener noreferrer">GCI 3D Print Farm</a>
                 <span class="item-desc">Explore student-operated 3D printing, training resources, and the print request and queue experience.<span class="project-kind">Project Showcase</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20GCI%203D%20Print%20Farm" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on GCI 3D Print Farm">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="students">
                 <a href="Digital_3D_Printing_Notebook_Bambu_A1.html">Digital 3D Printing Notebook</a>
                 <span class="item-desc">Guided student notebook for learning the Bambu A1 printing workflow.<span class="project-kind">Curriculum</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Digital%203D%20Printing%20Notebook" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Digital 3D Printing Notebook">Send feedback</a>
               </li>
 
-              <li>
+              <li data-project-audience="community">
                 <a href="https://fentonbuttons.geneseelearninglab.com/" target="_blank" rel="noopener noreferrer">Button Designer — Fenton Robotics</a>
                 <span class="item-desc">Create Fenton Robotics buttons using team colors, logos, editable designs, and print-ready layouts.<span class="project-kind">Classroom App</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Button%20Designer%20%E2%80%94%20Fenton%20Robotics" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Button Designer — Fenton Robotics">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="community">
                 <a href="https://aspiece.github.io/button-studio/" target="_blank" rel="noopener noreferrer">Button Studio</a>
                 <span class="item-desc">General-purpose button design studio with customizable templates, artwork tools, and printable PDFs.<span class="project-kind">Classroom App</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Button%20Studio" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Button Studio">Send feedback</a>
@@ -256,27 +295,27 @@
             <h2 class="category-title" id="teamwork-title">Communication & Teamwork</h2>
             <p class="category-desc">Activities for collaboration, self-awareness, and reflection.</p>
             <ul class="project-list">
-              <li id="camper-escape">
+              <li id="camper-escape" data-project-audience="community">
                 <a href="camper-escape/">Camper Escape</a>
                 <span class="item-desc">Drive a camper through ten stages. Play solo or share one phone: one player steers and the other drops planks.<span class="project-kind">Browser Game</span></span>
               </li>
-              <li>
+              <li data-project-audience="students teachers">
                 <a href="AgileReview.html">Agile Brain Breaks</a>
                 <span class="item-desc">Interactive practice activities for revisiting Agile concepts and collaboration.<span class="project-kind">Classroom App</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Agile%20Brain%20Breaks" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Agile Brain Breaks">Send feedback</a>
               </li>
 
-              <li>
+              <li data-project-audience="students teachers">
                 <a href="GCI_Communications.html">Communication Brainbreaks</a>
                 <span class="item-desc">Explore communication-focused activities for teamwork and professionalism.<span class="project-kind">Classroom App</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Communication%20Brainbreaks" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Communication Brainbreaks">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="students">
                 <a href="IEfollowup.html">EI Base Camp Self-Check &amp; Sort</a>
                 <span class="item-desc">Reflect on emotional intelligence skills with a guided follow-up activity.<span class="project-kind">Learning Module</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20EI%20Base%20Camp%20Self-Check%20%26%20Sort" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on EI Base Camp Self-Check &amp; Sort">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="students">
                 <a href="High_Ropes_Teamwork_Follow_Up_Assignment.html">Ropes Course Teamwork Reflection</a>
                 <span class="item-desc">Blended learning and makeup assignment with required video analysis, Merrill-aligned prompts, and progress-based completion checks.<span class="project-kind">Learning Module</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Ropes%20Course%20Teamwork%20Reflection" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Ropes Course Teamwork Reflection">Send feedback</a>
@@ -288,12 +327,12 @@
             <h2 class="category-title" id="math-title">Math & Skill Practice</h2>
             <p class="category-desc">Interactive ways to practice foundational skills.</p>
             <ul class="project-list">
-              <li>
+              <li data-project-audience="students" data-project-keywords="math practice">
                 <a href="KPOPMath.html">K-Pop Math Trainer</a>
                 <span class="item-desc">Solve math tasks in a music-themed practice experience.<span class="project-kind">Classroom App</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20K-Pop%20Math%20Trainer" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on K-Pop Math Trainer">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="students" data-project-keywords="math practice">
                 <a href="OOOReview.html">Order of Operations Practice</a>
                 <span class="item-desc">Practice order-of-operations skills with immediate feedback and review.<span class="project-kind">Classroom App</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Order%20of%20Operations%20Practice" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Order of Operations Practice">Send feedback</a>
@@ -305,17 +344,17 @@
             <h2 class="category-title" id="ai-data-title">AI & Data Learning</h2>
             <p class="category-desc">Explore AI concepts, model improvement, and instructional resources.</p>
             <ul class="project-list">
-              <li>
+              <li data-project-audience="students">
                 <a href="https://ai.geneseelearninglab.com/" target="_blank" rel="noopener noreferrer">AI Literacy — Student Module</a>
                 <span class="item-desc">Eight interactive lessons introducing responsible AI use, prompting, privacy, ethics, bias, and real-world applications.<span class="project-kind">Learning Module</span><span class="status-pill status-progress">In Pilot</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20AI%20Literacy%20%E2%80%94%20Student%20Module" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on AI Literacy — Student Module">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="students">
                 <a href="Model_Rescue_Simulation.html">Model Rescue Simulation</a>
                 <span class="item-desc">Run a 20-minute fictional model challenge to train, test, improve data, and compare results.<span class="project-kind">Classroom App</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Model%20Rescue%20Simulation" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Model Rescue Simulation">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="students teachers">
                 <a href="https://tinyurl.com/2526TechPio" target="_blank" rel="noopener noreferrer">AI for Teachers &amp; Students: Building Capacity (opens in new tab)</a>
                 <span class="item-desc">Open the presentation slides used for the current class and showcase examples (Presented: February 26, 2026).<span class="project-kind">Project Showcase</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20AI%20for%20Teachers%20%26%20Students%3A%20Building%20Capacity" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on AI for Teachers &amp; Students: Building Capacity">Send feedback</a>
@@ -327,32 +366,32 @@
             <h2 class="category-title" id="career-title">Career & Productivity Skills</h2>
             <p class="category-desc">Practice workplace documents, applications, and business workflows.</p>
             <ul class="project-list">
-              <li>
+              <li data-project-audience="students">
                 <a href="https://careeressentials.geneseelearninglab.com/" target="_blank" rel="noopener noreferrer">Career Essentials: Skills for Workplace Success</a>
                 <span class="item-desc">Career-readiness lessons on communication, trust, teamwork, problem-solving, leadership, employee readiness, and professional growth.<span class="project-kind">Learning Module</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Career%20Essentials%3A%20Skills%20for%20Workplace%20Success" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Career Essentials: Skills for Workplace Success">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="students">
                 <a href="Invoice_Generator.html">3D Print Invoice Generator</a>
                 <span class="item-desc">Create sample invoices quickly for business and office workflow practice.<span class="project-kind">Classroom App</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%203D%20Print%20Invoice%20Generator" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on 3D Print Invoice Generator">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="students">
                 <a href="wordguide1.html">MOS Word Project 1</a>
                 <span class="item-desc">Follow a step-by-step walkthrough for MOS Word Project 1.<span class="project-kind">Curriculum</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20MOS%20Word%20Project%201" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on MOS Word Project 1">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="students">
                 <a href="wordguide2.html">MOS Word Project 2</a>
                 <span class="item-desc">Follow a step-by-step walkthrough for MOS Word Project 2.<span class="project-kind">Curriculum</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20MOS%20Word%20Project%202" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on MOS Word Project 2">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="students">
                 <a href="wordguide3.html">MOS Word Project 3</a>
                 <span class="item-desc">Follow a step-by-step walkthrough for MOS Word Project 3.<span class="project-kind">Curriculum</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20MOS%20Word%20Project%203" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on MOS Word Project 3">Send feedback</a>
               </li>
-              <li>
+              <li data-project-audience="students">
                 <a href="Job_Application_Assignment.html">Job Application Builder</a>
                 <span class="item-desc">Launch the interactive, student-facing job application assignment with embedded videos, quiz checks, and progress tracking.<span class="project-kind">Learning Module</span><span class="status-pill status-progress">In Development</span><span class="status-pill status-feedback">Needs Feedback</span></span>
                 <a class="project-feedback-link" href="https://github.com/aspiece/GCI/issues/new?template=project-feedback.yml&amp;title=Project%20feedback%3A%20Job%20Application%20Builder" target="_blank" rel="noopener noreferrer" aria-label="Give feedback on Job Application Builder">Send feedback</a>
@@ -449,6 +488,53 @@
         }
       });
     }());
+  </script>
+
+  <script>
+    (() => {
+      'use strict';
+      const finder=document.getElementById('project-finder');
+      const search=document.getElementById('project-keyword');
+      const audience=document.getElementById('project-audience');
+      const type=document.getElementById('project-type');
+      const status=document.getElementById('project-finder-status');
+      const empty=document.getElementById('project-finder-empty');
+      const sections=[...document.querySelectorAll('#project-results .project-card')];
+      const normalize=text=>String(text||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+      const rows=sections.flatMap(section=>[...section.querySelectorAll('.project-list > li')].map(row=>{
+        const link=row.querySelector('a:not(.project-feedback-link)');
+        const description=row.querySelector('.item-desc');
+        const resourceType=row.dataset.projectType||row.querySelector('.project-kind')?.textContent?.trim()||'';
+        const sectionTitle=section.querySelector('.category-title')?.textContent||'';
+        return {section,row,resourceType,audiences:(row.dataset.projectAudience||'').split(' '),keywords:normalize([link?.textContent,description?.textContent,sectionTitle,row.dataset.projectKeywords,resourceType].join(' '))};
+      }));
+      if(!rows.length||rows.some(item=>!item.resourceType||!item.audiences[0])) return;
+      function render(){
+        const terms=normalize(search.value).split(' ').filter(Boolean);
+        let matches=0;
+        const visibleSections=new Set();
+        rows.forEach(item=>{
+          const visible=terms.every(term=>item.keywords.includes(term))&&(audience.value==='all'||item.audiences.includes(audience.value))&&(type.value==='all'||item.resourceType===type.value);
+          item.row.hidden=!visible;
+          if(visible){matches++;visibleSections.add(item.section);}
+        });
+        sections.forEach(section=>{section.hidden=!visibleSections.has(section);});
+        status.textContent=matches+' of '+rows.length+' projects shown';
+        empty.hidden=matches!==0;
+      }
+      function clear(){search.value='';audience.value='all';type.value='all';render();}
+      search.addEventListener('input',render);
+      audience.addEventListener('change',render);
+      type.addEventListener('change',render);
+      document.getElementById('project-finder-form').addEventListener('submit',event=>{event.preventDefault();render();});
+      document.getElementById('project-clear').addEventListener('click',clear);
+      document.querySelectorAll('.category-jump a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{
+        if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)clear();
+      }));
+      // Native back/forward and direct links to an existing category continue to work.
+      window.addEventListener('hashchange',()=>{if(sections.some(section=>'#'+section.id===location.hash))clear();});
+      finder.hidden=false;render();
+    })();
   </script>
 
 </body>
