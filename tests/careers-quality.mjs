@@ -106,7 +106,18 @@ test('All local shell dependencies exist and job JSON is excluded from cache',as
     assert.ok(sw.includes("'"+match[1]+"'"),match[1]+' must be in the offline shell');
     await read(match[1].split('?')[0]);
   }
-  assert.ok(sw.includes("'careers/careers.css'"));
+  // The versioned stylesheet link and the precache entry must agree exactly.
+  const careerStyles=[...html.matchAll(/<link\s+rel="stylesheet"\s+href="([^"]+)"/g)]
+    .map(match=>match[1]).filter(href=>href.split('?')[0]==='careers/careers.css');
+  assert.equal(careerStyles.length,1,'Expected one Careers stylesheet link');
+  const [careerStylesHref]=careerStyles;
+  assert.match(careerStylesHref,/^careers\/careers\.css\?v=\d{8}-[a-z0-9-]+$/,'Careers stylesheet must include a dated asset version');
+  const shellAssets=sw.match(/const ASSETS=\[([^\]]*)\]/);
+  assert.ok(shellAssets,'Expected explicit offline shell asset list');
+  const cachedCareerStyles=[...shellAssets[1].matchAll(/'([^']+)'/g)]
+    .map(match=>match[1]).filter(href=>href.split('?')[0]==='careers/careers.css');
+  assert.deepEqual(cachedCareerStyles,[careerStylesHref],'Offline shell must cache the exact current Careers stylesheet URL once');
+  await read(careerStylesHref.split('?')[0]);
   assert.ok(!sw.includes("'careers/jobs.json'"));
   new vm.Script(await read('careers/app.js'));
   new vm.Script(sw);
