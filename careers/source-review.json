@@ -110,15 +110,15 @@
     {
       "name": "Hurley",
       "officialUrl": "https://fa-evlb-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1",
-      "lastAttemptedDate": "2026-12-14",
+      "lastAttemptedDate": "2026-12-29",
       "lastSuccessfulReviewDate": null,
-      "outcome": "partial",
-      "notes": "Official careers site links Indeed employer vacancy list. IT Service Center Analyst regional listing posted Nov 18 explicitly no longer accepting; older Indeed search snippets conflict, no current individual application verified. Info Tech Extern-PT<30 Indeed f41d02241d921438 names GCI IT students/alumni and has older company-site apply label; internship aggregator indicates closed October, current official vacancy not confirmed. IT Application Support Analyst indexed lead likewise unconfirmed. Prioritize all three in next reviews; do not list closed or stale leads.\nOfficial Hurley careers page links Oracle portal, which returned no vacancy content. Historical IT extern requisition 20250801 marked no longer accepting applications by Flint & Genesee Group; Indeed snapshot older. Official careers FAQ confirms paid IT externships as a recurring pathway; historical qualifications explicitly recognize GCI IT coursework plus degree enrollment/graduation or industry certification. Monitor new requisitions; do not publish historical listing.\nFlint & Genesee Group IT Service Center Analyst posted November 18 explicitly no longer accepting applications on retrieved individual page; official vacancy status unresolved.\n2026-12-08: Flint technical and GCI externship search did not establish a specific new vacancy with application evidence.\n2026-12-14 Oracle shell. Chamber IT Service Center and IT Application Support listings no longer accepting applications.",
-      "lastAttemptedAt": "2026-12-15T01:15:33+00:00",
-      "inventoryScope": "partial",
+      "outcome": "blocked",
+      "notes": "Official careers site links Indeed employer vacancy list. IT Service Center Analyst regional listing posted Nov 18 explicitly no longer accepting; older Indeed search snippets conflict, no current individual application verified. Info Tech Extern-PT<30 Indeed f41d02241d921438 names GCI IT students/alumni and has older company-site apply label; internship aggregator indicates closed October, current official vacancy not confirmed. IT Application Support Analyst indexed lead likewise unconfirmed. Prioritize all three in next reviews; do not list closed or stale leads.\nOfficial Hurley careers page links Oracle portal, which returned no vacancy content. Historical IT extern requisition 20250801 marked no longer accepting applications by Flint & Genesee Group; Indeed snapshot older. Official careers FAQ confirms paid IT externships as a recurring pathway; historical qualifications explicitly recognize GCI IT coursework plus degree enrollment/graduation or industry certification. Monitor new requisitions; do not publish historical listing.\nFlint & Genesee Group IT Service Center Analyst posted November 18 explicitly no longer accepting applications on retrieved individual page; official vacancy status unresolved.\n2026-12-08: Flint technical and GCI externship search did not establish a specific new vacancy with application evidence.\n2026-12-14 Oracle shell. Chamber IT Service Center and IT Application Support listings no longer accepting applications.\n2026-12-29: Official Oracle portal and indexed 83-job inventory alternate return empty current pages; indexed clerical role outside scope. Current technical vacancy not established.",
+      "lastAttemptedAt": "2026-12-29T17:13:04.773Z",
+      "inventoryScope": "blocked",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": false,
-      "nextReviewPriority": "continue inventory review"
+      "nextReviewPriority": "retry blocked inventory"
     },
     {
       "name": "INC Systems",
@@ -187,15 +187,15 @@
     {
       "name": "Kettering University",
       "officialUrl": "https://jobs.kettering.edu/",
-      "lastAttemptedDate": "2026-12-14",
-      "lastSuccessfulReviewDate": null,
-      "outcome": "partial",
-      "notes": "2026-12-01: Official careers and employment portal found; inventory not reviewed.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 PeopleAdmin search and indexed job results incomplete. No local eligible application confirmed.",
-      "inventoryScope": "partial",
-      "lastCompleteInventoryReviewDate": null,
+      "lastAttemptedDate": "2026-12-29",
+      "lastSuccessfulReviewDate": "2026-12-29",
+      "outcome": "complete",
+      "notes": "2026-12-01: Official careers and employment portal found; inventory not reviewed.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 PeopleAdmin search and indexed job results incomplete. No local eligible application confirmed.\n2026-12-29: Reviewed all 17 current job titles and four relevant individual details. Institutional Research and Data Analyst SP00503 current official Apply, 3 years required and 5 preferred, published. Technical Business Analyst requires complex systems/project experience without a specified duration; eligibility tier unclear. Robotics coordinator primarily event/admin logistics; chemistry lab role primarily chemistry safety/instruction. No additional qualifying job confirmed.",
+      "inventoryScope": "complete",
+      "lastCompleteInventoryReviewDate": "2026-12-29",
       "portalDiscoveryNeeded": false,
-      "nextReviewPriority": "continue inventory review",
-      "lastAttemptedAt": "2026-12-15T01:15:33+00:00"
+      "nextReviewPriority": "routine rotation",
+      "lastAttemptedAt": "2026-12-29T17:13:04.773Z"
     },
     {
       "name": "Baker College",
@@ -1324,11 +1324,11 @@
     {
       "name": "Holly Area Schools",
       "officialUrl": "https://www.hask12.org/departments/human-resources/employment-opportunities/",
-      "lastAttemptedDate": "2026-12-14",
+      "lastAttemptedDate": "2026-12-29",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "Official employment page opened; vacancy list is not fully exposed. No confirmed technical opening.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Holly HR rendered department counts. Technology category not shown. All Vacancies requires JavaScript. No closure inferred.",
-      "lastAttemptedAt": "2026-12-15T01:15:33+00:00",
+      "notes": "Official employment page opened; vacancy list is not fully exposed. No confirmed technical opening.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Holly HR rendered department counts. Technology category not shown. All Vacancies requires JavaScript. No closure inferred.\n2026-12-29: District employment page and Oakland Schools authorized Frontline results reviewed. Assistant Mechanic and preschool support outside technology scope; complete Holly inventory not established.",
+      "lastAttemptedAt": "2026-12-29T17:13:04.773Z",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": false,
@@ -1438,16 +1438,16 @@
     },
     {
       "name": "Laingsburg Community Schools",
-      "officialUrl": "https://www.laingsburg.k12.mi.us/page/employment-opportunities",
-      "lastAttemptedDate": "2026-12-14",
-      "lastSuccessfulReviewDate": null,
-      "outcome": "partial",
-      "notes": "Official employment page opened, vacancy content not exposed.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 District employment page returned limited text. No confirmed technology detail. Retry district application links.",
-      "lastAttemptedAt": "2026-12-15T01:15:33+00:00",
-      "inventoryScope": "partial",
-      "lastCompleteInventoryReviewDate": null,
+      "officialUrl": "https://www.laingsburg.k12.mi.us/central-office/employment-opportunities/",
+      "lastAttemptedDate": "2026-12-29",
+      "lastSuccessfulReviewDate": "2026-12-29",
+      "outcome": "complete",
+      "notes": "Official employment page opened, vacancy content not exposed.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 District employment page returned limited text. No confirmed technology detail. Retry district application links.\n2026-12-29: New official district Current Openings page fully reviewed: admin none, Spanish teaching, paraprofessional, substitute, custodian, supervision/support jobs outside technology scope.",
+      "lastAttemptedAt": "2026-12-29T17:13:04.773Z",
+      "inventoryScope": "complete",
+      "lastCompleteInventoryReviewDate": "2026-12-29",
       "portalDiscoveryNeeded": false,
-      "nextReviewPriority": "continue inventory review"
+      "nextReviewPriority": "routine rotation"
     },
     {
       "name": "Morrice Area Schools",
@@ -1771,11 +1771,11 @@
     {
       "name": "Henry Ford Health / Genesys Hospital",
       "officialUrl": "https://careers.henryford.com/jobs",
-      "lastAttemptedDate": "2026-12-14",
+      "lastAttemptedDate": "2026-12-29",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "Grand Blanc clinical/support listings and system IT career pages searched; no qualifying specific local IT vacancy verified in this pass. Continue local nonclinical IT, biomedical, clinical applications, data and cybersecurity search. Do not count system-wide roles outside geography as local.\n2026-12-08: Grand Blanc IS Specialist individual official page explicitly expired.\n2026-12-14 Health search portal. No verified local technical posting among returned results.",
-      "lastAttemptedAt": "2026-12-15T01:15:33+00:00",
+      "notes": "Grand Blanc clinical/support listings and system IT career pages searched; no qualifying specific local IT vacancy verified in this pass. Continue local nonclinical IT, biomedical, clinical applications, data and cybersecurity search. Do not count system-wide roles outside geography as local.\n2026-12-08: Grand Blanc IS Specialist individual official page explicitly expired.\n2026-12-14 Health search portal. No verified local technical posting among returned results.\n2026-12-29: Official general jobs inventory displays 65–71 Genesys openings but full local filter inventory unavailable. Exact Grand Blanc IS Specialist and PACS Administrator employer postings explicitly expired; clinical roles outside scope.",
+      "lastAttemptedAt": "2026-12-29T17:13:04.773Z",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": false,
@@ -4465,7 +4465,7 @@
     "date": "2026-12-29",
     "status": "vacancy_target_saved_source_rotation_partial",
     "startingVacancies": 118,
-    "currentVacancies": 119,
+    "currentVacancies": 120,
     "reviewedIds": [
       "job-gisd-rr-220858",
       "job-6wovsb",
@@ -4507,10 +4507,11 @@
       "job-i4dm-02-67e"
     ],
     "addedIds": [
-      "job-oakley-e5f08dc34a6569c1"
+      "job-oakley-e5f08dc34a6569c1",
+      "job-kettering-sp00503"
     ],
     "removedIds": [],
-    "jobCommit": "71e3e63acee58493562d3259f005a79c831c9821",
+    "jobCommit": "5857b566240dd7d774ce9ed5e641bfd0605dad1e",
     "sourceNames": [
       "XA Systems",
       "Advanced Safety & Energy",
@@ -4529,12 +4530,17 @@
       "Flint & Genesee Group job board",
       "Genesee County Road Commission",
       "GISD school directory",
-      "GST Michigan Works"
+      "GST Michigan Works",
+      "Henry Ford Health / Genesys Hospital",
+      "Holly Area Schools",
+      "Hurley",
+      "Kettering University",
+      "Laingsburg Community Schools"
     ],
-    "sourceAttempts": 18,
+    "sourceAttempts": 23,
     "sourceTarget": 33,
-    "completeInventories": 1,
-    "remainingSourceAttempts": 15,
+    "completeInventories": 3,
+    "remainingSourceAttempts": 10,
     "newSourceNames": [
       "Oakley Industries Sub Assembly Division, Inc."
     ],
