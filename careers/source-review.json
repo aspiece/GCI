@@ -1400,15 +1400,15 @@
     {
       "name": "Byron Area Schools",
       "officialUrl": "https://www.byron.k12.mi.us/district-information/employment",
-      "lastAttemptedDate": "2026-12-14",
+      "lastAttemptedDate": "2026-12-29",
       "lastSuccessfulReviewDate": "2026-12-14",
-      "outcome": "complete",
-      "notes": "Official employment hub identified; Red Rover vacancy review incomplete.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Byron live Red Rover 1375 all seven. Secretary, kitchen, teaching, custodian and driving excluded.",
-      "lastAttemptedAt": "2026-12-15T01:15:33+00:00",
-      "inventoryScope": "complete",
+      "outcome": "partial",
+      "notes": "Official employment hub identified; Red Rover vacancy review incomplete.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Byron live Red Rover 1375 all seven. Secretary, kitchen, teaching, custodian and driving excluded.\n2026-12-29: Official district employment page → linked Shiawassee RESD Red Rover location filter returned shell; alternate authorized consortium index listed Byron nontechnical substitute and teacher roles, not complete district-specific inventory. No eligible technical vacancy verified.",
+      "lastAttemptedAt": "2026-12-29T15:12:25.002Z",
+      "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": "2026-12-14",
       "portalDiscoveryNeeded": false,
-      "nextReviewPriority": "routine rotation"
+      "nextReviewPriority": "continue inventory review"
     },
     {
       "name": "Corunna Public Schools",
@@ -1578,11 +1578,11 @@
     {
       "name": "Brandon School District",
       "officialUrl": "https://www.brandonschooldistrict.org/index.php/job-opportunities",
-      "lastAttemptedDate": "2026-12-14",
+      "lastAttemptedDate": "2026-12-29",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "Official HR page links Frontline district 46155. Older IT Support Technician #18540 (Edustaff) found in indexed results; current Indeed employer list does not show the role; direct vacancy/application not verified.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 District job posting page and substitutes link reviewed. Further inventory needed.",
-      "lastAttemptedAt": "2026-12-15T01:15:33+00:00",
+      "notes": "Official HR page links Frontline district 46155. Older IT Support Technician #18540 (Edustaff) found in indexed results; current Indeed employer list does not show the role; direct vacancy/application not verified.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 District job posting page and substitutes link reviewed. Further inventory needed.\n2026-12-29: District official HR page → authorized Oakland Schools Frontline link → broader consortium filter. Current Dec 29 inventory navigation retrieved but not complete district-specific results. No new qualifying Brandon individual posting verified.",
+      "lastAttemptedAt": "2026-12-29T15:12:25.002Z",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": false,
@@ -2933,15 +2933,15 @@
     {
       "name": "Oakley Industries Sub Assembly Division, Inc.",
       "officialUrl": "https://www.oakleysubassembly.com/",
-      "lastAttemptedDate": null,
-      "lastAttemptedAt": null,
+      "lastAttemptedDate": "2026-12-29",
+      "lastAttemptedAt": "2026-12-29T15:12:25.002Z",
       "lastSuccessfulReviewDate": null,
       "lastCompleteInventoryReviewDate": null,
       "outcome": "partial",
       "inventoryScope": "partial",
       "portalDiscoveryNeeded": true,
-      "nextReviewPriority": "discover portal",
-      "notes": "2026-12-29: Official site confirms 4333 Matthew Drive, Flint production site; employer-specific vacancy job-oakley-e5f08dc34a6569c1 published after exact Indeed evidence. Dedicated hiring portal not established; new source discovery, not counted as an independent source rotation attempt."
+      "nextReviewPriority": "continue inventory review",
+      "notes": "2026-12-29: Official site confirms 4333 Matthew Drive, Flint production site; employer-specific vacancy job-oakley-e5f08dc34a6569c1 published after exact Indeed evidence. Dedicated hiring portal not established; new source discovery, not counted as an independent source rotation attempt.\n2026-12-29: Named source-specific employer site retrieved; official parent Rhenus jobs portal located (https://www.rhenus.group/career/jobboard/) but rendered filter/template with no specific Flint inventory. The separate verified Indeed Oakley posting was already published; no additional vacancy established."
     }
   ],
   "baselineReview": {
@@ -4516,18 +4516,21 @@
       "Advanced Safety & Energy",
       "Albar Industries",
       "Automotive suppliers",
-      "Best Buy"
+      "Best Buy",
+      "Oakley Industries Sub Assembly Division, Inc.",
+      "Brandon School District",
+      "Byron Area Schools"
     ],
-    "sourceAttempts": 5,
+    "sourceAttempts": 8,
     "sourceTarget": 33,
     "completeInventories": 0,
-    "remainingSourceAttempts": 28,
+    "remainingSourceAttempts": 25,
     "newSourceNames": [
       "Oakley Industries Sub Assembly Division, Inc."
     ],
     "scheduledRunFinding": "10 AM run ended in approximately 17 seconds, no actual attempt or commit; scheduler root cause unknown. Manual exact URL startup and commit/readback path tested. Revised existing automation starts with chained tested code; scheduled proof still pending.",
     "publication": "github_readback_matches_commit",
-    "sourceNotes": "Five independently attempted named/category sources; all partial, no completeness inferred. Noon recovery should continue from saved source rows, not repeat today's vacancy attempts."
+    "sourceNotes": "Eight attempted sources, all partial, no complete inventories inferred. Noon should resume from saved source rows; vacancy target already completed. Tested source branch selected exact next three source URLs in a single tool call."
   },
   "previousManualRecovery": {
     "date": "2026-12-27",
