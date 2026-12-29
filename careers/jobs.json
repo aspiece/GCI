@@ -5235,9 +5235,51 @@
         "reviewBasis": "Exact Indeed individual vacancy, qualification text and job-specific Apply retrieved December 29; employer site corroborates location.",
         "equivalentAccepted": null
       }
+    },
+    {
+      "id": "job-kettering-sp00503",
+      "title": "Institutional Research and Data Analyst",
+      "employer": "Kettering University",
+      "location": "Flint, MI",
+      "area": "Genesee County",
+      "category": "Data science & analytics",
+      "type": "Full-time",
+      "level": "Experienced",
+      "pay": "Pay not disclosed",
+      "description": "Build governed datasets, dashboards and automated reports; analyze institutional data and validate regulatory reporting using SQL, ETL and BI tools.",
+      "url": "https://jobs.kettering.edu/postings/10481",
+      "source": "Employer posting",
+      "checked": "2026-12-29",
+      "added": "2026-12-29",
+      "experience": "Three or more years of professional institutional research, data analysis or BI experience, including deadline-driven reporting; SQL, enterprise data and dashboard experience required. Five or more years preferred.",
+      "education": "Bachelor’s degree in mathematics, statistics, data analytics, information systems, computer science, social science research, business or related field; master’s preferred.",
+      "certifications": [],
+      "status": "active",
+      "verificationStatus": "verified",
+      "applicationMethod": "Employer application portal",
+      "applicationVerified": "2026-12-29",
+      "applicationEvidence": "official_apply_visible",
+      "lastAttemptedDate": "2026-12-29",
+      "verificationNote": "2026-12-29: Official Kettering individual posting SP00503, dated December 15, appears in current 17-posting inventory, open until filled, with Apply for this Job. Required and preferred qualifications reviewed; no final application submitted.",
+      "eligibility": [
+        "College graduates",
+        "Experienced professionals"
+      ],
+      "features": [],
+      "details": "Regular staff position; SQL, enterprise data and BI dashboard skills required. Python, SPSS or R and familiarity with AI-assisted analytics preferred.",
+      "qualifications": {
+        "requiredYears": 3,
+        "requiredGeneralYears": null,
+        "preferredYears": 5,
+        "experienceText": "Three or more years of professional institutional research, data analysis or BI experience, including deadline-driven reporting; SQL, enterprise data and dashboard experience required. Five or more years preferred.",
+        "educationText": "Bachelor’s degree in mathematics, statistics, data analytics, information systems, computer science, social science research, business or related field; master’s preferred.",
+        "needsReview": false,
+        "reviewBasis": "Official individual posting with explicit required and preferred qualifications; current inventory confirms open until filled.",
+        "equivalentAccepted": null
+      }
     }
   ],
-  "updatedAt": "2026-12-29T15:09:51.532Z",
+  "updatedAt": "2026-12-29T17:12:47.538Z",
   "schemaVersion": 2,
   "approvedHosts": {
     "Spectrum": [
@@ -5384,6 +5426,9 @@
     ],
     "Whisker": [
       "recruiting.paylocity.com"
+    ],
+    "Kettering University": [
+      "jobs.kettering.edu"
     ]
   }
 }
