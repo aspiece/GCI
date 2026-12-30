@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "scope": "Detroit Monday rotation. See maintenance-checkpoint.json for source evidence. Prior audits are historical.",
   "sources": [
     {
@@ -581,15 +581,15 @@
     {
       "name": "Spud Software",
       "officialUrl": null,
-      "lastAttemptedDate": "2026-12-14",
+      "lastAttemptedDate": "2026-12-30",
       "lastSuccessfulReviewDate": null,
       "outcome": "blocked",
-      "notes": "Company website and LinkedIn employer page located; indexed general manager lead outside technical scope. No dedicated hiring portal confirmed.\n2026-12-02: Indeed employer profile found; no official career route established.\n2026-12-08: Targeted employer search; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Company and chamber profile, no supported application from reviewed results.",
+      "notes": "Company website and LinkedIn employer page located; indexed general manager lead outside technical scope. No dedicated hiring portal confirmed.\n2026-12-02: Indeed employer profile found; no official career route established.\n2026-12-08: Targeted employer search; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Company and chamber profile, no supported application from reviewed results.\n2026-12-30: Official Grand Blanc software company about/contact pages located; targeted employer careers search no current official vacancy inventory.",
       "inventoryScope": "blocked",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": true,
-      "nextReviewPriority": "retry blocked inventory",
-      "lastAttemptedAt": "2026-12-15T01:15:33+00:00"
+      "nextReviewPriority": "continue inventory review",
+      "lastAttemptedAt": "2026-12-30T20:05:20.333Z"
     },
     {
       "name": "Epic Technology Solutions",
@@ -1478,11 +1478,11 @@
     {
       "name": "Owosso Public Schools",
       "officialUrl": "https://www.owosso.k12.mi.us/employopportunities",
-      "lastAttemptedDate": "2026-12-14",
+      "lastAttemptedDate": "2026-12-30",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "Official employment page opened; vacancy data incomplete.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Owosso directs to shared RESD 1374. District filtering incomplete.",
-      "lastAttemptedAt": "2026-12-15T01:15:33+00:00",
+      "notes": "Official employment page opened; vacancy data incomplete.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Owosso directs to shared RESD 1374. District filtering incomplete.\n2026-12-30: District employment page links Shiawassee consortium Red Rover org/1374, retrieved only JS shell; no Owosso-specific inventory.",
+      "lastAttemptedAt": "2026-12-30T20:05:20.333Z",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": false,
@@ -1491,11 +1491,11 @@
     {
       "name": "Perry Public Schools",
       "officialUrl": "https://www.perry.k12.mi.us/page/employment-opportunities/",
-      "lastAttemptedDate": "2026-12-14",
+      "lastAttemptedDate": "2026-12-30",
       "lastSuccessfulReviewDate": null,
       "outcome": "partial",
-      "notes": "Official hub opened; authorized Red Rover organization 1381 discovered; complete vacancy review outstanding.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Employment page not sufficient for an inventory. No verified local application returned.",
-      "lastAttemptedAt": "2026-12-15T01:15:33+00:00",
+      "notes": "Official hub opened; authorized Red Rover organization 1381 discovered; complete vacancy review outstanding.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Employment page not sufficient for an inventory. No verified local application returned.\n2026-12-30: District page plus indexed official link org/1381 retrieved Red Rover shell; unrelated Perry Township ATS excluded.",
+      "lastAttemptedAt": "2026-12-30T20:05:20.333Z",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": false,
@@ -2094,12 +2094,12 @@
       "portalDiscoveryNeeded": false,
       "lastSuccessfulReviewDate": "2026-12-14",
       "lastCompleteInventoryReviewDate": "2026-12-14",
-      "lastAttemptedDate": "2026-12-14",
-      "lastAttemptedAt": "2026-12-15T01:15:33+00:00",
-      "outcome": "complete",
-      "inventoryScope": "complete",
-      "nextReviewPriority": "routine rotation",
-      "notes": "Official careers inventory explicitly says no openings, despite indexed historical CNC and controls engineer details with Apply links. Controls engineer detail also requires 10 years. Do not publish historical openings.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Official Jobs section explicitly reports no current openings. Resume bank not a vacancy."
+      "lastAttemptedDate": "2026-12-30",
+      "lastAttemptedAt": "2026-12-30T20:05:20.333Z",
+      "outcome": "partial",
+      "inventoryScope": "partial",
+      "nextReviewPriority": "continue inventory review",
+      "notes": "Official careers inventory explicitly says no openings, despite indexed historical CNC and controls engineer details with Apply links. Controls engineer detail also requires 10 years. Do not publish historical openings.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Official Jobs section explicitly reports no current openings. Resume bank not a vacancy.\n2026-12-30: Official employment page displays no current openings and accepts general resumes; retrieved indexed copy two weeks old, no new specific vacancies established."
     },
     {
       "name": "Brose North America",
@@ -2792,14 +2792,15 @@
     {
       "name": "Tech M.D.",
       "officialUrl": null,
-      "lastAttemptedDate": "2026-12-14",
+      "lastAttemptedDate": "2026-12-30",
       "lastSuccessfulReviewDate": null,
       "lastCompleteInventoryReviewDate": null,
       "inventoryScope": "partial",
       "outcome": "partial",
-      "notes": "2026-12-14 Independent search. Brighton, MI, Low Voltage Technician. Reviewed individual Indeed posting and visible Apply option at https://www.indeed.com/viewjob?jk=9cb51115fb386599. Employer hiring portal unresolved. Retry by employer and city. Full inventory outstanding.",
+      "notes": "2026-12-14 Independent search. Brighton, MI, Low Voltage Technician. Reviewed individual Indeed posting and visible Apply option at https://www.indeed.com/viewjob?jk=9cb51115fb386599. Employer hiring portal unresolved. Retry by employer and city. Full inventory outstanding.\n2026-12-30: Brighton low-voltage technician category result shows duties and $25–40 range, no official careers portal or exact approved individual detail established.",
       "portalDiscoveryNeeded": true,
-      "nextReviewPriority": "discover portal"
+      "nextReviewPriority": "continue inventory review",
+      "lastAttemptedAt": "2026-12-30T20:05:20.333Z"
     },
     {
       "name": "Element Innovation",
