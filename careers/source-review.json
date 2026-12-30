@@ -4467,6 +4467,105 @@
     }
   ],
   "latestManualRecovery": {
+    "date": "2026-12-30",
+    "status": "daily_attempt_targets_saved",
+    "startingVacancies": 120,
+    "currentVacancies": 124,
+    "reviewedIds": [
+      "job-6wovsb",
+      "job-1hbv9h",
+      "job-39uxlq",
+      "job-8byo80",
+      "job-rowe-4467959716",
+      "job-miller-apprentice-678c3265",
+      "job-miller-quality-bd493723",
+      "job-miller-quality-c5722556",
+      "job-miller-quality-1c0e2653",
+      "job-indeed-24e485c7c79d34dd",
+      "job-umflint-286914",
+      "job-indeed-6db967bc4b178658",
+      "job-indeed-e8c08275d607289d",
+      "job-solucient-1918100",
+      "job-oakland-schools-18887",
+      "job-oakland-schools-18985",
+      "job-oakland-schools-19113",
+      "job-umflint-286882"
+    ],
+    "reverifiedIds": [
+      "job-umflint-286914",
+      "job-umflint-286882"
+    ],
+    "recheckPendingIds": [
+      "job-6wovsb",
+      "job-1hbv9h",
+      "job-39uxlq",
+      "job-8byo80",
+      "job-rowe-4467959716",
+      "job-miller-apprentice-678c3265",
+      "job-miller-quality-bd493723",
+      "job-miller-quality-c5722556",
+      "job-miller-quality-1c0e2653",
+      "job-indeed-24e485c7c79d34dd",
+      "job-indeed-6db967bc4b178658",
+      "job-indeed-e8c08275d607289d",
+      "job-solucient-1918100",
+      "job-oakland-schools-18887",
+      "job-oakland-schools-18985",
+      "job-oakland-schools-19113"
+    ],
+    "addedIds": [
+      "job-jabil-j2471863",
+      "job-jabil-j2472313",
+      "job-zf-92250",
+      "job-fasttek-1069904"
+    ],
+    "removedIds": [],
+    "jobCommit": "30549b5e654ac2588c5fda77fd0b18a962b2e5df",
+    "sourceNames": [
+      "Financial Plus",
+      "Baker College",
+      "Spud Software",
+      "Vector Tech Group",
+      "FastTek Global",
+      "ZF",
+      "Mott Foundation",
+      "USAJOBS",
+      "3-Dimensional Services Group",
+      "Amigo Mobility International",
+      "Burroughs",
+      "GECS Red Rover",
+      "Owosso Public Schools",
+      "Perry Public Schools",
+      "BorgWarner",
+      "Jabil",
+      "JR Automation",
+      "Bluebird Fiber",
+      "Frontier Communications",
+      "GableTek",
+      "Spen-Tech Machine Co.",
+      "Inteva Products",
+      "FEV North America",
+      "Tectonics Industries LLC",
+      "United CNC Machining",
+      "Hema-Tec",
+      "Trillium Staffing",
+      "Domico Med Device LLC",
+      "Tech M.D.",
+      "Element Innovation",
+      "Genisys Credit Union",
+      "Automated Health Systems",
+      "MobileIT LLC"
+    ],
+    "sourceAttempts": 33,
+    "sourceTarget": 33,
+    "completeInventories": 3,
+    "remainingSourceAttempts": 0,
+    "newSourceNames": [],
+    "scheduledRunFinding": "Owner approved bounded independent recovery after verified 10AM/noon runs recorded complete with no reported actual evidence; direct writes and readback verified, no schedule changes, no proof scheduled writer repaired.",
+    "publication": "github_readback_matches_commit",
+    "sourceNotes": "33 distinct dated source attempts; 3 complete, 29 partial, 1 blocked, confirmed only actual inventory. 18 existing vacancy attempts total today, 2 verified (including pre-recovery UM-Flint), 16 pending, 4 additions. 124 rows validated. No removals or inferred closures."
+  },
+  "previousManualRecovery": {
     "date": "2026-12-29",
     "status": "daily_attempt_targets_saved",
     "startingVacancies": 118,
@@ -4564,141 +4663,6 @@
     "scheduledRunFinding": "Noon automation reported GitHub connector unavailable, performed public search, made no writes. Interactive GitHub confirmed readable/writable and app permission already allows all actions; no permission setting changed. This points to scheduled tool availability, but exact cause and repair are not verified. Next scheduled acceptance requires actual repository read and durable write.",
     "publication": "github_readback_matches_commit",
     "sourceNotes": "Review outcomes classify complete, partial or blocked based on actual inventory evidence; no completeness assumed."
-  },
-  "previousManualRecovery": {
-    "date": "2026-12-27",
-    "status": "daily_priority_batch_and_source_attempts_saved",
-    "startingVacancies": 113,
-    "currentVacancies": 114,
-    "reviewedIds": [
-      "job-umflint-287055",
-      "job-gisd-rr-220858",
-      "job-6wovsb",
-      "job-eqp8lb",
-      "job-1hbv9h",
-      "job-bae7xb",
-      "job-zyxi02",
-      "job-39uxlq",
-      "job-8byo80",
-      "job-bluebird-81b80f8b8273677b",
-      "job-oxford-19116",
-      "job-rowe-4467959716",
-      "job-wadetrim-3027",
-      "job-herco-linkedin-4466897790",
-      "job-wwts-744000161358390",
-      "job-hart-4514955",
-      "job-amigo-1091"
-    ],
-    "reverifiedIds": [
-      "job-herco-linkedin-4466897790",
-      "job-wwts-744000161358390"
-    ],
-    "recheckPendingIds": [
-      "job-gisd-rr-220858",
-      "job-6wovsb",
-      "job-eqp8lb",
-      "job-1hbv9h",
-      "job-bae7xb",
-      "job-zyxi02",
-      "job-39uxlq",
-      "job-8byo80",
-      "job-bluebird-81b80f8b8273677b",
-      "job-oxford-19116",
-      "job-rowe-4467959716",
-      "job-wadetrim-3027",
-      "job-hart-4514955",
-      "job-amigo-1091"
-    ],
-    "addedIds": [
-      "job-mclaren-26013160",
-      "job-lear-50766"
-    ],
-    "removedIds": [
-      "job-umflint-287055"
-    ],
-    "removalEvidence": [
-      {
-        "id": "job-umflint-287055",
-        "reason": "Published employer deadline 2026-12-26 passed end of Detroit day. Expired listing removed."
-      }
-    ],
-    "incrementalCommits": [
-      "87ef1f6f470aea625b4b41b21df991e3d0ea8a4c",
-      "bcff73b40814062bd29c774fa1866d8e50afdc9c",
-      "001863313a1e4b4d0e724d7389f73628d3a3ddd6",
-      "5ea0a912f2a8fdd0cdcee2919b19e1da8f5e6ab3"
-    ],
-    "jobCommit": "5ea0a912f2a8fdd0cdcee2919b19e1da8f5e6ab3",
-    "jobBlobSha": "5811ed7542626664faf3655cb590d6ec7efced25",
-    "publication": "github_readback_matches_commit",
-    "publicDeployment": "live_page_spot_check_matches_key_changes_and_count; full_digest_not_checked",
-    "sourceNames": [
-      "Other municipalities",
-      "INC Systems",
-      "Spectrum",
-      "Other regional colleges",
-      "Regional health systems",
-      "Local banks and credit unions",
-      "Visual Edge IT",
-      "Landaal Packaging",
-      "MCC workforce development",
-      "Vartek Services",
-      "Lear",
-      "MTA Flint",
-      "Sloan Museum/Longway Planetarium",
-      "The Personnel Office",
-      "Regional staffing firms",
-      "MCC employer-driven apprenticeships",
-      "NIST NICE apprenticeship finder",
-      "Michigan apprenticeship group sponsors/WIN",
-      "Michigan DTMB",
-      "ZipRecruiter",
-      "Hyosung America",
-      "Kearsley Community Schools",
-      "Lake Fenton Community Schools",
-      "LakeVille Community Schools",
-      "Linden Community Schools",
-      "Montrose Community Schools",
-      "Mt. Morris Consolidated Schools",
-      "Swartz Creek Community Schools",
-      "Westwood Heights Schools",
-      "Lapeer Community Schools",
-      "Howell Public Schools",
-      "Imlay City Community Schools",
-      "Stellantis"
-    ],
-    "sourceAttempts": 33,
-    "completeInventories": 0,
-    "scheduledRunFinding": "10 AM task ended in 19 seconds with 0/17 vacancy attempts and 0/33 source attempts committed; identified one expired job but did not attempt write. No GitHub error reported.",
-    "sourceNotes": "33 named rotation attempts, partial or inaccessible; not complete inventories. Two eligible new jobs verified and published to GitHub. Sunday targeted search screened IT, digital marketing and technical training opportunities; prior GM, 3DS and GISD listings deduplicated; new local employer referral GCPC captured, vacancy withheld pending exact current application route.",
-    "sundayDiscovery": {
-      "date": "2026-12-27",
-      "newSourceNames": [
-        "Genesee County Prevention Coalition"
-      ],
-      "heldLeads": [
-        "GCPC Health Communications Specialist: official hiring announcement indexed, direct page interstitial; exact application route not verified. Bachelor's and 3 years required; alumni pathway.",
-        "CONVERGIX: Michigan apprenticeship program exists and corporate HQ Auburn Hills; local apprenticeship site not established, no vacancy published.",
-        "Stellantis Tech Test & Analysis: direct posting inaccessible."
-      ]
-    },
-    "publicSpotCheck": {
-      "date": "2026-12-27",
-      "publicUpdated": "December 27, 2026 at 10:50 AM EST",
-      "visibleCount": 114,
-      "addedIds": [
-        "job-mclaren-26013160",
-        "job-lear-50766"
-      ],
-      "removedIds": [
-        "job-umflint-287055"
-      ],
-      "confirmedCBREIds": [
-        "job-cbre-298209",
-        "job-cbre-298210"
-      ],
-      "note": "Browser live site: count 114; both new employer-specific application links visible; search for removed UM-Flint title returned zero; both remaining CBRE listings visible. Full digest not performed."
-    }
   },
   "latestOwnerDirectedReview": {
     "date": "2026-12-28",
