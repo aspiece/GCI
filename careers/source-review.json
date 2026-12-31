@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "scope": "Detroit Monday rotation. See maintenance-checkpoint.json for source evidence. Prior audits are historical.",
   "sources": [
     {
@@ -947,15 +947,15 @@
     {
       "name": "Amigo Mobility International",
       "officialUrl": "https://www.myamigo.com/careers/",
-      "lastAttemptedDate": "2026-12-30",
-      "lastSuccessfulReviewDate": "2026-12-30",
+      "lastAttemptedDate": "2026-12-31",
+      "lastSuccessfulReviewDate": "2026-12-31",
       "outcome": "complete",
-      "notes": "Paycor page inaccessible; prior owner confirmation retained, recheck pending.\n2026-12-01: Individual Paycor URL inaccessible; retain prior evidence.\nDecember 2: owner confirmed individual vacancy open and Apply visible; complete inventory not reviewed.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Five on unfiltered Amigo Paycor list. Customer Service Technician qualifies. Manager, sales, shipping and primarily in-person outreach excluded. IoT absent without employer closure.\n2026-12-19 Employer career hub and Paycor customer service technician 1091 confirmed. Remaining list not exhausted.\n2026-12-23: Targeted existing vacancy/alternative application-route follow-up; not a full employer inventory; see job-level evidence and latestManualRecovery.\n2026-12-30: Official linked Paycor inventory today contains three Bridgeport nontechnical sales/service/relations roles. Existing customer service technician not in current list; reserve specific recheck, no inferred closure from inventory alone.",
+      "notes": "Paycor page inaccessible; prior owner confirmation retained, recheck pending.\n2026-12-01: Individual Paycor URL inaccessible; retain prior evidence.\nDecember 2: owner confirmed individual vacancy open and Apply visible; complete inventory not reviewed.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Five on unfiltered Amigo Paycor list. Customer Service Technician qualifies. Manager, sales, shipping and primarily in-person outreach excluded. IoT absent without employer closure.\n2026-12-19 Employer career hub and Paycor customer service technician 1091 confirmed. Remaining list not exhausted.\n2026-12-23: Targeted existing vacancy/alternative application-route follow-up; not a full employer inventory; see job-level evidence and latestManualRecovery.\n2026-12-30: Official linked Paycor inventory today contains three Bridgeport nontechnical sales/service/relations roles. Existing customer service technician not in current list; reserve specific recheck, no inferred closure from inventory alone.\n2026-12-31: Inspected the official Paycor roster via https://www.amigomobility.com/open-positions/ in browser. All three Bridgeport listings cover outreach, service management or inside sales. The customer service technician link leads only to the general careers page. Removed the unusable route after a replacement search.",
       "manualAvailabilityConfirmed": "2026-11-28",
       "manualApplicationConfirmed": "2026-11-28",
-      "lastAttemptedAt": "2026-12-30T20:07:36.354Z",
+      "lastAttemptedAt": "2026-12-31T15:16:10.582Z",
       "inventoryScope": "complete",
-      "lastCompleteInventoryReviewDate": "2026-12-30",
+      "lastCompleteInventoryReviewDate": "2026-12-31",
       "portalDiscoveryNeeded": false,
       "nextReviewPriority": "regular rotation"
     },
@@ -4467,6 +4467,58 @@
     }
   ],
   "latestManualRecovery": {
+    "date": "2026-12-31",
+    "status": "in_progress",
+    "startingVacancies": 124,
+    "currentVacancies": 123,
+    "reviewedIds": [
+      "job-bae7xb",
+      "job-bluebird-81b80f8b8273677b",
+      "job-rowe-4467959716",
+      "job-baker-1917940",
+      "job-umflint-286914",
+      "job-amigo-1091"
+    ],
+    "reverifiedIds": [
+      "job-bae7xb",
+      "job-umflint-286914"
+    ],
+    "recheckPendingIds": [
+      "job-bluebird-81b80f8b8273677b",
+      "job-rowe-4467959716",
+      "job-baker-1917940"
+    ],
+    "addedIds": [],
+    "removedIds": [
+      "job-amigo-1091"
+    ],
+    "removedReasons": [
+      {
+        "id": "job-amigo-1091",
+        "employer": "Amigo Mobility International",
+        "title": "Customer Service Technician",
+        "url": "https://recruitingbypaycor.com/career/JobIntroduction.action?clientId=8a7883d062b78ed40162c115c41f3266&id=8a7887a8a1f5f44e01a1fae094f83aec&lang=en&source=",
+        "observedAt": "2026-12-31T15:16:10.582Z",
+        "outcome": "invalid individual application route",
+        "reason": "Followed the saved Paycor link to the generic Amigo careers page. The employer's linked current Paycor list at https://www.amigomobility.com/open-positions/ shows three Bridgeport roles (community outreach, service manager, inside sales), none a technician. Targeted employer and title search returned only unverified listings. No replacement individual application found. No assertion of employer closure."
+      }
+    ],
+    "jobCommit": "ea2304a0fbf969c7abe97f504936c63929063237",
+    "sourceNames": [
+      "Amigo Mobility International"
+    ],
+    "sourceAttempts": 1,
+    "sourceTarget": 33,
+    "completeInventories": 1,
+    "partialInventories": 0,
+    "blockedSources": 0,
+    "remainingSourceAttempts": 32,
+    "newSourceNames": [],
+    "scheduledRunFinding": "Dec 31 morning scheduler saved zero reviews. Owner-directed recovery from committed dates. No scheduler changes.",
+    "publication": "Verified commit and main readback, no public site check.",
+    "sourceNotes": "Counts reflect distinct attempts. See individual records for inventory coverage and dates."
+  },
+  "previousManualRecovery": {
     "date": "2026-12-30",
     "status": "daily_attempt_targets_saved",
     "startingVacancies": 120,
@@ -4564,105 +4616,6 @@
     "scheduledRunFinding": "Owner approved bounded independent recovery after verified 10AM/noon runs recorded complete with no reported actual evidence; direct writes and readback verified, no schedule changes, no proof scheduled writer repaired.",
     "publication": "github_readback_matches_commit",
     "sourceNotes": "33 distinct dated source attempts; 3 complete, 29 partial, 1 blocked, confirmed only actual inventory. 18 existing vacancy attempts total today, 2 verified (including pre-recovery UM-Flint), 16 pending, 4 additions. 124 rows validated. No removals or inferred closures."
-  },
-  "previousManualRecovery": {
-    "date": "2026-12-29",
-    "status": "daily_attempt_targets_saved",
-    "startingVacancies": 118,
-    "currentVacancies": 120,
-    "reviewedIds": [
-      "job-gisd-rr-220858",
-      "job-6wovsb",
-      "job-eqp8lb",
-      "job-1hbv9h",
-      "job-bae7xb",
-      "job-zyxi02",
-      "job-39uxlq",
-      "job-8byo80",
-      "job-bluebird-81b80f8b8273677b",
-      "job-oxford-19116",
-      "job-rowe-4467959716",
-      "job-wadetrim-3027",
-      "job-hart-4514955",
-      "job-amigo-1091",
-      "job-baker-1917940",
-      "job-umflint-286914",
-      "job-i4dm-02-67e",
-      "job-indeed-06d5d15666d149d2"
-    ],
-    "reverifiedIds": [
-      "job-umflint-286914"
-    ],
-    "recheckPendingIds": [
-      "job-gisd-rr-220858",
-      "job-6wovsb",
-      "job-eqp8lb",
-      "job-1hbv9h",
-      "job-bae7xb",
-      "job-zyxi02",
-      "job-39uxlq",
-      "job-8byo80",
-      "job-bluebird-81b80f8b8273677b",
-      "job-oxford-19116",
-      "job-rowe-4467959716",
-      "job-wadetrim-3027",
-      "job-hart-4514955",
-      "job-amigo-1091",
-      "job-baker-1917940",
-      "job-i4dm-02-67e",
-      "job-indeed-06d5d15666d149d2"
-    ],
-    "addedIds": [
-      "job-oakley-e5f08dc34a6569c1",
-      "job-kettering-sp00503"
-    ],
-    "removedIds": [],
-    "jobCommit": "a9666377642bbdb5ad497b148e93ff57931ebec9",
-    "sourceNames": [
-      "XA Systems",
-      "Advanced Safety & Energy",
-      "Albar Industries",
-      "Automotive suppliers",
-      "Best Buy",
-      "Oakley Industries Sub Assembly Division, Inc.",
-      "Brandon School District",
-      "Byron Area Schools",
-      "C-Tech IT Solutions",
-      "City of Flint",
-      "Communications Technologies Incorporated",
-      "Corunna Public Schools",
-      "Cyberlink Computing",
-      "Durand Area Schools",
-      "Flint & Genesee Group job board",
-      "Genesee County Road Commission",
-      "GISD school directory",
-      "GST Michigan Works",
-      "Henry Ford Health / Genesys Hospital",
-      "Holly Area Schools",
-      "Hurley",
-      "Kettering University",
-      "Laingsburg Community Schools",
-      "Lapeer County ISD",
-      "Livingston ESA",
-      "LMI Corporation",
-      "Memorial Healthcare",
-      "Michigan registered apprenticeships",
-      "Michigan Talent Connect",
-      "Morrice Area Schools",
-      "Mott Community College",
-      "New Lothrop Area Public Schools",
-      "North Branch Area Schools"
-    ],
-    "sourceAttempts": 33,
-    "sourceTarget": 33,
-    "completeInventories": 3,
-    "remainingSourceAttempts": 0,
-    "newSourceNames": [
-      "Oakley Industries Sub Assembly Division, Inc."
-    ],
-    "scheduledRunFinding": "Noon automation reported GitHub connector unavailable, performed public search, made no writes. Interactive GitHub confirmed readable/writable and app permission already allows all actions; no permission setting changed. This points to scheduled tool availability, but exact cause and repair are not verified. Next scheduled acceptance requires actual repository read and durable write.",
-    "publication": "github_readback_matches_commit",
-    "sourceNotes": "Review outcomes classify complete, partial or blocked based on actual inventory evidence; no completeness assumed."
   },
   "latestOwnerDirectedReview": {
     "date": "2026-12-28",
