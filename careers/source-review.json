@@ -59,15 +59,15 @@
     {
       "name": "Genesee County government",
       "officialUrl": "https://geneseecountymi.applicantpro.com/jobs/",
-      "lastAttemptedDate": "2026-12-23",
+      "lastAttemptedDate": "2026-12-31",
       "lastSuccessfulReviewDate": null,
-      "outcome": "partial",
-      "notes": "Employer list shows network and systems engineer roles; qualification evidence indicates extensive experience; excluded. Other roles not exhaustively reviewed.\nOfficial IT User Support Technician posting 3801669 explicitly closed. End User Computing Technician lead historical, current vacancy not confirmed.\n2026-12-02: Current ApplicantPro jobsandemployment list retrieved, including network engineer 4135634 and systems engineer 4255814; exact pages shell without qualifications/Apply. Earlier network advertisement seven years required; current systems engineer third-party reproduction of 4255814 requires ten years with bachelor's or thirteen with associate degree. Both excluded. Other listed roles not relevant by title; no complete inventory claim.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 19 jobs on unfiltered ApplicantPro list. IT systems engineer requires 10 or 13 years. Network engineer 4135634 returned alerts only, hold for qualifications and Apply. Other roles outside scope.\n2026-12-22: Keep county ApplicantPro in weekly rotation. Check https://geneseecountymi.applicantpro.com/jobsandemployment/ if the main jobs page loads only alerts. County Clerk internship 4236032 verified and added. Network Engineer 4135634 and Systems Engineer 4255814 exceed five years of required experience. Continue checking for student and early career openings.\n2026-12-23: Targeted existing vacancy/alternative application-route follow-up; not a full employer inventory; see job-level evidence and latestManualRecovery.",
-      "lastAttemptedAt": "2026-12-23T17:27:33.780Z",
-      "inventoryScope": "partial",
+      "outcome": "blocked",
+      "notes": "Employer list shows network and systems engineer roles; qualification evidence indicates extensive experience; excluded. Other roles not exhaustively reviewed.\nOfficial IT User Support Technician posting 3801669 explicitly closed. End User Computing Technician lead historical, current vacancy not confirmed.\n2026-12-02: Current ApplicantPro jobsandemployment list retrieved, including network engineer 4135634 and systems engineer 4255814; exact pages shell without qualifications/Apply. Earlier network advertisement seven years required; current systems engineer third-party reproduction of 4255814 requires ten years with bachelor's or thirteen with associate degree. Both excluded. Other listed roles not relevant by title; no complete inventory claim.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 19 jobs on unfiltered ApplicantPro list. IT systems engineer requires 10 or 13 years. Network engineer 4135634 returned alerts only, hold for qualifications and Apply. Other roles outside scope.\n2026-12-22: Keep county ApplicantPro in weekly rotation. Check https://geneseecountymi.applicantpro.com/jobsandemployment/ if the main jobs page loads only alerts. County Clerk internship 4236032 verified and added. Network Engineer 4135634 and Systems Engineer 4255814 exceed five years of required experience. Continue checking for student and early career openings.\n2026-12-23: Targeted existing vacancy/alternative application-route follow-up; not a full employer inventory; see job-level evidence and latestManualRecovery.\n2026-12-31: County ApplicantPro rendered a heading and alerts without job rows. A targeted search of the county's portal for technical positions and internships returned no individual detail. Vacancy count unknown.",
+      "lastAttemptedAt": "2026-12-31T15:27:31.074Z",
+      "inventoryScope": "blocked",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": false,
-      "nextReviewPriority": "continue inventory review"
+      "nextReviewPriority": "retry official inventory"
     },
     {
       "name": "City of Flint",
@@ -225,15 +225,15 @@
     {
       "name": "Genesee District Library",
       "officialUrl": "https://www.thegdl.org/employment-opportunities/",
-      "lastAttemptedDate": "2026-12-23",
+      "lastAttemptedDate": "2026-12-31",
       "lastSuccessfulReviewDate": null,
-      "outcome": "inaccessible",
-      "notes": "Official employment page indexed but direct retrieval failed; indexed social media content role not established as technical.\n2026-12-13: roster page screening. Direct inventory unavailable or requires scripts. Retry official inventory. Follow-up searches on Indeed, LinkedIn and web recorded in careers-skill-reset at skills/genesee-careers-maintenance/test-20261213/discovery-replay-0.json. Recheck incomplete inventory.\n2026-12-23: Targeted existing vacancy/alternative application-route follow-up; not a full employer inventory; see job-level evidence and latestManualRecovery.",
-      "inventoryScope": "blocked",
+      "outcome": "partial",
+      "notes": "Official employment page indexed but direct retrieval failed; indexed social media content role not established as technical.\n2026-12-13: roster page screening. Direct inventory unavailable or requires scripts. Retry official inventory. Follow-up searches on Indeed, LinkedIn and web recorded in careers-skill-reset at skills/genesee-careers-maintenance/test-20261213/discovery-replay-0.json. Recheck incomplete inventory.\n2026-12-23: Targeted existing vacancy/alternative application-route follow-up; not a full employer inventory; see job-level evidence and latestManualRecovery.\n2026-12-31: The library's indexed employment page identified Social Media Content Creator (already tracked) and Pages. Direct access and reopening the official result failed, so the complete live list is unconfirmed.",
+      "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": false,
-      "nextReviewPriority": "complete inventory",
-      "lastAttemptedAt": "2026-12-23T17:27:33.780Z"
+      "nextReviewPriority": "complete inventory review",
+      "lastAttemptedAt": "2026-12-31T15:27:39.718Z"
     },
     {
       "name": "Regional health systems",
@@ -300,15 +300,15 @@
     {
       "name": "General Motors",
       "officialUrl": "https://search-careers.gm.com/early-careers",
-      "lastAttemptedDate": "2026-12-23",
+      "lastAttemptedDate": "2026-12-31",
       "lastSuccessfulReviewDate": "2026-12-08",
       "outcome": "partial",
-      "notes": "Both Milford internship postings and requisition-specific Apply Now links reviewed; final forms not retested. User identified missed official ADAS Software Engineer internship JR-202621820 (posted Oct 5); specific current employer vacancy and Workday Apply Now link reviewed; published. Final form unreadable. Earlier review found two jobs, not a complete inventory. Prioritize GM early-career program search, Milford location and software/autonomy/AI/engineering categories; investigate JR-202621623, JR-202621989, JR-202621645 and JR-202620600 for individual current application and eligibility evidence. Do not count leads as verified. Follow-up: all four leads JR-202621623, JR-202621989, JR-202621645 and JR-202620600 reviewed on official GM individual pages with matching Workday application links; all four added, seven GM jobs now listed. Workday final forms returned no readable content. Overall GM vacancy inventory remains partial; continue broader discovery.\n2026-12-01: Seven individual Milford requisitions and Apply Now options visible; broader inventory not reviewed.\n2026-12-02: Added Flint manufacturing controls co-op JR-202618863 after LinkedIn 4461298243 Apply visible and indexed employer requisition corroboration. Direct employer route inaccessible. Flint industrial engineering co-op JR-202619464 has LinkedIn Apply but duties primarily operational efficiency/layout/labor rather than clearly technology-specific; withheld. Manufacturing quality JR-202619309, global product development JR-202624624, summer manufacturing controls lead need individual qualification/application review. Warren-only cybersecurity and verification internships outside approved geography.\n2026-12-08: New Flint JR-202624899: employer Apply and technical qualifications reviewed. Six older Milford internships aged out after access failures.\n2026-12-14 GM early careers and student search. Flint site support already listed. No distinct verified internship on reviewed pages.\n2026-12-19 Confirmed three official openings in Flint and Burton. Milford JR-202620600 still unconfirmed. Retry blocked portal and complete regional inventory.\n2026-12-21 manual recovery, individual vacancy follow-up only (does not count as full employer inventory): Individual JR-202620600 reverified through the corroborated official Workday route; localized GM detail and linked application match. English GM detail inaccessible. No full inventory review.\n2026-12-23: Targeted existing vacancy/alternative application-route follow-up; not a full employer inventory; see job-level evidence and latestManualRecovery.",
-      "lastAttemptedAt": "2026-12-23T17:27:33.780Z",
+      "notes": "Both Milford internship postings and requisition-specific Apply Now links reviewed; final forms not retested. User identified missed official ADAS Software Engineer internship JR-202621820 (posted Oct 5); specific current employer vacancy and Workday Apply Now link reviewed; published. Final form unreadable. Earlier review found two jobs, not a complete inventory. Prioritize GM early-career program search, Milford location and software/autonomy/AI/engineering categories; investigate JR-202621623, JR-202621989, JR-202621645 and JR-202620600 for individual current application and eligibility evidence. Do not count leads as verified. Follow-up: all four leads JR-202621623, JR-202621989, JR-202621645 and JR-202620600 reviewed on official GM individual pages with matching Workday application links; all four added, seven GM jobs now listed. Workday final forms returned no readable content. Overall GM vacancy inventory remains partial; continue broader discovery.\n2026-12-01: Seven individual Milford requisitions and Apply Now options visible; broader inventory not reviewed.\n2026-12-02: Added Flint manufacturing controls co-op JR-202618863 after LinkedIn 4461298243 Apply visible and indexed employer requisition corroboration. Direct employer route inaccessible. Flint industrial engineering co-op JR-202619464 has LinkedIn Apply but duties primarily operational efficiency/layout/labor rather than clearly technology-specific; withheld. Manufacturing quality JR-202619309, global product development JR-202624624, summer manufacturing controls lead need individual qualification/application review. Warren-only cybersecurity and verification internships outside approved geography.\n2026-12-08: New Flint JR-202624899: employer Apply and technical qualifications reviewed. Six older Milford internships aged out after access failures.\n2026-12-14 GM early careers and student search. Flint site support already listed. No distinct verified internship on reviewed pages.\n2026-12-19 Confirmed three official openings in Flint and Burton. Milford JR-202620600 still unconfirmed. Retry blocked portal and complete regional inventory.\n2026-12-21 manual recovery, individual vacancy follow-up only (does not count as full employer inventory): Individual JR-202620600 reverified through the corroborated official Workday route; localized GM detail and linked application match. English GM detail inaccessible. No full inventory review.\n2026-12-23: Targeted existing vacancy/alternative application-route follow-up; not a full employer inventory; see job-level evidence and latestManualRecovery.\n2026-12-31: GM early careers and jobs search plus targeted Flint search. Added the Burton Davison Road electrician opening, JR-202626208, via the electrical trade certificate alternative. Flint site support and industrial engineering co-op already tracked. Results cover part of GM's inventory.",
+      "lastAttemptedAt": "2026-12-31T15:27:50.601Z",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": false,
-      "nextReviewPriority": "continue inventory review"
+      "nextReviewPriority": "complete inventory review"
     },
     {
       "name": "Automotive suppliers",
@@ -326,15 +326,15 @@
     {
       "name": "General Inspection",
       "officialUrl": "https://geninsp.com/",
-      "lastAttemptedDate": "2026-12-23",
+      "lastAttemptedDate": "2026-12-31",
       "lastSuccessfulReviewDate": "2026-12-01",
       "outcome": "partial",
-      "notes": "Field Service Technician individual detail and Apply visible. Panel Wirer/Machine Builder lacks confirmed current Apply option.\n2026-12-01: Davisburg individual Indeed detail and Apply visible.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Davisburg field technician verified via Indeed. Manufacturer home page not a vacancy inventory.\n2026-12-23: Targeted existing vacancy/alternative application-route follow-up; not a full employer inventory; see job-level evidence and latestManualRecovery.",
-      "lastAttemptedAt": "2026-12-23T17:27:33.780Z",
+      "notes": "Field Service Technician individual detail and Apply visible. Panel Wirer/Machine Builder lacks confirmed current Apply option.\n2026-12-01: Davisburg individual Indeed detail and Apply visible.\n2026-12-08: Targeted employer search and roster page retrieved; no qualifying new individual posting established. Full inventory unresolved.\n2026-12-14 Davisburg field technician verified via Indeed. Manufacturer home page not a vacancy inventory.\n2026-12-23: Targeted existing vacancy/alternative application-route follow-up; not a full employer inventory; see job-level evidence and latestManualRecovery.\n2026-12-31: Manufacturer site and Indeed company list reviewed. Field Service Technician is already tracked. Project Technician and Panel Wirer / Machine Builder in Davisburg need individual listings with working Apply links. The available links returned the company list or an inaccessible detail.",
+      "lastAttemptedAt": "2026-12-31T15:28:09.689Z",
       "inventoryScope": "partial",
       "lastCompleteInventoryReviewDate": null,
       "portalDiscoveryNeeded": false,
-      "nextReviewPriority": "continue inventory review"
+      "nextReviewPriority": "complete inventory review"
     },
     {
       "name": "Epic Machine",
@@ -2518,15 +2518,15 @@
     {
       "name": "Genesee County Water & Waste Services",
       "officialUrl": "https://www.gcdcwws.com/employment",
-      "notes": "2026-12-02: Official current postings list five roles. Exact Montrose Senior Instrument Technician or Instrument Technician notice reviewed with 2026 wage table, open until filled and specific application instructions. Published one vacancy at U-5 skills-required level, $28.46/hr; U-6 coursework pathway $30.02/hr. Older separate Flint instrument technician PDF not in current inventory; not published. Other maintenance and treatment operator notices not fully reviewed.\n2026-12-08: Reviewed all six current inventory entries and their official notices: two mechanics, two treatment operators, Montrose instrument technician and Flint Township O&M Staker. Published the Staker; the instrument technician was already listed. Operator and mechanic postings primarily concern plant operations and equipment maintenance.\n2026-12-14 All six advertised positions reviewed on employment page. Two current technical notices retained. Maintenance mechanics primarily plumbing and mechanical work. Treatment operators outside computing scope.\n2026-12-19 Current openings and PDFs confirm Montrose instrument tech and Flint Township water staker. Check maintenance mechanic requirements next.\n2026-12-23: Current employment inventory and exact Montrose instrument technician / Flint Township staker official vacancy PDFs retrieved; targeted recheck only.",
-      "lastCompleteInventoryReviewDate": "2026-12-08",
-      "lastSuccessfulReviewDate": "2026-12-23",
-      "lastAttemptedDate": "2026-12-23",
-      "lastAttemptedAt": "2026-12-23T17:27:33.780Z",
-      "inventoryScope": "partial",
-      "outcome": "partial",
+      "notes": "2026-12-02: Official current postings list five roles. Exact Montrose Senior Instrument Technician or Instrument Technician notice reviewed with 2026 wage table, open until filled and specific application instructions. Published one vacancy at U-5 skills-required level, $28.46/hr; U-6 coursework pathway $30.02/hr. Older separate Flint instrument technician PDF not in current inventory; not published. Other maintenance and treatment operator notices not fully reviewed.\n2026-12-08: Reviewed all six current inventory entries and their official notices: two mechanics, two treatment operators, Montrose instrument technician and Flint Township O&M Staker. Published the Staker; the instrument technician was already listed. Operator and mechanic postings primarily concern plant operations and equipment maintenance.\n2026-12-14 All six advertised positions reviewed on employment page. Two current technical notices retained. Maintenance mechanics primarily plumbing and mechanical work. Treatment operators outside computing scope.\n2026-12-19 Current openings and PDFs confirm Montrose instrument tech and Flint Township water staker. Check maintenance mechanic requirements next.\n2026-12-23: Current employment inventory and exact Montrose instrument technician / Flint Township staker official vacancy PDFs retrieved; targeted recheck only.\n2026-12-31: Screened all seven current county notices. Added separate Montrose and Linden mechanic positions for electrical diagnostics and equipment controls. Staker and instrument technician are on the board. Safety and treatment plant operations did not establish a core technology role.",
+      "lastCompleteInventoryReviewDate": "2026-12-31",
+      "lastSuccessfulReviewDate": "2026-12-31",
+      "lastAttemptedDate": "2026-12-31",
+      "lastAttemptedAt": "2026-12-31T15:28:52.848Z",
+      "inventoryScope": "complete",
+      "outcome": "complete",
       "portalDiscoveryNeeded": false,
-      "nextReviewPriority": "continue inventory review"
+      "nextReviewPriority": "regular rotation"
     },
     {
       "name": "Communications Technologies Incorporated",
@@ -4470,13 +4470,16 @@
     "date": "2026-12-31",
     "status": "in_progress",
     "startingVacancies": 124,
-    "currentVacancies": 122,
+    "currentVacancies": 125,
     "reviewedIds": [
       "job-gisd-rr-220858",
+      "job-6wovsb",
       "job-eqp8lb",
       "job-1hbv9h",
       "job-bae7xb",
       "job-zyxi02",
+      "job-39uxlq",
+      "job-8byo80",
       "job-bluebird-81b80f8b8273677b",
       "job-rowe-4467959716",
       "job-wadetrim-3027",
@@ -4499,13 +4502,20 @@
       "job-i4dm-02-67e"
     ],
     "recheckPendingIds": [
+      "job-6wovsb",
       "job-eqp8lb",
+      "job-39uxlq",
+      "job-8byo80",
       "job-bluebird-81b80f8b8273677b",
       "job-rowe-4467959716",
       "job-baker-1917940",
       "job-indeed-06d5d15666d149d2"
     ],
-    "addedIds": [],
+    "addedIds": [
+      "job-gm-jr-202626208",
+      "job-gcdcwws-montrose-maintenance-mechanic",
+      "job-gcdcwws-linden-maintenance-mechanic"
+    ],
     "removedIds": [
       "job-amigo-1091",
       "job-oxford-19116"
@@ -4530,17 +4540,22 @@
         "reason": "Nov 25 Oxford PDF still exists. The live Oakland Schools Frontline Technology inventory at https://www.applitrack.com/oaklandschools/onlineapp/default.aspx?Category=Technology contains seven entries, all checked. Oxford now offers only 19309 and 19313. Neither is the 19116 Lakeville/Leonard/Transportation assignment. No active replacement application for 19116 found. Removed the outdated route without asserting that the position was filled."
       }
     ],
-    "jobCommit": "7602f88c81228031a6fd4ee9af43dd037161b19e",
+    "jobCommit": "3286b6b961d61876e91caded283627d767cb30c4",
     "sourceNames": [
+      "Genesee County government",
+      "Genesee District Library",
+      "General Motors",
+      "General Inspection",
       "Amigo Mobility International",
-      "Oxford Community Schools"
+      "Oxford Community Schools",
+      "Genesee County Water & Waste Services"
     ],
-    "sourceAttempts": 2,
+    "sourceAttempts": 7,
     "sourceTarget": 33,
-    "completeInventories": 1,
-    "partialInventories": 1,
-    "blockedSources": 0,
-    "remainingSourceAttempts": 31,
+    "completeInventories": 2,
+    "partialInventories": 4,
+    "blockedSources": 1,
+    "remainingSourceAttempts": 26,
     "newSourceNames": [],
     "scheduledRunFinding": "Dec 31 morning scheduler saved zero reviews. Owner-directed recovery from committed dates. No scheduler changes.",
     "publication": "Verified commit and main readback, no public site check.",
