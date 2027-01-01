@@ -59,7 +59,7 @@
     .feedback-invite a{background:#24495e;border-radius:2px;padding:11px 15px}
     .feedback-invite a:hover,.feedback-invite a:focus-visible{background:#193646}
     @media(max-width:850px){.project-grid{grid-template-columns:1fr}}
-  
+
     /* Search controls reuse the established directory colors, spacing and typography. */
     #project-search[hidden], #project-empty[hidden], .project-grid [hidden], .category-jump [hidden]{display:none!important}
     .project-search{background:var(--color-surface);border:1px solid var(--color-border);border-top:3px solid #a87747;padding:clamp(16px,3vw,24px);margin:0 0 var(--space-5)}
@@ -94,62 +94,6 @@
       "name": "Classroom Tools & Activities"
     }
   }
-  
-    (function () {
-      var panel = document.getElementById('project-search');
-      var query = document.getElementById('project-query');
-      var audience = document.getElementById('project-audience');
-      var category = document.getElementById('project-category');
-      var reset = document.getElementById('project-reset');
-      var status = document.getElementById('project-count');
-      var empty = document.getElementById('project-empty');
-      var groups = Array.from(document.querySelectorAll('.project-grid .project-card'));
-      var jumps = Array.from(document.querySelectorAll('.category-jump a'));
-      function normalize(value) {
-        return value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-      }
-      var index = groups.map(function (group) {
-        var categoryTitle = group.querySelector('.category-title').textContent;
-        return { el: group, items: Array.from(group.querySelectorAll('.project-list > li')).map(function (item) {
-          return { el: item,
-            audience: (item.dataset.audience || '').split(/\s+/),
-            text: normalize(item.querySelector('a').textContent + ' ' + item.querySelector('.item-desc').textContent + ' ' + categoryTitle) };
-        }) };
-      });
-      function filter() {
-        var terms = normalize(query.value).split(' ').filter(Boolean);
-        var count = 0;
-        index.forEach(function (group) {
-          var groupCount = 0;
-          group.items.forEach(function (item) {
-            var matches = (!audience.value || item.audience.includes(audience.value)) &&
-              (!category.value || group.el.id === category.value) &&
-              terms.every(function (term) { return item.text.includes(term); });
-            item.el.hidden = !matches;
-            if (matches) groupCount++;
-          });
-          group.el.hidden = groupCount === 0;
-          count += groupCount;
-          jumps.forEach(function (jump) {
-            if (jump.getAttribute('href') === '#' + group.el.id) jump.hidden = groupCount === 0;
-          });
-        });
-        status.textContent = count + (count === 1 ? ' matching resource' : ' matching resources');
-        empty.hidden = count !== 0;
-      }
-      query.addEventListener('input', filter);
-      audience.addEventListener('change', filter);
-      category.addEventListener('change', filter);
-      reset.addEventListener('click', function () {
-        query.value = '';
-        audience.value = '';
-        category.value = '';
-        filter();
-        query.focus();
-      });
-      panel.hidden = false;
-      filter();
-    }());
   </script>
 </head>
 
@@ -560,6 +504,64 @@
           toggle.focus();
         }
       });
+    }());
+  </script>
+
+  <script>
+    (function () {
+      var panel = document.getElementById('project-search');
+      var query = document.getElementById('project-query');
+      var audience = document.getElementById('project-audience');
+      var category = document.getElementById('project-category');
+      var reset = document.getElementById('project-reset');
+      var status = document.getElementById('project-count');
+      var empty = document.getElementById('project-empty');
+      var groups = Array.from(document.querySelectorAll('.project-grid .project-card'));
+      var jumps = Array.from(document.querySelectorAll('.category-jump a'));
+      function normalize(value) {
+        return value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+      }
+      var index = groups.map(function (group) {
+        var categoryTitle = group.querySelector('.category-title').textContent;
+        return { el: group, items: Array.from(group.querySelectorAll('.project-list > li')).map(function (item) {
+          return { el: item,
+            audience: (item.dataset.audience || '').split(/\s+/),
+            text: normalize(item.querySelector('a').textContent + ' ' + item.querySelector('.item-desc').textContent + ' ' + categoryTitle) };
+        }) };
+      });
+      function filter() {
+        var terms = normalize(query.value).split(' ').filter(Boolean);
+        var count = 0;
+        index.forEach(function (group) {
+          var groupCount = 0;
+          group.items.forEach(function (item) {
+            var matches = (!audience.value || item.audience.includes(audience.value)) &&
+              (!category.value || group.el.id === category.value) &&
+              terms.every(function (term) { return item.text.includes(term); });
+            item.el.hidden = !matches;
+            if (matches) groupCount++;
+          });
+          group.el.hidden = groupCount === 0;
+          count += groupCount;
+          jumps.forEach(function (jump) {
+            if (jump.getAttribute('href') === '#' + group.el.id) jump.hidden = groupCount === 0;
+          });
+        });
+        status.textContent = count + (count === 1 ? ' matching resource' : ' matching resources');
+        empty.hidden = count !== 0;
+      }
+      query.addEventListener('input', filter);
+      audience.addEventListener('change', filter);
+      category.addEventListener('change', filter);
+      reset.addEventListener('click', function () {
+        query.value = '';
+        audience.value = '';
+        category.value = '';
+        filter();
+        query.focus();
+      });
+      panel.hidden = false;
+      filter();
     }());
   </script>
 
