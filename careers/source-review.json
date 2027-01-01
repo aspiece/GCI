@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "scope": "Detroit Monday rotation. See maintenance-checkpoint.json for source evidence. Prior audits are historical.",
   "sources": [
     {
@@ -4467,6 +4467,20 @@
       "publicDigest": "434c9c55da2c0d3e4dde30c34ee2906e54484f1f10b21ba739d60403d44ee55f",
       "healthWorkflowRun": 51619756309,
       "publicVerifiedAt": "2026-12-24T15:59:10.807Z"
+    },
+    {
+      "observedAt": "2027-01-01T19:33:56.601Z",
+      "id": "job-hinduja-099930bf68b46954",
+      "employer": "Hinduja Tech",
+      "title": "Jr. Quality Data Support Engineer",
+      "location": "Auburn Hills, MI",
+      "outcome": "removed_confirmed",
+      "reason": "Exact Indeed detail explicitly states This job has expired on Indeed and offers no current application. Targeted replacement query returned older indexed copy of same expired URL and a Vaia mirror; no verified replacement. Remove invalid application route without claiming the employer itself closed the vacancy.",
+      "evidenceUrl": "https://www.indeed.com/viewjob?jk=099930bf68b46954",
+      "lastSuccessfulAvailability": "2026-12-23",
+      "lastSuccessfulApplication": "2026-12-23",
+      "jobCommit": "6700cd686d336a680de447bc312547afd6aa078a",
+      "scope": "Owner-directed one-time full-board stress test"
     }
   ],
   "latestManualRecovery": {
